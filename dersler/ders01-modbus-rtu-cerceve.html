@@ -1,0 +1,951 @@
+<title>Modbus RTU Çerçeve Dersi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Düzen: teknik veri sayfası. Solda ders akışı, sağda sırayla bölümler; her bölümde bir anlatım + bir oynanabilir şekil.
+   Çerçeve alanlarının renkleri (adres, fonksiyon, veri, CRC) tüm sayfada aynı anlamı taşır. */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --surface-2:#E8EEF0; --ink:#132430; --muted:#566874; --line:#D3DCE1;
+  --accent:#0A6C88; --accent-soft:#D7EBF1;
+  --f-adr:#2D5CCB; --f-fc:#B86E00; --f-veri:#17836A; --f-crc:#B02F66; --f-say:#6B4FB8;
+  --ok:#1C8448; --bad:#C0352E; --warn:#A86400;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D161B; --surface:#14212A; --surface-2:#1B2B35; --ink:#E2EBEF; --muted:#93A7B2; --line:#283A45;
+  --accent:#55B6D2; --accent-soft:#16343F;
+  --f-adr:#82A5FF; --f-fc:#F0A73A; --f-veri:#4FCBA2; --f-crc:#F17DB0; --f-say:#B29BFF;
+  --ok:#52C98C; --bad:#F27B72; --warn:#F0B04A; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D161B; --surface:#14212A; --surface-2:#1B2B35; --ink:#E2EBEF; --muted:#93A7B2; --line:#283A45;
+  --accent:#55B6D2; --accent-soft:#16343F;
+  --f-adr:#82A5FF; --f-fc:#F0A73A; --f-veri:#4FCBA2; --f-crc:#F17DB0; --f-say:#B29BFF;
+  --ok:#52C98C; --bad:#F27B72; --warn:#F0B04A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:32px 80px}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}}
+
+/* Hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:40px 28px;display:grid;gap:20px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2rem,1.3rem + 3vw,3.4rem);font-weight:800;letter-spacing:-.02em;max-width:18ch}
+.hero .lead{max-width:62ch;color:var(--muted);font-size:1.08rem}
+.wire{position:relative;height:150px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.wire svg{position:absolute;inset:0;width:100%;height:100%}
+.wire .lbl{position:absolute;left:12px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.scroll-wave{animation:kay 4s linear infinite}
+@keyframes kay{to{transform:translateX(-400px)}}
+.packets{position:absolute;left:0;right:0;top:56px;height:38px}
+.pk{position:absolute;top:0;font-family:var(--mono);font-weight:600;font-size:.95rem;padding:6px 9px;border-radius:6px;border:1.5px solid currentColor;background:var(--surface);animation:akis 9s linear infinite;left:-60px}
+@keyframes akis{from{left:-60px}to{left:calc(100% + 10px)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* İçindekiler */
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:grid;gap:2px;font-size:.92rem}
+.toc .t{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc a{display:grid;grid-template-columns:26px 1fr;gap:6px;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:6px}
+.toc a b{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.toc a:hover,.toc a.on{background:var(--surface);color:var(--ink)}
+
+/* Bölümler */
+main{display:grid;gap:72px;min-width:0}
+section{display:grid;gap:20px;scroll-margin-top:24px;min-width:0}
+.sec-no{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.08em}
+.prose{display:grid;gap:12px;max-width:68ch}
+.prose ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}
+.lab-title{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.lab-title::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.svgbox{overflow-x:auto}
+.svgbox svg{display:block;min-width:620px;width:100%;height:auto}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;max-width:72ch}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.note.big{font-size:1.08rem}
+.note b{font-weight:600}
+.proj{font-size:.9rem;color:var(--muted)}
+.proj b{color:var(--ink);font-weight:600}
+.proj::before{content:"Projende: ";font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.04em}
+
+/* Kontroller */
+button,.btn{font:inherit;font-size:.92rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+label.f{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+input[type=text],input[type=number],select{font-family:var(--mono);font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=range]{accent-color:var(--accent);width:220px;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+
+/* Bayt kutuları */
+.frame{display:flex;flex-wrap:wrap;gap:6px}
+.by{font-family:var(--mono);font-weight:600;font-size:1.15rem;min-width:52px;padding:8px 6px 6px;border-radius:8px;border:2px solid currentColor;background:color-mix(in srgb,currentColor 10%,var(--surface));text-align:center;cursor:pointer;display:grid;gap:2px;line-height:1.1}
+.by small{font-family:var(--body);font-weight:500;font-size:.66rem;color:var(--muted);letter-spacing:.02em}
+.by.sel{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 35%,transparent)}
+.by.chg{animation:pul .6s ease 2}
+@keyframes pul{50%{transform:translateY(-4px)}}
+.k-adr{color:var(--f-adr)}.k-fc{color:var(--f-fc)}.k-veri{color:var(--f-veri)}.k-crc{color:var(--f-crc)}.k-say{color:var(--f-say)}
+.info{background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:.95rem;min-height:3.2em}
+.info b{font-weight:600}
+.stat{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.92rem;color:var(--muted)}
+.stat b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;padding:4px 10px;border-radius:999px}
+.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.pill.mut{color:var(--muted);background:var(--surface-2)}
+
+/* Bit düğmeleri */
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:520px}
+.bit{display:grid;gap:2px;text-align:center}
+.bit button{font-family:var(--mono);font-size:1.3rem;font-weight:600;padding:10px 0}
+.bit button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.bit small{font-size:.7rem;color:var(--muted);font-family:var(--mono)}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px}
+.big3 div{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.big3 small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.big3 b{font-family:var(--mono);font-size:1.4rem}
+
+/* Tablolar */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* CRC stepper */
+.reg{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:680px}
+.reg div{font-family:var(--mono);font-weight:600;text-align:center;padding:8px 0;border-radius:4px;background:var(--surface-2);font-size:1rem}
+.reg div.one{background:color-mix(in srgb,var(--f-crc) 22%,var(--surface));color:var(--f-crc)}
+.reg div.lsb{outline:2px solid var(--warn);outline-offset:-2px}
+.reg div.nyb{margin-left:6px}
+.regidx{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:680px;font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center}
+.log{font-family:var(--mono);font-size:.88rem;background:var(--surface-2);padding:12px 14px;border-radius:8px;white-space:pre-wrap;min-height:4.8em}
+.bytes-in .bx{font-family:var(--mono);padding:4px 8px;border-radius:5px;background:var(--surface-2)}
+.bytes-in .bx.cur{background:var(--f-veri);color:var(--surface)}
+.bytes-in .bx.done{color:var(--muted);text-decoration:line-through}
+
+/* Quiz */
+.q{display:grid;gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.fb{font-size:.95rem}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.choices{display:grid;gap:6px}
+.choices button{text-align:left}
+
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.sum b{font-family:var(--display);font-size:1rem}
+.sum p{font-size:.92rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{padding-block:24px}
+
+svg text{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Bitirme projesi · Eğitim kiti · Ders 1 / Protokol</div>
+    <h1>Modbus RTU mesajının anatomisi</h1>
+    <p class="lead">Bir bitin kabloda nasıl yol aldığından başlayıp, master'ın pompaya gönderdiği 8 baytı tek tek sökeceğiz. Sonunda CRC'yi elle hesaplayabilecek ve "CRC varken saldırgan nasıl sahte komut gönderir?" sorusunu jüriye anlatabileceksin.</p>
+    <div class="wire" aria-label="RS-485 hattında akan bir Modbus isteği">
+      <svg viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
+        <g class="scroll-wave">
+          <path id="waveA" fill="none" stroke="var(--accent)" stroke-width="2"></path>
+          <path id="waveB" fill="none" stroke="var(--f-crc)" stroke-width="2" opacity=".75"></path>
+        </g>
+      </svg>
+      <span class="lbl" style="top:8px">A hattı</span>
+      <span class="lbl" style="bottom:8px">B hattı (A'nın tersi)</span>
+      <div class="packets" id="packets"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--f-adr)"></i>Slave adresi</span>
+      <span><i class="dot" style="background:var(--f-fc)"></i>Fonksiyon kodu</span>
+      <span><i class="dot" style="background:var(--f-veri)"></i>Veri</span>
+      <span><i class="dot" style="background:var(--f-say)"></i>Bayt sayısı (cevapta)</span>
+      <span><i class="dot" style="background:var(--f-crc)"></i>CRC</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Ders akışı">
+    <div class="t">Ders akışı</div>
+    <a href="#temel"><b>1</b>Bit, bayt, hex</a>
+    <a href="#uart"><b>2</b>Bayt kabloda</a>
+    <a href="#master"><b>3</b>Master ve slave</a>
+    <a href="#cerceve"><b>4</b>Çerçeve kur</a>
+    <a href="#adres"><b>5</b>40001 tuzağı</a>
+    <a href="#sinir"><b>6</b>Mesaj nerede biter</a>
+    <a href="#crc"><b>7</b>CRC adım adım</a>
+    <a href="#kilit"><b>8</b>CRC kilit değil</a>
+    <a href="#sorular"><b>9</b>Kontrol soruları</a>
+    <a href="#ozet"><b>10</b>Özet</a>
+  </nav>
+
+  <main>
+  <!-- 1 -->
+  <section id="temel">
+    <div class="sec-no">BÖLÜM 1</div>
+    <h2>Bit, bayt ve onaltılık sayılar</h2>
+    <div class="prose">
+      <p>Kablodaki her şey <b>bit</b>tir: 0 ya da 1. Sekiz bit yan yana gelince bir <b>bayt</b> olur ve 0 ile 255 arasında bir sayı taşır. Modbus mesajları baytlardan oluşur.</p>
+      <p>Baytları ikilik (<code>00000010</code>) yazmak uzun, onluk (<code>2</code>) yazmak ise bitleri gizler. Mühendisler bu yüzden <b>onaltılık (hex)</b> kullanır: her 4 bit tam olarak bir hex hanesine denk gelir, bir bayt da iki haneyle yazılır. <code>0x</code> ön eki "bu sayı hex" demektir.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: bitlere tıkla ya da kaydırıcıyı oynat</div>
+      <div class="bits" id="bits"></div>
+      <div class="row"><input type="range" id="byteSlider" min="0" max="255" value="2" aria-label="Bayt değeri"></div>
+      <div class="big3">
+        <div><small>Onluk</small><b id="vDec">2</b></div>
+        <div><small>Hex</small><b id="vHex">0x02</b></div>
+        <div><small>İkilik</small><b id="vBin" style="font-size:1.05rem">0000 0010</b></div>
+      </div>
+      <p class="proj">Mesajdaki <b>02</b> pompa slave'inin adresi, <b>FF</b> (255) ise "coil'i aç" komutunda kullanılan değer. <b>4B</b> = 75 = "hız %75".</p>
+    </div>
+    <div class="prose">
+      <p><b>16 bit sayılar:</b> Bir register 16 bittir (0–65535) ve hatta 2 bayt olarak gider. Modbus'ta veri alanlarında <b>önce yüksek bayt</b> gönderilir: 75 değeri <code>00 4B</code> olarak yazılır. Bu sıralamaya "big-endian" denir. CRC'de ise sıra terstir, onu Bölüm 7'de göreceğiz.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="uart">
+    <div class="sec-no">BÖLÜM 2</div>
+    <h2>Bir bayt kabloda nasıl gider</h2>
+    <div class="prose">
+      <p>RS-485 hattı bitleri <b>tek tek, sırayla</b> gönderir (seri haberleşme). Saat sinyali gönderilmez; iki taraf saniyedeki bit sayısında (<b>baud</b>) önceden anlaşır. Her bayt bir "karakter" paketine sarılır:</p>
+      <ul>
+        <li><b>Başlangıç biti (0):</b> Hat boştayken 1'dedir. 0'a düşmesi alıcıya "dikkat, bayt geliyor" der.</li>
+        <li><b>8 veri biti, en düşük bit önce:</b> D0 önce, D7 en son gider.</li>
+        <li><b>Parite biti (çift):</b> Toplam 1 sayısını çift yapacak şekilde seçilir. Tek bir bit bozulursa alıcı fark eder.</li>
+        <li><b>Durma biti (1):</b> Hattı tekrar boşta durumuna getirir.</li>
+      </ul>
+      <p>Toplam <b>11 bit</b>. Bu ayarın kısa adı <b>8E1</b>: 8 veri biti, Even (çift) parite, 1 durma biti. Modbus seri hat spesifikasyonunun varsayılanıdır; senin hattında da bu kullanılıyor.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: bir bayt seç, sinyali oynat</div>
+      <div class="row">
+        <div class="seg" id="uartBytes"></div>
+        <div class="seg" id="uartBaud"><button data-b="9600">9600 baud</button><button data-b="19200" aria-pressed="true">19200 baud</button></div>
+        <button class="pri" id="uartPlay">▶ Oynat</button>
+      </div>
+      <div class="svgbox"><svg id="uartSvg" viewBox="0 0 820 200" role="img" aria-label="UART karakter dalga şekli"></svg></div>
+      <div class="stat" id="uartStat"></div>
+    </div>
+    <div class="note"><b>Neden en düşük bit önce?</b> UART donanımı baytı bir kaydırma yazmacından sağa kaydırarak gönderir, bu yüzden en sağdaki bit (D0) ilk çıkar. Bu ayrıntı Bölüm 7'deki CRC'nin neden "sağa kaydırarak" hesaplandığını da açıklıyor.</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="master">
+    <div class="sec-no">BÖLÜM 3</div>
+    <h2>Master sorar, slave cevaplar</h2>
+    <div class="prose">
+      <p>Hatta tek bir <b>master</b> ve birden çok <b>slave</b> vardır. Konuşmayı yalnızca master başlatır. Master'ın gönderdiği her mesajı hattaki <b>herkes duyar</b>, ama yalnızca adresi tutan slave cevap verir. RS-485 yarı çift yönlüdür: aynı anda tek bir cihaz konuşabilir.</p>
+      <p>Bu "herkes duyar" özelliği hem saldırganın hem senin ağ geçidinin işine yarar. Ağ geçidi hiçbir şey göndermeden hattaki tüm konuşmayı dinleyebilir.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: master bir slave'e sorsun</div>
+      <div class="row" id="busBtns">
+        <button data-s="1">Slave 1'e sor (sıcaklık)</button>
+        <button data-s="2">Slave 2'ye sor (pompa)</button>
+        <button data-s="3">Slave 3'e sor (tank)</button>
+        <button data-s="9">Adres 9'a sor (yok)</button>
+      </div>
+      <div class="svgbox"><svg id="busSvg" viewBox="0 0 820 270" role="img" aria-label="Master, üç slave ve dinleyen ağ geçidi"></svg></div>
+      <div class="info" id="busInfo">Bir düğmeye bas. İstek hattın tamamına yayılacak, sonra yalnızca adresi tutan slave cevap verecek.</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="cerceve">
+    <div class="sec-no">BÖLÜM 4</div>
+    <h2>Çerçeveyi kendin kur</h2>
+    <div class="prose">
+      <p>Bir Modbus RTU mesajına <b>çerçeve</b> denir ve hep aynı iskelete sahiptir:</p>
+      <p><code><span class="k-adr">[adres 1B]</span> <span class="k-fc">[fonksiyon 1B]</span> <span class="k-veri">[veri 0–252B]</span> <span class="k-crc">[CRC 2B]</span></code></p>
+      <p>Fonksiyon kodu slave'e "ne yapmasını" söyler. Veri alanının içeriği fonksiyon koduna göre değişir. Aşağıda senin düzeneğindeki gerçek register haritasıyla (raporun Ek A'sı) çerçeve kurabilirsin. Her bayta tıklayınca ne anlama geldiğini görürsün.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: hazır senaryo seç ya da alanları değiştir</div>
+      <div class="row">
+        <label class="f">Senaryo
+          <select id="preset"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="f">Slave adresi <input type="number" id="bSlave" min="1" max="247" value="2" style="width:90px"></label>
+        <label class="f">Fonksiyon kodu
+          <select id="bFc">
+            <option value="1">01 · Coil oku</option>
+            <option value="3">03 · Holding register oku</option>
+            <option value="4">04 · Input register oku</option>
+            <option value="5">05 · Tek coil yaz</option>
+            <option value="6">06 · Tek register yaz</option>
+          </select>
+        </label>
+        <label class="f">Register / coil adresi <input type="number" id="bAddr" min="0" max="65535" value="0" style="width:110px"></label>
+        <label class="f" id="bValLbl"><span id="bValName">Adet</span> <input type="number" id="bVal" min="0" max="65535" value="1" style="width:110px"></label>
+        <label class="f" id="bCoilLbl" hidden>Değer
+          <select id="bCoil"><option value="65280">Açık (FF 00)</option><option value="0">Kapalı (00 00)</option></select>
+        </label>
+      </div>
+      <div>
+        <div class="lab-title" style="margin-bottom:8px">Master'ın isteği</div>
+        <div class="frame" id="reqFrame"></div>
+      </div>
+      <div>
+        <div class="lab-title" style="margin-bottom:8px">Slave'in cevabı</div>
+        <div class="frame" id="resFrame"></div>
+      </div>
+      <div class="info" id="byteInfo">Bir bayta tıkla.</div>
+      <div class="stat" id="frameStat"></div>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Kod</th><th>Ne yapar</th><th>Senin düzeneğinde</th><th>Hangi saldırıyla ilgili</th></tr></thead>
+        <tbody>
+          <tr><td class="n">01</td><td>Coil (tek bit) oku</td><td>Pompa açık mı?</td><td>—</td></tr>
+          <tr><td class="n">03</td><td>Holding register oku</td><td>Hız ayarı, alarm eşikleri</td><td>C3 replay (kayıtlı okuma tekrar)</td></tr>
+          <tr><td class="n">04</td><td>Input register oku</td><td>Sıcaklık, nem, seviye, akım</td><td>C4, S2 (sahte veya kayan cevap)</td></tr>
+          <tr><td class="n">05</td><td>Tek coil yaz</td><td>Pompayı aç/kapa</td><td>C2 komut enjeksiyonu</td></tr>
+          <tr><td class="n">06</td><td>Tek register yaz</td><td>Hız ayar noktası</td><td>C2, S1 düşük hızlı enjeksiyon</td></tr>
+          <tr><td class="n">16 (0x10)</td><td>Çoklu register yaz</td><td>Birden çok ayarı birden yaz</td><td>C2</td></tr>
+          <tr><td class="n">kod + 0x80</td><td>İstisna (hata) cevabı</td><td>Var olmayan register sorulunca</td><td>C5 keşif taramasının izi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Dikkat:</b> Cevapta "hangi register" bilgisi yok, yalnızca değer var. Değerin neye ait olduğunu anlamak için hemen önceki isteğe bakmak gerekir. Ağ geçidinin istek ile cevabı eşleştirmesi bu yüzden zorunlu. C4 cevap enjeksiyonu da bu boşluğu kullanır: saldırgan gerçek slave'den önce aynı biçimde sahte bir cevap gönderir.</div>
+  </section>
+
+  <!-- 5 -->
+  <section id="adres">
+    <div class="sec-no">BÖLÜM 5</div>
+    <h2>40001 tuzağı</h2>
+    <div class="prose">
+      <p>Raporunun Ek A'sında <code>40001</code> gibi adresler var. Bu, eski PLC dünyasından kalma bir <b>gösterim</b>; hatta böyle bir sayı gitmez. İlk hane tabloyu (veri türünü), kalan haneler 1'den başlayan sırayı gösterir. Protokolde adres <b>0'dan</b> başlar.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: bir gösterim yaz</div>
+      <div class="row">
+        <label class="f">Gösterim <input type="text" id="refIn" value="40001" maxlength="5" style="width:120px" inputmode="numeric"></label>
+        <div class="row" id="refQuick"></div>
+      </div>
+      <div class="info" id="refOut"></div>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Gösterim</th><th>Tür</th><th>Okuma / yazma kodu</th><th>Hatta giden adres</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0xxxx</td><td>Coil (1 bit, yazılabilir)</td><td class="n">01 / 05, 15</td><td class="n">xxxx − 1</td></tr>
+          <tr><td class="n">1xxxx</td><td>Discrete input (1 bit, salt okunur)</td><td class="n">02</td><td class="n">xxxx − 1</td></tr>
+          <tr><td class="n">3xxxx</td><td>Input register (16 bit, salt okunur)</td><td class="n">04</td><td class="n">xxxx − 1</td></tr>
+          <tr><td class="n">4xxxx</td><td>Holding register (16 bit, yazılabilir)</td><td class="n">03 / 06, 16</td><td class="n">xxxx − 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="proj">pymodbus'ta <b>read_holding_registers(address=0, count=1, device_id=2)</b> yazacaksın, 40001 değil. Bu hatayı yapan biri cihazdan hep "bir sonraki" register'ı okur ve bunu fark etmesi çok zordur.</p>
+  </section>
+
+  <!-- 6 -->
+  <section id="sinir">
+    <div class="sec-no">BÖLÜM 6</div>
+    <h2>Mesaj nerede biter: 3,5 karakter kuralı</h2>
+    <div class="prose">
+      <p>Çerçevede "uzunluk" ya da "bitti" alanı yok. Modbus RTU, mesaj sınırını <b>sessizlikle</b> belirler:</p>
+      <ul>
+        <li>Hat en az <b>3,5 karakter süresi</b> sessiz kalırsa önceki mesaj bitmiştir, yeni mesaj başlayabilir.</li>
+        <li>Bir mesajın içindeki iki bayt arasında <b>1,5 karakterden</b> uzun boşluk olursa mesaj bozuk sayılır.</li>
+      </ul>
+      <p>19200 baud'da 1 karakter 11/19200 = <b>0,573 ms</b>, 3,5 karakter <b>2,005 ms</b> sürer. 19200'ün üstündeki hızlarda spesifikasyon sabit değer verir: 1,75 ms ve 750 µs.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: boşlukları değiştir, dinleyicinin ne gördüğüne bak</div>
+      <div class="row">
+        <div class="seg" id="tBaud"><button data-b="9600">9600</button><button data-b="19200" aria-pressed="true">19200</button></div>
+        <label class="f">İstek ile cevap arası: <b id="gapV" class="mono"></b><input type="range" id="gap" min="0" max="8" step="0.1" value="3"></label>
+        <label class="f">Bayt arası boşluk: <b id="icV" class="mono"></b><input type="range" id="ic" min="0" max="1.5" step="0.05" value="0"></label>
+      </div>
+      <div class="row">
+        <span class="lab-title" style="margin:0">Dinleyici USB dönüştürücüyle mi bağlı?</span>
+        <div class="seg" id="usb"><button data-l="0" aria-pressed="true">Hayır (doğrudan UART)</button><button data-l="1">USB, 1 ms</button><button data-l="16">USB, 16 ms (varsayılan)</button></div>
+      </div>
+      <div class="svgbox"><svg id="tlSvg" viewBox="0 0 820 250" role="img" aria-label="Zaman çizelgesi"></svg></div>
+      <div class="info" id="tlInfo"></div>
+    </div>
+    <div class="note warn"><b>Projen için en önemli nokta:</b> USB dönüştürücü baytları tek tek değil, paketler halinde iletir. FTDI'nin gecikme zamanlayıcısı varsayılan olarak 16 ms; 1 ms'ye indirilebilir ama sıfır olmaz. Ölçmek istediğin sessizlik 2 ms civarında olduğu için zaman damgası belirsizliği ölçtüğün şeyle aynı büyüklükte kalır. Yukarıdaki "USB" seçeneklerini deneyerek gör. Bu yüzden ağ geçidinde Raspberry Pi 5'in kendi UART'ını kullanmayı ya da mesajları CRC ve beklenen uzunlukla ayırmayı tartışacağız.</div>
+  </section>
+
+  <!-- 7 -->
+  <section id="crc">
+    <div class="sec-no">BÖLÜM 7</div>
+    <h2>CRC'yi adım adım hesapla</h2>
+    <div class="prose">
+      <p><b>CRC</b> (döngüsel artıklık denetimi), mesajın sonuna eklenen 16 bitlik bir "parmak hesabı"dır. Gönderen hesaplayıp ekler, alan tekrar hesaplar. Sonuçlar tutmazsa mesaj yolda bozulmuştur.</p>
+      <p>Modbus'taki tarif (CRC-16/MODBUS):</p>
+      <ul>
+        <li>16 bitlik bir yazmacı <code>FFFF</code> ile başlat.</li>
+        <li>Her baytı yazmacın alt 8 bitine <b>XOR</b>'la (iki bit aynıysa 0, farklıysa 1).</li>
+        <li>Ardından 8 kez: yazmacı bir bit <b>sağa kaydır</b>. Dışarı düşen bit 1 ise yazmacı ayrıca <code>A001</code> ile XOR'la.</li>
+        <li>Bütün baytlar bitince yazmaçta kalan değer CRC'dir. Hatta <b>önce düşük bayt</b> gönderilir.</li>
+      </ul>
+      <p><code>A001</code> nereden geliyor? Standart polinom <code>8005</code>. Bitler en düşük önce gittiği için hesap ters yönde yapılır ve polinomun bitleri de ters çevrilir: <code>1000 0000 0000 0101</code> tersten okununca <code>1010 0000 0000 0001</code> = <code>A001</code>.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: her adımı tek tek ilerlet</div>
+      <div class="row">
+        <label class="f">Baytlar (hex) <input type="text" id="crcIn" value="02 03 00 00 00 01" style="width:260px"></label>
+        <button id="crcLoad">Yükle</button>
+      </div>
+      <div class="row bytes-in" id="crcBytes"></div>
+      <div>
+        <div class="regidx" id="regIdx"></div>
+        <div class="reg" id="reg"></div>
+      </div>
+      <div class="log" id="crcLog"></div>
+      <div class="row">
+        <button id="cFirst">⏮ Başa</button>
+        <button id="cPrev">◀ Geri</button>
+        <button class="pri" id="cNext">İleri ▶</button>
+        <button id="cByte">Bayt sonuna ⏭</button>
+        <button id="cEnd">Sonuca git</button>
+        <button id="cAuto" aria-pressed="false">Otomatik oynat</button>
+      </div>
+      <div class="info" id="crcResult"></div>
+    </div>
+    <div class="note"><b>Kontrol numarası:</b> CRC'si eklenmiş çerçevenin tamamını tekrar CRC'den geçirirsen sonuç <code>0000</code> çıkar. Ağ geçidinde kontrol tek satır olacak: <code>crc16(cerceve) == 0</code>. Yukarıya <code>02 03 00 00 00 01 84 39</code> yazıp dene.</div>
+  </section>
+
+  <!-- 8 -->
+  <section id="kilit">
+    <div class="sec-no">BÖLÜM 8</div>
+    <h2>CRC bir kaza dedektörü, kilit değil</h2>
+    <div class="prose">
+      <p>CRC'nin tarifi açık ve içinde gizli bir anahtar yok. Gürültü bir biti bozduğunda CRC tutmaz ve slave mesajı yok sayar. Ama saldırgan mesajı bilerek değiştirirse CRC'yi de yeniden hesaplar ve slave mesajı geçerli kabul eder.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-title">Dene: önce gürültü, sonra saldırgan</div>
+      <div class="row">
+        <button id="kReset">Master: pompayı aç</button>
+        <button id="kNoise">Gürültü: bir bit boz</button>
+        <button id="kAttack">Saldırgan: "kapat" yaz, CRC'yi yeniden hesapla</button>
+      </div>
+      <div class="frame" id="kFrame"></div>
+      <div class="row" style="gap:28px;align-items:flex-start">
+        <svg id="pump" viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Pompa durumu"></svg>
+        <div style="display:grid;gap:8px;min-width:0;flex:1">
+          <div class="row" id="kLamps"></div>
+          <div class="info" id="kInfo"></div>
+        </div>
+      </div>
+    </div>
+    <div class="note big"><b>Projenin var olma nedeni bu bölüm.</b> Saldırı çerçeveleri CRC kontrolünden geçer. Saldırıyı yakalamak için "CRC bozuk mu?" sorusu yetmez; <b>zamanlamaya</b> (bu yazma komutu master'ın ritmine uyuyor mu?), <b>içeriğe</b> (bu değer makul mü?) ve <b>bağlama</b> (pompa kapandıysa tank seviyesi neden düşmeye devam ediyor?) bakmak gerekir. Rapordaki 12 öznitelik ve derin öğrenme modeli bunun için var.</div>
+  </section>
+
+  <!-- 9 -->
+  <section id="sorular">
+    <div class="sec-no">BÖLÜM 9</div>
+    <h2>Kontrol soruları</h2>
+    <div class="prose"><p>Jüri karşısında bunları rahatça cevaplayabiliyorsan Ders 1 tamam demektir.</p></div>
+    <div class="lab">
+      <div class="q">
+        <h3>1. Sıcaklık slave'inden (adres 1) sıcaklık ve nemi (30001, 30002) tek istekte oku. İsteğin CRC hariç 6 baytı ne?</h3>
+        <div class="row"><input type="text" id="q1" placeholder="örn. 02 03 00 00 00 01" style="width:260px"><button id="q1b">Kontrol et</button></div>
+        <div class="fb" id="q1f"></div>
+      </div>
+      <div class="q">
+        <h3>2. Saldırgan, master'ın bir isteğini CRC bozulmadan değiştirebilir mi?</h3>
+        <div class="choices" id="q2">
+          <button data-a="0">Hayır, CRC değişikliği her zaman yakalar.</button>
+          <button data-a="1">Evet; CRC'nin tarifi açık ve anahtarı yok, saldırgan yeni CRC'yi kendisi hesaplar.</button>
+          <button data-a="0">Yalnızca 9600 baud'da mümkündür.</button>
+        </div>
+        <div class="fb" id="q2f"></div>
+      </div>
+      <div class="q">
+        <h3>3. G6 gecesinde hat 9600 baud'a düşüyor. Mesaj sınırı (3,5 karakter) kaç ms olur?</h3>
+        <div class="row"><input type="number" id="q3" step="0.01" placeholder="ms" style="width:120px"><button id="q3b">Kontrol et</button></div>
+        <div class="fb" id="q3f"></div>
+      </div>
+      <div class="q">
+        <h3>4. Ağ geçidi G6 gecesinde neyi farklı yapmalı?</h3>
+        <div class="choices" id="q4">
+          <button data-a="0">Hiçbir şeyi; 2 ms eşiği her hızda geçerli.</button>
+          <button data-a="1">Sessizlik eşiğini sabit yazmak yerine baud hızından hesaplamalı (sessizlik_esikleri fonksiyonu).</button>
+          <button data-a="0">CRC algoritmasını değiştirmeli.</button>
+        </div>
+        <div class="fb" id="q4f"></div>
+      </div>
+      <div class="q">
+        <h3>5. Cevap çerçevesi <code>02 03 02 00 4B BC 73</code>. Değer kaç ve neden cevapta register adresi yok?</h3>
+        <div class="row"><button id="q5b">Cevabı göster</button></div>
+        <div class="fb" id="q5f"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="ozet">
+    <div class="sec-no">BÖLÜM 10</div>
+    <h2>Akılda kalacaklar</h2>
+    <div class="sum">
+      <div><b>Çerçeve</b><p>Adres + fonksiyon + veri + CRC. Uzunluk alanı yok, en fazla 256 bayt.</p></div>
+      <div><b>Bayt sırası</b><p>Veride önce yüksek bayt (00 4B), CRC'de önce düşük bayt (84 39).</p></div>
+      <div><b>8E1</b><p>Karakter başına 11 bit. 19200 baud'da 0,573 ms.</p></div>
+      <div><b>Mesaj sınırı</b><p>3,5 karakter sessizlik: 19200'de 2,0 ms, 9600'de 4,0 ms.</p></div>
+      <div><b>40001</b><p>Gösterim. Hatta FC03, adres 0.</p></div>
+      <div><b>CRC</b><p>Kazara bozulmayı yakalar, kasıtlı sahteciliği yakalamaz. Tamamının CRC'si 0 ise çerçeve sağlamdır.</p></div>
+      <div><b>Herkes duyar</b><p>Pasif ağ geçidi hiç konuşmadan bütün trafiği görür.</p></div>
+      <div><b>İstek–cevap eşleme</b><p>Cevapta register adresi yok; anlamı önceki istekten gelir.</p></div>
+    </div>
+    <p class="proj">Bu dersteki hesaplar <b>ortak/modbus_rtu.py</b> dosyasında kod olarak, <b>tests/test_modbus_rtu.py</b> dosyasında test olarak duruyor. Sonraki ders: RS-485'in fiziği, sonlandırma ve bias dirençleri, kablolama.</p>
+  </section>
+  </main>
+</div>
+<footer><div class="wrap">Modbus RTU Saldırı Tespit Ağ Geçidi · Bitirme projesi eğitim kiti · Ders 1. Kaynak: MODBUS over Serial Line Specification V1.02, MODBUS Application Protocol V1.1b3.</div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const hx = (n, w = 2) => n.toString(16).toUpperCase().padStart(w, "0");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS = "http://www.w3.org/2000/svg";
+function crc16(arr){ let c = 0xFFFF; for (const b of arr){ c ^= b; for (let i=0;i<8;i++) c = (c & 1) ? ((c >>> 1) ^ 0xA001) : (c >>> 1); } return c; }
+function withCrc(arr){ const c = crc16(arr); return [...arr, c & 0xFF, c >> 8]; }
+function parseHex(s){ const t = s.replace(/0x/gi, "").replace(/[^0-9a-f]/gi, " ").trim(); if (!t) return []; const parts = t.split(/\s+/); const out = []; for (const p of parts){ if (p.length > 2){ for (let i=0;i<p.length;i+=2) out.push(parseInt(p.substr(i,2),16)); } else out.push(parseInt(p,16)); } return out.filter(n => !isNaN(n) && n <= 255); }
+
+/* ---------- Hero ---------- */
+(function hero(){
+  const bits = "0100000011001100000000000000000010000000011000010010000110011100";
+  let a = "", b = "", x = 0, w = 12.5;
+  const lv = (v, hi, lo) => v === "1" ? hi : lo;
+  const seq = (bits + bits);
+  let pa = lv(seq[0], 30, 60), pb = lv(seq[0], 120, 90);
+  a = `M0 ${pa}`; b = `M0 ${pb}`;
+  for (let i=0;i<seq.length;i++){
+    const ya = lv(seq[i], 30, 60), yb = lv(seq[i], 120, 90);
+    a += ` L${x} ${ya} L${x+w} ${ya}`; b += ` L${x} ${yb} L${x+w} ${yb}`; x += w;
+  }
+  $("#waveA").setAttribute("d", a); $("#waveB").setAttribute("d", b);
+  const bytes = [[0x02,"adr"],[0x03,"fc"],[0x00,"veri"],[0x00,"veri"],[0x00,"veri"],[0x01,"veri"],[0x84,"crc"],[0x39,"crc"]];
+  const box = $("#packets");
+  bytes.forEach(([v,k], i) => {
+    const el = document.createElement("span");
+    el.className = "pk k-" + k; el.textContent = hx(v);
+    el.style.animationDelay = (-(bytes.length - i) * 0.62) + "s";
+    if (RM) { el.style.left = (8 + i * 11) + "%"; }
+    box.appendChild(el);
+  });
+})();
+
+/* ---------- 1: Bitler ---------- */
+(function bitsLab(){
+  const wrap = $("#bits"), sl = $("#byteSlider");
+  let v = 2;
+  for (let i=7;i>=0;i--){
+    const d = document.createElement("div"); d.className = "bit";
+    d.innerHTML = `<button aria-pressed="false" data-i="${i}" aria-label="Bit ${i}">0</button><small>D${i} · ${1<<i}</small>`;
+    wrap.appendChild(d);
+  }
+  function draw(){
+    wrap.querySelectorAll("button").forEach(b => { const on = (v >> +b.dataset.i) & 1; b.textContent = on; b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    sl.value = v; $("#vDec").textContent = v; $("#vHex").textContent = "0x" + hx(v);
+    const bin = v.toString(2).padStart(8, "0"); $("#vBin").textContent = bin.slice(0,4) + " " + bin.slice(4);
+  }
+  wrap.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; v ^= (1 << +b.dataset.i); draw(); });
+  sl.addEventListener("input", () => { v = +sl.value; draw(); });
+  draw();
+})();
+
+/* ---------- 2: UART ---------- */
+(function uart(){
+  const svg = $("#uartSvg"); let val = 0x02, baud = 19200, anim = null;
+  const choices = [[0x02,"02 adres"],[0x03,"03 fonksiyon"],[0x4B,"4B değer"],[0x84,"84 CRC"]];
+  const seg = $("#uartBytes");
+  choices.forEach(([v,l],i) => { const b = document.createElement("button"); b.textContent = l; b.dataset.v = v; if (i===0) b.setAttribute("aria-pressed","true"); seg.appendChild(b); });
+  seg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); val = +b.dataset.v; draw(); });
+  $("#uartBaud").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#uartBaud").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); baud = +b.dataset.b; draw(); });
+  function frameBits(v){
+    const d = []; for (let i=0;i<8;i++) d.push((v >> i) & 1);
+    const ones = d.reduce((a,b)=>a+b,0); const p = ones % 2;
+    return [{b:0,l:"Başlangıç",k:"s"}, ...d.map((x,i)=>({b:x,l:"D"+i,k:"d"})), {b:p,l:"Parite",k:"p"}, {b:1,l:"Durma",k:"s"}];
+  }
+  function draw(){
+    if (anim) cancelAnimationFrame(anim);
+    const bits = frameBits(val), x0 = 70, w = 60, hi = 50, lo = 120;
+    let s = `<text x="10" y="${hi+4}" font-size="12" fill="var(--muted)">1</text><text x="10" y="${lo+4}" font-size="12" fill="var(--muted)">0</text>`;
+    s += `<text x="${x0-58}" y="30" font-size="11" fill="var(--muted)">boşta</text>`;
+    let d = `M20 ${hi} L${x0} ${hi}`;
+    bits.forEach((bt,i) => {
+      const x = x0 + i*w, y = bt.b ? hi : lo;
+      const col = bt.k === "d" ? "var(--f-veri)" : bt.k === "p" ? "var(--f-fc)" : "var(--muted)";
+      s += `<rect x="${x}" y="40" width="${w}" height="90" fill="${col}" opacity=".08"></rect>`;
+      s += `<line x1="${x}" y1="36" x2="${x}" y2="136" stroke="var(--line)" stroke-dasharray="3 3"></line>`;
+      s += `<text x="${x+w/2}" y="156" text-anchor="middle" font-size="12" fill="${col}" font-weight="600">${bt.l}</text>`;
+      s += `<text x="${x+w/2}" y="176" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">${bt.b}</text>`;
+      d += ` L${x} ${y} L${x+w} ${y}`;
+    });
+    const xe = x0 + bits.length*w; d += ` L${xe} ${hi} L${xe+40} ${hi}`;
+    s += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"></path>`;
+    s += `<rect id="uCur" x="${x0}" y="36" width="${w}" height="100" fill="var(--accent)" opacity="0"></rect>`;
+    svg.innerHTML = s;
+    const bt = 1/baud*1e6, ones = bits.slice(1,9).filter(x=>x.b).length;
+    $("#uartStat").innerHTML = `<span>Bayt <b>0x${hx(val)}</b> = <b>${val.toString(2).padStart(8,"0")}</b></span><span>Veride 1 sayısı <b>${ones}</b> → parite <b>${ones%2}</b> (toplam çift olsun)</span><span>1 bit <b>${bt.toFixed(1)} µs</b></span><span>1 karakter (11 bit) <b>${(11*bt/1000).toFixed(3)} ms</b></span>`;
+  }
+  $("#uartPlay").addEventListener("click", () => {
+    const cur = $("#uCur"); if (!cur) return; const x0 = 70, w = 60, n = 11; let t0 = null; const dur = 2600;
+    if (RM){ cur.setAttribute("opacity","0"); return; }
+    const step = ts => { if (!t0) t0 = ts; const p = Math.min(1,(ts-t0)/dur); const i = Math.min(n-1, Math.floor(p*n)); cur.setAttribute("x", x0 + i*w); cur.setAttribute("opacity", p < 1 ? ".22" : "0"); if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  });
+  draw();
+})();
+
+/* ---------- 3: Bus ---------- */
+(function bus(){
+  const svg = $("#busSvg"), info = $("#busInfo");
+  const slaves = [{a:1,x:300,n:"Sıcaklık"},{a:2,x:470,n:"Pompa"},{a:3,x:640,n:"Tank"}];
+  const Y = 150;
+  function base(){
+    let s = `<line x1="150" y1="${Y}" x2="800" y2="${Y}" stroke="var(--accent)" stroke-width="3"></line>`;
+    s += `<line x1="150" y1="${Y+10}" x2="800" y2="${Y+10}" stroke="var(--f-crc)" stroke-width="3" opacity=".6"></line>`;
+    s += `<text x="806" y="${Y+4}" font-size="11" fill="var(--muted)">A</text><text x="806" y="${Y+14}" font-size="11" fill="var(--muted)">B</text>`;
+    s += `<rect x="20" y="${Y-40}" width="130" height="90" rx="10" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.5"></rect><text x="85" y="${Y}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">MASTER</text><text x="85" y="${Y+20}" text-anchor="middle" font-size="11" fill="var(--muted)">dizüstü + pymodbus</text>`;
+    slaves.forEach(sl => {
+      s += `<line x1="${sl.x}" y1="80" x2="${sl.x}" y2="${Y}" stroke="var(--line)" stroke-width="2"></line>`;
+      s += `<rect id="sl${sl.a}" x="${sl.x-62}" y="18" width="124" height="62" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"></rect>`;
+      s += `<text x="${sl.x}" y="44" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Slave ${sl.a}</text><text x="${sl.x}" y="64" text-anchor="middle" font-size="11" fill="var(--muted)">${sl.n}</text>`;
+      s += `<text id="ht${sl.a}" x="${sl.x}" y="100" text-anchor="middle" font-size="11" fill="var(--muted)"></text>`;
+    });
+    s += `<line x1="555" y1="${Y+10}" x2="555" y2="200" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"></line>`;
+    s += `<rect x="470" y="200" width="170" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"></rect><text x="555" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="var(--accent)">Ağ geçidi (RPi 5)</text><text x="555" y="243" text-anchor="middle" font-size="11" fill="var(--muted)">yalnızca dinler</text>`;
+    s += `<text id="gwSaw" x="650" y="236" font-size="11" fill="var(--accent)"></text>`;
+    s += `<g id="pkt" opacity="0"><rect x="-34" y="${Y-30}" width="68" height="22" rx="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"></rect><text id="pktT" x="0" y="${Y-14}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor"></text></g>`;
+    svg.innerHTML = s;
+  }
+  base();
+  let raf = null;
+  function tween(from, to, dur, onp){ return new Promise(res => { if (RM){ onp(1, to); res(); return; } let t0 = null; const f = ts => { if (!t0) t0 = ts; const p = Math.min(1,(ts-t0)/dur); onp(p, from + (to-from)*p); if (p < 1) raf = requestAnimationFrame(f); else res(); }; raf = requestAnimationFrame(f); }); }
+  let busy = false;
+  $("#busBtns").addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b || busy) return; busy = true; base();
+    const a = +b.dataset.s, pkt = $("#pkt"), pt = $("#pktT");
+    pkt.setAttribute("opacity","1"); pkt.style.color = "var(--f-adr)"; pt.textContent = `${hx(a)} 03 …`;
+    info.innerHTML = `Master, adres <b>${a}</b> için bir istek gönderiyor. Hattaki herkes duyuyor…`;
+    await tween(150, 790, 1500, (p, x) => {
+      pkt.setAttribute("transform", `translate(${x},0)`);
+      slaves.forEach(sl => { if (x >= sl.x && !$("#ht"+sl.a).textContent){ $("#ht"+sl.a).textContent = sl.a === a ? "bana! cevap veriyorum" : "duydum, bana değil"; $("#sl"+sl.a).setAttribute("stroke", sl.a === a ? "var(--ok)" : "var(--muted)"); $("#sl"+sl.a).setAttribute("stroke-width", sl.a === a ? "3" : "1.5"); } });
+      if (x >= 555) $("#gwSaw").textContent = "← gördü, kaydetti";
+    });
+    const tgt = slaves.find(s => s.a === a);
+    if (!tgt){
+      pkt.setAttribute("opacity","0");
+      info.innerHTML = `Adres 9'da kimse yok, <b>hiç cevap gelmiyor</b>. Master bir süre bekleyip "zaman aşımı" verir. C5 keşif saldırısı tam olarak bunu yapar: 1'den 247'ye kadar adresleri tarayıp kimin cevap verdiğine bakar. Ağ geçidi bu yüzden "daha önce hiç görülmemiş adres" özniteliğine bakar.`;
+      busy = false; return;
+    }
+    pkt.style.color = "var(--f-veri)"; pt.textContent = `${hx(a)} 03 02 …`;
+    await tween(tgt.x, 150, 1300, (p, x) => { pkt.setAttribute("transform", `translate(${x},0)`); });
+    pkt.setAttribute("opacity","0");
+    info.innerHTML = `Yalnızca <b>Slave ${a}</b> cevap verdi, diğerleri mesajı duyup görmezden geldi. Ağ geçidi hem isteği hem cevabı gördü ama <b>hatta tek bayt bile göndermedi</b>. Projedeki "pasif dinleme" ilkesi budur.`;
+    busy = false;
+  });
+})();
+
+/* ---------- 4: Çerçeve kurucu ---------- */
+const FCN = {1:"Coil oku",3:"Holding register oku",4:"Input register oku",5:"Tek coil yaz",6:"Tek register yaz"};
+const MEM = {
+  1:{ir:[[234,"sıcaklık 23,4 °C (×10)"],[452,"nem %45,2 (×10)"]], hr:[[300,"alarm eşiği 30,0 °C (×10)"]], co:[]},
+  2:{ir:[[182,"motor akımı 1,82 A (×100)"]], hr:[[75,"hız ayar noktası %75"]], co:[[1,"pompa açık"]]},
+  3:{ir:[[62,"tank seviyesi %62"]], hr:[[90,"yüksek seviye eşiği %90"]], co:[]},
+};
+function renderFrame(el, bytes, roles, info){
+  el.innerHTML = "";
+  bytes.forEach((v,i) => {
+    const r = roles[i]; const d = document.createElement("button");
+    d.type = "button"; d.className = "by k-" + r.k; d.innerHTML = `${hx(v)}<small>${r.s}</small>`;
+    d.addEventListener("click", () => { document.querySelectorAll(".by.sel").forEach(x => x.classList.remove("sel")); d.classList.add("sel"); if (info) info.innerHTML = r.t; });
+    el.appendChild(d);
+  });
+}
+(function builder(){
+  const presets = [
+    ["Sıcaklığı oku (Slave 1, 30001)",1,4,0,1],
+    ["Sıcaklık + nemi oku (Slave 1, 30001–30002)",1,4,0,2],
+    ["Pompa açık mı? (Slave 2, coil 00001)",2,1,0,1],
+    ["Pompayı aç (Slave 2, coil 00001)",2,5,0,0xFF00],
+    ["Pompayı kapat (Slave 2, coil 00001)",2,5,0,0],
+    ["Hız ayarını oku (Slave 2, 40001)",2,3,0,1],
+    ["Hızı %60 yap (Slave 2, 40001)",2,6,0,60],
+    ["Tank seviyesini oku (Slave 3, 30001)",3,4,0,1],
+    ["Olmayan register'ı oku (Slave 3, 30010)",3,4,9,1],
+    ["Olmayan cihaza sor (adres 9)",9,3,0,1],
+  ];
+  const ps = $("#preset");
+  presets.forEach((p,i) => { const o = document.createElement("option"); o.value = i; o.textContent = p[0]; ps.appendChild(o); });
+  ps.value = 5;
+  const S = $("#bSlave"), F = $("#bFc"), A = $("#bAddr"), V = $("#bVal"), C = $("#bCoil");
+  function apply(i){ const p = presets[i]; S.value = p[1]; F.value = p[2]; A.value = p[3]; if (p[2] === 5) C.value = p[4] ? 65280 : 0; else V.value = p[4]; draw(); }
+  ps.addEventListener("change", () => apply(+ps.value));
+  [S,F,A,V,C].forEach(x => x.addEventListener("input", draw));
+  function draw(){
+    const s = Math.max(0, Math.min(247, +S.value||0)), fc = +F.value, ad = Math.max(0, Math.min(65535, +A.value||0));
+    const isW = fc === 5 || fc === 6;
+    $("#bCoilLbl").hidden = fc !== 5; $("#bValLbl").hidden = fc === 5;
+    $("#bValName").textContent = fc === 6 ? "Yazılacak değer" : "Adet";
+    let val = fc === 5 ? +C.value : Math.max(0, Math.min(65535, +V.value||0));
+    if (!isW) val = Math.max(1, Math.min(fc === 1 ? 16 : 10, val));
+    const body = [s, fc, ad >> 8, ad & 0xFF, val >> 8, val & 0xFF];
+    const req = withCrc(body), c = crc16(body);
+    const vName = isW ? "değer" : "adet";
+    const roles = [
+      {k:"adr",s:"adres",t:`<b>Slave adresi = ${s}.</b> 1–247 arası. Hattaki herkes bu baytı okur, yalnızca adresi tutan cihaz devam eder.`},
+      {k:"fc",s:"fonksiyon",t:`<b>Fonksiyon kodu ${hx(fc)} = ${FCN[fc]}.</b> Slave'e ne yapacağını söyler.`},
+      {k:"veri",s:"adres yük.",t:`<b>Register adresi, yüksek bayt.</b> Adres ${ad} = 0x${hx(ad,4)}. Veri alanında 16 bitlik sayılar <b>önce yüksek bayt</b> olarak gider.`},
+      {k:"veri",s:"adres düş.",t:`<b>Register adresi, düşük bayt.</b> 0x${hx(ad,4)} sayısının ikinci yarısı: ${hx(ad & 0xFF)}.`},
+      {k:"veri",s:vName+" yük.",t: isW ? `<b>Yazılacak değer, yüksek bayt.</b> ${fc===5 ? "Coil için yalnızca iki değer geçerli: FF 00 = aç, 00 00 = kapat." : "Değer " + val + " = 0x" + hx(val,4) + "."}` : `<b>Okunacak adet, yüksek bayt.</b> ${val} adet ${fc===1?"coil":"register"}.`},
+      {k:"veri",s:vName+" düş.",t: isW ? `<b>Yazılacak değer, düşük bayt.</b>` : `<b>Okunacak adet, düşük bayt.</b>`},
+      {k:"crc",s:"CRC düş.",t:`<b>CRC düşük bayt.</b> İlk 6 baytın CRC'si 0x${hx(c,4)}. CRC'de sıra terstir: <b>önce düşük bayt</b> (${hx(c&0xFF)}) gider.`},
+      {k:"crc",s:"CRC yük.",t:`<b>CRC yüksek bayt</b> (${hx(c>>8)}). Alıcı ilk 6 baytın CRC'sini kendi hesaplar ve bu iki baytla karşılaştırır.`},
+    ];
+    renderFrame($("#reqFrame"), req, roles, $("#byteInfo"));
+    // cevap
+    const resEl = $("#resFrame"); let resBytes = null, rr = [], note = "";
+    const m = MEM[s];
+    if (!m){ resEl.innerHTML = `<span class="pill mut">Cevap yok → master zaman aşımı verir</span>`; note = "Bu adreste cihaz yok."; }
+    else {
+      const tbl = fc === 1 || fc === 5 ? m.co : (fc === 3 || fc === 6) ? m.hr : m.ir;
+      const n = isW ? 1 : val;
+      const ok = ad + n <= tbl.length;
+      if (!ok){
+        const b = [s, fc | 0x80, 0x02]; resBytes = withCrc(b);
+        rr = [{k:"adr",s:"adres",t:"<b>Cevap veren slave.</b>"},{k:"fc",s:"istisna",t:`<b>${hx(fc)} + 80 = ${hx(fc|0x80)}: istisna cevabı.</b> En üst bit 1 yapılarak "isteğini yerine getiremedim" denir.`},{k:"veri",s:"hata kodu",t:"<b>02 = geçersiz veri adresi.</b> Bu register yok. C5 keşif saldırısında bu cevaplar çoğalır."},{k:"crc",s:"CRC düş.",t:"CRC düşük bayt."},{k:"crc",s:"CRC yük.",t:"CRC yüksek bayt."}];
+        note = "Slave istisna cevabı verdi.";
+      } else if (isW){
+        resBytes = req.slice(); rr = roles.map(r => ({...r, t: r.t + " <i>Yazma komutlarında slave isteğin aynısını geri göndererek onaylar.</i>"}));
+        note = "Yazma cevabı isteğin birebir kopyasıdır.";
+      } else if (fc === 1){
+        let bits = 0; for (let i=0;i<n;i++) bits |= (tbl[ad+i][0] & 1) << i;
+        const nb = Math.ceil(n/8); const data = []; for (let i=0;i<nb;i++) data.push((bits >> (8*i)) & 0xFF);
+        resBytes = withCrc([s, fc, nb, ...data]);
+        rr = [{k:"adr",s:"adres",t:"<b>Cevap veren slave.</b>"},{k:"fc",s:"fonksiyon",t:"<b>Aynı fonksiyon kodu:</b> hata yok."},{k:"say",s:"bayt sayısı",t:`<b>Ardından ${nb} bayt veri geliyor.</b> Coil'ler bit bit paketlenir.`},...data.map(()=>({k:"veri",s:"coil bitleri",t:`<b>Coil durumu.</b> En düşük bit ilk coil: ${tbl[ad][1]}.`})),{k:"crc",s:"CRC düş.",t:"CRC düşük bayt."},{k:"crc",s:"CRC yük.",t:"CRC yüksek bayt."}];
+        note = "";
+      } else {
+        const data = [], dr = [];
+        for (let i=0;i<n;i++){ const [v,l] = tbl[ad+i]; data.push(v>>8, v&0xFF); dr.push({k:"veri",s:"değer yük.",t:`<b>Register ${ad+i}, yüksek bayt.</b> Değer ${v} = 0x${hx(v,4)} → ${l}.`},{k:"veri",s:"değer düş.",t:`<b>Register ${ad+i}, düşük bayt.</b> ${l}.`}); }
+        resBytes = withCrc([s, fc, 2*n, ...data]);
+        rr = [{k:"adr",s:"adres",t:"<b>Cevap veren slave.</b>"},{k:"fc",s:"fonksiyon",t:"<b>Aynı fonksiyon kodu:</b> hata yok."},{k:"say",s:"bayt sayısı",t:`<b>${2*n} bayt veri geliyor</b> (${n} register × 2 bayt). Dikkat: register adresi cevapta yok!`},...dr,{k:"crc",s:"CRC düş.",t:"CRC düşük bayt."},{k:"crc",s:"CRC yük.",t:"CRC yüksek bayt."}];
+      }
+      renderFrame(resEl, resBytes, rr, $("#byteInfo"));
+    }
+    const ct = 11/19200*1000;
+    $("#frameStat").innerHTML = `<span>İstek <b>${req.length} bayt</b> · hatta <b>${(req.length*ct).toFixed(2)} ms</b></span>` + (resBytes ? `<span>Cevap <b>${resBytes.length} bayt</b> · <b>${(resBytes.length*ct).toFixed(2)} ms</b></span>` : "") + (note ? `<span>${note}</span>` : "") + `<span>(19200 baud, 8E1)</span>`;
+    $("#byteInfo").innerHTML = "Bir bayta tıkla.";
+  }
+  apply(5);
+})();
+
+/* ---------- 5: Adres gösterimi ---------- */
+(function refs(){
+  const inp = $("#refIn"), out = $("#refOut"), q = $("#refQuick");
+  ["00001","30001","30002","40001","40010"].forEach(v => { const b = document.createElement("button"); b.textContent = v; b.addEventListener("click", () => { inp.value = v; draw(); }); q.appendChild(b); });
+  const T = {"0":["Coil","01 (oku) / 05 (yaz)"],"1":["Discrete input","02 (oku)"],"3":["Input register","04 (oku)"],"4":["Holding register","03 (oku) / 06 (yaz)"]};
+  function draw(){
+    const v = inp.value.trim();
+    if (!/^\d{5}$/.test(v)){ out.innerHTML = "5 haneli bir gösterim yaz (örn. 40001)."; return; }
+    const t = T[v[0]], n = +v.slice(1);
+    if (!t || n < 1){ out.innerHTML = `<b>${v}</b> geçerli bir gösterim değil. İlk hane 0, 1, 3 ya da 4 olmalı; kalan kısım 0001'den başlar.`; return; }
+    out.innerHTML = `<b>${v}</b> → <b>${t[0]}</b> #${n} · fonksiyon kodu <b>${t[1]}</b> · hatta giden adres <b class="mono">${n-1}</b> (<span class="mono">${hx((n-1)>>8)} ${hx((n-1)&0xFF)}</span>)`;
+  }
+  inp.addEventListener("input", draw); draw();
+})();
+
+/* ---------- 6: Zaman çizelgesi ---------- */
+(function timeline(){
+  let baud = 19200, L = 0;
+  const svg = $("#tlSvg"), gap = $("#gap"), ic = $("#ic");
+  const req = [0x02,0x03,0x00,0x00,0x00,0x01,0x84,0x39], res = [0x02,0x03,0x02,0x00,0x4B,0xBC,0x73];
+  const kinds = b => b;
+  const rk = ["adr","fc","veri","veri","veri","veri","crc","crc"], sk = ["adr","fc","say","veri","veri","crc","crc"];
+  function segBtn(id, cb){ $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); cb(b); draw(); }); }
+  segBtn("#tBaud", b => baud = +b.dataset.b);
+  segBtn("#usb", b => L = +b.dataset.l);
+  [gap, ic].forEach(x => x.addEventListener("input", draw));
+  function draw(){
+    const ct = 11/baud*1000, t15 = baud > 19200 ? .75 : 1.5*ct, t35 = baud > 19200 ? 1.75 : 3.5*ct;
+    const g = +gap.value, icg = +ic.value;
+    $("#gapV").textContent = g.toFixed(1) + " ms"; $("#icV").textContent = icg.toFixed(2) + " ms";
+    // olaylar
+    const ev = []; let t = 1;
+    req.forEach((b,i) => { ev.push({b, k:rk[i], s:t, e:t+ct, f:0}); t += ct + (i < req.length-1 ? icg : 0); });
+    const reqEnd = t; t += g;
+    res.forEach((b,i) => { ev.push({b, k:sk[i], s:t, e:t+ct, f:1}); t += ct + (i < res.length-1 ? icg : 0); });
+    const T = Math.max(t + 2, baud === 9600 ? 32 : 18);
+    const X0 = 40, W = 760, sx = ms => X0 + ms / T * W;
+    let s = "";
+    // eksen
+    const step = T > 20 ? 4 : 2;
+    for (let m=0; m<=T; m+=step){ s += `<line x1="${sx(m)}" y1="30" x2="${sx(m)}" y2="210" stroke="var(--line)"></line><text x="${sx(m)}" y="228" text-anchor="middle" font-size="10" fill="var(--muted)">${m} ms</text>`; }
+    s += `<text x="${X0}" y="20" font-size="11" fill="var(--muted)">HATTA (gerçek zaman)</text>`;
+    ev.forEach(e => { s += `<rect x="${sx(e.s)}" y="34" width="${Math.max(2,sx(e.e)-sx(e.s)-1)}" height="34" rx="3" fill="var(--f-${e.k})" opacity=".85"></rect>`; if (sx(e.e)-sx(e.s) > 22) s += `<text x="${(sx(e.s)+sx(e.e))/2}" y="56" text-anchor="middle" font-size="10" fill="var(--surface)" font-weight="600">${hx(e.b)}</text>`; });
+    // t3.5 göstergesi
+    s += `<line x1="${sx(reqEnd)}" y1="78" x2="${sx(reqEnd+t35)}" y2="78" stroke="var(--warn)" stroke-width="3"></line><line x1="${sx(reqEnd)}" y1="72" x2="${sx(reqEnd)}" y2="84" stroke="var(--warn)" stroke-width="2"></line><line x1="${sx(reqEnd+t35)}" y1="72" x2="${sx(reqEnd+t35)}" y2="84" stroke="var(--warn)" stroke-width="2"></line><text x="${sx(reqEnd)}" y="96" font-size="10" fill="var(--warn)">t3,5 = ${t35.toFixed(2)} ms</text>`;
+    // dinleyici
+    s += `<text x="${X0}" y="122" font-size="11" fill="var(--muted)">DİNLEYİCİNİN GÖRDÜĞÜ ${L ? "(USB paketleri, " + L + " ms)" : "(doğrudan UART)"}</text>`;
+    const obs = ev.map(e => ({...e, o: L ? Math.ceil(e.e / L) * L : e.e}));
+    // sessizliğe göre ayır
+    const groups = []; let cur = [obs[0]];
+    for (let i=1;i<obs.length;i++){ const prevEnd = L ? obs[i-1].o : obs[i-1].e, thisStart = L ? obs[i].o : obs[i].s; if (thisStart - prevEnd >= t35 - 1e-9) { groups.push(cur); cur = [obs[i]]; } else cur.push(obs[i]); }
+    groups.push(cur);
+    if (!L){
+      ev.forEach(e => { s += `<rect x="${sx(e.s)}" y="132" width="${Math.max(2,sx(e.e)-sx(e.s)-1)}" height="26" rx="3" fill="var(--f-${e.k})" opacity=".5"></rect>`; });
+    } else {
+      const byT = {}; obs.forEach(o => { (byT[o.o] = byT[o.o] || []).push(o); });
+      Object.keys(byT).forEach(k => { const arr = byT[k], x = sx(+k); s += `<line x1="${x}" y1="130" x2="${x}" y2="162" stroke="var(--ink)" stroke-width="2"></line><text x="${x+3}" y="146" font-size="10" fill="var(--ink)">${arr.length} bayt</text>`; });
+    }
+    groups.forEach((gr, i) => { const a = L ? gr[0].o : gr[0].s, b = L ? gr[gr.length-1].o : gr[gr.length-1].e; s += `<rect x="${sx(a)-3}" y="170" width="${Math.max(8, sx(b)-sx(a)+6)}" height="22" rx="5" fill="none" stroke="var(--accent)" stroke-width="2"></rect><text x="${sx(a)}" y="206" font-size="10" fill="var(--accent)">çerçeve ${i+1}: ${gr.length} bayt</text>`; });
+    svg.innerHTML = s;
+    // yorum
+    const okSplit = groups.length === 2 && groups[0].length === 8 && groups[1].length === 7;
+    const inner = icg > t15 + 1e-9;
+    let msg = "";
+    if (inner) msg += `<span class="pill bad">Çerçeve içi boşluk ${icg.toFixed(2)} ms &gt; t1,5 (${t15.toFixed(2)} ms)</span> Spesifikasyona göre bu çerçeve bozuk sayılır ve slave yok sayar. `;
+    if (okSplit) msg += `<span class="pill ok">Doğru ayrıldı</span> Dinleyici 8 baytlık isteği ve 7 baytlık cevabı iki ayrı çerçeve olarak gördü; ikisinin de CRC'si tutar.`;
+    else if (groups.length < 2) msg += `<span class="pill bad">Birleşti</span> Dinleyici istek ile cevap arasında 3,5 karakterlik sessizlik görmedi ve 15 baytı <b>tek çerçeve</b> sandı. CRC tutmaz; bu mesajlar "bozuk" diye kaydedilir.` + (L ? ` Hatta gerçek boşluk ${g.toFixed(1)} ms olsa bile USB paketleme yüzünden zaman damgaları birbirine yapıştı.` : "");
+    else msg += `<span class="pill bad">Yanlış bölündü</span> Dinleyici ${groups.length} parça gördü (${groups.map(x=>x.length).join(" + ")} bayt). Gerçekte iki çerçeve var.` + (L ? " USB paketlerinin geliş anları sessizliği olduğundan farklı gösteriyor." : "");
+    if (!L && g < t35) msg += ` Burada sorun dinleyicide değil; cevap çok erken gelmiş, slave kuralı çiğniyor.`;
+    $("#tlInfo").innerHTML = msg;
+  }
+  draw();
+})();
+
+/* ---------- 7: CRC stepper ---------- */
+(function crcLab(){
+  let bytes = [], steps = [], k = 0, timer = null;
+  const regEl = $("#reg"), idx = $("#regIdx");
+  for (let i=15;i>=0;i--){ const d = document.createElement("div"); d.textContent = i; idx.appendChild(d); }
+  function build(){
+    steps = []; let c = 0xFFFF;
+    steps.push({c, bi:-1, bit:-1, txt:"Başlangıç: yazmaç = FFFF (tüm bitler 1)."});
+    bytes.forEach((b, bi) => {
+      const before = c; c ^= b;
+      steps.push({c, bi, bit:0, txt:`Bayt ${bi+1} (0x${hx(b)}) alt 8 bite XOR'landı:\n  ${hx(before,4)} XOR 00${hx(b)} = ${hx(c,4)}`});
+      for (let i=0;i<8;i++){
+        const lsb = c & 1, pre = c; const sh = c >>> 1; c = lsb ? (sh ^ 0xA001) : sh;
+        steps.push({c, bi, bit:i+1, lsb, txt: `Bayt ${bi+1}, kaydırma ${i+1}/8: dışarı düşen bit = ${lsb}\n  ${hx(pre,4)} >> 1 = ${hx(sh,4)}` + (lsb ? `\n  düşen bit 1 → XOR A001: ${hx(sh,4)} XOR A001 = ${hx(c,4)}` : `\n  düşen bit 0 → XOR yok`)});
+      }
+    });
+    k = 0;
+  }
+  function load(){ bytes = parseHex($("#crcIn").value); if (!bytes.length) bytes = [0x02,0x03,0x00,0x00,0x00,0x01]; build(); draw(); }
+  function draw(){
+    const st = steps[k];
+    regEl.innerHTML = "";
+    const nextLsb = st.c & 1;
+    for (let i=15;i>=0;i--){ const d = document.createElement("div"); const v = (st.c >> i) & 1; d.textContent = v; if (v) d.classList.add("one"); if (i === 0 && k < steps.length-1 && steps[k+1].bit > 0) d.classList.add("lsb"); if (i % 4 === 3 && i !== 15) d.classList.add("nyb"); regEl.appendChild(d); }
+    const bx = $("#crcBytes"); bx.innerHTML = `<span class="lab-title" style="margin:0">Girdi:</span>` + bytes.map((b,i) => `<span class="bx ${i === st.bi ? "cur" : (i < st.bi || (k === steps.length-1)) ? "done" : ""}">${hx(b)}</span>`).join("");
+    $("#crcLog").textContent = `Adım ${k}/${steps.length-1}\n` + st.txt + `\n  yazmaç = 0x${hx(st.c,4)}` + (k < steps.length-1 && steps[k+1].bit > 0 ? `\nSıradaki kaydırmada en sağdaki bit (${nextLsb}) dışarı düşecek.` : "");
+    const res = $("#crcResult");
+    if (k === steps.length-1){
+      const c = st.c;
+      if (c === 0) res.innerHTML = `<span class="pill ok">Sonuç 0000</span> Bu baytlar CRC'si dahil eksiksiz bir çerçeve: CRC tutuyor, çerçeve sağlam.`;
+      else res.innerHTML = `<b>CRC = 0x${hx(c,4)}</b>. Hatta önce düşük bayt gider: <span class="by k-crc" style="display:inline-grid;min-width:0;padding:2px 8px;font-size:1rem;cursor:default">${hx(c&0xFF)}</span> <span class="by k-crc" style="display:inline-grid;min-width:0;padding:2px 8px;font-size:1rem;cursor:default">${hx(c>>8)}</span> → tam çerçeve: <span class="mono">${bytes.map(b=>hx(b)).join(" ")} <b>${hx(c&0xFF)} ${hx(c>>8)}</b></span>`;
+    } else res.innerHTML = `Sonuca ulaşmak için ${steps.length-1-k} adım kaldı. Toplam: ${bytes.length} bayt × (1 XOR + 8 kaydırma) = ${bytes.length*9} adım.`;
+  }
+  const go = n => { k = Math.max(0, Math.min(steps.length-1, n)); draw(); };
+  $("#crcLoad").addEventListener("click", load);
+  $("#crcIn").addEventListener("keydown", e => { if (e.key === "Enter") load(); });
+  $("#cFirst").addEventListener("click", () => go(0));
+  $("#cPrev").addEventListener("click", () => go(k-1));
+  $("#cNext").addEventListener("click", () => go(k+1));
+  $("#cEnd").addEventListener("click", () => go(steps.length-1));
+  $("#cByte").addEventListener("click", () => { let j = k+1; while (j < steps.length-1 && steps[j].bit !== 8) j++; go(j); });
+  $("#cAuto").addEventListener("click", e => {
+    const b = e.currentTarget;
+    if (timer){ clearInterval(timer); timer = null; b.setAttribute("aria-pressed","false"); b.textContent = "Otomatik oynat"; return; }
+    b.setAttribute("aria-pressed","true"); b.textContent = "Durdur";
+    timer = setInterval(() => { if (k >= steps.length-1){ clearInterval(timer); timer = null; b.setAttribute("aria-pressed","false"); b.textContent = "Otomatik oynat"; return; } go(k+1); }, 650);
+  });
+  load();
+})();
+
+/* ---------- 8: CRC kilit değil ---------- */
+(function lock(){
+  const fEl = $("#kFrame"), info = $("#kInfo"), lamps = $("#kLamps"), pump = $("#pump");
+  let frame, changed = -1, pumpOn = false;
+  const R = ["adres","fonksiyon","coil yük.","coil düş.","değer yük.","değer düş.","CRC düş.","CRC yük."], K = ["adr","fc","veri","veri","veri","veri","crc","crc"];
+  function drawPump(on){
+    pump.innerHTML = `<rect x="10" y="40" width="80" height="60" rx="10" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"></rect>
+      <g ${on && !RM ? 'style="transform-origin:50px 70px;animation:don 1s linear infinite"' : ""}><circle cx="50" cy="70" r="20" fill="none" stroke="${on ? "var(--ok)" : "var(--muted)"}" stroke-width="3"></circle><line x1="50" y1="52" x2="50" y2="88" stroke="${on ? "var(--ok)" : "var(--muted)"}" stroke-width="3"></line><line x1="32" y1="70" x2="68" y2="70" stroke="${on ? "var(--ok)" : "var(--muted)"}" stroke-width="3"></line></g>
+      <rect x="90" y="62" width="60" height="16" fill="${on ? "var(--accent)" : "var(--surface-2)"}" stroke="var(--ink)" stroke-width="1.5"></rect>
+      <text x="80" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="${on ? "var(--ok)" : "var(--bad)"}">POMPA ${on ? "ÇALIŞIYOR" : "DURDU"}</text>`;
+  }
+  const st = document.createElement("style"); st.textContent = "@keyframes don{to{transform:rotate(360deg)}}"; document.head.appendChild(st);
+  function show(crcOk, applied, msg){
+    renderFrame(fEl, frame, frame.map((_,i) => ({k:K[i], s:R[i], t:""})), null);
+    if (changed >= 0) fEl.children[changed].classList.add("chg","sel");
+    lamps.innerHTML = `<span class="pill ${crcOk ? "ok" : "bad"}">CRC ${crcOk ? "geçerli" : "tutmuyor"}</span><span class="pill ${applied ? "ok" : "mut"}">Slave: ${applied ? "komutu uyguladı" : "çerçeveyi yok saydı"}</span>`;
+    info.innerHTML = msg; drawPump(pumpOn);
+  }
+  function reset(){ frame = withCrc([2,5,0,0,0xFF,0x00]); changed = -1; pumpOn = true; show(true, true, `Master meşru bir komut gönderdi: <span class="mono">02 05 00 00 FF 00</span> + CRC. Slave CRC'yi kontrol etti, tuttu ve pompayı açtı.`); }
+  $("#kReset").addEventListener("click", reset);
+  $("#kNoise").addEventListener("click", () => {
+    frame = withCrc([2,5,0,0,0xFF,0x00]); frame[4] ^= 0x10; changed = 4; pumpOn = true;
+    const ok = crc16(frame) === 0;
+    show(ok, false, `Hattaki gürültü 5. baytın bir bitini çevirdi: FF → <b>${hx(frame[4])}</b>. Slave CRC'yi yeniden hesapladı ve tutmadığını gördü, çerçeveyi <b>yok saydı</b>. Pompa önceki durumunda kaldı. CRC'nin asıl görevi bu: kazara bozulmayı yakalamak.`);
+  });
+  $("#kAttack").addEventListener("click", () => {
+    const body = [2,5,0,0,0x00,0x00]; frame = withCrc(body); changed = 4; pumpOn = false;
+    show(true, true, `Saldırgan değeri <b>00 00</b> (kapat) yaptı ve CRC'yi aynı açık tarifle yeniden hesapladı: <b>${hx(frame[6])} ${hx(frame[7])}</b>. Slave'in gözünde bu çerçeve master'ınkinden farksız. <b>Pompa durdu.</b> Bu, rapordaki C2 komut enjeksiyonu saldırısı.`);
+  });
+  reset();
+})();
+
+/* ---------- 9: Sorular ---------- */
+(function quiz(){
+  const fb = (id, ok, html) => { const el = $(id); el.className = "fb " + (ok ? "ok" : "bad"); el.innerHTML = html; };
+  $("#q1b").addEventListener("click", () => {
+    const b = parseHex($("#q1").value), want = [1,4,0,0,0,2];
+    if (b.length >= 6 && want.every((v,i) => b[i] === v)) { const c = crc16(want); fb("#q1f", true, `Doğru. <span class="mono">01 04 00 00 00 02</span>: slave 1, FC04 (input register), başlangıç 0 (30001'in protokol adresi), adet 2. CRC eklenince <span class="mono">${hx(c&0xFF)} ${hx(c>>8)}</span> olur.`); }
+    else {
+      let hint = "Henüz değil. ";
+      if (b[1] === 3) hint += "30001 bir input register; holding (03) değil, 04 ile okunur. ";
+      if (b[3] === 1 || (b[2] === 0x75)) hint += "Adres 30001 değil 0 olmalı (Bölüm 5). ";
+      if (b[5] === 1) hint += "İki register okuyoruz, adet 2. ";
+      fb("#q1f", false, hint + "Bölüm 4'teki kurucuda “Sıcaklık + nemi oku” senaryosuna bakabilirsin.");
+    }
+  });
+  function choice(id, fid, okMsg, badMsg){ $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); fb(fid, b.dataset.a === "1", b.dataset.a === "1" ? okMsg : badMsg); }); }
+  choice("#q2", "#q2f", "Doğru. CRC kazara bozulmaya karşı tasarlandı. Gizli anahtar olmadığı için saldırgan değiştirdiği mesajın CRC'sini kendisi hesaplar (Bölüm 8). Tespit bu yüzden zamanlama, içerik ve bağlama dayanmak zorunda.", "Değil. Bölüm 8'deki saldırgan düğmesini dene: CRC yeniden hesaplanınca çerçeve geçerli görünür.");
+  $("#q3b").addEventListener("click", () => { const v = parseFloat($("#q3").value); const ok = Math.abs(v - 4.01) < 0.06; fb("#q3f", ok, ok ? "Doğru: 11 / 9600 = 1,146 ms; × 3,5 = 4,01 ms." : "Henüz değil. 1 karakter = 11 bit / 9600 baud. Bunu 3,5 ile çarp."); });
+  choice("#q4", "#q4f", "Doğru. ortak/modbus_rtu.py içindeki sessizlik_esikleri(baud) bunu yapıyor. Sabit 2 ms kullansaydık 9600 baud'da mesajları yanlış yerden bölerdik.", "Değil. Eşik karakter süresine bağlı, karakter süresi de baud hızına. Bölüm 6'da 9600'e geçip dene.");
+  $("#q5b").addEventListener("click", () => fb("#q5f", true, "Değer <span class='mono'>00 4B</span> = 75 (hız %75). <span class='mono'>02</span> bayt sayısıdır. Cevapta adres yok çünkü protokol cevabın hemen önceki isteğe ait olduğunu varsayar. Ağ geçidi bu yüzden istek ile cevabı eşleştirir; C4 cevap enjeksiyonu da bu varsayımı kullanır."));
+})();
+
+/* ---------- İçindekiler vurgusu ---------- */
+(function toc(){
+  const links = [...document.querySelectorAll(".toc a")];
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting){ links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); } }); }, {rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+})();
+})();
+</script>
