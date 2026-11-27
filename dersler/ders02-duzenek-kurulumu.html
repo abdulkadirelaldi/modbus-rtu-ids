@@ -1,0 +1,952 @@
+<title>Test Düzeneği Kurulumu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Düzen: atölye kurulum kılavuzu. Üstte masanın kuşbakışı çizimi (tıklanır, katmanlı), altta sırasıyla fizik, parçalar,
+   düğüm düğüm bağlantılar, kurulum sırası ve hatalar. Kablo renkleri tüm sayfada aynı anlamı taşır. */
+:root{
+  --bg:#F1F4F2; --surface:#FFFFFF; --surface-2:#E6ECE9; --ink:#14231E; --muted:#56675F; --line:#CFDAD4;
+  --accent:#0E6B57; --accent-soft:#D5EBE3; --desk:#DCE3DF; --mat:#2F4A42; --mat-line:#3D5C53;
+  --w-a:#E08A00; --w-b:#2F6FD6; --w-gnd:#3B3B3B; --w-5v:#D23B3B; --w-3v3:#8E44AD;
+  --w-tx:#1FA35B; --w-rx:#0B8FA0; --w-de:#9A6A2F; --w-usb:#68747C; --w-sig:#D14E8C; --w-ol:#6A5ACD;
+  --ok:#1C8448; --bad:#C0352E; --warn:#A86400;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1613; --surface:#15211D; --surface-2:#1C2B26; --ink:#E1ECE7; --muted:#93A8A0; --line:#2A3B35;
+  --accent:#4FC2A2; --accent-soft:#163A30; --desk:#18241F; --mat:#20332D; --mat-line:#2C463E;
+  --w-a:#F2A93B; --w-b:#6E9BFF; --w-gnd:#A9B4AF; --w-5v:#FF6B6B; --w-3v3:#C084FC;
+  --w-tx:#4CD08A; --w-rx:#3BC3D3; --w-de:#D09A5A; --w-usb:#93A0A8; --w-sig:#F27DB2; --w-ol:#9C8CFF;
+  --ok:#52C98C; --bad:#F27B72; --warn:#F0B04A; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1613; --surface:#15211D; --surface-2:#1C2B26; --ink:#E1ECE7; --muted:#93A8A0; --line:#2A3B35;
+  --accent:#4FC2A2; --accent-soft:#163A30; --desk:#18241F; --mat:#20332D; --mat-line:#2C463E;
+  --w-a:#F2A93B; --w-b:#6E9BFF; --w-gnd:#A9B4AF; --w-5v:#FF6B6B; --w-3v3:#C084FC;
+  --w-tx:#4CD08A; --w-rx:#3BC3D3; --w-de:#D09A5A; --w-usb:#93A0A8; --w-sig:#F27DB2; --w-ol:#9C8CFF;
+  --ok:#52C98C; --bad:#F27B72; --warn:#F0B04A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+header.hero .wrap{padding-block:36px 24px;display:grid;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2rem,1.3rem + 3vw,3.3rem);font-weight:800;letter-spacing:-.02em;max-width:20ch}
+.lead{max-width:66ch;color:var(--muted);font-size:1.06rem}
+main{display:grid;gap:72px;padding-block:32px 80px}
+section{display:grid;gap:20px;scroll-margin-top:16px;min-width:0}
+.sec-no{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.08em}
+.prose{display:grid;gap:12px;max-width:70ch}
+.prose ul,.prose ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}
+.lab-title{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.lab-title::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.svgbox{overflow-x:auto;border-radius:10px}
+.svgbox svg{display:block;width:100%;height:auto}
+.desk svg{min-width:820px}
+.wide svg{min-width:640px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;max-width:76ch}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.note.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.note b{font-weight:600}
+button{font:inherit;font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,input[type=range]{font-family:var(--mono);font-size:.92rem}
+select{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:200px;max-width:100%}
+label.f{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.info{background:var(--surface-2);border-radius:10px;padding:14px 16px;font-size:.95rem;display:grid;gap:6px}
+.info h3{font-size:1.05rem}
+.info .why{color:var(--muted)}
+.info b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:4px;border-radius:2px;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.86rem;padding:3px 10px;border-radius:999px}
+.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+
+/* parçalar */
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.part .pic{background:var(--desk);border-radius:8px;display:grid;place-items:center;padding:10px;height:150px}
+.part .pic svg{max-height:130px;width:100%}
+.part h3{font-size:1rem}
+.part .qty{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.part p{font-size:.9rem}
+.part .alt{font-size:.84rem;color:var(--muted)}
+.part .alt b{color:var(--ink);font-weight:600}
+
+/* tablolar */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.m{font-family:var(--mono);white-space:nowrap}
+td .sw{vertical-align:middle;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+
+/* adımlar */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px}
+.step input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.step h3{font-size:1rem}
+.step p{font-size:.92rem;color:var(--muted);grid-column:2}
+.step .chk{grid-column:2;font-size:.88rem}
+.step .chk b{color:var(--ok);font-weight:600}
+.step.done{opacity:.6}
+
+.err{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.err div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px}
+.err b{font-family:var(--display)}
+.err p{font-size:.9rem;color:var(--muted)}
+.err .fix{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{padding-block:24px}
+
+/* SVG */
+svg text{font-family:var(--mono)}
+.comp{cursor:pointer}
+.comp:hover .hl, .comp.sel .hl{stroke:var(--accent);stroke-width:3;opacity:1}
+.hl{fill:none;stroke:transparent;opacity:0}
+.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.layer-off{opacity:.07}
+.akis{stroke-dasharray:7 9;animation:dash .5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.pulse{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Bitirme projesi · Eğitim kiti · Ders 2 / Donanım</div>
+    <h1>Test düzeneğini kuruyoruz</h1>
+    <p class="lead">Masanın kuşbakışı çizimi, her kablonun nereden nereye gittiği ve neden orada olduğu. Önce resmin tamamına bak, sonra RS-485'in fiziğini öğren, en son düğüm düğüm kablola. Çizimlerdeki kartlar gerçek kartların düzenine göre çizildi; kendi kartlarının fotoğrafını atınca pinleri onlara göre güncelleriz.</p>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- 1 MASA -->
+<section id="masa">
+  <div class="sec-no">BÖLÜM 1</div>
+  <h2>Masada nasıl duracak</h2>
+  <div class="prose">
+    <p>Masa iki bölgeye ayrılıyor. Solda <b>kontrol odası</b> var: bilgisayar (master ve saldırgan) ile Raspberry Pi (ağ geçidi). Sağda <b>saha</b> var: üç slave cihaz. İki bölgeyi yaklaşık 1 metrelik bükümlü çift kablo bağlıyor. Gerçek bir tesiste bu kablo yüzlerce metre olur. Bu ayrım hem gerçekçi hem de kablolamayı sade tutuyor.</p>
+    <p>Bir parçaya tıklayınca ne olduğunu ve neden orada durduğunu görürsün. Üstteki düğmelerle kablo katmanlarını tek tek açıp kapatabilirsin.</p>
+  </div>
+  <div class="lab">
+    <div class="row">
+      <span class="lab-title" style="margin:0">Katmanlar</span>
+      <div class="row" id="layers">
+        <button data-l="bus" aria-pressed="true">RS-485 hattı</button>
+        <button data-l="ttl" aria-pressed="true">TTL sinyal</button>
+        <button data-l="power" aria-pressed="true">Güç ve GND</button>
+        <button data-l="usb" aria-pressed="true">USB</button>
+        <button data-l="alarm" aria-pressed="true">Alarm</button>
+        <button data-l="olcum" aria-pressed="true">Ölçüm</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab-title" style="margin:0">Canlandır</span>
+      <button class="pri" id="simM">Master pompayı sorgulasın</button>
+      <button id="simA">Saldırgan pompayı kapatsın</button>
+    </div>
+    <div class="desk-grid">
+      <div class="svgbox desk"><svg id="desk" viewBox="0 0 1240 760" role="img" aria-label="Test düzeneğinin masa üstü kuşbakışı çizimi"></svg></div>
+      <div class="info" id="deskInfo" aria-live="polite">
+        <h3>Bir parçaya tıkla</h3>
+        <p class="why">Her parçanın ne olduğunu, ne işe yaradığını ve neden bu şekilde bağlandığını burada göreceksin.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--w-a)"></i>RS-485 A</span>
+      <span><i class="sw" style="background:var(--w-b)"></i>RS-485 B</span>
+      <span><i class="sw" style="background:var(--w-gnd)"></i>GND (ortak toprak)</span>
+      <span><i class="sw" style="background:var(--w-5v)"></i>5 V</span>
+      <span><i class="sw" style="background:var(--w-3v3)"></i>3,3 V</span>
+      <span><i class="sw" style="background:var(--w-tx)"></i>TX → DI (gönderilen veri)</span>
+      <span><i class="sw" style="background:var(--w-rx)"></i>RO → RX (alınan veri)</span>
+      <span><i class="sw" style="background:var(--w-de)"></i>DE/RE (konuş/dinle)</span>
+      <span><i class="sw" style="background:var(--w-usb)"></i>USB</span>
+      <span><i class="sw" style="background:var(--w-sig)"></i>Alarm</span>
+      <span><i class="sw" style="background:var(--w-ol)"></i>Lojik analizör</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 FİZİK -->
+<section id="fizik">
+  <div class="sec-no">BÖLÜM 2</div>
+  <h2>Önce fizik: RS-485 neden iki telli</h2>
+  <div class="prose">
+    <p>RS-485'te bir bit tek bir telle değil, <b>iki telin farkıyla</b> gönderilir. A teli B'den en az 200 mV yüksekse alıcı 1 okur, en az 200 mV düşükse 0 okur. Arası belirsizdir.</p>
+    <p>Neden böyle? Fabrikada motorlar ve sürücüler kabloya gürültü bindirir. A ve B birbirine sarılı (bükümlü) olduğu için gürültü <b>ikisine birden aynı miktarda</b> biner. Alıcı A ile B'nin farkına baktığı için gürültü bu farkta birbirini götürür. Tek telli bir sinyalde aynı gürültü bitleri bozar.</p>
+  </div>
+  <div class="lab">
+    <div class="lab-title">Dene: gürültüyü artır, iki yöntemi karşılaştır</div>
+    <div class="row">
+      <label class="f">Gürültü: <b id="nzV" class="mono"></b><input type="range" id="nz" min="0" max="3" step="0.1" value="1.2"></label>
+      <button id="nzLive" aria-pressed="false">Canlı gürültü</button>
+    </div>
+    <div class="svgbox wide"><svg id="diff" viewBox="0 0 820 420" role="img" aria-label="Diferansiyel ve tek telli sinyalin gürültüye karşı davranışı"></svg></div>
+    <div class="info" id="diffInfo"></div>
+  </div>
+
+  <h3>Hat şekli: tek sıra, iki uçta sonlandırma</h3>
+  <div class="prose">
+    <p>RS-485 hattı <b>tek bir omurga</b> olarak çekilir ve cihazlar bu omurgaya kısa uzantılarla bağlanır. Yıldız şeklinde, yani her cihaza ayrı kablo giderek bağlanmaz. Omurganın iki ucuna birer <b>120 Ω sonlandırma direnci</b> konur. Bu direnç kablonun kendi direncine (empedansına) eşittir. Sinyal kablonun sonuna gelince geri yansımaz, direnç onu sönümler.</p>
+    <p>Dürüst olmak gerekirse: 19200 baud'da ve 1 metrelik kabloda yansıma pratikte sorun çıkarmaz. Sonlandırmayı yine de gerçek bir tesisteki gibi kuruyoruz, çünkü veri setinin gerçekçi bir hattan gelmesini istiyoruz ve jüri bunu soracak.</p>
+  </div>
+  <div class="two">
+    <div class="lab"><div class="lab-title">Doğru: omurga ve kısa uzantılar</div><div class="svgbox"><svg id="topoOk" viewBox="0 0 400 170" role="img" aria-label="Doğru hat topolojisi"></svg></div></div>
+    <div class="lab"><div class="lab-title">Yanlış: yıldız bağlantı</div><div class="svgbox"><svg id="topoBad" viewBox="0 0 400 170" role="img" aria-label="Yanlış yıldız topolojisi"></svg></div></div>
+  </div>
+
+  <h3>Bias: hat boştayken ne olur</h3>
+  <div class="prose">
+    <p>Modbus'ta hat çoğu zaman sessizdir: master bir sonraki sorguyu beklerken kimse konuşmaz. Bu sırada sürücülerin hepsi kapalıdır ve A ile B'yi kimse belirli bir gerilimde tutmaz. İki uçtaki 120 Ω dirençler A ile B'yi birbirine bağladığı için ikisinin farkı 0 V'a düşer. 0 V ise alıcının "belirsiz" bölgesi; alıcı rastgele 0 ve 1 okumaya başlar ve <b>çöp baytlar</b> üretir.</p>
+    <p>Bu, senin projende özellikle tehlikeli. Ağ geçidi mesaj sınırlarını sessizliğe bakarak buluyor; çöp baytlar sessizliği bozar, mesajlar yanlış bölünür ve sahte "bozuk çerçeveler" veri setine karışır. Çözüm <b>bias dirençleri</b>: A'yı küçük bir dirençle 5 V'a, B'yi GND'ye çekmek. Böylece hat boştayken A, B'den biraz yukarıda kalır ve alıcı sakin sakin 1 (boşta) okur.</p>
+  </div>
+  <div class="lab">
+    <div class="lab-title">Dene: sonlandırma sayısını ve bias direncini seç</div>
+    <div class="row">
+      <label class="f">Hattaki 120 Ω sayısı
+        <select id="cTerm"><option value="0">0</option><option value="1">1</option><option value="2" selected>2 (doğru)</option><option value="3">3</option><option value="4">4</option><option value="6">6 (modüllerin hepsi + dönüştürücüler)</option></select>
+      </label>
+      <label class="f">Bias direnci (her biri)
+        <select id="cBias"><option value="0">Yok</option><option value="1000">1 kΩ</option><option value="560" selected>560 Ω</option><option value="500">2 × 1 kΩ paralel = 500 Ω</option><option value="470">470 Ω</option></select>
+      </label>
+    </div>
+    <div class="svgbox wide"><svg id="biasSvg" viewBox="0 0 820 230" role="img" aria-label="Bias ve sonlandırma devresi"></svg></div>
+    <div class="info" id="biasInfo"></div>
+  </div>
+  <div class="note warn"><b>Modüllerdeki gizli direnç:</b> Ucuz MAX485 modüllerin çoğunda A ile B arasına zaten bir 120 Ω direnç lehimli. Üzerinde <b>121</b> yazan küçük siyah SMD parçadır, genelde adı R7. Dört modül ve üç dönüştürücünün hepsinde bu direnç kalırsa hatta 6–7 tane 120 Ω birikir. Yukarıdaki hesapta "6" seçeneğini dene. Bu yüzden ilk iş modüllerdeki dirençleri sökeceğiz ve sonlandırmayı breadboard'un iki ucuna kendimiz koyacağız. Böylece neyin nerede olduğunu gözünle görebileceksin.</div>
+</section>
+
+<!-- 3 PARÇALAR -->
+<section id="parcalar">
+  <div class="sec-no">BÖLÜM 3</div>
+  <h2>Parçalar ve neden varlar</h2>
+  <div class="parts" id="parts"></div>
+</section>
+
+<!-- 4 BAĞLANTILAR -->
+<section id="baglanti">
+  <div class="sec-no">BÖLÜM 4</div>
+  <h2>Düğüm düğüm bağlantılar</h2>
+  <div class="prose"><p>Her düğüm için bir yakın çekim çizimi ve bir kablo tablosu var. Tablodaki "Amaç" sütunu o kablonun neden orada olduğunu anlatıyor. Kabloyu takarken kendine o soruyu sor.</p></div>
+  <div class="tabs" id="nodeTabs"></div>
+  <div class="lab">
+    <div id="nodeHead" class="prose"></div>
+    <div class="svgbox wide"><svg id="nodeSvg" viewBox="0 0 820 300" role="img" aria-label="Düğüm bağlantı çizimi"></svg></div>
+    <div class="tbl"><table><thead><tr><th>Nereden</th><th>Nereye</th><th>Kablo</th><th>Amaç</th></tr></thead><tbody id="nodeRows"></tbody></table></div>
+    <div id="nodeNote"></div>
+  </div>
+</section>
+
+<!-- 5 SIRA -->
+<section id="sira">
+  <div class="sec-no">BÖLÜM 5</div>
+  <h2>Kurulum sırası</h2>
+  <div class="prose"><p>Hepsini birden bağlayıp çalıştırmaya kalkma. Bir şey çalışmazsa hatanın nerede olduğunu bulamazsın. Her adımda bir parça ekle ve devam etmeden önce o adımın kontrolünü yap. Kutucuklar yalnızca senin tarayıcında saklanır.</p></div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<!-- 6 HATALAR -->
+<section id="hatalar">
+  <div class="sec-no">BÖLÜM 6</div>
+  <h2>En sık yapılan hatalar</h2>
+  <div class="err">
+    <div><b>A ile B ters</b><p>Belirti: hiç cevap yok, ya da dinleyici her şeyi CRC hatası diye görüyor.</p><p class="fix">Çözüm: o düğümde A ile B'yi yer değiştir. Bazı üreticiler A/B etiketlerini ters basıyor. Zararı yok, düzelince çalışır.</p></div>
+    <div><b>Çok fazla sonlandırma</b><p>Belirti: güç kapalıyken A–B arası 40 Ω'un altında. Sinyal zayıf, uzak düğümler arada bir mesaj kaçırıyor.</p><p class="fix">Çözüm: uçtakiler dışındaki 120 Ω'ları sök. Hedef ≈ 57–60 Ω.</p></div>
+    <div><b>Bias yok ya da zayıf</b><p>Belirti: hatta kimse konuşmazken dinleyici rastgele baytlar (00, FF, F8…) yakalıyor.</p><p class="fix">Çözüm: 560 Ω bias. Hat boşken A–B arası en az 200 mV olmalı.</p></div>
+    <div><b>Ortak GND yok</b><p>Belirti: kısa kabloda çalışıyor, ama bir cihazın adaptörü değişince ya da kablo uzayınca hatalar başlıyor.</p><p class="fix">Çözüm: tüm düğümlerin GND'si tek bir rayda birleşsin, CAT5'in üçüncü teli bunu taşısın.</p></div>
+    <div><b>Arduino yüklenmiyor</b><p>Belirti: kod yüklerken "avrdude: not in sync" hatası.</p><p class="fix">Çözüm: modülün RO kablosu D0'ı (RX) meşgul ediyor. Yüklerken o kabloyu çıkar, sonra geri tak.</p></div>
+    <div><b>Raspberry Pi'ye 5 V</b><p>Belirti: GPIO pini ya da tüm kart kalıcı olarak bozulur. Geri dönüşü yok.</p><p class="fix">Çözüm: Pi'ye yalnızca XY-485'i 3,3 V ile besleyerek bağla. MAX485 modülünü Pi'ye asla bağlama.</p></div>
+    <div><b>DE/RE köprüsü unutuldu</b><p>Belirti: slave istekleri görüyor, ama cevabı hatta çıkmıyor. Ya da tam tersi, kendi gönderdiğini okuyamıyor.</p><p class="fix">Çözüm: modülde DE ile RE pinlerini birbirine bağla ve tek bir kabloyla karta götür.</p></div>
+    <div><b>Yanlış USART</b><p>Belirti: Nucleo'da hatta hiçbir şey çıkmıyor.</p><p class="fix">Çözüm: Nucleo'da USART2 (PA2/PA3) ST-LINK'in sanal seri portuna bağlı. Modbus için USART1 (PA9/PA10) kullanıyoruz.</p></div>
+  </div>
+</section>
+
+</main></div>
+<footer><div class="wrap">Modbus RTU Saldırı Tespit Ağ Geçidi · Eğitim kiti · Ders 2. Pin numaraları Nucleo-64, Arduino Uno ve Raspberry Pi 5 içindir. Senin kartların farklıysa fotoğraflardan sonra güncellenecek. Kaynaklar: TIA/EIA-485-A; TI SLLA272 (RS-485 failsafe biasing); MAX485 veri sayfası; Raspberry Pi 5 GPIO belgeleri.</div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= Çizim parçaları (yerel koordinatlar) ================= */
+const pinDots = (x, y, n, dx, dy, r = 1.8, fill = "#C9A227") => { let s = ""; for (let i=0;i<n;i++) s += `<circle cx="${x+i*dx}" cy="${y+i*dy}" r="${r}" fill="${fill}"/>`; return s; };
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s||8}" fill="${o.f||"#fff"}" ${o.a?`text-anchor="${o.a}"`:""} ${o.w?`font-weight="${o.w}"`:""} ${o.r?`transform="rotate(${o.r} ${x} ${y})"`:""}>${t}</text>`;
+
+function nucleo(){ // 170x200
+  let s = `<rect x="0" y="0" width="170" height="200" rx="6" fill="#F3F4EF" stroke="#8C948F"/>`;
+  s += `<rect x="70" y="-7" width="30" height="13" rx="2" fill="#B9BEC2" stroke="#7D8488"/>`; // mini usb
+  s += `<rect x="96" y="14" width="18" height="18" fill="#1E1E1E"/>` + T(105, 46, "ST-LINK", {s:7, f:"#55605A", a:"middle"});
+  s += `<line x1="4" y1="56" x2="166" y2="56" stroke="#9AA29D" stroke-dasharray="3 3"/>`;
+  s += pinDots(10, 68, 19, 0, 6.8) + pinDots(17, 68, 19, 0, 6.8) + pinDots(153, 68, 19, 0, 6.8) + pinDots(160, 68, 19, 0, 6.8);
+  s += `<rect x="27" y="80" width="8" height="64" fill="#1D1D1D"/><rect x="27" y="150" width="8" height="44" fill="#1D1D1D"/>`;
+  s += `<rect x="135" y="66" width="8" height="78" fill="#1D1D1D"/><rect x="135" y="148" width="8" height="46" fill="#1D1D1D"/>`;
+  s += `<rect x="62" y="96" width="44" height="44" fill="#232526"/>` + T(84, 121, "STM32", {s:8, a:"middle", w:600});
+  s += `<circle cx="52" cy="168" r="6" fill="#2D6BD6"/><circle cx="118" cy="168" r="5" fill="#222"/>`;
+  s += `<rect x="114" y="104" width="6" height="4" fill="#3BD16F"/>` + T(117, 100, "LD2", {s:6, f:"#55605A", a:"middle"});
+  s += T(84, 190, "NUCLEO-64", {s:8, f:"#55605A", a:"middle", w:600});
+  return s;
+}
+const NUC_PINS = { "5V": [31, 156], GND: [31, 164], D8: [139, 152], D7: [139, 140], D2: [139, 176], USB: [85, -7] };
+
+function arduino(){ // 190x140
+  let s = `<rect x="0" y="0" width="190" height="140" rx="6" fill="#0A7F86" stroke="#06585D"/>`;
+  s += `<rect x="-10" y="16" width="42" height="34" rx="2" fill="#C2C7CB" stroke="#7D8488"/>`;
+  s += `<rect x="-6" y="94" width="30" height="30" rx="2" fill="#151515"/>`;
+  s += `<rect x="64" y="4" width="120" height="9" fill="#111"/>` + pinDots(70, 8.5, 18, 6.6, 0, 1.5, "#C9A227");
+  s += `<rect x="76" y="127" width="104" height="9" fill="#111"/>` + pinDots(82, 131.5, 14, 6.9, 0, 1.5, "#C9A227");
+  s += `<rect x="86" y="82" width="86" height="20" rx="2" fill="#1C1C1C"/>` + T(129, 95, "ATMEGA328P", {s:7, a:"middle"});
+  s += T(46, 72, "UNO", {s:18, w:700});
+  s += T(178, 22, "D0", {s:6, a:"middle"}) + T(164, 22, "D2", {s:6, a:"middle"}) + T(106, 123, "5V", {s:6, a:"middle"}) + T(116, 123, "GND", {s:6, a:"middle"});
+  return s;
+}
+const UNO_PINS = { D0: [178.2, 8.5], D1: [171.6, 8.5], D2: [165, 8.5], "5V": [106, 131.5], GND: [113, 131.5], USB: [-10, 33] };
+
+function max485(){ // 92x46, solda hat tarafı, sağda TTL
+  let s = `<rect x="0" y="0" width="92" height="46" rx="3" fill="#1D5FA8" stroke="#123E70"/>`;
+  s += `<rect x="-2" y="6" width="16" height="34" rx="2" fill="#2B7BD6" stroke="#123E70"/><circle cx="6" cy="15" r="3.5" fill="#C2C7CB"/><circle cx="6" cy="31" r="3.5" fill="#C2C7CB"/>`;
+  s += T(18, 17, "A", {s:7}) + T(18, 33, "B", {s:7});
+  s += pinDots(28, 4, 1, 0, 0, 2) + pinDots(28, 42, 1, 0, 0, 2) + T(32, 7, "VCC", {s:5.5}) + T(32, 44, "GND", {s:5.5});
+  s += `<rect x="38" y="15" width="22" height="17" fill="#1A1A1A"/>` + T(49, 26, "485", {s:6, a:"middle"});
+  s += `<rect x="64" y="5" width="7" height="4" fill="#222"/>` + T(67.5, 15, "R7", {s:5.5, a:"middle"});
+  s += pinDots(87, 8, 4, 0, 10, 2) + T(80, 10, "RO", {s:5.5, a:"end"}) + T(80, 20, "RE", {s:5.5, a:"end"}) + T(80, 30, "DE", {s:5.5, a:"end"}) + T(80, 40, "DI", {s:5.5, a:"end"});
+  return s;
+}
+const M485 = { A: [6, 15], B: [6, 31], VCC: [28, 4], GND: [28, 42], RO: [87, 8], RE: [87, 18], DE: [87, 28], DI: [87, 38] };
+
+function dongle(label = "USB-RS485"){ // 120x34
+  let s = `<rect x="0" y="9" width="20" height="16" rx="1" fill="#C2C7CB" stroke="#7D8488"/>`;
+  s += `<rect x="18" y="2" width="84" height="30" rx="5" fill="#2A3138" stroke="#14191D"/>` + T(60, 21, label, {s:7.5, a:"middle", w:600});
+  s += `<rect x="100" y="4" width="20" height="26" rx="2" fill="#2E9E52" stroke="#1C6B36"/><circle cx="110" cy="11" r="3" fill="#C2C7CB"/><circle cx="110" cy="23" r="3" fill="#C2C7CB"/>`;
+  s += T(124, 13, "A+", {s:6.5, f:"#7A857F"}) + T(124, 26, "B−", {s:6.5, f:"#7A857F"});
+  return s;
+}
+const DON = { USB: [0, 17], A: [110, 11], B: [110, 23] };
+
+function xy485(){ // 72x50, solda TTL, sağda hat
+  let s = `<rect x="0" y="0" width="72" height="50" rx="3" fill="#1E7A4A" stroke="#11512F"/>`;
+  s += pinDots(5, 8, 4, 0, 11, 2) + T(10, 10, "VCC", {s:5.5}) + T(10, 21, "TXD", {s:5.5}) + T(10, 32, "RXD", {s:5.5}) + T(10, 43, "GND", {s:5.5});
+  s += `<rect x="30" y="16" width="16" height="16" fill="#1A1A1A"/>`;
+  s += `<rect x="56" y="8" width="16" height="34" rx="2" fill="#2B7BD6" stroke="#123E70"/><circle cx="64" cy="17" r="3.2" fill="#C2C7CB"/><circle cx="64" cy="33" r="3.2" fill="#C2C7CB"/>`;
+  s += T(36, 46, "XY-485", {s:6, a:"middle", w:600});
+  return s;
+}
+const XY = { VCC: [5, 8], TXD: [5, 19], RXD: [5, 30], GND: [5, 41], A: [64, 17], B: [64, 33] };
+
+function pi5(){ // 240x165
+  let s = `<rect x="0" y="0" width="240" height="165" rx="7" fill="#1F6A3B" stroke="#12432A"/>`;
+  s += `<rect x="16" y="2" width="192" height="20" fill="#111"/>`;
+  for (let n=1;n<=40;n++){ const [x,y] = piPin(n); s += `<circle cx="${x}" cy="${y}" r="2" fill="${n===1?"#E8D27A":"#C9A227"}"/>`; }
+  s += `<rect x="66" y="56" width="50" height="50" rx="3" fill="#C9CDD1" stroke="#8C9398"/>` + T(91, 84, "BCM2712", {s:7, f:"#333", a:"middle"});
+  s += `<circle cx="91" cy="81" r="34" fill="#262A2E" opacity=".9"/>`; for (let i=0;i<8;i++){ const a = i*Math.PI/4; s += `<line x1="91" y1="81" x2="${91+30*Math.cos(a)}" y2="${81+30*Math.sin(a)}" stroke="#3E454B" stroke-width="5"/>`; }
+  s += `<circle cx="91" cy="81" r="8" fill="#15181B"/>` + T(91, 128, "aktif soğutucu", {s:6.5, f:"#BFE3CC", a:"middle"});
+  s += `<rect x="140" y="92" width="28" height="28" fill="#1A1A1A"/>` + T(154, 109, "RP1", {s:6.5, a:"middle"});
+  s += `<rect x="206" y="40" width="40" height="34" rx="2" fill="#C2C7CB" stroke="#7D8488"/><rect x="206" y="80" width="40" height="34" rx="2" fill="#2F5DBA" stroke="#1B3B7E"/><rect x="206" y="120" width="40" height="38" rx="2" fill="#C2C7CB" stroke="#7D8488"/>`;
+  s += T(226, 60, "USB2", {s:6, f:"#333", a:"middle"}) + T(226, 100, "USB3", {s:6, a:"middle"}) + T(226, 142, "ETH", {s:6, f:"#333", a:"middle"});
+  s += `<rect x="22" y="158" width="20" height="10" rx="2" fill="#B9BEC2"/>` + T(32, 152, "USB-C güç", {s:6, f:"#BFE3CC", a:"middle"});
+  s += T(150, 150, "Raspberry Pi 5", {s:9, w:600, a:"middle"});
+  return s;
+}
+function piPin(n){ const col = (n-1) >> 1; return [21 + col*9.6, n % 2 ? 17 : 7]; }
+
+function logicA(){ // 120x64
+  let s = `<rect x="0" y="0" width="120" height="64" rx="6" fill="#B4BCC2" stroke="#7E878D"/>`;
+  s += T(52, 26, "LOGIC", {s:10, f:"#2A3035", a:"middle", w:700}) + T(52, 40, "24MHz 8CH", {s:7, f:"#2A3035", a:"middle"});
+  s += `<rect x="-6" y="24" width="10" height="14" fill="#8C9398"/>`;
+  s += `<rect x="106" y="2" width="12" height="60" fill="#151515"/>` + pinDots(112, 7, 9, 0, 6.4, 1.8, "#C9A227");
+  s += T(103, 9, "CH0", {s:5, f:"#2A3035", a:"end"}) + T(103, 15.5, "CH1", {s:5, f:"#2A3035", a:"end"}) + T(103, 60, "GND", {s:5, f:"#2A3035", a:"end"});
+  return s;
+}
+const LA = { CH0: [112, 7], CH1: [112, 13.4], GND: [112, 58.2], USB: [-6, 31] };
+
+function laptop(){ // 300x190
+  let s = `<rect x="0" y="0" width="300" height="86" rx="8" fill="#1B2228" stroke="#0E1317"/>`;
+  s += `<rect x="10" y="8" width="280" height="70" rx="3" fill="#0F2A24"/>`;
+  s += T(20, 26, "$ python testbed/master.py", {s:8.5, f:"#7CE3B8"}) + T(20, 42, "→ 02 03 00 00 00 01 84 39", {s:8.5, f:"#9FB7FF"}) + T(20, 58, "$ python testbed/saldiri_araci.py", {s:8.5, f:"#FFB37A"}) + T(20, 72, "  takvim G2 · tohum 4127", {s:8, f:"#9AA9A3"});
+  s += `<rect x="0" y="90" width="300" height="100" rx="8" fill="#9EA7AE" stroke="#6E777D"/>`;
+  for (let r=0;r<5;r++) for (let c=0;c<14;c++) s += `<rect x="${14+c*19.5}" y="${98+r*13}" width="16" height="10" rx="2" fill="#5D666D"/>`;
+  s += `<rect x="110" y="166" width="80" height="20" rx="3" fill="#8A939A"/>`;
+  s += `<rect x="296" y="118" width="6" height="10" fill="#444"/><rect x="296" y="150" width="6" height="10" fill="#444"/>`;
+  s += T(150, 0, "", {});
+  return s;
+}
+
+function breadboard(h){ // 170 x h, dikey
+  let s = `<rect x="0" y="0" width="170" height="${h}" rx="5" fill="#F0EFE8" stroke="#BDBBAE"/>`;
+  for (let y=16; y<h-8; y+=9){ for (let x=44; x<=136; x+=9) s += `<rect x="${x-1.2}" y="${y-1.2}" width="2.4" height="2.4" fill="#C8C6BA"/>`; }
+  return s;
+}
+
+function resistor(x1, y1, x2, y2, bands, label){ // iki nokta arası
+  const mx = (x1+x2)/2, my = (y1+y2)/2, ang = Math.atan2(y2-y1, x2-x1)*180/Math.PI;
+  let s = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9AA0A4" stroke-width="1.6"/>`;
+  s += `<g transform="translate(${mx} ${my}) rotate(${ang})"><rect x="-13" y="-4.5" width="26" height="9" rx="4" fill="#E9D7A9" stroke="#B49F69"/>`;
+  bands.forEach((c,i) => { s += `<rect x="${-9+i*5}" y="-4.5" width="2.6" height="9" fill="${c}"/>`; });
+  s += `</g>`;
+  if (label) s += `<text x="${mx}" y="${my-8}" font-size="7.5" text-anchor="middle" fill="var(--ink)">${label}</text>`;
+  return s;
+}
+const B120 = ["#7A4A20","#C0392B","#7A4A20","#D4AF37"]; // kahve kırmızı kahve
+const B560 = ["#2E8B57","#2E6FD6","#7A4A20","#D4AF37"]; // yeşil mavi kahve
+const B330 = ["#E67E22","#E67E22","#7A4A20","#D4AF37"];
+
+/* ================= MASA ================= */
+const desk = $("#desk");
+const P = {
+  lap:[30,40], dM:[365,70], dS:[365,150], pi:[30,330], dG:[320,455], xy:[330,345], la:[60,600],
+  b1:[480,240], b2:[760,240], m1:[905,90], m2:[905,330], m3:[905,555], n1:[1035,40], n2:[1035,280], uno:[1030,545]
+};
+const abs = (k, p) => [P[k][0] + p[0], P[k][1] + p[1]];
+const RAIL1 = {A:500, B:520, G:630}, RAIL2 = {A:780, B:800, G:910-0};
+RAIL2.G = 890;
+const BH = 380;
+let W = [];
+function wire(pts, color, layer, w = 2.6, extra = ""){ let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i=1;i<pts.length;i++) d += ` L${pts[i][0]} ${pts[i][1]}`; W.push(`<path class="wire" data-l="${layer}" ${extra} d="${d}" stroke="${color}" stroke-width="${w}"/>`); }
+function jump(a, b, color, layer, bend = 30, w = 2.4, extra = ""){ const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2 - bend; W.push(`<path class="wire" data-l="${layer}" ${extra} d="M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}" stroke="${color}" stroke-width="${w}"/>`); }
+
+function buildDesk(){
+  let s = `<rect x="0" y="0" width="1240" height="760" fill="var(--desk)"/>`;
+  s += `<rect x="12" y="12" width="1216" height="736" rx="14" fill="var(--mat)"/>`;
+  for (let x=40; x<1228; x+=40) s += `<line x1="${x}" y1="12" x2="${x}" y2="748" stroke="var(--mat-line)" stroke-width="1"/>`;
+  for (let y=40; y<748; y+=40) s += `<line x1="12" y1="${y}" x2="1228" y2="${y}" stroke="var(--mat-line)" stroke-width="1"/>`;
+  s += `<text x="30" y="32" font-size="13" font-weight="600" fill="#CFE6DC">KONTROL ODASI</text><text x="1210" y="32" font-size="13" font-weight="600" fill="#CFE6DC" text-anchor="end">SAHA</text>`;
+  s += `<line x1="700" y1="20" x2="700" y2="740" stroke="#CFE6DC" stroke-width="1" stroke-dasharray="6 8" opacity=".35"/>`;
+
+  W = [];
+  // USB
+  jump([P.lap[0]+302, P.lap[1]+123], abs("dM", DON.USB), "var(--w-usb)", "usb", 10, 4);
+  jump([P.lap[0]+302, P.lap[1]+155], abs("dS", DON.USB), "var(--w-usb)", "usb", 10, 4);
+  wire([[P.pi[0]+246, P.pi[1]+97], [P.dG[0]-14, P.pi[1]+97], [P.dG[0]-14, P.dG[1]+17], abs("dG", DON.USB)], "var(--w-usb)", "usb", 4);
+  wire([abs("la", LA.USB), [P.la[0]-20, P.la[1]+31], [P.la[0]-20, 250], [16+4, 250]], "var(--w-usb)", "usb", 3, `stroke-dasharray="2 5"`);
+  ["n1","n2"].forEach(k => wire([abs(k, NUC_PINS.USB), [P[k][0]+85, P[k][1]-20], [1225, P[k][1]-20]], "var(--w-usb)", "usb", 3.4));
+  wire([abs("uno", UNO_PINS.USB), [P.uno[0]-22, P.uno[1]+33], [P.uno[0]-22, 735], [1225, 735]], "var(--w-usb)", "usb", 3.4);
+
+  // HAT: kontrol tarafı
+  const busY1 = P.b1[1] + 30;
+  const a1 = RAIL1.A, b1 = RAIL1.B;
+  const busW = (pts, isA, extra="") => wire(pts, isA ? "var(--w-a)" : "var(--w-b)", "bus", 2.6, `data-bus="1" ${extra}`);
+  // raylar
+  busW([[a1, P.b1[1]+14], [a1, P.b1[1]+BH-10]], true, `data-rail="1"`);
+  busW([[b1, P.b1[1]+14], [b1, P.b1[1]+BH-10]], false, `data-rail="1"`);
+  wire([[RAIL1.G, P.b1[1]+14], [RAIL1.G, P.b1[1]+BH-10]], "var(--w-gnd)", "power", 2.6);
+  // dongle M
+  const dmA = abs("dM", DON.A), dmB = abs("dM", DON.B);
+  busW([dmA, [dmA[0]+22, dmA[1]], [dmA[0]+22, busY1+20], [a1, busY1+20]], true, `data-src="M"`);
+  busW([dmB, [dmB[0]+14, dmB[1]], [dmB[0]+14, busY1+28], [b1, busY1+28]], false, `data-src="M"`);
+  const dsA = abs("dS", DON.A), dsB = abs("dS", DON.B);
+  busW([dsA, [dsA[0]+8, dsA[1]], [dsA[0]+8, busY1+48], [a1, busY1+48]], true, `data-src="S"`);
+  busW([dsB, [dsB[0]+2, dsB[1]], [dsB[0]+2, busY1+56], [b1, busY1+56]], false, `data-src="S"`);
+  // XY-485
+  const xA = abs("xy", XY.A), xB = abs("xy", XY.B);
+  busW([xA, [a1, xA[1]]], true); busW([xB, [b1, xB[1]]], false);
+  // dongle G
+  const dgA = abs("dG", DON.A), dgB = abs("dG", DON.B);
+  busW([dgA, [a1, dgA[1]]], true); busW([dgB, [b1, dgB[1]]], false);
+  // CAT5 kablo
+  const cy = P.b1[1] + 250;
+  busW([[a1, cy], [P.b1[0]+175, cy]], true); busW([[b1, cy+10], [P.b1[0]+175, cy+10]], false);
+  wire([[RAIL1.G, cy+20], [P.b1[0]+175, cy+20]], "var(--w-gnd)", "power", 2.6);
+  let tw = "", tw2 = ""; const x0 = P.b1[0]+175, x1 = P.b2[0]-5;
+  for (let x = x0; x <= x1; x += 2){ const ph = (x-x0)/14; tw += `${x===x0?"M":"L"}${x} ${cy+5+5*Math.sin(ph)} `; tw2 += `${x===x0?"M":"L"}${x} ${cy+5-5*Math.sin(ph)} `; }
+  W.push(`<path class="wire" data-l="bus" data-bus="1" d="${tw}" stroke="var(--w-a)" stroke-width="2.6"/>`, `<path class="wire" data-l="bus" data-bus="1" d="${tw2}" stroke="var(--w-b)" stroke-width="2.6"/>`);
+  wire([[x0, cy+20], [x1, cy+20]], "var(--w-gnd)", "power", 2.2);
+  W.push(`<g class="comp" data-id="cat5"><rect class="hl" x="${x0}" y="${cy-12}" width="${x1-x0}" height="44" rx="6"/><rect x="${x0+6}" y="${cy-6}" width="${x1-x0-12}" height="34" rx="8" fill="#7E8A90" opacity=".25"/><text x="${(x0+x1)/2}" y="${cy-14}" font-size="10" text-anchor="middle" fill="#CFE6DC">CAT5 · bükümlü çift + GND · ~1 m</text></g>`);
+  // saha tarafı raylar
+  const a2 = RAIL2.A, b2 = RAIL2.B;
+  busW([[P.b2[0]-5, cy+5], [a2, cy+5]], true); busW([[P.b2[0]-5, cy+5], [b2, cy+5]], false);
+  busW([[a2, P.b2[1]+14], [a2, P.b2[1]+BH-10]], true, `data-rail="2"`);
+  busW([[b2, P.b2[1]+14], [b2, P.b2[1]+BH-10]], false, `data-rail="2"`);
+  wire([[x1, cy+20], [RAIL2.G, cy+20]], "var(--w-gnd)", "power", 2.2);
+  wire([[RAIL2.G, P.b2[1]+14], [RAIL2.G, P.b2[1]+BH-10]], "var(--w-gnd)", "power", 2.6);
+  // modüller -> raylar
+  ["m1","m2","m3"].forEach((k, i) => {
+    const mA = abs(k, M485.A), mB = abs(k, M485.B), mG = abs(k, M485.GND);
+    const yA = P.b2[1] + 40 + i*120, yB = yA + 10;
+    busW([mA, [mA[0]-50+i*0, mA[1]], [mA[0]-50, yA], [a2, yA]], true, `data-node="${k}"`);
+    busW([mB, [mB[0]-42, mB[1]], [mB[0]-42, yB], [b2, yB]], false, `data-node="${k}"`);
+    wire([mG, [mG[0], mG[1]+8], [RAIL2.G, mG[1]+8]], "var(--w-gnd)", "power", 2);
+  });
+  // modüller -> kartlar (TTL ve güç)
+  const conn = [["m1","n1",NUC_PINS],["m2","n2",NUC_PINS]];
+  conn.forEach(([m,n,PN]) => {
+    jump(abs(m, M485.DI), abs(n, PN.D8), "var(--w-tx)", "ttl", 34);
+    jump(abs(m, M485.RO), abs(n, PN.D2), "var(--w-rx)", "ttl", -40);
+    jump(abs(m, M485.DE), abs(n, PN.D7), "var(--w-de)", "ttl", 20);
+    W.push(`<path class="wire" data-l="ttl" d="M${abs(m,M485.RE)[0]} ${abs(m,M485.RE)[1]} L${abs(m,M485.DE)[0]+5} ${abs(m,M485.RE)[1]} L${abs(m,M485.DE)[0]+5} ${abs(m,M485.DE)[1]} L${abs(m,M485.DE)[0]} ${abs(m,M485.DE)[1]}" stroke="var(--w-de)" stroke-width="2.4" fill="none"/>`);
+    jump(abs(m, M485.VCC), abs(n, PN["5V"]), "var(--w-5v)", "power", 30);
+  });
+  jump(abs("m3", M485.DI), abs("uno", UNO_PINS.D1), "var(--w-tx)", "ttl", 30);
+  jump(abs("m3", M485.RO), abs("uno", UNO_PINS.D0), "var(--w-rx)", "ttl", 50);
+  jump(abs("m3", M485.DE), abs("uno", UNO_PINS.D2), "var(--w-de)", "ttl", 20);
+  W.push(`<path class="wire" data-l="ttl" d="M${abs("m3",M485.RE)[0]} ${abs("m3",M485.RE)[1]} L${abs("m3",M485.DE)[0]+5} ${abs("m3",M485.RE)[1]} L${abs("m3",M485.DE)[0]+5} ${abs("m3",M485.DE)[1]} L${abs("m3",M485.DE)[0]} ${abs("m3",M485.DE)[1]}" stroke="var(--w-de)" stroke-width="2.4" fill="none"/>`);
+  jump(abs("m3", M485.VCC), abs("uno", UNO_PINS["5V"]), "var(--w-5v)", "power", -60);
+
+  // Pi -> XY-485 (3,3 V, GND, RX)
+  const pp = n => { const q = piPin(n); return [P.pi[0]+q[0], P.pi[1]+q[1]]; };
+  jump(pp(1), abs("xy", XY.VCC), "var(--w-3v3)", "power", 30);
+  jump(pp(6), abs("xy", XY.GND), "var(--w-gnd)", "power", 10);
+  jump(pp(10), abs("xy", XY.RXD), "var(--w-rx)", "ttl", 20);
+  // Pi GND -> GND ray, Pi 5V -> bias
+  const biasTop = [a1, P.b1[1]+86];
+  jump(pp(2), [P.b1[0]+90, P.b1[1]+70], "var(--w-5v)", "power", 50);
+  wire([[RAIL1.G, P.b1[1]+330], [RAIL1.G, P.b1[1]+330]], "var(--w-gnd)", "power");
+  jump(pp(9), [RAIL1.G, P.b1[1]+150], "var(--w-gnd)", "power", 80);
+  // alarm
+  const ledG = [P.b1[0]+90, P.b1[1]+300], ledR = [P.b1[0]+110, P.b1[1]+318], buz = [P.b1[0]+90, P.b1[1]+350];
+  jump(pp(11), [ledG[0]-22, ledG[1]], "var(--w-sig)", "alarm", 40);
+  jump(pp(13), [ledR[0]-22, ledR[1]], "var(--w-sig)", "alarm", 30);
+  jump(pp(15), [buz[0]-18, buz[1]], "var(--w-sig)", "alarm", 20);
+  // ölçüm
+  jump(abs("la", LA.CH0), [abs("xy", XY.RXD)[0]-2, abs("xy", XY.RXD)[1]+3], "var(--w-ol)", "olcum", -60, 2);
+  wire([abs("la", LA.CH1), [P.la[0]+300, P.la[1]+13], [P.la[0]+300, 722], [990, 722], [990, P.n1[1]+176], [abs("n1", NUC_PINS.D7)[0], P.n1[1]+176], abs("n1", NUC_PINS.D7)], "var(--w-ol)", "olcum", 2, `stroke-dasharray="5 4"`);
+  wire([abs("la", LA.GND), [RAIL1.G, P.la[1]+58], [RAIL1.G, P.b1[1]+BH-10]], "var(--w-gnd)", "power", 2);
+
+  // ---------- Parçalar ----------
+  const g = (id, k, inner, w, h) => `<g class="comp" data-id="${id}" transform="translate(${P[k][0]} ${P[k][1]})"><rect class="hl" x="-8" y="-10" width="${w+16}" height="${h+20}" rx="10"/>${inner}</g>`;
+  let C = "";
+  C += g("lap", "lap", laptop(), 300, 190);
+  C += g("dM", "dM", dongle("MASTER"), 120, 34);
+  C += g("dS", "dS", dongle("SALDIRGAN"), 120, 34);
+  C += g("pi", "pi", pi5(), 240, 165);
+  C += g("dG", "dG", dongle("AĞ GEÇİDİ"), 120, 34);
+  C += g("xy", "xy", xy485(), 72, 50);
+  C += g("la", "la", logicA(), 120, 64);
+  C += g("b1", "b1", breadboard(BH), 170, BH);
+  C += g("b2", "b2", breadboard(BH), 170, BH);
+  C += g("m1", "m1", max485(), 92, 46);
+  C += g("m2", "m2", max485(), 92, 46);
+  C += g("m3", "m3", max485(), 92, 46);
+  C += g("n1", "n1", nucleo(), 170, 200);
+  C += g("n2", "n2", nucleo(), 170, 200);
+  C += g("uno", "uno", arduino(), 190, 140);
+  // breadboard üstü parçalar (b1)
+  let R = "";
+  R += `<g class="comp" data-id="r1">` + resistor(a1, P.b1[1]+24, b1, P.b1[1]+24, B120, "") + `<rect class="hl" x="${a1-8}" y="${P.b1[1]+14}" width="${b1-a1+16}" height="20" rx="4"/><text x="${b1+8}" y="${P.b1[1]+27}" font-size="8" fill="#55605A">120 Ω uç</text></g>`;
+  R += `<g class="comp" data-id="bias">` + resistor(P.b1[0]+90, P.b1[1]+70, a1, P.b1[1]+100, B560, "") + resistor(b1, P.b1[1]+120, RAIL1.G, P.b1[1]+150, B560, "") + `<rect class="hl" x="${a1-6}" y="${P.b1[1]+60}" width="${RAIL1.G-a1+12}" height="100" rx="6"/><text x="${P.b1[0]+96}" y="${P.b1[1]+64}" font-size="8" fill="#55605A">5V (Pi)</text><text x="${P.b1[0]+60}" y="${P.b1[1]+112}" font-size="8" fill="#55605A">560 Ω</text><text x="${P.b1[0]+70}" y="${P.b1[1]+128}" font-size="8" fill="#55605A">560 Ω</text></g>`;
+  R += `<g class="comp" data-id="alarm"><rect class="hl" x="${P.b1[0]+56}" y="${P.b1[1]+284}" width="110" height="84" rx="6"/>`;
+  R += resistor(ledG[0]-22, ledG[1], ledG[0]-4, ledG[1], B330, "") + `<circle cx="${ledG[0]+4}" cy="${ledG[1]}" r="6" fill="#2ECC71" stroke="#1B7A43"/>`;
+  R += resistor(ledR[0]-22, ledR[1], ledR[0]-4, ledR[1], B330, "") + `<circle id="ledRed" cx="${ledR[0]+4}" cy="${ledR[1]}" r="6" fill="#E74C3C" stroke="#8E2B22" opacity=".45"/>`;
+  R += `<circle cx="${buz[0]+6}" cy="${buz[1]}" r="11" fill="#1A1A1A"/><circle cx="${buz[0]+6}" cy="${buz[1]}" r="3" fill="#444"/>`;
+  R += `<line x1="${ledG[0]+10}" y1="${ledG[1]}" x2="${RAIL1.G}" y2="${ledG[1]}" stroke="var(--w-gnd)" stroke-width="2"/><line x1="${ledR[0]+10}" y1="${ledR[1]}" x2="${RAIL1.G}" y2="${ledR[1]}" stroke="var(--w-gnd)" stroke-width="2"/><line x1="${buz[0]+17}" y1="${buz[1]}" x2="${RAIL1.G}" y2="${buz[1]}" stroke="var(--w-gnd)" stroke-width="2"/></g>`;
+  R += `<g class="comp" data-id="r2">` + resistor(a2, P.b2[1]+BH-22, b2, P.b2[1]+BH-22, B120, "") + `<rect class="hl" x="${a2-8}" y="${P.b2[1]+BH-32}" width="${b2-a2+16}" height="20" rx="4"/><text x="${b2+8}" y="${P.b2[1]+BH-19}" font-size="8" fill="#55605A">120 Ω uç</text></g>`;
+  // ray etiketleri
+  const lab = (x, y, t, c) => `<text x="${x}" y="${y}" font-size="9" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
+  let L = lab(a1, P.b1[1]+10, "A", "#B06A00") + lab(b1, P.b1[1]+10, "B", "#2856A8") + lab(RAIL1.G, P.b1[1]+10, "GND", "#333");
+  L += lab(a2, P.b2[1]+10, "A", "#B06A00") + lab(b2, P.b2[1]+10, "B", "#2856A8") + lab(RAIL2.G, P.b2[1]+10, "GND", "#333");
+  L += `<text x="${P.b1[0]+85}" y="${P.b1[1]+BH+16}" font-size="10" text-anchor="middle" fill="#CFE6DC">Breadboard 1 · kontrol ucu</text><text x="${P.b2[0]+85}" y="${P.b2[1]+BH+16}" font-size="10" text-anchor="middle" fill="#CFE6DC">Breadboard 2 · saha ucu</text>`;
+  L += `<text x="${P.n1[0]+85}" y="${P.n1[1]+218}" font-size="10" text-anchor="middle" fill="#CFE6DC">Slave 1 · sıcaklık</text><text x="${P.n2[0]+85}" y="${P.n2[1]+218}" font-size="10" text-anchor="middle" fill="#CFE6DC">Slave 2 · pompa</text><text x="${P.uno[0]+95}" y="${P.uno[1]+160}" font-size="10" text-anchor="middle" fill="#CFE6DC">Slave 3 · tank</text>`;
+  L += `<text x="1222" y="${P.n1[1]-26}" font-size="9" text-anchor="end" fill="#CFE6DC">USB güç (hub) →</text>`;
+  L += `<g id="tagGW" opacity="0"><rect x="${P.pi[0]+40}" y="${P.pi[1]-30}" width="160" height="22" rx="11" fill="var(--accent)"/><text x="${P.pi[0]+120}" y="${P.pi[1]-15}" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="600">gördü · kaydetti</text></g>`;
+  L += `<g id="tagN2" opacity="0"><rect x="${P.n2[0]+20}" y="${P.n2[1]+60}" width="130" height="22" rx="11" fill="var(--ok)"/><text x="${P.n2[0]+85}" y="${P.n2[1]+75}" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="600" id="tagN2t">cevap veriyor</text></g>`;
+  L += `<circle id="ld2" cx="${P.n2[0]+117}" cy="${P.n2[1]+106}" r="5" fill="#3BD16F"/>`;
+
+  desk.innerHTML = s + C + W.join("") + R + L;
+}
+buildDesk();
+
+const INFO = {
+  lap:["Dizüstü bilgisayar: master ve saldırgan","İki Python programı çalıştırır. <b>master.py</b> slave'leri sabit periyotla sorgulayan meşru kontrol sistemidir. <b>saldiri_araci.py</b> ise geceki takvime göre saldırıları gönderir ve gönderdiği her baytı zaman damgasıyla loglar. Sabahki otomatik etiketleme bu logla yapılır.","Neden aynı bilgisayar? İki ayrı USB portu, iki ayrı fiziksel kaynak demek. E4 parmak izi deneyinde bu ayrım bilinçli olarak test ediliyor."],
+  dM:["USB-RS485 · master","Bilgisayarın USB'sini RS-485'e çevirir. Master'ın sesi bu dönüştürücüden hatta çıkar.","Hattın kontrol ucundaki ilk düğüm. Kendi 120 Ω direnci varsa sök; sonlandırmayı breadboard'a koyuyoruz."],
+  dS:["USB-RS485 · saldırgan","Saldırganın hatta açtığı kapı. Gerçek hayatta bu, panoya gizlice takılmış küçük bir cihazdır.","Ayrı bir dönüştürücü kullanıyoruz, çünkü saldırının ayrı bir fiziksel kaynaktan gelmesi gerçekçi. E4 deneyinde ise aynı saldırılar master'ın portundan da gönderilecek."],
+  pi:["Raspberry Pi 5 · ağ geçidi","Projenin kalbi. Hattı dinler, çerçeveleri ayırır, öznitelik çıkarır, modeli çalıştırır, alarm verir ve panel sunar.","Pi'nin 5 V pininden bias dirençlerini besliyoruz, GND'sini ortak GND rayına bağlıyoruz. Pi'nin TX pini (pin 8) bilerek boş bırakıldı."],
+  dG:["USB-RS485 · ağ geçidi (yol 1)","Raporundaki plan: Pi hattı bu dönüştürücüyle dinler. Kolay kurulur, ama zaman damgası USB paketlemesi yüzünden ±1 ms civarında kayar.","Yol 2 (XY-485) ile karşılaştırmak için ikisini birden bağlıyoruz. Hangisinin daha doğru zaman verdiğini lojik analizörle ölçeceğiz."],
+  xy:["XY-485 · ağ geçidi (yol 2)","Pi'nin kendi UART'ına (GPIO15 = RX) doğrudan bağlanan 3,3 V modül. USB'nin paketleme gecikmesi yok, zaman damgası çok daha hassas.","3,3 V ile besleniyor; Pi'nin pinleri 5 V'a dayanmaz. Modülün TTL girişine hiçbir şey bağlanmadığı için hatta fiziksel olarak hiç gönderim yapamaz. Pasif dinleme yazılım sözü değil, donanım garantisi."],
+  la:["Lojik analizör","Dijital sinyalleri mikrosaniye hassasiyetiyle kaydeder. Gerçek zamanlamanın hakemi.","CH0, XY-485'in çıkışını (Pi'ye giden veri), CH1 ise Slave 1'in DE pinini (slave'in konuştuğu an) izler. Bu kayıtla USB zaman damgalarının ne kadar kaydığını ölçüp raporuna grafik olarak koyacaksın."],
+  b1:["Breadboard 1 · kontrol ucu","Hattın kontrol odası ucu. A, B ve GND rayları burada. Master, saldırgan ve ağ geçidi buraya bağlanır.","Rayın en ucunda bir 120 Ω sonlandırma ve iki adet 560 Ω bias direnci var. Alarm LED'leri ve buzzer da burada."],
+  b2:["Breadboard 2 · saha ucu","Hattın saha ucu. Üç slave'in modülleri buraya kısa kablolarla bağlanır.","Rayın en ucunda ikinci 120 Ω sonlandırma var. Böylece hattın iki ucu da sonlandırılmış olur."],
+  cat5:["CAT5 bükümlü çift","Eski bir ethernet kablosunun içinden bir çift (örn. turuncu ve beyaz-turuncu) A ve B'yi, başka bir tel de (örn. kahverengi) GND'yi taşır.","Neden bükümlü? Gürültü iki tele eşit biner ve farkta silinir (Bölüm 2). Neden GND teli? Diferansiyel alıcıların da ortak bir referansa ihtiyacı var; tel olmazsa iki tarafın toprakları arasındaki fark hatayı büyütür."],
+  m1:["MAX485 modülü · Slave 1","Kartın TTL seri sinyalini (0/5 V) RS-485'in A/B farkına çevirir, gelen farkı da tekrar TTL'e çevirir.","DE ve RE köprülü: kart bu tek pini HIGH yapınca konuşur, LOW yapınca dinler. Modülü 5 V ile besliyoruz; Nucleo'nun USART1 pinleri 5 V'a dayanıklı (FT)."],
+  m2:["MAX485 modülü · Slave 2","Slave 1 ile birebir aynı bağlantı. İki Nucleo'yu aynı modelden seçersek tek bir yazılım yazıp yalnızca Modbus adresini değiştiririz.","Modül üzerindeki R7 (121) sökülecek."],
+  m3:["MAX485 modülü · Slave 3","Arduino'nun donanım seri portuna (D0/D1) bağlı.","SoftwareSerial parite desteklemediği için (8E1 gerekiyor) donanım seri portu şart. Kod yüklerken RO kablosunu çıkarman gerekecek."],
+  n1:["STM32 Nucleo · Slave 1 (sıcaklık)","Adres 1. Sıcaklık ve nemi yavaş bir sinüs ve gürültüyle üretir, alarm eşiğini saklar.","USART1: PA9 (D8) TX, PA10 (D2) RX, PA8 (D7) DE/RE. USART2'yi ST-LINK üzerinden bilgisayara printf için ayırıyoruz."],
+  n2:["STM32 Nucleo · Slave 2 (pompa)","Adres 2. Pompa açık/kapalı (coil), hız ayarı (holding) ve motor akımı (input). Pompa açıkken kartın yeşil LED'i (LD2) yanar.","Saldırgan pompayı kapatınca LED'in söndüğünü gözünle göreceksin. Demo videosu için harika bir an."],
+  uno:["Arduino Uno · Slave 3 (tank)","Adres 3. Tank seviyesi pompa açıkken düşer, kapalıyken yükselir. Seviye bilgisini Slave 2'den değil, kendi fiziksel modelinden üretir.","Pompa ile tank arasındaki bu tutarlılık, sahte cevap ve yavaş değer kayması saldırılarında modelin yakalayacağı çelişkinin kaynağıdır."],
+  r1:["120 Ω sonlandırma (kontrol ucu)","Hattın bu ucunda A ile B arasına bağlı. Sinyalin kablo sonunda geri yansımasını engeller.","Yalnızca iki uçta olur. Ortadaki her ek 120 Ω hattı zayıflatır."],
+  r2:["120 Ω sonlandırma (saha ucu)","Hattın öbür ucu. İki uçtakiler paralel olduğu için güç kapalıyken A–B arasında ≈ 60 Ω ölçmelisin.","Bias dirençleri de hesaba katılınca ölçüm ≈ 57 Ω civarında çıkar."],
+  bias:["Bias dirençleri (2 × 560 Ω)","A'yı 5 V'a, B'yi GND'ye hafifçe çeker. Hat boştayken A–B ≈ +254 mV olur ve alıcı kararlı biçimde 1 (boşta) okur.","1 kΩ yetmez: iki sonlandırma varken boştaki fark yalnızca 146 mV kalır, bu da 200 mV eşiğinin altında. 560 Ω yoksa iki 1 kΩ'u paralel bağla (500 Ω)."],
+  alarm:["Alarm: LED'ler ve buzzer","Yeşil LED (GPIO17): sistem çalışıyor. Kırmızı LED (GPIO27): saldırı tespit edildi. Buzzer (GPIO22): sesli alarm.","Her LED'in önünde 330 Ω var; GPIO pininden en fazla ~10 mA çeksin diye. Buzzer 3,3 V aktif tip olmalı. 5 V'luksa küçük bir transistörle süreceğiz."],
+};
+function showInfo(id){
+  const i = INFO[id]; if (!i) return;
+  desk.querySelectorAll(".comp").forEach(c => c.classList.toggle("sel", c.dataset.id === id));
+  $("#deskInfo").innerHTML = `<h3>${i[0]}</h3><p>${i[1]}</p><p class="why">${i[2]}</p>`;
+}
+desk.addEventListener("click", e => { const c = e.target.closest(".comp"); if (c) showInfo(c.dataset.id); });
+
+// katmanlar
+$("#layers").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false");
+  desk.querySelectorAll(`[data-l="${b.dataset.l}"]`).forEach(w => w.classList.toggle("layer-off", !on));
+});
+
+// canlandırma
+let simT = [];
+function clearSim(){ simT.forEach(clearTimeout); simT = []; desk.querySelectorAll(".akis").forEach(w => { w.classList.remove("akis"); w.style.stroke = ""; }); ["tagGW","tagN2"].forEach(id => { const el = $("#"+id); el.setAttribute("opacity","0"); el.classList.remove("pulse"); }); }
+function flow(color, filter){ desk.querySelectorAll('[data-bus="1"]').forEach(w => { if (filter && !filter(w)) return; w.classList.add("akis"); w.style.stroke = color; }); }
+function sim(kind){
+  clearSim();
+  const info = $("#deskInfo"), tgw = $("#tagGW"), tn2 = $("#tagN2");
+  if (kind === "M"){
+    info.innerHTML = `<h3>1. Master soruyor</h3><p>Bilgisayar <span class="mono">02 01 00 00 00 01 FD F9</span> gönderiyor: "Slave 2, pompa açık mı?" Sinyal hattın tamamına yayılıyor; üç modülün hepsi duyuyor.</p>`;
+    flow("var(--w-a)", w => w.dataset.src !== "S");
+    tgw.setAttribute("opacity","1"); tgw.classList.add("pulse");
+    simT.push(setTimeout(() => {
+      clearSim(); tgw.setAttribute("opacity","1");
+      flow("var(--ok)", w => w.dataset.src !== "S");
+      tn2.setAttribute("opacity","1"); $("#tagN2t").textContent = "cevap: açık";
+      info.innerHTML = `<h3>2. Yalnızca Slave 2 cevap veriyor</h3><p>Slave 2 DE pinini HIGH yapıp konuşuyor: <span class="mono">02 01 01 01 90 0C</span> ("açık"). Diğer slave'ler kendi adresleri olmadığı için susuyor.</p><p class="why">Ağ geçidi hem soruyu hem cevabı gördü, ama hatta tek bir bayt bile göndermedi.</p>`;
+    }, 2200));
+    simT.push(setTimeout(() => { clearSim(); }, 5200));
+  } else {
+    info.innerHTML = `<h3>Saldırgan "pompayı kapat" gönderiyor</h3><p>Saldırgan dönüştürücüsünden <span class="mono">02 05 00 00 00 00 CD F9</span> hatta çıkıyor. CRC geçerli olduğu için Slave 2 komutu uyguluyor ve LD2 sönüyor.</p>`;
+    flow("var(--bad)", w => w.dataset.src !== "M");
+    tgw.setAttribute("opacity","1"); tgw.classList.add("pulse");
+    simT.push(setTimeout(() => {
+      $("#ld2").setAttribute("fill", "#2B4436");
+      tn2.setAttribute("opacity","1"); $("#tagN2t").textContent = "pompa durdu";
+      $("#ledRed").setAttribute("opacity", "1"); $("#ledRed").classList.add("pulse");
+      info.innerHTML = `<h3>Ağ geçidi alarm veriyor</h3><p>Komut CRC'den geçti ama ağ geçidi şunu fark etti: master'ın ritminin dışında gelen bir yazma komutu var ve ardından tank seviyesi yükselmeye başlıyor. <b>Kırmızı LED ve buzzer devrede.</b></p><p class="why">Rapordaki C2 komut enjeksiyonu. Bu sinyaller (zamanlama + bağlam) modelin öznitelikleri.</p>`;
+    }, 1800));
+    simT.push(setTimeout(() => { clearSim(); $("#ld2").setAttribute("fill", "#3BD16F"); $("#ledRed").setAttribute("opacity", ".45"); $("#ledRed").classList.remove("pulse"); }, 6500));
+  }
+}
+$("#simM").addEventListener("click", () => sim("M"));
+$("#simA").addEventListener("click", () => sim("A"));
+showInfo("pi");
+
+/* ================= Diferansiyel ================= */
+(function diff(){
+  const svg = $("#diff"), sl = $("#nz");
+  const bits = [1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,0];
+  let seed = 7, live = null;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  function draw(){
+    const A = +sl.value; $("#nzV").textContent = A.toFixed(1) + " V";
+    const X0 = 70, W = 730, N = 320, bw = W / bits.length;
+    const noise = []; let v = 0; for (let i=0;i<=N;i++){ v = 0.6*v + 0.4*(rnd()*2-1); noise.push(v * A * 1.6); }
+    const lv = b => b ? 1 : 0;
+    // satır yerleşimi: üst=A ve B (y 20..150), orta=A-B (170..250), alt=tek telli (280..400)
+    const y1 = vv => 100 - vv * 22, y2 = vv => 215 - vv * 14, y3 = vv => 370 - vv * 22;
+    let pa = "", pb = "", pd = "", ps = "", errs = 0, errD = 0;
+    const sample = [];
+    for (let i=0;i<=N;i++){
+      const x = X0 + i / N * W, bi = Math.min(bits.length-1, Math.floor(i / N * bits.length)), b = bits[bi];
+      const va = (b ? 3.5 : 1.5) + noise[i], vb = (b ? 1.5 : 3.5) + noise[i];
+      const vs = (b ? 3.3 : 0) + noise[i] * 1.0;
+      pa += `${i?"L":"M"}${x} ${y1(va)} `; pb += `${i?"L":"M"}${x} ${y1(vb)} `; pd += `${i?"L":"M"}${x} ${y2(va - vb)} `; ps += `${i?"L":"M"}${x} ${y3(vs)} `;
+      const mid = Math.floor((bi + 0.5) / bits.length * N);
+      if (i === mid){ const rs = vs > 1.65 ? 1 : 0, rd = (va - vb) > 0 ? 1 : 0; sample.push([x, rs, rd, b]); if (rs !== b) errs++; if (rd !== b) errD++; }
+    }
+    let s = "";
+    s += `<text x="10" y="20" font-size="11" fill="var(--muted)">RS-485: A ve B teli (aynı gürültü ikisine de biniyor)</text>`;
+    s += `<path d="${pa}" fill="none" stroke="var(--w-a)" stroke-width="2"/><path d="${pb}" fill="none" stroke="var(--w-b)" stroke-width="2"/>`;
+    s += `<text x="${X0-8}" y="${y1(3.5)+4}" font-size="10" text-anchor="end" fill="var(--w-a)">A</text><text x="${X0-8}" y="${y1(1.5)+4}" font-size="10" text-anchor="end" fill="var(--w-b)">B</text>`;
+    s += `<text x="10" y="160" font-size="11" fill="var(--muted)">Alıcının gördüğü: A − B (gürültü silindi)</text>`;
+    s += `<line x1="${X0}" y1="${y2(0.2)}" x2="${X0+W}" y2="${y2(0.2)}" stroke="var(--line)" stroke-dasharray="3 3"/><line x1="${X0}" y1="${y2(-0.2)}" x2="${X0+W}" y2="${y2(-0.2)}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    s += `<path d="${pd}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+    s += `<text x="${X0-8}" y="${y2(2)+4}" font-size="9" text-anchor="end" fill="var(--muted)">+2V</text><text x="${X0-8}" y="${y2(-2)+4}" font-size="9" text-anchor="end" fill="var(--muted)">−2V</text>`;
+    s += `<text x="10" y="276" font-size="11" fill="var(--muted)">Karşılaştırma: tek telli sinyal, aynı gürültü (eşik 1,65 V)</text>`;
+    s += `<line x1="${X0}" y1="${y3(1.65)}" x2="${X0+W}" y2="${y3(1.65)}" stroke="var(--warn)" stroke-dasharray="4 3"/>`;
+    s += `<path d="${ps}" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+    bits.forEach((b,i) => { s += `<text x="${X0 + (i+0.5)*bw}" y="145" font-size="10" text-anchor="middle" fill="var(--ink)">${b}</text>`; });
+    sample.forEach(([x, rs, rd, b]) => {
+      s += `<text x="${x}" y="258" font-size="10" text-anchor="middle" fill="${rd === b ? "var(--ok)" : "var(--bad)"}" font-weight="600">${rd}</text>`;
+      s += `<text x="${x}" y="414" font-size="10" text-anchor="middle" fill="${rs === b ? "var(--ok)" : "var(--bad)"}" font-weight="600">${rs}</text>`;
+    });
+    svg.innerHTML = s;
+    $("#diffInfo").innerHTML = `Gönderilen 16 bit. <b>RS-485 (A−B):</b> <span class="pill ${errD ? "bad" : "ok"}">${errD} hata</span> &nbsp; <b>Tek telli:</b> <span class="pill ${errs ? "bad" : "ok"}">${errs} hata</span>` + (A >= 1 && errs ? ` Gürültü tek telli sinyali eşiğin öbür tarafına itiyor; diferansiyel sinyalde ise aynı gürültü A ile B'de birbirini götürüyor.` : A < 1 ? " Gürültüyü artır." : "");
+  }
+  sl.addEventListener("input", () => { seed = 7; draw(); });
+  $("#nzLive").addEventListener("click", e => {
+    const b = e.currentTarget;
+    if (live){ clearInterval(live); live = null; b.setAttribute("aria-pressed","false"); return; }
+    b.setAttribute("aria-pressed","true"); live = setInterval(draw, 160);
+  });
+  draw();
+})();
+
+/* ================= Topoloji ================= */
+(function topo(){
+  const node = (x, y, t) => `<rect x="${x-26}" y="${y-14}" width="52" height="28" rx="6" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.2"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" fill="var(--ink)">${t}</text>`;
+  let s = `<line x1="30" y1="90" x2="370" y2="90" stroke="var(--w-a)" stroke-width="3"/><line x1="30" y1="97" x2="370" y2="97" stroke="var(--w-b)" stroke-width="3"/>`;
+  s += `<rect x="18" y="80" width="12" height="26" rx="2" fill="#E9D7A9" stroke="#B49F69"/><text x="24" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">120Ω</text>`;
+  s += `<rect x="370" y="80" width="12" height="26" rx="2" fill="#E9D7A9" stroke="#B49F69"/><text x="376" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">120Ω</text>`;
+  [[70,"M"],[140,"S1"],[210,"GW"],[280,"S2"],[340,"S3"]].forEach(([x,t],i) => { const up = i % 2 === 0; const y = up ? 40 : 145; s += `<line x1="${x}" y1="${up?54:131}" x2="${x}" y2="${up?90:97}" stroke="var(--muted)" stroke-width="1.6"/>` + node(x, y, t); });
+  s += `<text x="200" y="166" font-size="10" text-anchor="middle" fill="var(--ok)">uzantılar kısa · iki uç sonlandırılmış</text>`;
+  $("#topoOk").innerHTML = s;
+  let b = node(200, 85, "Hub");
+  [[60,30],[340,30],[60,140],[340,140],[200,155]].forEach(([x,y],i) => { b += `<line x1="200" y1="85" x2="${x}" y2="${y}" stroke="var(--w-a)" stroke-width="2.4"/>`; });
+  b = b + [[60,30,"M"],[340,30,"S1"],[60,140,"S2"],[340,140,"S3"]].map(([x,y,t]) => node(x,y,t)).join("") + node(200, 85, "?");
+  b += `<text x="200" y="20" font-size="10" text-anchor="middle" fill="var(--bad)">her kolun ucu yansıtır · nereye sonlandırma?</text>`;
+  $("#topoBad").innerHTML = b;
+})();
+
+/* ================= Bias hesaplayıcı ================= */
+(function bias(){
+  const T = $("#cTerm"), B = $("#cBias");
+  function draw(){
+    const n = +T.value, rb = +B.value, V = 5;
+    const rt = n ? 120 / n : Infinity;
+    let vidle;
+    if (!rb) vidle = n ? 0 : NaN;
+    else vidle = isFinite(rt) ? V * rt / (2*rb + rt) : V;
+    const meas = n ? (rb ? 1 / (1/rt + 1/(2*rb)) : rt) : (rb ? 2*rb : Infinity);
+    const loadOk = !isFinite(rt) || rt >= 54;
+    // çizim
+    let s = "";
+    s += `<text x="20" y="22" font-size="11" fill="var(--muted)">5 V</text><line x1="60" y1="18" x2="760" y2="18" stroke="var(--w-5v)" stroke-width="2"/>`;
+    s += `<text x="20" y="212" font-size="11" fill="var(--muted)">GND</text><line x1="60" y1="208" x2="760" y2="208" stroke="var(--w-gnd)" stroke-width="2"/>`;
+    s += `<line x1="60" y1="90" x2="760" y2="90" stroke="var(--w-a)" stroke-width="3"/><text x="40" y="94" font-size="12" fill="var(--w-a)" font-weight="600">A</text>`;
+    s += `<line x1="60" y1="140" x2="760" y2="140" stroke="var(--w-b)" stroke-width="3"/><text x="40" y="144" font-size="12" fill="var(--w-b)" font-weight="600">B</text>`;
+    if (rb){
+      s += `<line x1="110" y1="18" x2="110" y2="90" stroke="#9AA0A4" stroke-width="1.6"/><rect x="104" y="38" width="12" height="32" rx="4" fill="#E9D7A9" stroke="#B49F69"/><text x="124" y="58" font-size="10" fill="var(--ink)">${rb} Ω</text>`;
+      s += `<line x1="110" y1="140" x2="110" y2="208" stroke="#9AA0A4" stroke-width="1.6"/><rect x="104" y="158" width="12" height="32" rx="4" fill="#E9D7A9" stroke="#B49F69"/><text x="124" y="178" font-size="10" fill="var(--ink)">${rb} Ω</text>`;
+    }
+    const xs = n ? Array.from({length:n}, (_,i) => n === 1 ? 700 : 200 + i * (500/(n-1))) : [];
+    xs.forEach(x => { s += `<line x1="${x}" y1="90" x2="${x}" y2="140" stroke="#9AA0A4" stroke-width="1.6"/><rect x="${x-6}" y="99" width="12" height="32" rx="4" fill="#E9D7A9" stroke="#B49F69"/><text x="${x+10}" y="119" font-size="9" fill="var(--muted)">120Ω</text>`; });
+    const ok = rb && vidle >= 0.2;
+    s += `<rect x="560" y="150" width="200" height="44" rx="8" fill="var(--surface-2)" stroke="${ok ? "var(--ok)" : "var(--bad)"}"/><text x="660" y="168" font-size="10" text-anchor="middle" fill="var(--muted)">hat boştayken A − B</text><text x="660" y="186" font-size="14" text-anchor="middle" font-weight="600" fill="${ok ? "var(--ok)" : "var(--bad)"}">${isNaN(vidle) ? "belirsiz" : (vidle >= 1 ? vidle.toFixed(2)+" V" : Math.round(vidle*1000)+" mV")}</text>`;
+    $("#biasSvg").innerHTML = s;
+    let msg = "";
+    msg += ok ? `<span class="pill ok">Boşta kararlı</span> A − B ≥ 200 mV, alıcı boştayken hep 1 okur. ` : `<span class="pill bad">Boşta belirsiz</span> A − B 200 mV'un altında; alıcı gürültüden çöp bayt üretebilir. `;
+    msg += loadOk ? "" : `<span class="pill bad">Hat aşırı yüklü</span> Toplam sonlandırma ${rt.toFixed(0)} Ω; sürücüler en az 54 Ω'a göre tasarlanır. Sinyal zayıflar. `;
+    msg += `<br>Güç kapalıyken multimetreyle A–B arası beklenen değer: <b class="mono">${isFinite(meas) ? meas.toFixed(1) + " Ω" : "açık devre"}</b>`;
+    if (n === 2 && rb >= 470 && rb <= 560) msg += ` · <b>Kuracağımız düzen bu.</b>`;
+    if (n === 2 && rb === 1000) msg += ` · İlk listede önerdiğim değer buydu ve yetersiz. 560 Ω'a geç.`;
+    $("#biasInfo").innerHTML = msg;
+  }
+  [T,B].forEach(x => x.addEventListener("change", draw)); draw();
+})();
+
+/* ================= Parçalar ================= */
+(function parts(){
+  const box = (inner, vb) => `<svg viewBox="${vb}" role="img">${inner}</svg>`;
+  const list = [
+    [box(nucleo(), "-12 -14 194 224"), "STM32 Nucleo-64", "2 adet · elinde var", "Slave 1 (sıcaklık) ve Slave 2 (pompa). Gerçek bir saha cihazı gibi register haritası tutar ve Modbus isteklerine cevap verir.", "<b>Neden Nucleo?</b> Üzerindeki ST-LINK sayesinde ayrı programlayıcı gerekmiyor ve USART2 bilgisayara sanal seri port olarak bağlı; hata ayıklama kolay. <b>Discovery</b> yedek: pinleri farklı, aynı modelden iki Nucleo kullanırsak tek yazılım yeter."],
+    [box(arduino(), "-16 -4 214 150"), "Arduino Uno", "1 adet · elinde var", "Slave 3 (tank). Farklı bir mikrodenetleyici ailesinin hatta olması (AVR ile ARM) trafiği daha gerçekçi yapar: cevap süreleri ve zamanlama karakteri farklıdır.", "<b>Dikkat:</b> Uno'nun tek donanım seri portu var. Modbus için onu kullanıyoruz, çünkü SoftwareSerial parite (8E1) desteklemiyor."],
+    [box(max485(), "-6 -4 104 54"), "MAX485 modülü", "4 adet (3 + 1 yedek)", "Kartın TTL seri sinyalini RS-485 diferansiyel sinyaline çeviren alıcı-verici. Her slave'in hatta konuşabilmesi için şart.", "<b>DE/RE</b> pinleri konuş/dinle seçer. <b>Neden 3,3 V'luk değil?</b> Türkiye'de stokta yok; Nucleo'nun USART1 pinleri 5 V'a dayanıklı olduğu için 5 V modül güvenle çalışıyor."],
+    [box(dongle("USB-RS485"), "-4 -4 140 42"), "USB-RS485 dönüştürücü", "3 adet", "Bilgisayarların hatta konuşması için: master, saldırgan ve ağ geçidi (yol 1).", "<b>FTDI tabanlı tercih:</b> macOS ve Linux'ta sürücü gerektirmiyor, gecikme zamanlayıcısı 1 ms'ye kadar ayarlanabiliyor. CH340'lılar da çalışır ama zamanlamaları daha dağınık."],
+    [box(xy485(), "-4 -4 80 58"), "XY-485 modülü", "1 adet", "Raspberry Pi'nin kendi UART'ına doğrudan bağlanan 3,3 V RS-485 alıcısı. USB'nin paketleme gecikmesi olmadan hassas zaman damgası verir.", "<b>Neden ikisi birden (USB ve XY-485)?</b> Hangisinin daha doğru zaman verdiğini ölçüp raporda karşılaştırmak için. Otomatik yön kontrolü dinleme için önemsiz."],
+    [box(pi5(), "-4 -4 254 176"), "Raspberry Pi 5", "1 adet · elinde var", "Ağ geçidi: dinleme, çerçeve ayırma, öznitelik, ONNX modeli, alarm ve web paneli. İnternet olmadan sahada çalışabilen uç cihaz.", "<b>Gerekenler:</b> 27 W adaptör (USB'lerin akımı için), aktif soğutucu (gece boyu çalışacak), 32 GB microSD."],
+    [box(logicA(), "-10 -4 134 72"), "Lojik analizör", "1 adet", "Hattaki gerçek zamanlamayı mikrosaniye hassasiyetiyle kaydeder. USB zaman damgalarının ne kadar kaydığını ölçmek ve mesaj sınırlarını doğrulamak için.", "<b>Kullanmasak ne olur?</b> Zamanlama iddialarımızı kanıtlayamayız. Raporundaki Risk 5'in (mesaj sınırlarının yanlış ayrılması) önlemi bu cihaz."],
+    [box(breadboard(200) , "-4 -4 178 208"), "Breadboard × 2", "2 adet", "Hattın iki ucu: kontrol ucu ve saha ucu. A, B ve GND rayları ile sonlandırma, bias ve alarm parçaları bunların üzerinde.", "<b>Neden lehim değil?</b> Deney sırasında sonlandırmayı ve bias'ı değiştirip etkisini ölçeceğiz. Proje bitince istersen delikli plakete aktarırsın."],
+    [box(`<g transform="translate(10 30)">${resistor(0,20,80,20,B120,"")}${resistor(0,50,80,50,B560,"")}${resistor(0,80,80,80,B330,"")}<text x="92" y="24" font-size="11" fill="var(--ink)">120 Ω × 2</text><text x="92" y="54" font-size="11" fill="var(--ink)">560 Ω × 2</text><text x="92" y="84" font-size="11" fill="var(--ink)">330 Ω × 3</text></g>`, "0 0 190 130"), "Dirençler", "120 Ω · 560 Ω · 330 Ω", "120 Ω: hattın iki ucunda sonlandırma. 560 Ω: hat boştayken A'yı yukarı, B'yi aşağı çeken bias. 330 Ω: LED akımını sınırlama.", "<b>Renk kodları:</b> 120 Ω kahve-kırmızı-kahve; 560 Ω yeşil-mavi-kahve; 330 Ω turuncu-turuncu-kahve. 560 Ω yoksa iki 1 kΩ'u paralel bağla."],
+    [box(`<g transform="translate(10 20)"><path d="M0 40 C40 10 80 70 120 40 S200 10 220 40" stroke="var(--w-a)" stroke-width="4" fill="none"/><path d="M0 40 C40 70 80 10 120 40 S200 70 220 40" stroke="var(--w-b)" stroke-width="4" fill="none"/><line x1="0" y1="70" x2="220" y2="70" stroke="var(--w-gnd)" stroke-width="3"/><text x="110" y="100" font-size="11" text-anchor="middle" fill="var(--ink)">A/B bükümlü çift + GND</text></g>`, "0 0 240 130"), "CAT5 kablo", "~1 m · atölyeden", "İki breadboard'u bağlayan omurga. Bir bükümlü çift A/B'yi, bir tel de GND'yi taşır.", "<b>Neden bükümlü?</b> Gürültüye karşı (Bölüm 2). Düz jumper kablo da çalışır, ama gerçek bir sahayı temsil etmez."],
+    [box(`<g transform="translate(20 25)"><circle cx="20" cy="30" r="14" fill="#2ECC71" stroke="#1B7A43"/><circle cx="60" cy="30" r="14" fill="#E74C3C" stroke="#8E2B22"/><circle cx="115" cy="30" r="24" fill="#1A1A1A"/><circle cx="115" cy="30" r="6" fill="#444"/><text x="20" y="72" font-size="10" text-anchor="middle" fill="var(--ink)">çalışıyor</text><text x="60" y="72" font-size="10" text-anchor="middle" fill="var(--ink)">saldırı</text><text x="115" y="72" font-size="10" text-anchor="middle" fill="var(--ink)">buzzer</text></g>`, "0 0 180 110"), "LED'ler ve buzzer", "atölyeden", "Ağ geçidinin fiziksel alarmı. Jüri demosunda ekrana bakmadan saldırının yakalandığını gösterir.", "<b>Buzzer:</b> 3,3 V aktif tip ise Pi'ye doğrudan bağlanır; 5 V ise bir NPN transistörle sürülür."],
+    [box(`<g transform="translate(10 20)"><rect x="0" y="0" width="60" height="18" rx="3" fill="#E04848"/><rect x="0" y="30" width="60" height="18" rx="3" fill="#3A7BE0"/><rect x="0" y="60" width="60" height="18" rx="3" fill="#2EAD62"/><text x="72" y="13" font-size="10" fill="var(--ink)">erkek-erkek</text><text x="72" y="43" font-size="10" fill="var(--ink)">dişi-erkek</text><text x="72" y="73" font-size="10" fill="var(--ink)">dişi-dişi</text></g>`, "0 0 180 100"), "Jumper kablolar", "3 tür · 40'lık", "Erkek-erkek: breadboard ve kart soketleri. Dişi-erkek: modül pinlerinden breadboard'a. Dişi-dişi: Nucleo'nun yan erkek pinlerinden modüle.", "<b>İpucu:</b> Renkleri bu sayfadaki gibi seç. A turuncu, B mavi, GND siyah, 5 V kırmızı. Hata ayıklarken çok işine yarar."],
+  ];
+  $("#parts").innerHTML = list.map(([pic, t, q, d, alt]) => `<div class="part"><div class="pic">${pic}</div><div class="qty">${q}</div><h3>${t}</h3><p>${d}</p><p class="alt">${alt}</p></div>`).join("");
+})();
+
+/* ================= Düğümler ================= */
+(function nodes(){
+  const sw = c => `<i class="sw" style="background:var(${c})"></i>`;
+  const N = {
+    s1: { t:"Slave 1 ve Slave 2 · Nucleo + MAX485",
+      head:"İki Nucleo'yu aynı şekilde bağla. Tek fark yazılımdaki Modbus adresi (1 ve 2). Discovery kullanırsan pin numaraları değişir; fotoğraftan sonra ayrı tablo yaparız.",
+      draw: () => {
+        let s = `<g transform="translate(60 80) scale(1.9)">${max485()}</g>`;
+        s += `<g transform="translate(520 20) scale(1.25)">${nucleo()}</g>`;
+        const mp = k => [60 + M485[k][0]*1.9, 80 + M485[k][1]*1.9], np = k => [520 + NUC_PINS[k][0]*1.25, 20 + NUC_PINS[k][1]*1.25];
+        const j = (a, b, c, bend) => `<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2-bend} ${b[0]} ${b[1]}" stroke="var(${c})" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        s += j(mp("DI"), np("D8"), "--w-tx", 30) + j(mp("RO"), np("D2"), "--w-rx", -50) + j(mp("DE"), np("D7"), "--w-de", 10);
+        const re = mp("RE"), de = mp("DE"); s += `<path d="M${re[0]} ${re[1]} L${re[0]+10} ${re[1]} L${de[0]+10} ${de[1]} L${de[0]} ${de[1]}" stroke="var(--w-de)" stroke-width="3" fill="none"/>`;
+        s += j(mp("VCC"), np("5V"), "--w-5v", 70) + j(mp("GND"), np("GND"), "--w-gnd", -60);
+        const a = mp("A"), b = mp("B"); s += `<line x1="${a[0]}" y1="${a[1]}" x2="10" y2="${a[1]}" stroke="var(--w-a)" stroke-width="3"/><line x1="${b[0]}" y1="${b[1]}" x2="10" y2="${b[1]}" stroke="var(--w-b)" stroke-width="3"/><text x="12" y="${a[1]-6}" font-size="11" fill="var(--w-a)">A rayı</text><text x="12" y="${b[1]+16}" font-size="11" fill="var(--w-b)">B rayı</text>`;
+        s += `<text x="${np("D8")[0]+10}" y="${np("D8")[1]+4}" font-size="11" fill="var(--ink)">D8 = PA9 (TX)</text><text x="${np("D7")[0]+10}" y="${np("D7")[1]+4}" font-size="11" fill="var(--ink)">D7 = PA8 (DE/RE)</text><text x="${np("D2")[0]+10}" y="${np("D2")[1]+4}" font-size="11" fill="var(--ink)">D2 = PA10 (RX)</text>`;
+        s += `<text x="${np("5V")[0]-10}" y="${np("5V")[1]+4}" font-size="11" text-anchor="end" fill="var(--ink)">5V</text><text x="${np("GND")[0]-10}" y="${np("GND")[1]+12}" font-size="11" text-anchor="end" fill="var(--ink)">GND</text>`;
+        return s; },
+      rows: [
+        ["Nucleo D8 (PA9, USART1_TX)","MAX485 DI","--w-tx","Kartın göndermek istediği bitler modüle girer; modül bunları A/B farkına çevirir."],
+        ["MAX485 RO","Nucleo D2 (PA10, USART1_RX)","--w-rx","Hattan okunan bitler karta döner. Modül 5 V ile beslendiği için RO çıkışı 5 V'tur; PA10 5 V'a dayanıklı (FT) bir pin."],
+        ["Nucleo D7 (PA8)","MAX485 DE + RE (köprülü)","--w-de","Konuş/dinle anahtarı. HIGH = DE açık, sürücü hatta basar. LOW = RE açık, alıcı dinler. Hat yarı çift yönlü olduğu için slave yalnızca cevap verirken HIGH yapar."],
+        ["Nucleo 5V","MAX485 VCC","--w-5v","Modülün beslemesi. MAX485 5 V ister."],
+        ["Nucleo GND","MAX485 GND","--w-gnd","Ortak referans. Modül GND'si saha breadboard'unun GND rayına da gider."],
+        ["MAX485 A","Saha breadboard A rayı","--w-a","Hattın A teli."],
+        ["MAX485 B","Saha breadboard B rayı","--w-b","Hattın B teli."],
+      ],
+      note:`<div class="note"><b>Neden USART1?</b> Nucleo'da USART2 (PA2/PA3) ST-LINK'e bağlı ve bilgisayarda sanal seri port olarak görünüyor. Onu printf ile hata ayıklamaya ayırıyoruz; Modbus ise USART1'den çıkıyor. Böylece slave hem hatta konuşur hem de ne yaptığını sana yazar.</div><div class="note warn"><b>Kontrol et:</b> Kendi Nucleo modelinin veri sayfasında PA9/PA10'un yanında "FT" (five-volt tolerant) yazdığını doğrula. F103, F401, F411 ve F446'da bu pinler FT. Değilse RO hattına bir gerilim bölücü (1 kΩ + 2 kΩ) ekleriz.</div>`
+    },
+    s3: { t:"Slave 3 · Arduino Uno + MAX485",
+      head:"Arduino'nun tek donanım seri portunu (D0/D1) Modbus için kullanıyoruz.",
+      draw: () => {
+        let s = `<g transform="translate(60 90) scale(1.9)">${max485()}</g><g transform="translate(470 60) scale(1.5)">${arduino()}</g>`;
+        const mp = k => [60 + M485[k][0]*1.9, 90 + M485[k][1]*1.9], up = k => [470 + UNO_PINS[k][0]*1.5, 60 + UNO_PINS[k][1]*1.5];
+        const j = (a, b, c, bend) => `<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2-bend} ${b[0]} ${b[1]}" stroke="var(${c})" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        s += j(mp("DI"), up("D1"), "--w-tx", 40) + j(mp("RO"), up("D0"), "--w-rx", 70) + j(mp("DE"), up("D2"), "--w-de", 20);
+        const re = mp("RE"), de = mp("DE"); s += `<path d="M${re[0]} ${re[1]} L${re[0]+10} ${re[1]} L${de[0]+10} ${de[1]} L${de[0]} ${de[1]}" stroke="var(--w-de)" stroke-width="3" fill="none"/>`;
+        s += j(mp("VCC"), up("5V"), "--w-5v", -120) + j(mp("GND"), up("GND"), "--w-gnd", -60);
+        const a = mp("A"), b = mp("B"); s += `<line x1="${a[0]}" y1="${a[1]}" x2="10" y2="${a[1]}" stroke="var(--w-a)" stroke-width="3"/><line x1="${b[0]}" y1="${b[1]}" x2="10" y2="${b[1]}" stroke="var(--w-b)" stroke-width="3"/>`;
+        s += `<text x="${up("D1")[0]}" y="${up("D1")[1]-14}" font-size="11" text-anchor="middle" fill="var(--ink)">D0 · D1 · D2</text>`;
+        return s; },
+      rows: [
+        ["Uno D1 (TX)","MAX485 DI","--w-tx","Arduino'nun gönderdiği bitler."],
+        ["MAX485 RO","Uno D0 (RX)","--w-rx","Hattan gelen bitler. Kod yüklerken bu kabloyu çıkar; yoksa USB ve modül aynı pini sürmeye çalışır."],
+        ["Uno D2","MAX485 DE + RE (köprülü)","--w-de","Konuş/dinle anahtarı."],
+        ["Uno 5V","MAX485 VCC","--w-5v","Besleme."],
+        ["Uno GND","MAX485 GND","--w-gnd","Ortak referans."],
+        ["MAX485 A / B","Saha breadboard A / B rayları","--w-a","Hat. Slave 3 saha ucuna en yakın düğüm, 120 Ω sonlandırma onun hemen yanında."],
+      ],
+      note:`<div class="note"><b>Neden SoftwareSerial değil?</b> Modbus hattımız 8E1, yani çift parite kullanıyor. SoftwareSerial parite desteklemiyor. Donanım portunun bedeli şu: Serial'i hem hata ayıklama hem Modbus için kullanamazsın. Arduino'da durumu LED'lerle göstereceğiz.</div>`
+    },
+    ms: { t:"Master ve saldırgan · USB-RS485 × 2",
+      head:"İki dönüştürücü de bilgisayara takılı ve kontrol breadboard'unun A/B raylarına bağlı. Yazılım tarafında macOS bunları /dev/cu.usbserial-XXXX olarak görecek.",
+      draw: () => {
+        let s = `<g transform="translate(40 40) scale(0.9)">${laptop()}</g>`;
+        s += `<g transform="translate(400 70) scale(1.7)">${dongle("MASTER")}</g><g transform="translate(400 180) scale(1.7)">${dongle("SALDIRGAN")}</g>`;
+        s += `<path d="M312 150 Q360 150 400 99" stroke="var(--w-usb)" stroke-width="5" fill="none"/><path d="M312 178 Q360 190 400 209" stroke="var(--w-usb)" stroke-width="5" fill="none"/>`;
+        [[70,"M"],[180,"S"]].forEach(([y]) => { s += `<line x1="${400+110*1.7}" y1="${y+11*1.7}" x2="760" y2="${y+11*1.7}" stroke="var(--w-a)" stroke-width="3"/><line x1="${400+110*1.7}" y1="${y+23*1.7}" x2="780" y2="${y+23*1.7}" stroke="var(--w-b)" stroke-width="3"/>`; });
+        s += `<line x1="760" y1="60" x2="760" y2="290" stroke="var(--w-a)" stroke-width="5"/><line x1="780" y1="60" x2="780" y2="290" stroke="var(--w-b)" stroke-width="5"/><text x="760" y="52" font-size="11" text-anchor="middle" fill="var(--w-a)">A</text><text x="780" y="52" font-size="11" text-anchor="middle" fill="var(--w-b)">B</text>`;
+        return s; },
+      rows: [
+        ["Bilgisayar USB","Dönüştürücü (master)","--w-usb","Master yazılımının hatta konuşma kapısı."],
+        ["Bilgisayar USB (başka port)","Dönüştürücü (saldırgan)","--w-usb","Saldırganın ayrı fiziksel kaynağı."],
+        ["Dönüştürücü A+","Kontrol breadboard A rayı","--w-a","Hattın A teli."],
+        ["Dönüştürücü B−","Kontrol breadboard B rayı","--w-b","Hattın B teli."],
+      ],
+      note:`<div class="note warn"><b>Etiket karmaşası:</b> Bazı dönüştürücülerde "A+" ve "B−", bazılarında "D+" ve "D−", bazılarında "T/R+" ve "T/R−" yazar. Hepsinde + işaretli olan A'dır. Yine de çalışmazsa ilk denenecek şey A ile B'nin yerini değiştirmek. Dönüştürücüde GND klemensi varsa onu da GND rayına bağla.</div>`
+    },
+    gw: { t:"Ağ geçidi · Raspberry Pi 5",
+      head:"İki dinleme yolu birden kurulu: USB dönüştürücü (yol 1) ve XY-485 ile doğrudan UART (yol 2). Hangisinin daha iyi olduğunu ölçeceğiz.",
+      draw: () => {
+        let s = `<g transform="translate(30 70) scale(1.25)">${pi5()}</g><g transform="translate(470 40) scale(1.8)">${xy485()}</g><g transform="translate(450 220) scale(1.5)">${dongle("AĞ GEÇİDİ")}</g>`;
+        const pp = n => { const q = piPin(n); return [30 + q[0]*1.25, 70 + q[1]*1.25]; }, xp = k => [470 + XY[k][0]*1.8, 40 + XY[k][1]*1.8];
+        const j = (a, b, c, bend) => `<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2-bend} ${b[0]} ${b[1]}" stroke="var(${c})" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        s += j(pp(1), xp("VCC"), "--w-3v3", 40) + j(pp(6), xp("GND"), "--w-gnd", -40) + j(pp(10), xp("RXD"), "--w-rx", 20);
+        s += `<circle cx="${pp(8)[0]}" cy="${pp(8)[1]}" r="5" fill="none" stroke="var(--bad)" stroke-width="2"/><text x="${pp(8)[0]}" y="${pp(8)[1]-12}" font-size="10" text-anchor="middle" fill="var(--bad)">pin 8 TX · BOŞ</text>`;
+        s += `<text x="${pp(1)[0]}" y="${pp(1)[1]+24}" font-size="10" text-anchor="middle" fill="var(--ink)">1</text><text x="${pp(10)[0]}" y="${pp(10)[1]+24}" font-size="10" text-anchor="middle" fill="var(--ink)">10</text>`;
+        s += `<path d="M${30+246*1.25} ${70+97*1.25} Q420 ${70+97*1.25+40} 450 ${220+17*1.5}" stroke="var(--w-usb)" stroke-width="5" fill="none"/>`;
+        const xa = xp("A"), xb = xp("B"); s += `<line x1="${xa[0]}" y1="${xa[1]}" x2="790" y2="${xa[1]}" stroke="var(--w-a)" stroke-width="3"/><line x1="${xb[0]}" y1="${xb[1]}" x2="800" y2="${xb[1]}" stroke="var(--w-b)" stroke-width="3"/>`;
+        s += `<line x1="${450+110*1.5}" y1="${220+11*1.5}" x2="790" y2="${220+11*1.5}" stroke="var(--w-a)" stroke-width="3"/><line x1="${450+110*1.5}" y1="${220+23*1.5}" x2="800" y2="${220+23*1.5}" stroke="var(--w-b)" stroke-width="3"/>`;
+        s += `<line x1="790" y1="40" x2="790" y2="290" stroke="var(--w-a)" stroke-width="5"/><line x1="800" y1="40" x2="800" y2="290" stroke="var(--w-b)" stroke-width="5"/>`;
+        return s; },
+      rows: [
+        ["Pi pin 1 (3,3 V)","XY-485 VCC","--w-3v3","Modülü 3,3 V ile beslemek, çıkışının da 3,3 V olmasını sağlar. Pi'nin pinleri 5 V'a dayanmaz."],
+        ["Pi pin 6 (GND)","XY-485 GND","--w-gnd","Ortak referans."],
+        ["XY-485 çıkış pini","Pi pin 10 (GPIO15, UART RX)","--w-rx","Hattan okunan bitler Pi'nin donanım UART'ına girer; zaman damgası mikrosaniye düzeyinde olur."],
+        ["Pi pin 8 (GPIO14, TX)","bağlanmıyor","--w-gnd","Bilerek boş. Pi bu yoldan fiziksel olarak hatta bayt gönderemez. Pasif dinlemenin donanım garantisi."],
+        ["Pi USB3 portu","USB-RS485 (ağ geçidi)","--w-usb","Yol 1: raporundaki orijinal plan. Karşılaştırma için kalıyor."],
+        ["XY-485 ve dönüştürücü A/B","Kontrol breadboard A/B rayları","--w-a","İki dinleyici de hattın aynı noktasına bakıyor."],
+        ["Pi pin 2 (5 V) ve pin 9 (GND)","Bias direnci ve GND rayı","--w-5v","Bias dirençlerinin 5 V'u Pi'den geliyor; Pi'nin GND'si ortak GND rayına bağlanıyor."],
+      ],
+      note:`<div class="note warn"><b>XY-485'in TXD/RXD etiketleri üreticiye göre ters olabilir.</b> Doğru çıkış pinini bulmanın yolu: modülü besle, hat sessizken lojik analizörle iki pine bak. Boştayken 3,3 V'ta duran ve trafik geldiğinde titreyen pin çıkıştır; onu Pi'nin pin 10'una bağla. Ayrıca Pi'de seri konsolu kapatıp UART'ı açman gerekecek (raspi-config → Interface → Serial: login shell hayır, donanım evet). Bunu yazılım dersinde yapacağız.</div>`
+    },
+    hat: { t:"Hat · iki breadboard, sonlandırma ve bias",
+      head:"Hattın kendisi. Bütün düğümler buraya bağlanıyor.",
+      draw: () => {
+        let s = "";
+        const y0 = 60, y1 = 240;
+        s += `<rect x="30" y="${y0-30}" width="250" height="${y1-y0+60}" rx="8" fill="var(--surface-2)"/><rect x="540" y="${y0-30}" width="250" height="${y1-y0+60}" rx="8" fill="var(--surface-2)"/>`;
+        s += `<text x="155" y="${y0-12}" font-size="11" text-anchor="middle" fill="var(--muted)">Breadboard 1 · kontrol ucu</text><text x="665" y="${y0-12}" font-size="11" text-anchor="middle" fill="var(--muted)">Breadboard 2 · saha ucu</text>`;
+        s += `<line x1="60" y1="${y0+40}" x2="760" y2="${y0+40}" stroke="var(--w-a)" stroke-width="4"/><line x1="60" y1="${y0+80}" x2="760" y2="${y0+80}" stroke="var(--w-b)" stroke-width="4"/><line x1="60" y1="${y1}" x2="760" y2="${y1}" stroke="var(--w-gnd)" stroke-width="3"/><line x1="60" y1="${y0}" x2="200" y2="${y0}" stroke="var(--w-5v)" stroke-width="3"/>`;
+        s += `<text x="40" y="${y0+44}" font-size="12" fill="var(--w-a)" font-weight="600">A</text><text x="40" y="${y0+84}" font-size="12" fill="var(--w-b)" font-weight="600">B</text><text x="34" y="${y1+4}" font-size="10" fill="var(--muted)">GND</text><text x="40" y="${y0+4}" font-size="10" fill="var(--w-5v)">5V</text>`;
+        s += resistor(80, y0+40, 80, y0+80, B120, "") + `<text x="92" y="${y0+64}" font-size="10" fill="var(--ink)">120 Ω</text>`;
+        s += resistor(740, y0+40, 740, y0+80, B120, "") + `<text x="700" y="${y0+64}" font-size="10" fill="var(--ink)">120 Ω</text>`;
+        s += resistor(160, y0, 160, y0+40, B560, "") + `<text x="172" y="${y0+24}" font-size="10" fill="var(--ink)">560 Ω</text>`;
+        s += resistor(200, y0+80, 200, y1, B560, "") + `<text x="212" y="${y0+130}" font-size="10" fill="var(--ink)">560 Ω</text>`;
+        let tw = "", tw2 = ""; for (let x = 280; x <= 540; x += 2){ const ph = (x-280)/12; tw += `${x===280?"M":"L"}${x} ${y0+60+18*Math.sin(ph)} `; tw2 += `${x===280?"M":"L"}${x} ${y0+60-18*Math.sin(ph)} `; }
+        s += `<rect x="280" y="${y0+30}" width="260" height="60" fill="var(--bg)"/><path d="${tw}" stroke="var(--w-a)" stroke-width="3" fill="none"/><path d="${tw2}" stroke="var(--w-b)" stroke-width="3" fill="none"/><text x="410" y="${y0+120}" font-size="11" text-anchor="middle" fill="var(--muted)">CAT5 · ~1 m</text>`;
+        [["M",120],["S",150],["GW",230],["XY",260]].forEach(([t,x]) => { s += `<circle cx="${x}" cy="${y0+40}" r="4" fill="var(--w-a)"/><circle cx="${x}" cy="${y0+80}" r="4" fill="var(--w-b)"/><text x="${x}" y="${y0+170}" font-size="10" text-anchor="middle" fill="var(--ink)">${t}</text><line x1="${x}" y1="${y0+84}" x2="${x}" y2="${y0+158}" stroke="var(--line)" stroke-dasharray="2 3"/>`; });
+        [["S1",590],["S2",640],["S3",700]].forEach(([t,x]) => { s += `<circle cx="${x}" cy="${y0+40}" r="4" fill="var(--w-a)"/><circle cx="${x}" cy="${y0+80}" r="4" fill="var(--w-b)"/><text x="${x}" y="${y0+170}" font-size="10" text-anchor="middle" fill="var(--ink)">${t}</text><line x1="${x}" y1="${y0+84}" x2="${x}" y2="${y0+158}" stroke="var(--line)" stroke-dasharray="2 3"/>`; });
+        return s; },
+      rows: [
+        ["Kontrol A rayı ↔ B rayı","120 Ω (en uçta)","--w-a","Sonlandırma: kontrol ucunda yansımayı söndürür."],
+        ["Saha A rayı ↔ B rayı","120 Ω (en uçta)","--w-a","Sonlandırma: saha ucunda. Hat boyunca yalnızca bu iki direnç olacak."],
+        ["Pi 5 V → A rayı","560 Ω","--w-5v","Bias yukarı: hat boştayken A'yı yukarı çeker."],
+        ["B rayı → GND rayı","560 Ω","--w-gnd","Bias aşağı: hat boştayken B'yi aşağı çeker. İkisi birlikte boştaki A−B ≈ +254 mV yapar."],
+        ["Kontrol rayları ↔ saha rayları","CAT5: bir çift A/B, bir tel GND","--w-b","Omurga."],
+        ["Tüm düğümlerin GND'si","GND rayları","--w-gnd","Ortak toprak: bütün diferansiyel alıcılar aynı referansı görür."],
+      ],
+      note:`<div class="note"><b>Ölçüm kontrolü:</b> Her şey bağlı ama <b>güç kapalıyken</b> multimetreyi ohm kademesine al, kontrol ucundaki A ile B rayına değdir. Yaklaşık <b>57–60 Ω</b> görmelisin. 40 Ω'un altındaysa hatta fazladan sonlandırma kalmış demektir (modüllerdeki R7). 120 Ω görüyorsan uçlardan birindeki direnç takılı değil. Sonra gücü aç, voltmetreyle A–B arasını ölç: hat boştayken <b>+0,25 V</b> civarı olmalı.</div>`
+    },
+    ol: { t:"Ölçüm ve alarm · lojik analizör, LED'ler, buzzer",
+      head:"Lojik analizör gerçek zamanlamayı yakalar; LED'ler ve buzzer ağ geçidinin sesidir.",
+      draw: () => {
+        let s = `<g transform="translate(40 60) scale(1.6)">${logicA()}</g>`;
+        s += `<rect x="420" y="40" width="160" height="70" rx="8" fill="var(--surface-2)"/><text x="500" y="70" font-size="11" text-anchor="middle" fill="var(--ink)">XY-485 çıkışı</text><text x="500" y="88" font-size="10" text-anchor="middle" fill="var(--muted)">(Pi'ye giden veri)</text>`;
+        s += `<rect x="420" y="130" width="160" height="60" rx="8" fill="var(--surface-2)"/><text x="500" y="158" font-size="11" text-anchor="middle" fill="var(--ink)">Slave 1 · D7 (DE)</text><text x="500" y="175" font-size="10" text-anchor="middle" fill="var(--muted)">(slave ne zaman konuşuyor)</text>`;
+        s += `<rect x="420" y="210" width="160" height="40" rx="8" fill="var(--surface-2)"/><text x="500" y="235" font-size="11" text-anchor="middle" fill="var(--ink)">GND rayı</text>`;
+        const lp = k => [40 + LA[k][0]*1.6, 60 + LA[k][1]*1.6];
+        s += `<path d="M${lp("CH0")[0]} ${lp("CH0")[1]} Q330 50 420 75" stroke="var(--w-ol)" stroke-width="3" fill="none"/><path d="M${lp("CH1")[0]} ${lp("CH1")[1]} Q330 120 420 160" stroke="var(--w-ol)" stroke-width="3" fill="none" stroke-dasharray="6 4"/><path d="M${lp("GND")[0]} ${lp("GND")[1]} Q330 230 420 230" stroke="var(--w-gnd)" stroke-width="3" fill="none"/>`;
+        s += `<g transform="translate(640 60)"><text x="0" y="0" font-size="11" fill="var(--ink)">Pi GPIO17 → 330Ω → yeşil LED → GND</text><circle cx="8" cy="20" r="8" fill="#2ECC71"/><text x="0" y="60" font-size="11" fill="var(--ink)">Pi GPIO27 → 330Ω → kırmızı LED → GND</text><circle cx="8" cy="80" r="8" fill="#E74C3C"/><text x="0" y="120" font-size="11" fill="var(--ink)">Pi GPIO22 → buzzer (+), (−) → GND</text><circle cx="12" cy="146" r="12" fill="#1A1A1A"/></g>`;
+        return s; },
+      rows: [
+        ["Analizör CH0","XY-485 çıkışı (Pi pin 10 hattı)","--w-ol","Pi'ye giden her baytın gerçek zamanı. USB ve UART zaman damgalarını bununla kıyaslayacağız."],
+        ["Analizör CH1","Slave 1 D7 (DE/RE)","--w-ol","Slave'in tam olarak ne zaman konuşmaya başladığı. Cevap gecikmesini ve 3,5 karakter kuralını doğrular."],
+        ["Analizör GND","GND rayı","--w-gnd","Ölçüm referansı. Bağlanmazsa ölçüm anlamsız."],
+        ["Analizör USB","Bilgisayar","--w-usb","PulseView yazılımıyla kayıt."],
+        ["Pi pin 11 (GPIO17)","330 Ω → yeşil LED → GND","--w-sig","Sistem çalışıyor (kalp atışı)."],
+        ["Pi pin 13 (GPIO27)","330 Ω → kırmızı LED → GND","--w-sig","Saldırı alarmı."],
+        ["Pi pin 15 (GPIO22)","Buzzer (+)","--w-sig","Sesli alarm. 3,3 V aktif buzzer; 5 V'luksa NPN transistör ve 1 kΩ baz direnci ekle."],
+      ],
+      note:`<div class="note"><b>Neden 330 Ω?</b> LED üzerinde ~2 V düşer, kalan 1,3 V / 330 Ω ≈ 4 mA. Hem görünür hem de Pi'nin pinini zorlamaz (pin başına güvenli sınır ~16 mA).</div>`
+    },
+  };
+  const tabs = $("#nodeTabs");
+  Object.entries(N).forEach(([k, v], i) => { const b = document.createElement("button"); b.textContent = v.t.split(" · ")[0]; b.dataset.k = k; if (!i) b.setAttribute("aria-pressed","true"); tabs.appendChild(b); });
+  function show(k){
+    const v = N[k];
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
+    $("#nodeHead").innerHTML = `<h3>${v.t}</h3><p>${v.head}</p>`;
+    $("#nodeSvg").innerHTML = v.draw();
+    $("#nodeRows").innerHTML = v.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="m">${sw(r[2])}</td><td>${r[3]}</td></tr>`).join("");
+    $("#nodeNote").innerHTML = v.note || "";
+  }
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.k); });
+  show("s1");
+})();
+
+/* ================= Kurulum sırası ================= */
+(function steps(){
+  const S = [
+    ["Modüllerdeki 120 Ω'ları sök", "Dört MAX485 modülünde üzerinde 121 yazan R7 direncini havyayla sök. Dönüştürücülerde sonlandırma anahtarı ya da jumper'ı varsa kapat.", "Multimetre: modülün A–B arası artık 10 kΩ ve üstü (120 Ω değil)."],
+    ["Breadboard'ları ve CAT5'i yerleştir", "Kontrol ucu solda, saha ucu sağda. A, B ve GND raylarını işaretle; CAT5'in bir çiftini A/B'ye, bir telini GND'ye bağla.", "Multimetre (süreklilik): sol A ile sağ A arası ötüyor, A ile B arası ötmüyor."],
+    ["Sonlandırma ve bias'ı tak", "İki uca birer 120 Ω (A–B), kontrol ucuna 2 × 560 Ω (5 V → A, B → GND). 5 V'u henüz bağlama.", "Güç kapalıyken A–B ≈ 60 Ω."],
+    ["İlk düğüm: Master ve Slave 1", "Yalnızca master dönüştürücüsünü ve Slave 1'i bağla. Ders 3'teki basit testle bir register oku.", "Bilgisayardan 'sıcaklığı oku' isteği gidiyor ve cevap geliyor."],
+    ["Slave 2 ve Slave 3'ü ekle", "Birer birer ekle; her eklemeden sonra üç slave'i de sorgula.", "Üç adresin hepsi cevap veriyor, CRC hatası yok."],
+    ["Pi'yi bağla ve bias'a güç ver", "Pi'nin GND'sini GND rayına, 5 V'unu bias direncine bağla. Ağ geçidi dönüştürücüsünü Pi'nin USB3 portuna tak.", "Voltmetre: hat boştayken A–B ≈ +0,25 V. Pi'de dinleyici hattaki tüm trafiği görüyor."],
+    ["XY-485 ve lojik analizör", "Lojik analizörle XY-485'in çıkış pinini bul, Pi pin 10'a bağla. Analizörün CH0/CH1/GND kablolarını tak.", "PulseView'da baytlar görünüyor; Pi UART'ı ile USB aynı çerçeveleri yakalıyor."],
+    ["Alarm parçaları", "LED'leri ve buzzer'ı 330 Ω'larla Pi'nin GPIO17/27/22 pinlerine bağla.", "Küçük bir Python betiğiyle LED'ler ve buzzer sırayla çalışıyor."],
+    ["Saldırgan dönüştürücüsü en son", "Bilgisayarın ikinci USB portuna tak, A/B'yi kontrol rayına bağla. Önce yalnızca dinleme modunda çalıştır.", "Hatta iki dönüştürücü varken master'ın trafiği bozulmuyor."],
+  ];
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem("ders2-adimlar") || "{}"); } catch (e) { done = {}; }
+  const box = $("#steps");
+  box.innerHTML = S.map((s, i) => `<label class="step${done[i] ? " done" : ""}" for="st${i}"><input type="checkbox" id="st${i}" data-i="${i}" ${done[i] ? "checked" : ""}><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p><div class="chk"><b>Kontrol:</b> ${s[2]}</div></label>`).join("");
+  box.addEventListener("change", e => {
+    const i = e.target.dataset.i; if (i === undefined) return;
+    done[i] = e.target.checked; e.target.closest(".step").classList.toggle("done", e.target.checked);
+    try { localStorage.setItem("ders2-adimlar", JSON.stringify(done)); } catch (err) {}
+  });
+})();
+})();
+</script>
