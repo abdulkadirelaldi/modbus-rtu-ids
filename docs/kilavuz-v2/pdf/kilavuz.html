@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Hibrit SCADA/IIoT Saldırı Tespiti · Uygulama ve Öğrenme Kılavuzu</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}
+@page:first{margin:0}
+:root{--ink:#0f1b2a;--mut:#5b6b7d;--cy:#0284c7;--or:#d97706;--rd:#dc2626;--gr:#16a34a;--vi:#7c3aed;--pk:#db2777;--bg2:#f3f6fa;--ln:#d9e1ea}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:10.3pt;line-height:1.5;margin:0}
+h1{font-size:21pt;margin:0 0 8px;color:var(--ink);letter-spacing:-.3px}
+h1 .n{color:var(--cy);margin-right:8px}
+h2{font-size:13.5pt;margin:18px 0 6px;color:#0b3a5b}
+h3{font-size:11pt;margin:12px 0 4px}
+h2,h3{break-after:avoid}
+p{margin:5px 0 7px}
+.sec{break-before:page}
+.lead{font-size:11.2pt;color:#26394d}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:9.2pt;break-inside:auto}
+tr{break-inside:avoid}
+th{background:#0f2135;color:#fff;text-align:left;padding:6px 7px;font-weight:700}
+td{border-bottom:1px solid var(--ln);padding:5px 7px;vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+code,.mono{font-family:"SF Mono",Menlo,monospace;font-size:8.8pt}
+pre{background:#0f1b2a;color:#e6f1fb;border-radius:8px;padding:10px 12px;font-size:8.4pt;line-height:1.45;white-space:pre-wrap;break-inside:avoid;margin:6px 0 10px}
+pre .c{color:#7dd3fc}pre .k{color:#fbbf24}
+.box{border:1.5px solid var(--ln);border-left:5px solid var(--cy);background:var(--bg2);border-radius:8px;padding:9px 13px;margin:9px 0;break-inside:avoid}
+.box.or{border-left-color:var(--or);background:#fff8ec}
+.box.rd{border-left-color:var(--rd);background:#fff3f3}
+.box.gr{border-left-color:var(--gr);background:#f1fbf4}
+.box.vi{border-left-color:var(--vi);background:#f6f2ff}
+.box b.t{display:block;margin-bottom:3px}
+figure{margin:10px 0 12px;break-inside:avoid;text-align:center}
+figure img{width:100%;border-radius:8px;border:1px solid #0f2135}
+figcaption{font-size:8.6pt;color:var(--mut);margin-top:4px;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;break-inside:avoid;background:#fff}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:6px;background:#fff}
+.card h4{margin:6px 0 2px;font-size:10pt}
+.card p{font-size:8.8pt;margin:2px 0;color:#33475b}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;border-radius:20px;padding:1px 8px;margin-right:3px;border:1px solid currentColor}
+.cy{color:var(--cy)}.or{color:var(--or)}.rd{color:var(--rd)}.gr{color:var(--gr)}.vi{color:var(--vi)}.pk{color:var(--pk)}.mu{color:var(--mut)}
+.chk{list-style:none;padding-left:0;margin:4px 0}
+.chk li{padding-left:22px;position:relative;margin:3px 0}
+.chk li:before{content:"☐";position:absolute;left:2px;color:var(--cy);font-size:11pt;line-height:1.2}
+.step{border:1.5px solid var(--ln);border-radius:10px;padding:10px 13px;margin:10px 0;break-inside:avoid-page}
+.step .hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.step .no{background:var(--cy);color:#fff;font-weight:800;border-radius:7px;padding:2px 9px;font-size:12pt}
+.step .ttl{font-weight:800;font-size:12pt}
+.step .ph{margin-left:auto;font-size:8.5pt;font-weight:700}
+.ok{font-size:9pt;color:#14532d;background:#ecfdf3;border-radius:6px;padding:5px 9px;margin-top:5px}
+.yes{color:var(--gr);font-weight:800}.no{color:var(--rd);font-weight:800}.mid{color:var(--or);font-weight:800}
+/* kapak */
+.cover{height:297mm;width:210mm;background:#0a1422;color:#e6f1fb;position:relative;overflow:hidden;padding:26mm 18mm 0}
+.cover .bg{position:absolute;inset:0;background:radial-gradient(500px 300px at 80% 10%,#12304d,transparent 70%),radial-gradient(400px 300px at 0% 100%,#0e2a3f,transparent 70%)}
+.cover *{position:relative}
+.cover .pill{display:inline-block;border:1px solid #38bdf8;color:#38bdf8;border-radius:30px;padding:4px 14px;font-size:9pt;font-weight:700;letter-spacing:.5px}
+.cover h1{color:#fff;font-size:30pt;line-height:1.12;margin:14px 0 10px}
+.cover h1 span{color:#38bdf8}
+.cover .st{font-size:13pt;color:#9fb6cc}
+.cover img{width:100%;border-radius:10px;border:1px solid #1f3d5c;margin-top:16px}
+.cover .meta{position:absolute;left:18mm;bottom:16mm;font-size:10pt;color:#9fb6cc;line-height:1.7}
+.cover .meta b{color:#fff}
+.toc{columns:2;column-gap:24px;font-size:10pt}
+.toc div{break-inside:avoid;padding:2px 0;border-bottom:1px dotted var(--ln)}
+.big1{font-size:15pt;font-weight:800;line-height:1.35;text-align:center;padding:14px;border-radius:10px;background:#0f2135;color:#fff;margin:12px 0}
+.big1 .a{color:#7dd3fc}.big1 .b{color:#fbbf24}
+svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+</style></head><body>
+
+<!-- KAPAK -->
+<section class="cover"><div class="bg"></div>
+<span class="pill">BİTİRME PROJESİ → MAKALE · UYGULAMA VE ÖĞRENME KILAVUZU · v2</span>
+<h1>Hibrit SCADA / IIoT Ağları için<br><span>Uçta Çalışan</span> Derin Öğrenme Tabanlı Saldırı Tespit Ağ Geçidi</h1>
+<div class="st">Bayttan fiziğe: çok katmanlı kanıt füzyonu, saldırgan merdiveni ile değerlendirme ve 6G'ye hazır uç zekâ</div>
+<img src="sekil/mimari.jpg">
+<div class="meta"><b>Hazırlayan:</b> Abdulkadir Elaldı · Yazılım Mühendisliği, Samsun Üniversitesi<br><b>Danışman:</b> Doç. Dr. Muammer Türkoğlu<br><b>Sürüm:</b> 2 Aralık 2026 · toplantı sonrası genişletilmiş kapsam<br><b>Eşlik eden video:</b> “Projeyi baştan sona anlatıyorum” (≈16 dk)</div>
+</section>
+
+<!-- NASIL OKUNUR + İÇİNDEKİLER -->
+<section>
+<h1>Bu kılavuz nedir, nasıl okunmalı?</h1>
+<p class="lead">Danışmanın ve görüşülen ikinci hocanın önerisiyle proje, “Modbus RTU hattı için saldırı tespiti”nden <b>“hibrit (kablolu + kablosuz) SCADA/IIoT ağları için uçta çalışan, çok katmanlı saldırı tespiti”</b>ne genişliyor. Bu belge üç soruyu her bölümde tekrar tekrar cevaplar: <b class="cy">Ne yapıyoruz?</b> <b class="or">Neden böyle yapıyoruz (ve neden başka türlü yapmıyoruz)?</b> <b class="gr">Nasıl yapacağız?</b></p>
+<div class="big1">Saldırgan <span class="a">baytları, CRC'yi ve zamanlamayı</span> taklit edebilir;<br>ama aynı anda <span class="b">verici elektriğini ve tesisin fiziğini</span> taklit edemez. <u>Biz bunu ölçüyoruz.</u></div>
+<div class="box"><b class="t">Okuma önerisi</b>Önce videoyu baştan sona izle (genel resim). Sonra bu kılavuzda 1–9. bölümleri oku (kavram ve tasarım). 10–14. bölümler “nasıl ölçeceğiz” kısmı. <b>16. bölüm (adım adım yol haritası)</b> masaya oturduğunda açık duracak sayfadır. Her bölümün sonunda “jüri/hakem sorusu” kutuları var; onları kendi cümlelerinle cevaplayabiliyorsan o bölüm tamamdır.</div>
+<h2>İçindekiler</h2>
+<div class="toc">
+<div>1 · Ne değişti? Toplantı sonrası kapsam</div><div>2 · Terimler sözlüğü</div><div>3 · SCADA ve Purdue modeli</div><div>4 · Kablolu taraf: Modbus RTU + RS-485</div><div>5 · Kablosuz taraf: IIoT, ESP32, MQTT</div><div>6 · Yeni sistem mimarisi</div><div>7 · Donanım: gerçek görsellerle parça parça</div><div>8 · Ana fikir: bayttan fiziğe</div><div>9 · Katman 1: elektriksel parmak izi</div><div>10 · Katman 2–3: protokol ve zaman</div><div>11 · Katman 4: süreç fiziği ve çapraz alan</div><div>12 · Saldırı kataloğu (≈30 senaryo)</div><div>13 · Değerlendirme: saldırgan merdiveni ve deneyler</div><div>14 · Veri toplama ve etiketleme</div><div>15 · Model, füzyon ve 6G katmanı</div><div>16 · Adım adım yol haritası (Faz 0–8)</div><div>17 · Takvim ve öncelikler</div><div>18 · Literatürle karşılaştırma</div><div>19 · Riskler ve hakem itirazları</div><div>20 · Hocaya götürülecek sorular</div><div>Ek A · Komut kartı</div><div>Ek B · Görsel kaynakları ve lisanslar</div>
+</div>
+<h2>Bir bakışta proje</h2>
+<table><tr><th style="width:26%">Soru</th><th>Kısa cevap</th></tr>
+<tr><td><b>Problem</b></td><td>Endüstriyel cihazlar hâlâ kimlik doğrulaması olmayan protokollerle (Modbus RTU, varsayılan MQTT) konuşuyor. CRC yalnızca kazara bozulmayı yakalar; saldırgan geçerli CRC'li sahte komut üretebilir.</td></tr>
+<tr><td><b>Çözüm</b></td><td>Hatta hiçbir şey yazmayan, hem RS-485 hattını hem kablosuz MQTT trafiğini dinleyen, Raspberry Pi 5 üzerinde çalışan bir <b>uç saldırı tespit ağ geçidi</b>.</td></tr>
+<tr><td><b>Özgün katkı</b></td><td>(K1) zaman senkronlu, çok katmanlı (bayt + analog sinyal + MQTT + süreç) açık veri seti; (K2) uçta 4 katmanlı kanıt füzyonu; (K3) “saldırgan merdiveni” ile dürüst değerlendirme.</td></tr>
+<tr><td><b>Yeni olanlar</b></td><td>SCADA çerçevesi, ESP32/MQTT kablosuz saha, STM32 tabanlı “elektriksel göz”, çapraz alan ve ağ geçidine yönelik saldırılar, federated öğrenme + 5G çekirdek emülasyonu (6G bağlamı).</td></tr>
+<tr><td><b>Değişmeyenler</b></td><td>Masa üstü düzenek, 3 slave, pasif dinleme, gece bazlı veri toplama, otomatik etiketleme, CNN–BiGRU–dikkat modeli, E1–E8 deneyleri.</td></tr>
+<tr><td><b>Zaman</b></td><td>Faz 1 (bitirme): 1 Ocak 2027'ye kadar. Faz 2 (makale): Ocak–Mart 2027.</td></tr></table>
+</section>
+
+<!-- 1 -->
+<section class="sec">
+<h1><span class="n">1</span>Ne değişti? Toplantı sonrası kapsam</h1>
+<p>Hocaların önerisi dört maddeydi: <b>(1)</b> projeyi SCADA sistemi olarak konumlandır, <b>(2)</b> kablosuz IoT ekle, <b>(3)</b> saldırı sayısını artır, <b>(4)</b> 6G ekle. Amaç: bitirme projesini <b>yayımlanabilir bir makaleye</b> dönüştürmek. Aşağıdaki tablo her önerinin projeye nasıl yansıdığını ve nedenini gösteriyor.</p>
+<table><tr><th style="width:16%">Öneri</th><th style="width:28%">Eski hali</th><th style="width:30%">Yeni hali</th><th>Neden?</th></tr>
+<tr><td><b>SCADA</b></td><td>“Modbus RTU hattı için IDS”</td><td>“SCADA/IIoT ağları için IDS”; düzenek Purdue Seviye 0–2'ye eşleniyor</td><td>Düzenek zaten mini bir SCADA. SCADA güvenliği literatürü çok daha geniş, dergilerin ilgisi daha yüksek.</td></tr>
+<tr><td><b>Kablosuz IoT</b></td><td>Yalnızca RS-485</td><td>+ 2–3 ESP32 sensör, Wi-Fi, MQTT broker (Pi üzerinde)</td><td>Gerçek tesisler hibrit: eski kablolu saha + yeni kablosuz sensörler. Hibrit gerçek veri seti az.</td></tr>
+<tr><td><b>Daha çok saldırı</b></td><td>9 senaryo (C1–C5, S1–S4)</td><td>≈30 senaryo, 4 grup: A kablolu, B kablosuz, C çapraz alan, D ağ geçidine</td><td>Saldırı sayısının kendisi değil, <b>çeşitliliği ve zorluğu</b> değerli. C ve D grupları literatürde az.</td></tr>
+<tr><td><b>6G</b></td><td>Yok</td><td>Federated öğrenme + Open5GS/UERANSIM ile 5G çekirdek emülasyonu; 6G “AI-native uç” vizyonu bağlam olarak</td><td>6G ticari olarak yok (≈2030). Ölçülebilir ama mütevazı bir iddia kurmak hakem itirazını önler.</td></tr>
+<tr><td><b>(Bizim eklememiz)</b></td><td>—</td><td>Elektriksel parmak izi + süreç fiziği katmanları; saldırgan merdiveni</td><td>“Literatürden farklı” isteğinin asıl cevabı. Tek fikir, ölçülebilir hipotez.</td></tr></table>
+<div class="box or"><b class="t">Neden “her şeyi ekle” değil, “tek fikir”?</b>Dergilerde “IoT + derin öğrenme + yeni saldırılar” başlıklı yüzlerce makale var. Hakem önce şunu sorar: <i>“Bu çalışmanın tek cümlelik katkısı ne?”</i> Bizim cevabımız: <b>saldırganın aynı anda taklit edemeyeceği kanıt katmanlarını uçta birleştirip, giderek güçlenen saldırganlara karşı ölçmek.</b> Diğer her şey (SCADA, IoT, 6G) bu fikrin bağlamı ve deney ortamıdır.</div>
+<div class="box gr"><b class="t">Hiçbir şey çöpe gitmiyor</b>Ders 1 (çerçeve + CRC) ve Ders 2 (düzenek kurulumu) aynen geçerli. Kablolama, bias hesabı, pasif dinleme kararı, gece planı ve model mimarisi korunuyor. Yeni parçalar bunların <b>üzerine</b> ekleniyor.</div>
+<h2>İki faz: bitirme ve makale</h2>
+<table><tr><th>Bileşen</th><th>Faz 1 · Bitirme (→ 1 Oca)</th><th>Faz 2 · Makale (Oca–Mar)</th></tr>
+<tr><td>Kablolu RS-485 + Pi dinleme</td><td class="yes">Tam</td><td>—</td></tr>
+<tr><td>C1–C5, S1–S4 saldırıları + gece verisi</td><td class="yes">Tam</td><td>Ek geceler</td></tr>
+<tr><td>CNN–BiGRU + tabanlar, E1–E4, E6</td><td class="yes">Tam</td><td>E5, E7, E8</td></tr>
+<tr><td>ESP32 + MQTT</td><td class="mid">1–2 düğüm, 3–4 temel saldırı</td><td class="yes">B grubu tamamı</td></tr>
+<tr><td>Elektriksel göz (STM32 ADC)</td><td class="mid">Prototip + ilk imza ölçümü</td><td class="yes">Tam deney (E10)</td></tr>
+<tr><td>Süreç fiziği + çapraz alan (C grubu)</td><td class="mid">Kural tabanlı kontrol</td><td class="yes">Model + E11</td></tr>
+<tr><td>Ağ geçidine saldırılar (D grubu)</td><td class="mid">Yük/çerçeve kaybı ölçümü</td><td class="yes">Adversarial, zehirleme</td></tr>
+<tr><td>Saldırgan merdiveni</td><td>—</td><td class="yes">E9</td></tr>
+<tr><td>6G: federated + Open5GS</td><td>Raporda mimari + gelecek çalışma</td><td class="yes">E13–E14</td></tr></table>
+</section>
+
+<!-- 2 -->
+<section class="sec">
+<h1><span class="n">2</span>Terimler sözlüğü</h1>
+<p>Bu tablodaki her terimi bir cümleyle açıklayabiliyor olman gerekiyor. Sağ sütun terimin projede tam olarak nerede geçtiğini söylüyor.</p>
+<table><tr><th style="width:17%">Terim</th><th style="width:47%">Ne demek?</th><th>Projede nerede?</th></tr>
+<tr><td><b>SCADA</b></td><td>Supervisory Control and Data Acquisition: bir tesisi uzaktan izleyen ve yöneten sistemin tamamı (yazılım + ağ + saha cihazları).</td><td>Düzeneğin çerçevesi</td></tr>
+<tr><td><b>Purdue modeli</b></td><td>Endüstriyel ağları Seviye 0 (fiziksel süreç) → Seviye 5 (kurumsal ağ) şeklinde katmanlayan referans model.</td><td>Bölüm 3, düzenek eşlemesi</td></tr>
+<tr><td><b>PLC / RTU</b></td><td>Programlanabilir mantık denetleyici / uzak terminal birimi: sahadaki sensör ve eyleyicileri yöneten cihaz (Seviye 1).</td><td>STM32 ve Arduino slave'ler</td></tr>
+<tr><td><b>HMI</b></td><td>Human–Machine Interface: operatörün tesisi gördüğü ekran.</td><td>Master'ın paneli, FastAPI paneli</td></tr>
+<tr><td><b>Historian</b></td><td>Süreç verisini zaman damgasıyla uzun süre saklayan veri tabanı.</td><td>Parquet kayıtları</td></tr>
+<tr><td><b>Modbus RTU</b></td><td>Seri hat üzerinden ikili (binary) Modbus; master sorar, slave cevaplar; kimlik doğrulama yok.</td><td>Kablolu saha protokolü</td></tr>
+<tr><td><b>RS-485</b></td><td>Diferansiyel (A−B) çok noktalı seri fiziksel katman; gürültüye dayanıklı, 1200 m'ye kadar.</td><td>Kablolu hat</td></tr>
+<tr><td><b>Sonlandırma / bias</b></td><td>Hattın iki ucundaki 120 Ω yansımayı önler; bias (failsafe) dirençleri hat boştayken A−B &gt; 200 mV tutar.</td><td>Breadboard 1 ve 2</td></tr>
+<tr><td><b>IIoT</b></td><td>Endüstriyel nesnelerin interneti: endüstride IP tabanlı (çoğu kablosuz) sensör/eyleyiciler.</td><td>ESP32 düğümleri</td></tr>
+<tr><td><b>ESP32</b></td><td>Wi-Fi + Bluetooth içeren ucuz 32-bit mikrodenetleyici.</td><td>Kablosuz sensörler</td></tr>
+<tr><td><b>MQTT</b></td><td>Yayınla/abone ol (publish/subscribe) tabanlı hafif mesajlaşma protokolü; TCP 1883 portu.</td><td>Kablosuz saha protokolü</td></tr>
+<tr><td><b>Broker</b></td><td>MQTT'de mesajları alıp ilgili abonelere dağıtan sunucu (“postane”). Bizde Mosquitto.</td><td>Pi üzerinde</td></tr>
+<tr><td><b>Topic / QoS / retained</b></td><td>Konu başlığı (ör. <code>tesis/depo/seviye</code>) / teslim garantisi seviyesi (0,1,2) / broker'da saklanan son mesaj.</td><td>B grubu saldırıları</td></tr>
+<tr><td><b>IDS / IPS</b></td><td>Saldırı tespit sistemi (yalnızca alarm) / saldırı önleme sistemi (engeller). Biz IDS'iz.</td><td>Pasif tasarım kararı</td></tr>
+<tr><td><b>Uç (edge) hesaplama</b></td><td>Veriyi buluta göndermeden, üretildiği yere yakın cihazda işlemek.</td><td>Raspberry Pi 5</td></tr>
+<tr><td><b>ADC</b></td><td>Analog–dijital çevirici: voltajı sayıya çevirir; örnekleme hızı Msps (milyon örnek/s).</td><td>STM32 elektriksel göz</td></tr>
+<tr><td><b>Parmak izi (fingerprint)</b></td><td>Vericinin donanımından kaynaklanan, taklidi zor fiziksel imza (voltaj seviyesi, yükselme süresi, taşma).</td><td>Katman 1</td></tr>
+<tr><td><b>Kısayol öğrenme</b></td><td>Modelin asıl kavramı değil, rastlantısal bir izi öğrenmesi (ör. saldırganın USB dönüştürücüsü).</td><td>E4 kontrol deneyi</td></tr>
+<tr><td><b>Çekişmeli (adversarial) saldırı</b></td><td>Saldırganın girdisini modeli yanıltacak şekilde bilerek ayarlaması.</td><td>D grubu, merdiven L3</td></tr>
+<tr><td><b>Veri zehirleme</b></td><td>Eğitim verisine kötü örnek sokup modeli bozmak.</td><td>D grubu</td></tr>
+<tr><td><b>Otokodlayıcı</b></td><td>Girdiyi sıkıştırıp geri üreten ağ; yeniden üretim hatası büyükse “anormal”.</td><td>Görülmemiş saldırılar</td></tr>
+<tr><td><b>Füzyon</b></td><td>Birden çok dedektörün kararını/güvenini tek karara birleştirme.</td><td>Katmanlar → alarm</td></tr>
+<tr><td><b>Federated öğrenme</b></td><td>Cihazlar ham veriyi paylaşmadan yerel eğitip yalnızca model ağırlıklarını paylaşır (FedAvg).</td><td>6G katmanı</td></tr>
+<tr><td><b>5G çekirdek / gNB / UE</b></td><td>Mobil ağın merkezi / baz istasyonu / kullanıcı cihazı. Open5GS çekirdeği, UERANSIM gNB+UE'yi yazılımla taklit eder.</td><td>6G katmanı</td></tr>
+<tr><td><b>ONNX / INT8</b></td><td>Taşınabilir model formatı / 8-bit tam sayı nicemleme (hız ve boyut kazancı).</td><td>Pi'de çıkarım</td></tr>
+<tr><td><b>Macro-F1, FPR</b></td><td>Sınıflar arası ortalama F1 / yanlış alarm oranı (bizde “saatte yanlış alarm”).</td><td>Değerlendirme</td></tr></table>
+</section>
+
+<!-- 3 -->
+<section class="sec">
+<h1><span class="n">3</span>SCADA ve Purdue modeli</h1>
+<p><b>SCADA tek bir cihaz değildir.</b> Su arıtma, enerji dağıtımı, petrol boru hattı gibi geniş alana yayılmış bir tesisi merkezden izleyip yönetmeyi sağlayan sistemin tamamıdır: sahadaki sensörler, onları yöneten PLC/RTU'lar, aradaki haberleşme ağı, merkezdeki SCADA sunucusu ve operatör ekranı (HMI).</p>
+<div class="two">
+<figure><img src="../gorseller/scada.jpg" style="height:150px;object-fit:cover;border-color:#ccc"><figcaption>Gerçek bir SCADA kontrol odası (NEWater, Singapur). Foto: Z22, CC BY-SA 4.0.</figcaption></figure>
+<figure><img src="../gorseller/scada2.jpg" style="height:150px;object-fit:cover;border-color:#ccc"><figcaption>Operatör SCADA panelinde yük dengeliyor. U.S. Navy, kamu malı.</figcaption></figure>
+</div>
+<figure><img src="sekil/purdue.jpg"><figcaption>Şekil 3.1 — Purdue modeli. Modbus gibi saha protokolleri Seviye 1 ile 2 arasında konuşur; projemiz tam bu sınırda.</figcaption></figure>
+<table><tr><th style="width:15%">Seviye</th><th style="width:38%">Endüstride</th><th style="width:30%">Bizim düzenekte</th><th>Saldırı yüzeyi</th></tr>
+<tr><td><b>3–5</b></td><td>Historian, MES, kurumsal ağ, internet</td><td>Parquet kayıtları, (Faz 2) 5G üzerinden merkez</td><td>Uzaktan erişim, IT'den OT'ye sızma</td></tr>
+<tr><td><b>2</b></td><td>SCADA master, HMI, mühendislik istasyonu</td><td>Laptop'ta Python master + panel</td><td>Ele geçirilmiş master (S4)</td></tr>
+<tr><td><b>1</b></td><td>PLC, RTU, akıllı sensör ağ geçitleri</td><td>STM32 ×2, Arduino ×1, ESP32 ×2</td><td>Sahte komut, sahte cevap, keşif</td></tr>
+<tr><td><b>0</b></td><td>Sensör, pompa, vana, motor</td><td>Sıcaklık, pompa (LED), tank (sanal fizik)</td><td>Fiziksel etki — saldırının amacı</td></tr></table>
+<figure><img src="sekil/mini.jpg"><figcaption>Şekil 3.2 — Masa üstü düzeneğimiz zaten küçük bir SCADA: hocanın “bu zaten SCADA olarak geçiyor” sözünün anlamı.</figcaption></figure>
+<div class="box"><b class="t">Neden önemli?</b>Endüstriyel kontrol sistemlerine (ICS/OT) yönelik saldırılar (Ukrayna enerji şebekesi 2015–2016, Stuxnet 2010, Triton 2017) hep bu katmanları hedefledi. “SCADA güvenliği” anahtar kelimesiyle konumlandırmak, çalışmayı bu literatüre ve ilgili dergilere (ör. <i>International Journal of Critical Infrastructure Protection</i>, <i>Computers &amp; Security</i>, <i>IEEE Internet of Things Journal</i>) bağlar.</div>
+<div class="box vi"><b class="t">Jüri/hakem sorusu</b>“SCADA ile PLC arasındaki fark ne?” → PLC sahadaki tek bir kontrol cihazıdır; SCADA bu cihazların hepsini izleyip yöneten üst sistemdir.</div>
+</section>
+
+<!-- 4 -->
+<section class="sec">
+<h1><span class="n">4</span>Kablolu taraf: Modbus RTU + RS-485 (hatırlatma)</h1>
+<p>Ayrıntılar Ders 1 ve Ders 2'de. Burada yeni katmanlar için gereken özet var.</p>
+<figure><img src="sekil/problem.jpg"><figcaption>Şekil 4.1 — Kimlik, şifre ve imza yok. Saldırgan geçerli CRC'li “pompayı kapat” çerçevesini (<code>02 05 00 00 00 00 CD F9</code>) gönderir.</figcaption></figure>
+<table><tr><th>Alan</th><th>Bayt</th><th>Açıklama</th><th>Saldırgan kontrol edebilir mi?</th></tr>
+<tr><td>Adres</td><td>1</td><td>1–247 slave, 0 = yayın (cevap yok)</td><td class="yes">Evet</td></tr>
+<tr><td>Fonksiyon kodu</td><td>1</td><td>01/03/04 oku, 05/06/16 yaz, 08 tanı, +0x80 istisna</td><td class="yes">Evet</td></tr>
+<tr><td>Veri</td><td>0–252</td><td>Register adresi, adet, değer (big-endian)</td><td class="yes">Evet</td></tr>
+<tr><td>CRC-16</td><td>2</td><td>0xFFFF başlangıç, 0xA001 polinom, önce düşük bayt</td><td class="yes">Evet (algoritma açık)</td></tr>
+<tr><td>Zamanlama</td><td>—</td><td>t3.5 = 2,005 ms @19200 8E1; istek periyodu ≈500 ms</td><td class="mid">Taklit edilebilir (S3)</td></tr>
+<tr><td><b>Elektriksel imza</b></td><td>—</td><td>Verici çipi, besleme, kablo konumu</td><td class="no">Hayır (yeni Katman 1)</td></tr></table>
+<figure><img src="sekil/rs485.jpg"><figcaption>Şekil 4.2 — Diferansiyel iletim: gürültü iki tele aynı anda biner, A−B farkı korunur.</figcaption></figure>
+<h3>Elektriksel değerler (Ders 2'den, değişmedi)</h3>
+<table><tr><th>Parametre</th><th>Değer</th><th>Neden?</th></tr>
+<tr><td>Sonlandırma</td><td>2 × 120 Ω, yalnızca hattın iki fiziksel ucunda</td><td>Yansıma; ortadaki modüllerdeki R7 (121) sökülür</td></tr>
+<tr><td>Failsafe bias</td><td>A→5 V ve B→GND, 560 Ω</td><td>2 sonlandırmada 1 kΩ ile 146 mV (&lt;200 mV, yetersiz); 560 Ω ile ≈254 mV</td></tr>
+<tr><td>Güç kapalı A–B ölçümü</td><td>≈57–60 Ω</td><td>İki 120 Ω paralel = 60 Ω; ölçüm kurulum testidir</td></tr>
+<tr><td>Ortak GND</td><td>Tüm düğümler</td><td>Ortak mod aralığı (−7…+12 V) aşılmasın</td></tr>
+<tr><td>Pi bağlantısı</td><td>XY-485 → pin 10 (RX); pin 8 (TX) <b>boş</b></td><td>Pasif dinlemenin donanım garantisi</td></tr></table>
+<div class="box or"><b class="t">Yeni katman için önemli not</b>Elektriksel gözün A ve B'ye bağlanması hattaki yükü artırır. RS-485'te 1 “birim yük” 12 kΩ'dur ve standart verici 32 birim yük sürebilir. Önerdiğimiz bölücü (her hatta 25 kΩ toprağa) yaklaşık yarım birim yük ekler; 4–5 düğümlü hattımız için sorun değildir. Yine de kurulumdan sonra lojik analizörle “göz takılı / takılı değil” karşılaştırması yapılacak (Faz 5).</div>
+</section>
+
+<!-- 5 -->
+<section class="sec">
+<h1><span class="n">5</span>Kablosuz taraf: IIoT, ESP32 ve MQTT</h1>
+<p>Gerçek tesislerde yeni eklenen sensörlerin çoğu kablosuzdur: uzak bir depoya, dönen bir makineye ya da geçici bir ölçüm noktasına kablo çekmek pahalıdır. Bu sensörler genellikle <b>Wi-Fi + MQTT</b>, uzun menzil gerektiğinde <b>LoRa</b>, pil ömrü önemliyse <b>Zigbee/BLE</b> kullanır.</p>
+<figure><img src="sekil/mqtt.jpg"><figcaption>Şekil 5.1 — MQTT yayınla/abone ol: sensör <code>tesis/depo/seviye</code> konusuna yayınlar, broker abonelere dağıtır. Varsayılan ayarda saldırgan da aynı konuya yayın yapabilir.</figcaption></figure>
+<h2>Neden ESP32 + Wi-Fi + MQTT? (seçilmeyenler ve nedenleri)</h2>
+<table><tr><th style="width:17%">Teknoloji</th><th>Güçlü yanı</th><th>Zayıf yanı</th><th style="width:22%">Karar</th></tr>
+<tr><td><b>ESP32 + Wi-Fi + MQTT</b></td><td>En yaygın IIoT yığını; ucuz; Arduino IDE; zengin saldırı yüzeyi; Pi'de tcpdump ile kolay yakalama</td><td>Wi-Fi güç tüketimi yüksek</td><td class="yes">Ana tercih (Faz 1)</td></tr>
+<tr><td>ESP32 + Modbus TCP</td><td>Aynı protokolün IP hali; RTU ile karşılaştırma</td><td>MQTT kadar yaygın değil IIoT'de</td><td class="mid">İsteğe bağlı (Faz 2)</td></tr>
+<tr><td>LoRa (Ra-02 / SX1278)</td><td>km'lerce menzil, düşük güç</td><td>Düşük veri hızı; ISM bandı kuralları</td><td class="mid">Faz 2, replay deneyi için</td></tr>
+<tr><td>Zigbee / BLE</td><td>Pil ömrü</td><td>Ek koordinatör; kapsamı şişirir</td><td class="no">Seçilmedi</td></tr>
+<tr><td>Gerçek 5G modem</td><td>“6G'ye yakın” görünür</td><td>Pahalı; operatör/lisans; 1 ayda kurulamaz</td><td class="no">Yerine emülasyon</td></tr></table>
+<h2>MQTT'nin kısa sözlüğü</h2>
+<table><tr><th>Kavram</th><th>Anlamı</th><th>Saldırı açısından</th></tr>
+<tr><td>CONNECT + Client ID</td><td>İstemci broker'a bağlanır, kimliğini bildirir</td><td>Aynı ID ile bağlanan saldırgan gerçek cihazı düşürür (B4)</td></tr>
+<tr><td>PUBLISH (topic, payload)</td><td>Konuya mesaj bırakma</td><td>Kimlik doğrulama yoksa sahte veri (B1)</td></tr>
+<tr><td>SUBSCRIBE (<code>#</code>, <code>+</code>)</td><td>Joker karakterle tüm konulara abone olma</td><td>Tüm tesisi gizlice dinleme (B2)</td></tr>
+<tr><td>Retained</td><td>Broker son mesajı saklar, yeni abonelere verir</td><td>Kalıcı sahte değer (B3)</td></tr>
+<tr><td>QoS 0/1/2</td><td>En fazla bir / en az bir / tam bir kez teslim</td><td>QoS 2 ile broker'ı yorma (B5)</td></tr>
+<tr><td>Will mesajı, keep-alive</td><td>Bağlantı kopunca yayımlanan mesaj; canlılık sinyali</td><td>Sahte “cihaz düştü” uyarısı</td></tr></table>
+<div class="box or"><b class="t">Tasarım kararı: kablosuz tarafta Pi pasif mi?</b>Kablolu tarafta Pi tamamen pasif (TX boş). Kablosuz tarafta Pi'yi <b>broker</b> yapıyoruz; yani trafik Pi'nin içinden geçiyor. Bu bilinçli bir seçim: sahadaki IIoT ağ geçitleri (edge gateway) gerçekten broker görevi görür, bu yüzden gerçekçidir; ayrıca MQTT oturumlarını, Client ID'leri ve retained mesajları doğrudan görürüz. Alternatif (ayrı router + monitor mode USB Wi-Fi ile tamamen pasif dinleme) Faz 2'de karşılaştırma olarak eklenebilir. Pi 5'in dahili Wi-Fi çipi monitor mode'u güvenilir desteklemez; gerekirse AR9271 veya MT7612U çipli bir adaptör alınır.</div>
+<div class="box"><b class="t">Saat senkronu (çok önemli)</b>Çapraz alan tespiti için kablolu ve kablosuz olayların aynı zaman ekseninde olması şart. Pi zaman kaynağı olur (<code>chrony</code> yerel NTP sunucusu). ESP32'ler saati Pi'den alır ve her mesaja milisaniyelik damga koyar; ayrıca Pi mesajın varış anını kendi saatiyle damgalar. Analizde <b>Pi'nin varış damgası</b> esas alınır, cihaz damgası yalnızca özellik olarak kullanılır (saat kaydırma saldırısını, D4'ü yakalamak için).</div>
+</section>
+
+<!-- 6 -->
+<section class="sec">
+<h1><span class="n">6</span>Yeni sistem mimarisi</h1>
+<figure><img src="sekil/mimari.jpg"><figcaption>Şekil 6.1 — Hibrit mimari. Solda kablolu RS-485 sahası, sağda kablosuz MQTT sahası, ortada her ikisini de gören Raspberry Pi 5.</figcaption></figure>
+<table><tr><th style="width:20%">Bileşen</th><th style="width:40%">Görevi</th><th>Yazılım / bağlantı</th></tr>
+<tr><td>Laptop (master)</td><td>SCADA master + HMI: her 500 ms'de 3 slave'i sorgular, senaryoya göre yazar</td><td>Python, pymodbus, USB-RS485 (yol 1)</td></tr>
+<tr><td>STM32 S1, S2</td><td>Sıcaklık ve pompa slave'leri (adres 1, 2)</td><td>C (HAL/LL), USART1 + MAX485</td></tr>
+<tr><td>Arduino Uno S3</td><td>Tank slave'i (adres 3), fiziksel tutarlı seviye</td><td>Arduino, donanım Serial + MAX485</td></tr>
+<tr><td><b>STM32 “göz”</b> (yeni)</td><td>A ve B'yi ADC ile örnekler, her çerçevenin elektriksel imzasını Pi'ye yollar</td><td>Çift ADC eşzamanlı mod + DMA, UART→Pi</td></tr>
+<tr><td>ESP32 #1, #2 (yeni)</td><td>Uzak tank seviyesi ve akış/titreşim sensörü; 1 Hz yayın</td><td>Arduino-ESP32, PubSubClient, Wi-Fi</td></tr>
+<tr><td>Raspberry Pi 5</td><td>Kol 1: RS-485 dinleme (UART RX). Kol 2: Mosquitto broker + tcpdump. Göz verisi. Füzyon modeli, panel, alarm LED/buzzer</td><td>Python, onnxruntime, FastAPI, systemd</td></tr>
+<tr><td>Saldırgan 1</td><td>Kablolu saldırılar (C, S, A grubu)</td><td>Laptop + ayrı USB-RS485</td></tr>
+<tr><td>Saldırgan 2 (yeni)</td><td>Kablosuz saldırılar (B grubu)</td><td>Laptop, aynı Wi-Fi; paho-mqtt, scapy</td></tr></table>
+<h2>Pi içindeki veri akışı</h2>
+<svg viewBox="0 0 760 210" width="100%">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#5b6b7d"/></marker></defs>
+<g font-size="11">
+<rect x="5" y="15" width="135" height="40" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="72" y="39" text-anchor="middle" font-weight="700">UART RX (RS-485)</text>
+<rect x="5" y="85" width="135" height="40" rx="7" fill="#ede9fe" stroke="#7c3aed"/><text x="72" y="109" text-anchor="middle" font-weight="700">STM32 göz (UART)</text>
+<rect x="5" y="155" width="135" height="40" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="72" y="179" text-anchor="middle" font-weight="700">Mosquitto + tcpdump</text>
+<rect x="190" y="70" width="140" height="70" rx="7" fill="#fff7ed" stroke="#d97706"/><text x="260" y="98" text-anchor="middle" font-weight="700">Toplayıcı</text><text x="260" y="116" text-anchor="middle" font-size="9.5">çerçeveleme · damga</text><text x="260" y="129" text-anchor="middle" font-size="9.5">zaman hizalama</text>
+<rect x="380" y="20" width="150" height="34" rx="7" fill="#f3f6fa" stroke="#5b6b7d"/><text x="455" y="41" text-anchor="middle">L2+L3 CNN–BiGRU</text>
+<rect x="380" y="64" width="150" height="34" rx="7" fill="#f3f6fa" stroke="#5b6b7d"/><text x="455" y="85" text-anchor="middle">L1 imza sınıflandırıcı</text>
+<rect x="380" y="108" width="150" height="34" rx="7" fill="#f3f6fa" stroke="#5b6b7d"/><text x="455" y="129" text-anchor="middle">L4 fizik kalıntısı</text>
+<rect x="380" y="152" width="150" height="34" rx="7" fill="#f3f6fa" stroke="#5b6b7d"/><text x="455" y="173" text-anchor="middle">Otokodlayıcı</text>
+<rect x="575" y="75" width="80" height="60" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="615" y="109" text-anchor="middle" font-weight="700">Füzyon</text>
+<rect x="680" y="40" width="75" height="40" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="717" y="64" text-anchor="middle" font-weight="700">Alarm</text>
+<rect x="680" y="130" width="75" height="40" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="717" y="154" text-anchor="middle" font-weight="700">Panel</text>
+<g stroke="#5b6b7d" fill="none" marker-end="url(#ar)"><path d="M140,35 L190,90"/><path d="M140,105 L190,105"/><path d="M140,175 L190,120"/><path d="M330,105 L380,37"/><path d="M330,105 L380,81"/><path d="M330,105 L380,125"/><path d="M330,105 L380,169"/><path d="M530,37 L575,95"/><path d="M530,81 L575,100"/><path d="M530,125 L575,110"/><path d="M530,169 L575,118"/><path d="M655,95 L680,62"/><path d="M655,115 L680,150"/></g>
+</g></svg>
+<div class="box vi"><b class="t">Jüri/hakem sorusu</b>“Pi tek nokta arızası değil mi? Pi düşerse ne olur?” → Pi pasif olduğu için düşmesi tesisi durdurmaz; yalnızca izleme kesilir. Bunu bir “sağlık sinyali” (heartbeat) ile panelde gösteriyoruz; D grubu deneyleri tam olarak Pi'nin dayanıklılığını ölçüyor.</div>
+</section>
+
+<!-- 7 -->
+<section class="sec">
+<h1><span class="n">7</span>Donanım: gerçek görsellerle parça parça</h1>
+<p>Fotoğraflar <b>temsili</b>dir (açık lisanslı Wikimedia görselleri); senin kartların farklı model/renk olabilir. Her kartta: ne işe yarar, neden bu, neden başka değil.</p>
+<div class="three">
+<div class="card"><img src="../gorseller/pi5.jpg"><h4>Raspberry Pi 5</h4><p><b>Görev:</b> uç ağ geçidi; dinleme, broker, model, panel.</p><p><b>Neden:</b> 4 çekirdek Cortex-A76, donanım UART, Linux + Python ekosistemi, ONNX Runtime desteği.</p><p><b>Neden değil Jetson:</b> pahalı; GPU'ya ihtiyacımız yok (&lt;100k parametre).</p></div>
+<div class="card"><img src="../gorseller/nucleo.jpg"><h4>STM32 Nucleo</h4><p><b>Görev:</b> S1, S2 slave + <b>elektriksel göz</b>.</p><p><b>Neden:</b> 5 V toleranslı pinler, hızlı ADC (F4: ≈2,4 Msps), DMA, çift ADC eşzamanlı mod.</p><p><b>Neden değil Arduino (göz için):</b> Uno ADC'si ≈10 ksps; bit başına 1 örnek bile vermez.</p></div>
+<div class="card"><img src="../gorseller/uno.jpg"><h4>Arduino Uno</h4><p><b>Görev:</b> S3 tank slave'i.</p><p><b>Neden:</b> elde bol; farklı bir verici çipi (çeşitlilik).</p><p><b>Dikkat:</b> tek donanım UART; kod yüklerken RO bağlantısını çıkar.</p></div>
+<div class="card"><img src="../gorseller/esp32.jpg"><h4>ESP32 (DevKit)</h4><p><b>Görev:</b> kablosuz sensör düğümleri.</p><p><b>Neden:</b> dahili Wi-Fi, ≈200–300 TL, Arduino IDE.</p><p><b>Neden değil ESP8266:</b> tek çekirdek, daha az RAM; TLS denemelerinde zorlanır.</p></div>
+<div class="card"><img src="../gorseller/logic.jpg"><h4>Lojik analizör (24 MHz, 8 kanal)</h4><p><b>Görev:</b> çerçeve ve zamanlamayı “gözle” doğrulamak.</p><p><b>Neden:</b> Pi'nin ölçtüğü µs damgaların doğruluğunu kontrol eden referans.</p><p><b>Not:</b> analog göremez; elektriksel imza için STM32 ADC lazım.</p></div>
+<div class="card"><img src="../gorseller/usb485.jpg"><h4>USB ↔ RS-485</h4><p><b>Görev:</b> master ve saldırganın hatta bağlantısı.</p><p><b>Neden ayrı ayrı:</b> farklı vericiler = farklı elektriksel imzalar (Katman 1'in deney tasarımı).</p><p><b>Not:</b> fotoğraftaki endüstriyel izoleli model; bizimki küçük FTDI'lı modül.</p></div>
+</div>
+<div class="two" style="margin-top:10px">
+<div class="card"><img src="../gorseller/lora.png" style="object-fit:contain"><h4>LoRa Ra-02 (SX1278) — Faz 2, isteğe bağlı</h4><p>Uzun menzilli kablosuz sensör; replay saldırısı (B7) için. Antensiz çalıştırma: modül zarar görebilir.</p></div>
+<div class="card"><img src="../gorseller/plc.jpg" style="object-fit:contain"><h4>Gerçek PLC'ler (karşılaştırma için)</h4><p>Endüstride slave'lerimizin yerini bu cihazlar alır. Bizim STM32/Arduino slave'lerimiz, aynı Modbus davranışını taklit eden “eğitim PLC'leri”.</p></div>
+</div>
+<h2>Alışveriş listesi (ek parçalar)</h2>
+<table><tr><th>Parça</th><th>Adet</th><th>Amaç</th><th>Faz</th><th>Yaklaşık</th></tr>
+<tr><td>Ders 2 listesi (USB-RS485 ×3, MAX485 ×4, XY-485, lojik analizör, direnç seti, breadboard, jumper)</td><td>—</td><td>Kablolu düzenek</td><td>1</td><td>≈1.500 TL</td></tr>
+<tr><td>ESP32 DevKit (WROOM-32, USB-C)</td><td>3</td><td>2 sensör + 1 yedek / saldırgan kartı</td><td>1</td><td>≈600–900 TL</td></tr>
+<tr><td>10 kΩ + 15 kΩ dirençler</td><td>4+4</td><td>ADC gerilim bölücü (A ve B)</td><td>1</td><td>setten</td></tr>
+<tr><td>MCP6002 op-amp (rail-to-rail, DIP-8)</td><td>2</td><td>ADC girişini tamponlama (hızlı örnekleme için)</td><td>1</td><td>≈30–60 TL</td></tr>
+<tr><td>Potansiyometre 10 kΩ</td><td>2</td><td>ESP32 “sensör” değeri / elle değişim</td><td>1</td><td>≈20 TL</td></tr>
+<tr><td>Ra-02 LoRa modül + anten</td><td>2</td><td>LoRa replay deneyi</td><td>2 (ops.)</td><td>≈300–500 TL</td></tr>
+<tr><td>Monitor mode USB Wi-Fi (AR9271 / MT7612U)</td><td>1</td><td>Tamamen pasif Wi-Fi yakalama</td><td>2 (ops.)</td><td>≈400–900 TL</td></tr>
+<tr><td>Pi 5 27 W adaptör, aktif soğutucu, 32 GB A1 microSD</td><td>1</td><td>Eldeyse gerek yok</td><td>1</td><td>?</td></tr></table>
+<p class="mu" style="font-size:8.6pt">Fiyatlar 2026 sonu Türkiye için kaba tahmindir; sipariş öncesi güncel fiyat ve stok kontrol edilmeli. İstersen Türk satıcı linklerini ayrıca çıkarırım.</p>
+</section>
+
+<!-- 8 -->
+<section class="sec">
+<h1><span class="n">8</span>Ana fikir: bayttan fiziğe</h1>
+<figure><img src="sekil/fikir.jpg"><figcaption>Şekil 8.1 — Dört kanıt katmanı. Saldırgan üstteki ikisini taklit edebilir, alttaki ikisini edemez.</figcaption></figure>
+<p>Her katman saldırganın bir yeteneğine karşılık gelir. Saldırgan bir katmanı taklit etmeyi öğrendikçe o katmanın dedektörü kör olur. Ama dört katmanı <b>aynı anda</b> taklit etmek; ya imkânsız (elektrik), ya da saldırının amacıyla çelişkilidir (fizik: pompayı kapatıp tankın dolmaya devam ettiğini fiziksel olarak sağlayamazsın).</p>
+<h2>Kapsama matrisi: hangi katman hangi saldırıyı görür?</h2>
+<table><tr><th>Saldırı</th><th>L1 Elektrik</th><th>L2 Protokol</th><th>L3 Zaman</th><th>L4 Fizik</th><th>Yorum</th></tr>
+<tr><td>C1 flooding</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>–</td><td>Kolay; her şey yakalar</td></tr>
+<tr><td>C2 komut enjeksiyonu</td><td class="yes">✓</td><td class="yes">✓</td><td class="mid">~</td><td class="yes">✓</td><td>Beklenmeyen yazma</td></tr>
+<tr><td>C3 replay</td><td class="yes">✓</td><td class="mid">~</td><td class="yes">✓</td><td class="mid">~</td><td>Periyot bozulur</td></tr>
+<tr><td>C4 sahte cevap</td><td class="yes">✓</td><td class="mid">~</td><td class="yes">✓</td><td class="yes">✓</td><td>Çakışma + değer tutarsızlığı</td></tr>
+<tr><td>C5 keşif</td><td class="yes">✓</td><td class="yes">✓</td><td>–</td><td>–</td><td>Bilinmeyen adres, istisna</td></tr>
+<tr><td>S1 ritme uyan yazma</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td><b>Elektrik + fizik şart</b></td></tr>
+<tr><td>S2 yavaş kayma</td><td class="mid">~ (cevap sahteyse)</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td>Uzun vadeli tutarsızlık</td></tr>
+<tr><td>S3 uyumlu replay</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="mid">~</td><td>Sayaç sürekliliği</td></tr>
+<tr><td>S4 ele geçirilmiş master</td><td class="no">✗ (aynı donanım)</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td><b>Yalnızca fizik</b></td></tr>
+<tr><td>B1 sahte MQTT verisi</td><td>–</td><td class="mid">~ (Client ID, oturum)</td><td class="mid">~</td><td class="yes">✓</td><td>Kablolu ile çelişki</td></tr>
+<tr><td>C-grubu koordineli</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td><b>Füzyonun asıl sınavı</b></td></tr></table>
+<p class="mu" style="font-size:8.8pt">✓ güçlü iz beklenir · ~ kısmi · ✗ beklenmez · – ilgisiz. Bu tablo bir <b>hipotezdir</b>; deneyler (E9–E11) doğrulayacak ya da çürütecek.</p>
+<h2>Üç katkı (makalenin iskeleti)</h2>
+<table><tr><th style="width:8%">#</th><th style="width:30%">Katkı</th><th>İçerik</th><th style="width:22%">Kanıt</th></tr>
+<tr><td><b>K1</b></td><td>Açık, çok katmanlı veri seti</td><td>Aynı zaman ekseninde: RS-485 baytları + µs damga, analog imza özellikleri, MQTT trafiği, süreç değerleri; otomatik etiket; ≈30 senaryo; gece bazlı bölme</td><td>Veri seti makalesi bölümü, Zenodo/GitHub yayını</td></tr>
+<tr><td><b>K2</b></td><td>Uçta çok katmanlı füzyon</td><td>Katman başına hafif dedektör + füzyon; alarmın hangi katmandan geldiğini açıklar; Pi 5'te gerçek zamanlı</td><td>E1, E6, E11</td></tr>
+<tr><td><b>K3</b></td><td>Saldırgan merdiveni değerlendirmesi</td><td>L0–L4 giderek güçlenen saldırgan; katman ve füzyon başarısı her basamakta; E4 kısayol kontrolü</td><td>E4, E9, E12</td></tr></table>
+</section>
+
+<!-- 9 -->
+<section class="sec">
+<h1><span class="n">9</span>Katman 1: elektriksel parmak izi</h1>
+<figure><img src="sekil/elektrik.jpg"><figcaption>Şekil 9.1 — Aynı baytı gönderen iki vericinin A−B sinyali: seviye, yükselme süresi ve taşma farklı. Mor noktalar ADC örnekleri.</figcaption></figure>
+<h2>Neden çalışır?</h2>
+<p>Her RS-485 verici çipi (MAX485, FTDI'lı dönüştürücüdeki çip, XY-485 vb.), besleme gerilimi, çıkış direnci, kartın yolları ve vericinin kablo üzerindeki konumu, sinyale küçük ama kararlı farklar katar. Saldırgan baytları ve zamanlamayı kopyalayabilir; ama <b>kendi donanımının analog davranışını</b> başka bir vericininkine çevirmesi pratikte çok zordur. Aynı fikir otomotiv CAN hattında iyi bilinir (ör. Viden — Cho &amp; Shin 2017; Scission — Kneib &amp; Huth 2018). RS-485/Modbus RTU'da ise çok az çalışılmıştır. RS-485 sinyal genliğiyle tespit yapan en az bir çalışma vardır (“Modbus/RS-485 Attack Detection on Communication Signals with Machine Learning”). <b>Tam metni okunup farkımız netleştirilecek</b>; “ilk” iddiası yapılmayacak.</p>
+<h2>Hesap: örnekleme yeterli mi?</h2>
+<table><tr><th>Büyüklük</th><th>Değer</th><th>Hesap</th></tr>
+<tr><td>Bit süresi @19200</td><td>52,08 µs</td><td>1 / 19200</td></tr>
+<tr><td>STM32F4 ADC (tek)</td><td>≈2,4 Msps (12-bit)</td><td>ADC saati 36 MHz / (3 örnekleme + 12 dönüşüm) çevrim</td></tr>
+<tr><td>Bit başına örnek</td><td>≈100–125</td><td>52 µs × 2–2,4 Msps</td></tr>
+<tr><td>Adres baytı (11 bit) örnek sayısı</td><td>≈1.100–1.300</td><td>Her çerçevenin ilk karakteri yeterli</td></tr>
+<tr><td>Kenar (yükselme) süresi MAX485</td><td>tipik onlarca–yüzlerce ns</td><td>ADC tek kenarı çözemez → <b>kenar şekli değil, istatistiği</b> kullanılır (birçok kenarın ortalaması, seviye, taşma sonrası oturma)</td></tr></table>
+<div class="box or"><b class="t">Dürüst sınır</b>2 Msps ile 50 ns'lik bir yükselme kenarını ayrıntılı göremeyiz. Bu yüzden ana imzalar: <b>yüksek/alçak seviye (mV hassasiyetle)</b>, <b>diferansiyel genlik</b>, <b>bias/boşta seviye</b>, <b>bit ortası gürültü varyansı</b>, <b>kenar sonrası oturma (settling)</b>. Kenar detayı gerekirse Faz 2'de daha hızlı bir ADC/osiloskop modülüyle karşılaştırma yapılır. Bu sınırlılık makalede açıkça yazılır.</div>
+<h2>Devre: A ve B'yi ADC'ye bağlamak</h2>
+<svg viewBox="0 0 760 170" width="100%"><g font-size="11" fill="none" stroke="#0f1b2a" stroke-width="1.6">
+<text x="10" y="45" fill="#0284c7" stroke="none" font-weight="800">A hattı</text><path d="M60,40 H110"/><rect x="110" y="32" width="50" height="16" fill="#fff"/><text x="135" y="44" text-anchor="middle" stroke="none" fill="#0f1b2a">10k</text><path d="M160,40 H230"/><circle cx="230" cy="40" r="3" fill="#0f1b2a"/><path d="M230,40 V65"/><rect x="222" y="65" width="16" height="40" fill="#fff"/><text x="250" y="90" stroke="none" fill="#0f1b2a">15k</text><path d="M230,105 V125 M218,125 H242 M222,130 H238 M226,135 H234"/>
+<path d="M230,40 H300"/><path d="M300,20 L300,60 L345,40 Z" fill="#fff"/><text x="315" y="44" stroke="none" fill="#0f1b2a" font-size="9">+</text><text x="352" y="30" stroke="none" fill="#7c3aed" font-size="10">MCP6002 (izleyici)</text><path d="M345,40 H420"/><path d="M330,52 V75 H290 V50 H300" stroke-dasharray="3 2"/><text x="425" y="44" stroke="none" fill="#0f1b2a" font-weight="700">→ PA0 (ADC1_IN0)</text>
+<text x="10" y="155" fill="#d97706" stroke="none" font-weight="800">B hattı</text><text x="90" y="155" stroke="none" fill="#0f1b2a">aynı devre → PA1 (ADC2_IN1) · ADC1+ADC2 “dual regular simultaneous” mod + DMA</text>
+<text x="560" y="40" stroke="none" fill="#5b6b7d">5 V × 15/(10+15) = 3,0 V ≤ 3,3 V ✓</text><text x="560" y="58" stroke="none" fill="#5b6b7d">hat yükü ≈ 25 kΩ ≈ ½ birim yük</text><text x="560" y="76" stroke="none" fill="#5b6b7d">GND ortak (zorunlu)</text>
+</g></svg>
+<p><b>Neden op-amp tampon?</b> Bölücünün çıkış empedansı 10k‖15k = 6 kΩ. STM32 ADC'si en kısa örnekleme süresinde (3 çevrim) bu kadar yüksek kaynak empedansından doğru okuyamaz. MCP6002 gibi rail-to-rail bir izleyici bu sorunu çözer. Alternatif: tampon olmadan örnekleme süresini uzat (ör. 15 çevrim) ve hızı ≈1,3 Msps'ye düşür; bit başına ≈65 örnek yine yeterli.</p>
+<h2>Gömülü yazılım akışı</h2>
+<pre><span class="c">// STM32 “göz” — sözde kod</span>
+ADC1+ADC2 eşzamanlı, DMA dairesel tampon (ör. 8192 örnek çifti)
+EXTI / analog watchdog: A−B &lt; eşik → <span class="k">başlangıç biti</span> yakalandı
+  → tampondan [−20 µs, +600 µs] penceresini kopyala   <span class="c">// ≈ ilk 11 bit</span>
+  → özellik çıkar: V_high, V_low, V_diff, V_idle, σ_bit, oturma_süresi, taşma_%
+  → paket: {sıra_no, stm_zaman_us, özellikler[8]} → UART (921600 baud) → Pi
+Pi: göz paketini, aynı anda yakalanan Modbus çerçevesiyle zaman yakınlığından eşleştirir</pre>
+<h2>Katman 1 deneyleri (E10)</h2>
+<table><tr><th>Deney</th><th>Soru</th><th>Nasıl?</th></tr>
+<tr><td>Ayırt edilebilirlik</td><td>Master, saldırgan, S1–S3 vericileri ayrılabiliyor mu?</td><td>Her vericiden binlerce çerçeve; sınıflandırıcı doğruluğu, karışıklık matrisi</td></tr>
+<tr><td>Modül yer değiştirme</td><td>İmza çipe mi bağlı, kablodaki konuma mı?</td><td>Modülleri hattın farklı noktalarına tak, tekrar ölç</td></tr>
+<tr><td>Zamansal kararlılık</td><td>Sıcaklık/geceler arası kayma ne kadar?</td><td>G1'de öğren, G5'te test et</td></tr>
+<tr><td>Aynı model iki çip</td><td>İki “aynı” MAX485 bile ayrılır mı?</td><td>2 özdeş modülle saldırgan</td></tr>
+<tr><td>Hat yükü</td><td>Göz takılınca iletişim bozuluyor mu?</td><td>Lojik analizör + hata oranı, göz var/yok</td></tr></table>
+</section>
+
+<!-- 10 -->
+<section class="sec">
+<h1><span class="n">10</span>Katman 2–3: protokol ve zaman</h1>
+<p>Bu katmanlar orijinal planın çekirdeği. Değişen tek şey artık tek başına değil, füzyonun bir parçası olmaları.</p>
+<h2>Çerçeve düzeyi özellikler (model girdisi: 64 çerçeve × 12 özellik)</h2>
+<table><tr><th>#</th><th>Özellik</th><th>Neden?</th></tr>
+<tr><td>1</td><td>Yön (istek/cevap)</td><td>Cevap enjeksiyonu, sıra</td></tr>
+<tr><td>2</td><td>Slave adresi (one-hot/gömme)</td><td>Keşif, bilinmeyen adres</td></tr>
+<tr><td>3</td><td>Fonksiyon kodu</td><td>Beklenmeyen yazma, FC08</td></tr>
+<tr><td>4</td><td>Register başlangıç adresi</td><td>Hedef değişimi</td></tr>
+<tr><td>5</td><td>Adet / yazılan değer (normalize)</td><td>Aralık dışı değer</td></tr>
+<tr><td>6</td><td>Çerçeve uzunluğu</td><td>Fuzzing, parçalama</td></tr>
+<tr><td>7</td><td>Önceki çerçeveden Δt (log ölçek)</td><td>Ritim, flooding</td></tr>
+<tr><td>8</td><td>İstek → cevap gecikmesi</td><td>Sahte cevap çakışması</td></tr>
+<tr><td>9</td><td>Çerçeve içi en büyük karakter arası boşluk</td><td>t1.5/t3.5 ihlali (A3)</td></tr>
+<tr><td>10</td><td>CRC geçerli mi</td><td>Flooding, bozuk çerçeve</td></tr>
+<tr><td>11</td><td>İstisna cevabı mı</td><td>Keşif</td></tr>
+<tr><td>12</td><td>Değer sürekliliği (önceki okuma ile fark)</td><td>S2 kayma, S3 replay</td></tr></table>
+<div class="box"><b class="t">Neden 64'lük pencere?</b>Normal döngü 500 ms'de 3 istek + 3 cevap = 6 çerçeve. 64 çerçeve ≈ 5,3 saniyelik geçmiş: ritim ve sıra bozulmalarını görmek için yeterli, Pi'de &lt;10 ms çıkarım için yeterince küçük. E7 ablasyonunda 32/64/128 karşılaştırılacak.</div>
+<div class="box"><b class="t">Zaman damgası nereden?</b>Pi 5 donanım UART'ı + <code>pyserial</code> ile her bayt grubunun varış anı <code>time.monotonic_ns()</code> ile alınır; çerçeve sınırı t3.5 sessizliğinden bulunur. USB dönüştürücü (yol 1), FTDI gecikme zamanlayıcısı (varsayılan 16 ms) yüzünden µs doğruluk vermez; karşılaştırma için tutulur. Doğruluğu lojik analizörle ölçüp raporlayacağız.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec">
+<h1><span class="n">11</span>Katman 4: süreç fiziği ve çapraz alan</h1>
+<figure><img src="sekil/fizik.jpg"><figcaption>Şekil 11.1 — Koordineli saldırı: kablosuz sensör sahte “seviye normal” derken kablolu hatta pompa kapatılır. HMI kandırılır; Pi tutarsızlığı yakalar.</figcaption></figure>
+<h2>Sanal süreç modeli (slave'lerin içindeki fizik)</h2>
+<p>Slave'ler rastgele sayı üretmez; basit ama tutarlı bir fizik simüle eder. Böylece “fiziğe aykırı” durumlar tanımlanabilir:</p>
+<pre><span class="c"># tank (S3, her 100 ms)</span>
+h[k+1] = h[k] + Δt · (Q_pompa · pompa_açık − Q_çıkış(h)) / A_tank     <span class="c"># seviye</span>
+<span class="c"># sıcaklık (S1)</span>
+T[k+1] = T[k] + Δt · (α · pompa_açık − β · (T[k] − T_ortam)) + gürültü
+<span class="c"># ESP32 #1 (uzak seviye) aynı h'yi kendi gürültüsüyle ölçer; ESP32 #2 akış = Q_pompa · pompa_açık</span></pre>
+<table><tr><th>Değişmez (invariant)</th><th>İhlal örneği</th><th>Hangi saldırı?</th></tr>
+<tr><td>pompa=KAPALI ⇒ akış ≈ 0</td><td>ESP32 #2 akış &gt; 0 diyor</td><td>B1 / koordineli</td></tr>
+<tr><td>pompa=AÇIK ⇒ dh/dt &gt; 0 (h &lt; max)</td><td>seviye düşüyor</td><td>S2, C4</td></tr>
+<tr><td>|h_RTU − h_ESP32| &lt; ε</td><td>iki ölçüm ayrışıyor</td><td>S2 kayma, B1</td></tr>
+<tr><td>|dT/dt| &lt; sınır</td><td>sıcaklık sıçrıyor</td><td>C4 sahte cevap</td></tr>
+<tr><td>yazılan ayar noktası ∈ izinli aralık</td><td>aralık dışı FC06</td><td>C2, S1</td></tr></table>
+<p><b>Dedektör:</b> Faz 1'de kural tabanlı değişmezler + CUSUM (birikimli sapma) ile başlarız; Faz 2'de küçük bir regresyon modeli beklenen değeri tahmin eder, <b>kalıntı</b> = ölçülen − beklenen füzyona girer. Bu, SWaT veri seti üzerindeki “değişmez tabanlı” çalışmaların (Adepu &amp; Mathur) fikrine dayanır; farkımız seri + kablosuz iki alanın birlikte kullanılması.</p>
+<div class="box rd"><b class="t">Stuxnet bağlantısı</b>Stuxnet (2010) santrifüjlerin hızını fiziksel olarak bozarken operatöre önceden kaydedilmiş “normal” değerleri gösterdi. Koordineli saldırı senaryomuz (C1-x grubu) bu mantığın küçük ölçekli, ölçülebilir bir modelidir.</div>
+</section>
+
+<!-- 12 -->
+<section class="sec">
+<h1><span class="n">12</span>Saldırı kataloğu (≈30 senaryo)</h1>
+<p>Kod sistemi: mevcut <b>C</b> (klasik) ve <b>S</b> (sinsi) korunur; yeni gruplar <b>A</b> (kablolu ek), <b>B</b> (kablosuz), <b>X</b> (çapraz alan), <b>D</b> (ağ geçidine). Hepsi saldırı aracı tarafından loglanır ve otomatik etiketlenir.</p>
+<table><tr><th style="width:7%">Kod</th><th style="width:20%">Saldırı</th><th style="width:38%">Nasıl uygulanır?</th><th style="width:20%">Beklenen iz</th><th>Faz</th></tr>
+<tr><td colspan="5" style="background:#e0f2fe;font-weight:800">Mevcut (rapordan)</td></tr>
+<tr><td>C1</td><td>Flooding</td><td>50–500 msg/s geçerli/geçersiz istek</td><td>yoğunluk, CRC hatası</td><td>1</td></tr>
+<tr><td>C2</td><td>Komut enjeksiyonu</td><td>rastgele anlarda FC05/06/16 yazma</td><td>beklenmeyen yazma</td><td>1</td></tr>
+<tr><td>C3</td><td>Replay</td><td>kaydedilmiş istekleri rastgele tekrar</td><td>periyot bozulması</td><td>1</td></tr>
+<tr><td>C4</td><td>Cevap enjeksiyonu</td><td>gerçek slave'den önce sahte cevap</td><td>çakışma, değer tutarsızlığı</td><td>1</td></tr>
+<tr><td>C5</td><td>Keşif</td><td>1–247 adres, desteklenmeyen FC</td><td>istisna, bilinmeyen adres</td><td>1</td></tr>
+<tr><td>S1</td><td>Ritme uyan yazma</td><td>master'ın sessiz aralıklarına, geçerli aralıkta değer</td><td>yalnızca bağlam/elektrik/fizik</td><td>1</td></tr>
+<tr><td>S2</td><td>Yavaş değer kayması</td><td>sensör cevabını her döngüde +0,1 kaydırma</td><td>uzun vadeli tutarsızlık</td><td>1</td></tr>
+<tr><td>S3</td><td>Uyumlu replay</td><td>istek–cevap çiftlerini master periyoduyla oynatma</td><td>süreklilik</td><td>1</td></tr>
+<tr><td>S4</td><td>Ele geçirilmiş master</td><td>C2/S1'i master portundan</td><td>yalnızca fizik</td><td>1</td></tr>
+<tr><td colspan="5" style="background:#e0f2fe;font-weight:800">A · Kablolu ek</td></tr>
+<tr><td>A1</td><td>Dinleme moduna zorlama</td><td>FC08 alt fonksiyon 04 (Force Listen Only); slave sessizleşir (slave yazılımı destekleyecek şekilde yazılır)</td><td>cevapsız slave, FC08</td><td>1</td></tr>
+<tr><td>A2</td><td>Yayın ile yazma</td><td>adres 0'a FC05/06 → tüm slave'ler uygular, cevap yok</td><td>adres 0, cevapsız yazma</td><td>1</td></tr>
+<tr><td>A3</td><td>Çerçeve parçalama</td><td>baytlar arasına t1.5–t3.5 arası boşluk; alıcılar farklı yorumlar</td><td>karakter arası boşluk</td><td>2</td></tr>
+<tr><td>A4</td><td>Fuzzing</td><td>rastgele FC/uzunluk/değer, geçerli CRC ile</td><td>uzunluk, istisna</td><td>2</td></tr>
+<tr><td>A5</td><td>Düşük-yavaş keşif</td><td>saatte birkaç okuma ile adres/register taraması</td><td>nadir bilinmeyen register</td><td>2</td></tr>
+<tr><td colspan="5" style="background:#dcfce7;font-weight:800">B · Kablosuz (yalnızca kendi izole ağımızda)</td></tr>
+<tr><td>B1</td><td>Sahte veri (publish)</td><td>paho-mqtt ile sensör konusuna sahte değer</td><td>Client ID, oturum, fizik</td><td>1</td></tr>
+<tr><td>B2</td><td>Gizli dinleme</td><td><code>#</code> aboneliği</td><td>yeni abone, joker</td><td>1</td></tr>
+<tr><td>B3</td><td>Retained zehirleme</td><td>retain=1 ile kalıcı sahte değer</td><td>retain bayrağı</td><td>1</td></tr>
+<tr><td>B4</td><td>Client-ID kapma</td><td>aynı ID ile bağlan → gerçek cihaz düşer</td><td>yeniden bağlanma döngüsü</td><td>1</td></tr>
+<tr><td>B5</td><td>MQTT seli</td><td>yüksek hızda publish / QoS 2</td><td>yoğunluk</td><td>2</td></tr>
+<tr><td>B6</td><td>MQTT replay</td><td>yakalanan publish'i tekrar</td><td>sıra/değer sürekliliği</td><td>2</td></tr>
+<tr><td>B7</td><td>Wi-Fi deauth</td><td>yalnızca kapalı test ağında, kendi cihazlarımıza</td><td>bağlantı kopması</td><td>2</td></tr>
+<tr><td>B8</td><td>LoRa replay (ops.)</td><td>LoRa paketini kaydet/oynat</td><td>sayaç</td><td>2</td></tr>
+<tr><td colspan="5" style="background:#fff7ed;font-weight:800">X · Çapraz alan (koordineli)</td></tr>
+<tr><td>X1</td><td>Sensör sahte + pompa kapat</td><td>B1 (seviye normal) + C2/S1 (pompa kapat) aynı anda</td><td>fizik tutarsızlığı</td><td>1</td></tr>
+<tr><td>X2</td><td>Kaymayı gizleme</td><td>S2 kablolu kayma + ESP32 değerini de aynı kaydırma</td><td>bağımsız 3. ölçüm (akış)</td><td>2</td></tr>
+<tr><td>X3</td><td>Çapraz replay</td><td>kablolu ve kablosuz geçmişi birlikte oynatma</td><td>zaman hizası</td><td>2</td></tr>
+<tr><td colspan="5" style="background:#ede9fe;font-weight:800">D · Ağ geçidine (IDS'in kendisine)</td></tr>
+<tr><td>D1</td><td>Yükle boğma</td><td>RS-485 ve MQTT'yi aynı anda doldurma</td><td>çerçeve kaybı %, gecikme</td><td>1</td></tr>
+<tr><td>D2</td><td>Çekişmeli kaçınma</td><td>saldırıyı modelin “normal” bölgesine uydurma (problem uzayında, protokol kurallarına uyarak)</td><td>merdiven L3</td><td>2</td></tr>
+<tr><td>D3</td><td>Veri zehirleme</td><td>eğitim gecesine etiketsiz sinsi saldırı karıştırma</td><td>model başarısının düşüşü</td><td>2</td></tr>
+<tr><td>D4</td><td>Saat kaydırma</td><td>sahte NTP ile ESP32/Pi saatini kaydırma</td><td>damga farkı</td><td>2</td></tr>
+<tr><td>D5</td><td>Host saldırıları</td><td>SSH kaba kuvvet, varsayılan şifre, SD kart erişimi</td><td>auth log, dosya bütünlüğü</td><td>2</td></tr></table>
+<figure><img src="sekil/pi.jpg"><figcaption>Şekil 12.1 — D grubu: hedef tesis değil, bekçinin kendisi.</figcaption></figure>
+<div class="box rd"><b class="t">Etik ve yasal sınır</b>Tüm saldırılar yalnızca kendi kurduğumuz izole test ağında ve kendi cihazlarımıza uygulanır. RF karıştırma (jamming) Türkiye'de BTK mevzuatına göre yasaktır; yalnızca simülasyon olarak (ör. paket kaybı enjeksiyonu) modellenir. Wi-Fi deauth testi, başka ağların bulunmadığı/etkilenmediği bir ortamda kısa süreli yapılır veya simülasyonla değiştirilir.</div>
+</section>
+
+<!-- 13 -->
+<section class="sec">
+<h1><span class="n">13</span>Değerlendirme: saldırgan merdiveni ve deneyler</h1>
+<figure><img src="sekil/merdiven.jpg"><figcaption>Şekil 13.1 — Saldırgan merdiveni. <b>Grafikteki değerler temsilidir (hipotez)</b>; gerçek değerler E9'da ölçülecek.</figcaption></figure>
+<table><tr><th style="width:9%">Basamak</th><th style="width:35%">Saldırgan ne yapabilir?</th><th>Örnek saldırılar</th><th style="width:25%">Beklenen</th></tr>
+<tr><td><b>L0</b></td><td>Hiçbir şeyi gizlemez</td><td>C1, C2, C5</td><td>Her katman yakalar</td></tr>
+<tr><td><b>L1</b></td><td>Protokolü taklit eder (geçerli FC, adres, değer aralığı)</td><td>S1, C3</td><td>Protokol dedektörü düşer</td></tr>
+<tr><td><b>L2</b></td><td>+ zamanlamayı taklit eder</td><td>S3, ritme uyan S1</td><td>Zaman dedektörü de düşer</td></tr>
+<tr><td><b>L3</b></td><td>+ fiziği tutarlı tutmaya çalışır / modeli atlatmaya çalışır</td><td>X2, D2</td><td>Elektrik + çapraz alan kalır</td></tr>
+<tr><td><b>L4</b></td><td>Meşru donanımı ele geçirmiş</td><td>S4</td><td>Yalnızca fizik; en zor</td></tr></table>
+<h2>Deney listesi (E1–E8 korunur, E9–E14 eklenir)</h2>
+<table><tr><th style="width:7%">Kod</th><th style="width:24%">Deney</th><th>Soru</th><th style="width:9%">Faz</th></tr>
+<tr><td>E1</td><td>Model karşılaştırması</td><td>Derin modeller klasiklerden anlamlı ölçüde iyi mi? (5 tohum, istatistiksel test)</td><td>1</td></tr>
+<tr><td>E2</td><td>Görülmemiş saldırı</td><td>Leave-one-attack-out</td><td>1</td></tr>
+<tr><td>E3</td><td>Sinsi saldırılar</td><td>S1–S3'te modeller nasıl ayrışıyor?</td><td>1</td></tr>
+<tr><td>E4</td><td>Parmak izi kontrolü</td><td>Model saldırıyı mı, saldırgan cihazını mı öğreniyor?</td><td>1</td></tr>
+<tr><td>E5</td><td>Konfigürasyon genellemesi</td><td>9600 baud / farklı periyot (G6)</td><td>2</td></tr>
+<tr><td>E6</td><td>Uç performansı</td><td>PC FP32 / Pi FP32 / Pi INT8: gecikme, doğruluk</td><td>1</td></tr>
+<tr><td>E7</td><td>Ablasyon</td><td>Özellik grupları, dikkat, pencere boyu</td><td>2</td></tr>
+<tr><td>E8</td><td>Dış veri seti</td><td>Literatürdeki seri hat veri setinde (ör. MSU gaz boru hattı)</td><td>2</td></tr>
+<tr><td><b>E9</b></td><td>Saldırgan merdiveni</td><td>Her basamakta katman ve füzyon başarısı</td><td>2</td></tr>
+<tr><td><b>E10</b></td><td>Elektriksel imza</td><td>Ayırt edilebilirlik, yer değiştirme, kararlılık (Bölüm 9)</td><td>1→2</td></tr>
+<tr><td><b>E11</b></td><td>Çapraz alan</td><td>X grubu: tek alan vs iki alan birlikte</td><td>2</td></tr>
+<tr><td><b>E12</b></td><td>Ağ geçidi dayanıklılığı</td><td>D1 yükünde çerçeve kaybı; D2/D3 etkisi</td><td>1→2</td></tr>
+<tr><td><b>E13</b></td><td>Federated vs merkezi</td><td>3 “tesis” (gece/senaryo bölümleri) FedAvg ile merkezi eğitime ne kadar yaklaşır?</td><td>2</td></tr>
+<tr><td><b>E14</b></td><td>5G emülasyon gecikmesi</td><td>Alarm ve model güncellemesinin Open5GS/UERANSIM üzerinden taşınma süresi ve boyutu</td><td>2</td></tr></table>
+<p><b>Öncelik:</b> E1 &gt; E2 &gt; E4 &gt; E3 &gt; E6 &gt; <b>E10 &gt; E11 &gt; E9</b> &gt; E12 &gt; E5 &gt; E13 &gt; E14 &gt; E7 &gt; E8.</p>
+<h2>Metrikler</h2>
+<table><tr><th>Metrik</th><th>Neden?</th></tr>
+<tr><td>Macro-F1 (sınıf bazında da)</td><td>Saldırı sınıfları dengesiz; doğruluk yanıltır</td></tr>
+<tr><td>Saatte yanlış alarm</td><td>Operatör için anlamlı birim</td></tr>
+<tr><td>Tespit gecikmesi (saldırı başlangıcından alarma)</td><td>SCADA'da zaman kritiktir</td></tr>
+<tr><td>Pi'de pencere başına gecikme, CPU %, bellek</td><td>Uç uygulanabilirlik</td></tr>
+<tr><td>Çerçeve kaybı % (D1 altında)</td><td>Bekçinin dayanıklılığı</td></tr>
+<tr><td>İstatistik: 5 tohum ortalama ± std, McNemar / bootstrap güven aralığı</td><td>“Daha iyi” iddiasının sağlamlığı</td></tr></table>
+</section>
+
+<!-- 14 -->
+<section class="sec">
+<h1><span class="n">14</span>Veri toplama ve etiketleme</h1>
+<figure><img src="sekil/veri.jpg"><figcaption>Şekil 14.1 — Gece oturumları, saldırı logu ve otomatik eşleştirme. Bölme gece bazlıdır.</figcaption></figure>
+<table><tr><th>Gece</th><th>Kullanım</th><th>İçerik (genişletilmiş)</th></tr>
+<tr><td>G1–G3</td><td>Eğitim</td><td>3 senaryo; C, S, A, B, X saldırıları; göz + MQTT kaydı açık</td></tr>
+<tr><td>G4</td><td>Doğrulama</td><td>Eşik/hiperparametre</td></tr>
+<tr><td>G5</td><td>Test</td><td>Geliştirmede bakılmaz</td></tr>
+<tr><td>G6</td><td>Genelleme</td><td>9600 baud, farklı periyot</td></tr>
+<tr><td>G7</td><td>Kontrol (E4)</td><td>S4 + saldırgan porttan normal trafik</td></tr>
+<tr><td>G8–G9 (yeni)</td><td>Merdiven / D grubu</td><td>L3 saldırgan, D1 yük testleri, zehirleme deneyi için ayrı gece</td></tr></table>
+<h2>Dosyalar ve şema</h2>
+<pre><span class="c"># data/raw/G1/</span>
+rs485.parquet      t_ns, yon, adres, fc, ham_bayt, crc_ok, bosluk_max_us, kaynak_yol(uart|usb)
+goz.parquet        t_ns, sira, v_high, v_low, v_diff, v_idle, sigma_bit, oturma_us, tasma
+mqtt.pcap          tcpdump -i wlan0 port 1883  → mqtt.parquet (t_ns, client_id, topic, qos, retain, payload, boyut)
+surec.parquet      t_ns, h_tank, T, pompa, akis   <span class="c"># slave'lerin iç durumu (yalnız doğrulama için)</span>
+saldiri_log.jsonl  {"tur":"X1","baslangic_ns":..., "bitis_ns":..., "parametre":{...}}
+<span class="c"># data/labeled/G1.parquet  ← etiketle.py: her olay, [başlangıç−ε, bitiş+ε] aralığına düşüyorsa o saldırı</span></pre>
+<div class="box"><b class="t">Neden etiketleri “sabah otomatik” yapıyoruz?</b>Elle etiketleme hem yavaş hem hatalı. Saldırı aracı her olayı nanosaniye damgasıyla yazar; Pi aynı saat kaynağını kullanır. Eşleştirme bir betiktir; tekrarlanabilir ve makalede algoritma olarak verilebilir. Sınırda kalan çerçeveler (±ε) ayrı işaretlenir.</div>
+<div class="box or"><b class="t">Veri sızıntısı nedir, neden gece bazlı bölüyoruz?</b>Rastgele çerçeve bölmede birbirine 500 ms uzaklıktaki neredeyse aynı çerçeveler hem eğitime hem teste düşer; model “ezber”le yüksek skor alır. Gece bazlı bölmede test gecesini model hiç görmemiştir. Literatürdeki “%99,9” sonuçlarının bir kısmı bu hatadan kaynaklanır (bkz. Arp vd., “Dos and Don'ts of Machine Learning in Computer Security”, USENIX Security 2022).</div>
+</section>
+
+<!-- 15 -->
+<section class="sec">
+<h1><span class="n">15</span>Model, füzyon ve 6G katmanı</h1>
+<figure><img src="sekil/model.jpg"><figcaption>Şekil 15.1 — Katman başına dedektörler, füzyon ve açıklamalı alarm.</figcaption></figure>
+<table><tr><th style="width:18%">Bileşen</th><th style="width:40%">Mimari</th><th>Neden bu, neden başka değil?</th></tr>
+<tr><td>L2+L3 dedektörü</td><td>Conv1D (yerel kalıplar) → BiGRU (sıra, iki yön) → dikkat (hangi çerçeve önemli) → softmax; &lt;100k parametre</td><td>Transformer bu veri boyutu ve Pi için ağır; saf LSTM yerel kalıpları daha geç öğrenir. Dikkat ağırlıkları açıklanabilirlik verir.</td></tr>
+<tr><td>L1 dedektörü</td><td>8 özellik → RF veya küçük MLP; vericiye göre sınıf + “bilinmeyen verici” eşiği</td><td>Özellik sayısı az; derin model gereksiz.</td></tr>
+<tr><td>L4 dedektörü</td><td>Değişmez kuralları + CUSUM → (Faz 2) küçük regresyon, kalıntı</td><td>Fizik bilinen bir model; öğrenmeye gerek olmayan kısmı kuralla yapmak daha güvenilir.</td></tr>
+<tr><td>Otokodlayıcı</td><td>Normal pencerelerle eğitilir; yeniden üretim hatası eşiği</td><td>Görülmemiş saldırı (E2)</td></tr>
+<tr><td>Füzyon</td><td>Faz 1: ağırlıklı oylama / kurallar; Faz 2: lojistik regresyon (açıklanabilir) veya küçük MLP</td><td>Basit füzyon hangi katmanın alarm verdiğini doğrudan söyler.</td></tr>
+<tr><td>Tabanlar</td><td>Kural tabanlı, RF, XGBoost, Isolation Forest, 1D-CNN, LSTM</td><td>Derin modelin üstünlüğünü dürüstçe sınamak için zorunlu</td></tr>
+<tr><td>Dağıtım</td><td>PyTorch → ONNX → INT8 (dinamik nicemleme) → onnxruntime (Pi 5)</td><td>Hedef &lt;10 ms/pencere; E6 ölçer</td></tr></table>
+<h2>6G katmanı: dürüst çerçeve</h2>
+<figure><img src="sekil/6g.jpg"><figcaption>Şekil 15.2 — Federated öğrenme ve Open5GS + UERANSIM ile yazılımsal 5G ağı.</figcaption></figure>
+<div class="box rd"><b class="t">Gerçekler</b>6G standartları 3GPP'de çalışma aşamasında; ticari kullanım ≈2030 bekleniyor. Satın alınabilir 6G modülü yok. Çalışmada “6G ağı kurduk” denemez. Denebilecek olan: <b>“6G'nin AI-native uç zekâ vizyonuna uygun bir mimari önerdik ve bunu 5G çekirdek emülasyonu ve federated öğrenmeyle ölçtük.”</b></div>
+<table><tr><th style="width:24%">Bileşen</th><th>Ne yapacağız?</th><th style="width:26%">Ölçüm</th></tr>
+<tr><td>Federated öğrenme</td><td>Veri 3 “tesise” bölünür (farklı senaryolar/geceler). Her tesis kendi Pi'sinde (veya Pi + laptop'ta iki süreç) yerel eğitir; yalnızca ağırlıklar FedAvg ile birleştirilir. Araç: Flower (flwr) çerçevesi.</td><td>Merkezi eğitime göre F1 farkı; tur sayısı; güncelleme boyutu (KB)</td></tr>
+<tr><td>5G çekirdek emülasyonu</td><td>Laptop'ta Docker ile Open5GS (çekirdek) + UERANSIM (gNB + UE). Pi'nin alarm ve model güncellemeleri UE tüneli (uesimtun0) üzerinden merkeze gider.</td><td>Uçtan uca gecikme (ms), jitter, paket kaybı; Wi-Fi/Ethernet ile karşılaştırma</td></tr>
+<tr><td>6G bağlamı</td><td>Tartışma bölümünde: AI-native ağ, ağ içi zekâ, düşük gecikmeli kritik IoT; sonuçlarımızın 6G gereksinimleriyle ilişkisi</td><td>Nitel</td></tr></table>
+</section>
+
+<!-- 16 -->
+<section class="sec">
+<h1><span class="n">16</span>Adım adım yol haritası (Faz 0–8)</h1>
+<figure><img src="sekil/adim.jpg"><figcaption>Şekil 16.1 — Sekiz adım. Her adımın sonunda bir “kabul kriteri” var: o sağlanmadan sonrakine geçilmez.</figcaption></figure>
+
+<div class="step"><div class="hd"><span class="no">0</span><span class="ttl">Hazırlık (bugün)</span><span class="ph cy">Faz 1</span></div>
+<ul class="chk"><li>Ders 2 alışveriş listesi + ESP32 ×3 + 10k/15k dirençler + MCP6002 siparişi</li><li>Pi 5: adaptör, soğutucu, SD kart kontrolü; Raspberry Pi OS (64-bit, Lite) kurulumu, SSH anahtarı</li><li>Repo: <code>firmware/esp32</code>, <code>firmware/stm32-goz</code>, <code>gateway/mqtt</code>, <code>saldiri/</code> klasörleri</li></ul>
+<div class="ok">Kabul: Pi'ye SSH ile bağlanılıyor, repo Pi'de klonlu, <code>pytest</code> 6/6 geçiyor.</div></div>
+
+<div class="step"><div class="hd"><span class="no">1</span><span class="ttl">Sanal hat (donanımsız)</span><span class="ph cy">Faz 1</span></div>
+<p>Parçalar gelmeden master ve slave yazılımını Mac'te sanal seri port çiftiyle test et.</p>
+<pre>socat -d -d pty,raw,echo=0,link=/tmp/ttyM pty,raw,echo=0,link=/tmp/ttyS &amp;
+python testbed/slave_sim.py --port /tmp/ttyS --adres 1 2 3     <span class="c"># fizikli sahte slave'ler</span>
+python testbed/master.py --port /tmp/ttyM --periyot 0.5         <span class="c"># pymodbus master</span></pre>
+<div class="ok">Kabul: master 10 dk boyunca hatasız okuyor; tank fiziği pompa açık/kapalıya doğru tepki veriyor.</div></div>
+
+<div class="step"><div class="hd"><span class="no">2</span><span class="ttl">Kablolu hat</span><span class="ph cy">Faz 1</span></div>
+<ul class="chk"><li>Ders 2'deki 9 adım: sonlandırma (yalnızca uçlar), 560 Ω bias, R7 sökümü, ortak GND</li><li>Güç kapalı A–B ölç: ≈57–60 Ω</li><li>STM32 S1/S2 ve Uno S3 slave firmware'i (19200 8E1)</li><li>Lojik analizörle ilk çerçeveyi gör: <code>01 04 00 00 00 02 71 CB</code></li></ul>
+<div class="ok">Kabul: 1 saatte &lt;0,1 % CRC hatası; lojik analizörde t3.5 ≥ 2 ms.</div></div>
+
+<div class="step"><div class="hd"><span class="no">3</span><span class="ttl">Pi dinler</span><span class="ph cy">Faz 1</span></div>
+<pre>sudo raspi-config   <span class="c"># Interface → Serial: login shell HAYIR, donanım UART EVET</span>
+python gateway/dinle.py --port /dev/ttyAMA0 --baud 19200 --parity E --out data/raw/test/</pre>
+<div class="ok">Kabul: Pi'nin çıkardığı çerçeve sayısı, master'ın gönderdiğiyle ±0,1 % eşleşiyor; damga hatası lojik analizöre göre &lt;100 µs.</div></div>
+
+<div class="step"><div class="hd"><span class="no">4</span><span class="ttl">Saldırı aracı + ilk gece</span><span class="ph cy">Faz 1</span></div>
+<ul class="chk"><li><code>saldiri/kablolu.py</code>: C1–C5, S1–S4, A1–A2; her olay <code>saldiri_log.jsonl</code>'a</li><li><code>gece.sh</code> + systemd timer: 22:00–07:00 senaryo döngüsü</li><li>Sabah <code>etiketle.py</code> → <code>data/labeled/</code></li></ul>
+<div class="ok">Kabul: G1 kaydı; etiket sayıları logla birebir; ilk RF taban modeli çalışıyor. <b>(K2 kontrol noktası: 12 Ara)</b></div></div>
+
+<div class="step"><div class="hd"><span class="no">5</span><span class="ttl">Elektriksel göz prototipi</span><span class="ph vi">Faz 1→2</span></div>
+<ul class="chk"><li>Bölücü + MCP6002 devresi (Bölüm 9); önce multimetreyle ADC girişi ≤3,3 V doğrula</li><li>STM32 CubeIDE: ADC1+ADC2 dual simultaneous, DMA dairesel, UART 921600</li><li>Pi'de <code>goz.py</code>: paketleri oku, çerçeveyle eşleştir</li><li>İlk deney: master vs saldırgan vs S1–S3 imzaları scatter grafiği</li></ul>
+<div class="ok">Kabul: “göz takılı/çıkık” CRC hata oranı farkı yok; en az iki verici görsel olarak ayrışıyor. <b>(K3: 18 Ara)</b></div></div>
+
+<div class="step"><div class="hd"><span class="no">6</span><span class="ttl">Kablosuz saha</span><span class="ph gr">Faz 1→2</span></div>
+<pre>sudo apt install mosquitto mosquitto-clients chrony tcpdump
+<span class="c"># /etc/mosquitto/conf.d/lab.conf → listener 1883 · allow_anonymous true  (bilerek güvensiz: saldırı yüzeyi)</span>
+mosquitto_sub -h localhost -t 'tesis/#' -v          <span class="c"># test</span>
+sudo tcpdump -i wlan0 -w data/raw/G1/mqtt.pcap port 1883</pre>
+<ul class="chk"><li>ESP32 #1: Wi-Fi + NTP (Pi) + 1 Hz <code>tesis/depo/seviye</code></li><li>ESP32 #2: <code>tesis/hat/akis</code> (pompa durumuna bağlı)</li><li><code>saldiri/kablosuz.py</code>: B1–B4; X1 koordineli senaryo</li></ul>
+<div class="ok">Kabul: kablolu ve kablosuz olaylar aynı zaman ekseninde; X1 sırasında kural tabanlı fizik dedektörü alarm veriyor.</div></div>
+
+<div class="step"><div class="hd"><span class="no">7</span><span class="ttl">Model, füzyon, panel</span><span class="ph pk">Faz 1</span></div>
+<ul class="chk"><li>Jupyter: tabanlar → CNN–BiGRU → otokodlayıcı (E1–E4)</li><li>ONNX/INT8 dışa aktarım, Pi'de gecikme (E6)</li><li>FastAPI + WebSocket panel: canlı çerçeveler, katman skorları, alarm nedeni; GPIO LED/buzzer</li><li>systemd: <code>ids-dinle</code>, <code>ids-model</code>, <code>ids-panel</code></li></ul>
+<div class="ok">Kabul: canlı demo — saldırı gönder → 1 s içinde kırmızı LED ve panelde neden. <b>(K4: 27 Ara)</b> → rapor → <b>1 Oca teslim</b>.</div></div>
+
+<div class="step"><div class="hd"><span class="no">8</span><span class="ttl">6G deneyleri ve makale</span><span class="ph vi">Faz 2</span></div>
+<ul class="chk"><li>Open5GS + UERANSIM (Docker), Pi trafiğini UE tüneline yönlendir (E14)</li><li>Flower ile 3 istemcili FedAvg (E13)</li><li>Saldırgan merdiveni (E9), çapraz alan (E11), D2/D3 (E12)</li><li>Veri setini yayımla (Zenodo DOI), makale taslağı, hedef dergi formatı</li></ul>
+<div class="ok">Kabul: makale taslağı danışmanda; veri seti ve kod herkese açık.</div></div>
+</section>
+
+<!-- 17 -->
+<section class="sec">
+<h1><span class="n">17</span>Takvim ve öncelikler</h1>
+<figure><img src="sekil/takvim.jpg"><figcaption>Şekil 17.1 — Faz 1 bitirme teslimine, Faz 2 makaleye ayrılmış takvim.</figcaption></figure>
+<table><tr><th style="width:18%">Tarih</th><th>Hedef</th><th style="width:24%">Teslim/kanıt</th></tr>
+<tr><td>2–5 Ara</td><td>Sipariş; sanal hat (Adım 1); Pi kurulumu</td><td>master/slave sim çalışıyor</td></tr>
+<tr><td>6–11 Ara</td><td>Kablolu hat, Pi dinleme, saldırı aracı, G1</td><td>ilk gece verisi</td></tr>
+<tr><td><b>12 Ara · K2</b></td><td>Düzenek + veri + RF tabanı</td><td>demo + kısa rapor</td></tr>
+<tr><td>13–17 Ara</td><td>G2–G4; CNN–BiGRU; elektriksel göz prototipi</td><td>E1 ilk sonuç</td></tr>
+<tr><td><b>18 Ara · K3</b></td><td>Model sonuçları + göz ilk ölçüm + ESP32 düğümü</td><td>grafikler</td></tr>
+<tr><td>19–26 Ara</td><td>G5–G7; E2, E4, E6; panel; X1 senaryosu</td><td>Pi'de canlı demo</td></tr>
+<tr><td><b>27 Ara · K4</b></td><td>Tam sistem + rapor taslağı</td><td>rapor + video</td></tr>
+<tr><td><b>1 Oca</b></td><td>Bitirme teslimi</td><td>rapor, kod, demo</td></tr>
+<tr><td>Ocak</td><td>E9–E12, G8–G9, B/X/D grupları</td><td>makale sonuçları</td></tr>
+<tr><td>Şubat</td><td>E13–E14 (federated, 5G), veri seti yayını</td><td>Zenodo DOI</td></tr>
+<tr><td>Mart</td><td>Makale yazımı ve gönderim</td><td>gönderim</td></tr></table>
+<div class="box or"><b class="t">Zaman sıkışırsa ne kesilir?</b>Sıradan: E8 → E7 → E14 → E13 → LoRa/B7–B8 → A3–A5. <b>Asla kesilmeyenler:</b> pasif kablolu dinleme, gece verisi, E1/E2/E4, canlı demo. Bitirme notunu bunlar belirler; makale katmanları bunların üzerine kurulur.</div>
+</section>
+
+<!-- 18 -->
+<section class="sec">
+<h1><span class="n">18</span>Literatürle karşılaştırma</h1>
+<p>Aşağıdaki tablo, bildiğimiz ve kısa bir taramada bulduğumuz çalışmalarla yaptığımız ilk karşılaştırma. <b>Her satır, makale yazılmadan önce orijinal kaynağından doğrulanmalı</b>; özellikle “✗” işaretleri “yok” değil “bulamadık” anlamına gelir.</p>
+<table><tr><th>Çalışma / veri seti</th><th>Seri RTU</th><th>Kablosuz</th><th>Analog sinyal</th><th>Süreç</th><th>Uçta</th><th>Adaptif saldırgan</th></tr>
+<tr><td>MSU gaz boru hattı (Morris vd., 2014–15)</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>SWaT / WADI (iTrust)</td><td class="no">✗ (EtherNet/IP)</td><td class="mid">~</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="mid">~</td></tr>
+<tr><td>Edge-IIoTset (2022)</td><td class="no">✗ (Modbus TCP)</td><td class="yes">✓ MQTT</td><td class="no">✗</td><td class="no">✗</td><td class="mid">~</td><td class="no">✗</td></tr>
+<tr><td>Data4Cyber, IIoT-2026 (2026)</td><td class="no">✗ (TCP)</td><td class="yes">✓ MQTT</td><td class="no">✗</td><td class="mid">~</td><td class="mid">?</td><td class="no">✗</td></tr>
+<tr><td>CAN voltaj IDS (Viden, Scission)</td><td>— (CAN)</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="mid">~</td></tr>
+<tr><td>RS-485 sinyal tabanlı tespit (2023)</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="mid">?</td><td class="mid">?</td><td class="mid">?</td></tr>
+<tr><td><b>Bu çalışma</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr></table>
+<div class="box"><b class="t">Okuma listesi (öncelik sırasıyla)</b>
+1) Modbus/RS-485 Attack Detection on Communication Signals with ML (ResearchGate 370452132) — <b>en kritik</b>, farkımızı belirler.<br>
+2) Arp vd., Dos and Don'ts of ML in Computer Security (USENIX Sec. 2022) — değerlendirme yöntemi.<br>
+3) Cho &amp; Shin, Viden (CCS 2017); Kneib &amp; Huth, Scission (CCS 2018) — voltaj parmak izi.<br>
+4) Morris &amp; Gao, MSU ICS veri setleri — seri Modbus taban.<br>
+5) Erba vd., Constrained Concealment Attacks on Reconstruction-based Anomaly Detectors in ICS (ACSAC 2020) — merdiven L3.<br>
+6) Adepu &amp; Mathur, SWaT değişmez tabanlı tespit — Katman 4.<br>
+7) Ferrag vd., Edge-IIoTset (IEEE Access 2022) — MQTT/IIoT karşılaştırması.<br>
+8) McMahan vd., FedAvg (AISTATS 2017) — federated.</div>
+</section>
+
+<!-- 19 -->
+<section class="sec">
+<h1><span class="n">19</span>Riskler ve hakem itirazları</h1>
+<table><tr><th style="width:30%">İtiraz / risk</th><th>Cevap / önlem</th><th style="width:12%">Deney</th></tr>
+<tr><td>Masa üstü düzenek gerçeği temsil etmez</td><td>3 senaryo, farklı baud gecesi, kablo uzunluğu değişimi; sınırlılık bölümünde açıkça</td><td>E5</td></tr>
+<tr><td>Parmak izi çip değil kablo konumunu öğreniyor</td><td>Modül yer değiştirme deneyi</td><td>E10</td></tr>
+<tr><td>İmza sıcaklıkla kayar</td><td>Gece bazlı test; kayma grafiği; gerekirse çevrimiçi güncelleme</td><td>E10</td></tr>
+<tr><td>Model saldırganın donanımını öğreniyor</td><td>E4 kontrolü; elektriksel katmanda bu bilinçli özellik, S4'te fizik devreye girer</td><td>E4</td></tr>
+<tr><td>Derin öğrenmeye gerek var mı?</td><td>Zorunlu tabanlar + istatistiksel test; yalnızca kazandığı yerde iddia</td><td>E1, E3</td></tr>
+<tr><td>Saldırgan IDS'i atlatırsa?</td><td>Merdiven L3 + D2</td><td>E9, E12</td></tr>
+<tr><td>“6G” içi boş</td><td>Federated + 5G emülasyonu ölçümleri; 6G yalnızca bağlam</td><td>E13–14</td></tr>
+<tr><td>Etiketler hatalı</td><td>Nanosaniye loglu otomatik etiket; sınır çerçeveleri ayrı</td><td>—</td></tr>
+<tr><td>Göz hattı bozuyor</td><td>Tampon op-amp; var/yok hata oranı karşılaştırması</td><td>E10</td></tr>
+<tr><td><b>Risk:</b> zaman yetmez</td><td>İki faz; kesme sırası tanımlı (Bölüm 17)</td><td>—</td></tr>
+<tr><td><b>Risk:</b> parça gecikmesi</td><td>Adım 1 donanımsız; sanal hatta tüm yazılım hazır</td><td>—</td></tr>
+<tr><td><b>Risk:</b> literatürde aynısı çıkar</td><td>Okuma listesi 1. madde bu hafta; fark: çok katman + uç + merdiven birlikte</td><td>—</td></tr></table>
+</section>
+
+<!-- 20 -->
+<section class="sec">
+<h1><span class="n">20</span>Hocaya götürülecek sorular</h1>
+<ol>
+<li><b>“6G'den kastınız nedir?”</b> Federated/uç zekâ çerçevesi mi, ağ simülasyonu mu, yoksa yalnızca tartışma bölümü mü? Cevap Bölüm 15'teki kapsamı belirler.</li>
+<li><b>“Bitirme teslim kapsamı aynı mı kalıyor?”</b> Önerimiz: Faz 1 bitirme (Bölüm 1 tablosu), Faz 2 makale.</li>
+<li><b>“Hedef dergi/konferans hangisi?”</b> Q1 bir IoT dergisi ile Q2–Q3 bir dergi arasında beklenen derinlik ve süre çok farklı.</li>
+<li><b>“Elektriksel parmak izi + saldırgan merdiveni fikrini katkı olarak onaylıyor musunuz?”</b> (1 sayfalık öneri ile)</li>
+<li><b>“İkinci hocanın rolü ne olacak?”</b> (ortak yazar, 5G/6G tarafı, laboratuvar/ekipman desteği)</li>
+</ol>
+<div class="big1" style="font-size:13pt">Tek fikir · üç katkı · bir tablo<br><span class="a">bayttan fiziğe</span> · <span class="b">K1 veri seti · K2 uçta füzyon · K3 saldırgan merdiveni</span> · kapsama matrisi</div>
+<h2>Ek A · Komut kartı</h2>
+<pre><span class="c"># Mac</span>
+cd ~/Desktop/"02 Okul"/"Bitirme Projesi"/modbus-rtu-ids &amp;&amp; source .venv/bin/activate &amp;&amp; pytest -q
+socat -d -d pty,raw,echo=0,link=/tmp/ttyM pty,raw,echo=0,link=/tmp/ttyS
+<span class="c"># Pi</span>
+ssh pi@ids.local
+sudo systemctl status ids-dinle ids-model ids-panel
+mosquitto_sub -h localhost -t 'tesis/#' -v
+sudo tcpdump -i wlan0 -w mqtt.pcap port 1883
+chronyc sources -v                         <span class="c"># saat senkronu</span>
+<span class="c"># STM32</span>
+st-flash write build/goz.bin 0x08000000
+<span class="c"># ESP32</span>
+arduino-cli compile -b esp32:esp32:esp32 firmware/esp32/sensor &amp;&amp; arduino-cli upload -p /dev/cu.usbserial-* -b esp32:esp32:esp32 firmware/esp32/sensor
+<span class="c"># 5G emülasyonu (Faz 2)</span>
+docker compose -f 6g/open5gs-ueransim.yml up -d ; ping -I uesimtun0 10.45.0.1</pre>
+<h2>Ek B · Görsel kaynakları ve lisanslar</h2>
+<table style="font-size:8pt"><tr><th>Görsel</th><th>Yazar</th><th>Lisans</th></tr>
+<tr><td>Raspberry Pi 5</td><td>SimonWaldherr</td><td>CC BY 4.0</td></tr>
+<tr><td>STM32 Nucleo</td><td>Avandalen</td><td>CC BY-SA 4.0</td></tr>
+<tr><td>Arduino Uno R3</td><td>SparkFun Electronics</td><td>CC BY 2.0</td></tr>
+<tr><td>ESP-WROOM-32</td><td>Brian Krent</td><td>CC BY-SA 4.0</td></tr>
+<tr><td>Saleae Logic8</td><td>Myself248</td><td>CC BY-SA 2.0</td></tr>
+<tr><td>NEWater SCADA odası</td><td>Z22</td><td>CC BY-SA 4.0</td></tr>
+<tr><td>SCADA operatörü</td><td>U.S. Navy (Joe Schmitt)</td><td>Kamu malı</td></tr>
+<tr><td>PLC örnekleri</td><td>Wikimedia Commons</td><td>CC BY-SA 3.0</td></tr>
+<tr><td>Ra-02 LoRa</td><td>VamosSandor</td><td>CC BY-SA 4.0</td></tr>
+<tr><td>USB–RS-485 dönüştürücü</td><td>S.J. de Waard</td><td>CC BY-SA 3.0</td></tr>
+<tr><td>5G antenleri</td><td>Yumikember</td><td>CC BY-SA 4.0</td></tr></table>
+<p class="mu" style="font-size:8.4pt">Diğer tüm şekiller bu proje için üretilmiş animasyon karelerinden ve çizimlerden alınmıştır. Bu belge eşlik eden videoyla birlikte okunmak üzere hazırlanmıştır.</p>
+</section>
+</body></html>
