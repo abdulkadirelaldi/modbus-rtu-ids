@@ -1,0 +1,67 @@
+{
+ "pi5": {
+  "file": "pi5.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "SimonWaldherr"
+ },
+ "pi5cool": {
+  "file": "pi5cool.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "SimonWaldherr"
+ },
+ "nucleo": {
+  "file": "nucleo.jpg",
+  "lic": "CC0",
+  "artist": "Ordercrazy"
+ },
+ "disco": {
+  "file": "disco.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Viswesr"
+ },
+ "esp32": {
+  "file": "esp32.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Edwiyanto"
+ },
+ "logic": {
+  "file": "logic.jpg",
+  "lic": "CC BY-SA 2.0",
+  "artist": "Myself248"
+ },
+ "usb485": {
+  "file": "usb485.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "S.J. de Waard"
+ },
+ "bread": {
+  "file": "bread.jpg",
+  "lic": "Copyrighted free use",
+  "artist": "en:User:Ilikefood"
+ },
+ "jumper": {
+  "file": "jumper.jpg",
+  "lic": "CC BY-SA 2.0",
+  "artist": "oomlout"
+ },
+ "mac": {
+  "file": "mac.jpg",
+  "lic": "CC BY 2.0",
+  "artist": "Tim Malabuyo from Santa Cruz"
+ },
+ "res": {
+  "file": "res.jpg",
+  "lic": "Public domain",
+  "artist": "Evan-Amos"
+ },
+ "sd": {
+  "file": "sd.jpg",
+  "lic": "CC BY-SA 3.0",
+  "artist": "Afrank99"
+ },
+ "cooler": {
+  "file": "cooler.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Suyash Dwivedi"
+ }
+}
