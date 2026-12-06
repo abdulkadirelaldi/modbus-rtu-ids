@@ -91,8 +91,8 @@ ${[
 /* 4 */{id:'mini',chap:'SCADA nedir?',
 lines:[
 "Şimdi güzel haber: bizim masa üstü düzeneğimiz zaten küçük bir SCADA.||Şimdi güzel haber: bizim masa üstü düzeneğimiz, zaten küçük bir Skada.",
-"Laptopta çalışan Python master, SCADA ana bilgisayarı ve operatör ekranı rolünde.||Laptopta çalışan paytın master, Skada ana bilgisayarı ve operatör ekranı rolünde.",
-"İki STM32 ve bir Arduino, sahadaki RTU'lar.||İki S T M otuz iki ve bir Arduino, sahadaki R T U'lar.",
+"Mac'te çalışan Python master, SCADA ana bilgisayarı ve operatör ekranı rolünde.||Makte çalışan paytın master, Skada ana bilgisayarı ve operatör ekranı rolünde.",
+"Üç STM32 kartı, yani Nucleo ve iki Black Pill, sahadaki RTU'lar.||Üç S T M otuz iki kartı, yani Nükleo ve iki blek pil, sahadaki R T U'lar.",
 "Sıcaklık, pompa ve tank da seviye sıfırdaki fiziksel süreç.",
 "Yani hocanın 'bu zaten SCADA' demesi bu. Hiçbir şeyi çöpe atmıyoruz; projeyi daha büyük bir literatüre yerleştiriyoruz.||Yani hocanın, bu zaten Skada, demesi bu. Hiçbir şeyi çöpe atmıyoruz. Projeyi daha büyük bir literatüre yerleştiriyoruz."],
 html:`
@@ -100,8 +100,8 @@ html:`
 <div class="abs" style="left:1180px;top:170px;font-size:34px;font-weight:800" data-s="0" data-d=".3">Bizim masa</div>
 ${[['Seviye 2','SCADA + HMI','#38bdf8',1],['Seviye 1','RTU / PLC','#22c55e',2],['Seviye 0','Süreç','#f59e0b',3]].map((r,i)=>`
  <div class="abs card" data-s="0" data-d="${.3+i*.3}" style="left:160px;top:${250+i*200}px;width:560px;height:150px;border-color:${r[2]}"><div style="font-size:32px;font-weight:900;color:${r[2]}">${r[0]}</div><div style="font-size:28px;margin-top:8px">${r[1]}</div></div>`).join('')}
-${box(1140,250,620,150,'💻 Laptop · Python master','pymodbus ile her 500 ms\'de sorgu + basit panel','var(--cyan)',1,.6)}
-${box(1140,450,620,150,'STM32 ×2 · Arduino ×1','Slave 1 (adres 1) · Slave 2 (adres 2) · Slave 3 (adres 3)','var(--green)',2,.6)}
+${box(1140,250,620,150,'💻 Mac · Python master','pymodbus ile her 500 ms\'de sorgu + basit panel','var(--cyan)',1,.6)}
+${box(1140,450,620,150,'STM32 ×3 · Nucleo + 2 Black Pill','Slave 1 sıcaklık · Slave 2 pompa · Slave 3 tank','var(--green)',2,.6)}
 ${box(1140,650,620,150,'🌡️ Sıcaklık · ⚙️ Pompa · 🛢️ Tank','fiziksel olarak tutarlı sahte süreç','var(--orange)',3,.6)}
 <svg class="full">${[1,2,3].map((s,i)=>`<path d="M720,${325+i*200} C900,${325+i*200} 960,${325+i*200} 1140,${325+i*200}" stroke="${['#38bdf8','#22c55e','#f59e0b'][i]}" stroke-width="5" fill="none" stroke-dasharray="1" class="d" pathLength="1" data-s="${s}" data-a="d"/>`).join('')}</svg>
 <div class="abs card" data-s="4" data-a="p" style="left:410px;top:830px;width:1100px;text-align:center;border-color:var(--green);font-size:32px;font-weight:800;padding:16px">✅ Düzenek aynı kalıyor → çerçeve: <span class="cy">SCADA güvenliği</span></div>`},
@@ -152,13 +152,13 @@ lines:[
 "Dikkat: standart kurulumda kimse kimliğini kanıtlamıyor. Saldırgan da sensör adına mesaj bırakabilir."],
 html:`
 ${photo('esp32.jpg',140,300,330,250,2,0,'ESP32 · Wi-Fi + Bluetooth')}
-<div class="abs cap" data-s="2" style="left:140px;top:610px">Foto: Brian Krent, CC BY-SA 4.0</div>
+<div class="abs cap" data-s="2" style="left:140px;top:610px">Foto: Edwiyanto, CC BY-SA 4.0</div>
 <div class="abs" data-s="1" data-a="p" style="left:200px;top:180px;font-size:90px">📡</div>
 <div class="abs card" data-s="3" data-a="p" style="left:760px;top:340px;width:400px;height:220px;border-color:var(--orange);text-align:center"><div style="font-size:60px">🏤</div><div style="font-size:34px;font-weight:900;color:var(--orange)">Broker</div><div style="font-size:22px" class="mu">Mosquitto · Raspberry Pi 5</div></div>
 ${[['🖥️ SCADA master / HMI',260],['📊 Canlı panel',440],['🗄️ Kayıt (historian)',620]].map((s,i)=>`<div class="abs card" data-s="5" data-d="${i*.3}" style="left:1450px;top:${s[1]}px;width:380px;font-size:26px;font-weight:700">${s[0]}<div style="font-size:18px" class="mu">abone: tesis/depo/#</div></div>`).join('')}
 ${shot('M470,420 L760,440',1.4,'#22c55e',4,.4,'tesis/depo/seviye = 72')}
 ${[300,480,660].map((y,i)=>shot(`M1160,450 L1450,${y+40}`,1.2,'#22c55e',5,1+i*.2,'72'))}
-<div class="abs card" data-s="7" data-a="p" style="left:520px;top:690px;width:300px;border-color:var(--red);text-align:center"><div style="font-size:50px">💻</div><div style="color:var(--red);font-weight:800;font-size:24px">Saldırgan (aynı Wi-Fi)</div></div>
+<div class="abs card" data-s="7" data-a="p" style="left:520px;top:690px;width:300px;border-color:var(--red);text-align:center"><div style="font-size:50px">💀</div><div style="color:var(--red);font-weight:800;font-size:24px">Saldırgan Pi #2 (aynı Wi-Fi)</div></div>
 ${shot('M820,760 L900,560',1.2,'#ef4444',7,1,'seviye = 50')}
 ${[300,480,660].map((y,i)=>shot(`M1160,450 L1450,${y+40}`,1.2,'#ef4444',7,2.4+i*.2,'50 ⚠'))}
 <div class="abs" data-s="7" data-d="3.6" style="left:900px;top:820px;font-size:28px;font-weight:800;color:var(--red)">varsayılan ayarda kimlik doğrulama yok</div>`},
@@ -168,10 +168,10 @@ lines:[
 "Hepsini birleştirelim. İşte yeni sistemimizin tamamı.",
 "Solda kablolu saha: master, üç slave ve RS-485 hattı.||Solda kablolu saha: master, üç sleyv, ve R S dört yüz seksen beş hattı.",
 "Sağda kablosuz saha: iki ESP32 sensör ve MQTT.||Sağda kablosuz saha: iki E S P otuz iki sensör, ve M Q T T.",
-"Ortada her şeyi gören tek göz: Raspberry Pi 5, yani uç ağ geçidimiz.||Ortada her şeyi gören tek göz: Raspberi pay beş, yani uç ağ geçidimiz.",
+"Ortada her şeyi gören tek göz: birinci Raspberry Pi 5, yani uç ağ geçidimiz. Discovery kartı da ona hattın elektriğini taşır.||Ortada her şeyi gören tek göz: birinci Raspberi pay beş, yani uç ağ geçidimiz. Diskavıri kartı da, ona hattın elektriğini taşır.",
 "Pi iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar ve gerekirse alarm verir.||Pay, iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar, ve gerekirse alarm verir.",
 "Kablolu tarafta Pi'nin gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz; bu donanımla garanti.||Kablolu tarafta, payın gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz. Bu, donanımla garanti.",
-"Saldırganlar da iki tarafta: biri kendi RS-485 dönüştürücüsüyle hatta, biri Wi-Fi ağında.||Saldırganlar da iki tarafta: biri kendi R S dört seksen beş dönüştürücüsüyle hatta, biri vay fay ağında."],
+"Saldırgan ise ikinci Raspberry Pi. İki taraftan da saldırır: kendi RS-485 dönüştürücüsüyle hatta, Wi-Fi'yle de kablosuz ağda.||Saldırgan ise ikinci Raspberi pay. İki taraftan da saldırır: kendi R S dört seksen beş dönüştürücüsüyle hatta, vay fay'la da kablosuz ağda."],
 html:`
 <div class="abs" data-s="1" style="left:90px;top:160px;font-size:26px;font-weight:900;color:var(--cyan)">KABLOLU SAHA · RS-485 · 19200 8E1</div>
 <div class="abs" data-s="2" style="left:1290px;top:160px;font-size:26px;font-weight:900;color:var(--green)">KABLOSUZ SAHA · Wi-Fi · MQTT</div>
@@ -190,11 +190,11 @@ html:`
 </svg>
 ${box(100,450,200,110,'💻 Master','pymodbus','var(--cyan)',1,.2)}
 ${['S1 sıcaklık','S2 pompa','S3 tank'].map((s,i)=>box(285+i*180,720,170,90,s.split(' ')[0],s.split(' ')[1],'',1,.4+i*.2)).join('')}
-${box(1440,330,360,120,'📡 ESP32 #1','uzak tank seviyesi','var(--green)',2,.2)}
-${box(1440,560,360,120,'📡 ESP32 #2','akış / titreşim','var(--green)',2,.5)}
+${box(1440,330,360,120,'📡 ESP32 #1','hat akışı (pompa)','var(--green)',2,.2)}
+${box(1440,560,360,120,'📡 ESP32 #2','tank seviyesi','var(--green)',2,.5)}
 <div class="abs card" data-s="3" data-a="p" style="left:900px;top:330px;width:230px;height:420px;border-color:var(--orange);text-align:center;padding:18px 10px">
  <img src="${G}pi5.jpg" style="width:200px;border-radius:10px">
- <div style="font-size:28px;font-weight:900;color:var(--orange);margin-top:10px">Raspberry Pi 5</div>
+ <div style="font-size:28px;font-weight:900;color:var(--orange);margin-top:10px">Pi 5 #1</div>
  <div style="font-size:18px;margin-top:10px;line-height:1.6;text-align:left;padding-left:12px">Kol 1 · RS-485 dinle<br>Kol 2 · MQTT broker<br>Füzyon modeli<br>Panel · alarm</div>
 </div>
 ${dot('M760,648 C860,648 860,520 900,520',1.4,'#38bdf8',0,4)}
@@ -203,36 +203,65 @@ ${dot('M1440,600 Q1250,620 1130,470',1.6,'#22c55e',.7,4)}
 ${dot('M120,648 L760,648',2.4,'#38bdf8',.2,4)}
 <div class="abs" data-s="4" data-a="p" data-d="1.4" style="left:930px;top:770px;width:180px;text-align:center"><div style="font-size:54px" class="blink">🚨</div></div>
 <div class="abs card" data-s="5" data-a="p" style="left:560px;top:200px;width:560px;border-color:var(--pink)"><div style="font-size:26px;font-weight:800;color:var(--pink)">GPIO14 (TX) → bilerek BOŞ</div><div class="mu" style="font-size:20px">pasif dinleme · hatta yazamaz · IPS değil, IDS</div></div>
-${box(80,830,330,100,'💀 Saldırgan 1','USB-RS485 · hatta','var(--red)',6,0,'padding:14px 20px')}
-${box(1450,780,360,100,'💀 Saldırgan 2','laptop · aynı Wi-Fi','var(--red)',6,.6,'padding:14px 20px')}`},
+${box(80,830,330,100,'💀 Pi 5 #2','USB-RS485 · hatta','var(--red)',6,0,'padding:14px 20px')}
+${box(560,470,300,110,'👁 Discovery','elektrik gözü → Pi #1','var(--violet)',3,.6)}
+${box(1450,780,360,100,'💀 Pi 5 #2','aynı Wi-Fi · sahte MQTT','var(--red)',6,.6,'padding:14px 20px')}`},
 
 /* 8 */{id:'donanim',chap:'Donanım',
 lines:[
-"Masada hangi parçalar olacak, gerçek hallerine bakalım.",
-"Raspberry Pi 5: beynimiz. Dinler, model çalıştırır, paneli sunar.||Raspberi pay beş: beynimiz. Dinler, model çalıştırır, paneli sunar.",
-"STM32 Nucleo kartları: sahadaki slave'ler. Bir tanesi de birazdan anlatacağım elektriksel göz olacak.||S T M otuz iki Nükleo kartları, sahadaki sleyvler. Bir tanesi de, birazdan anlatacağım elektriksel göz olacak.",
-"Arduino Uno: üçüncü slave, tank.||Arduino Uno: üçüncü sleyv, tank.",
-"ESP32: kablosuz sensörlerimiz.||E S P otuz iki: kablosuz sensörlerimiz.",
+"Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberry Pi 5, bir Nucleo ve bir Discovery var; eksikleri ucuza tamamlıyoruz.||Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberi pay beş, bir Nükleo ve bir Diskavıri var. Eksikleri ucuza tamamlıyoruz.",
+"İki Raspberry Pi'nin iki ayrı görevi var: birincisi ağ geçidi, yani bekçimiz; ikincisi saldırgan.||İki Raspberi payın iki ayrı görevi var: birincisi ağ geçidi, yani bekçimiz. İkincisi saldırgan.",
+"STM32 Nucleo: birinci slave, sıcaklık.||S T M otuz iki Nükleo: birinci sleyv, sıcaklık.",
+"İki Black Pill: Nucleo'yla aynı aileden, ucuz STM32 kartları. Pompa ve tank slave'leri bunlar. Aynı kodu çalıştırırlar.||İki blek pil: Nükleoyla aynı aileden, ucuz S T M otuz iki kartları. Pompa ve tank sleyvleri bunlar. Aynı kodu çalıştırırlar.",
+"Discovery kartı ise elektriksel gözümüz: iki ADC'si aynı anda hattı örnekler.||Diskavıri kartı ise elektriksel gözümüz. İki A D C'si aynı anda hattı örnekler.",
+"İki ESP32: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.||İki E S P otuz iki: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.",
 "Lojik analizör: hattaki sinyali görüp zamanlamayı doğrulamamıza yarar.",
-"USB RS-485 dönüştürücüler: master ve saldırgan bunlarla hatta bağlanır.||U S B, R S dört seksen beş dönüştürücüler: master ve saldırgan, bunlarla hatta bağlanır.",
-"Bir de MAX485 modülleri, dirençler, breadboard ve bükümlü kablo. Toplam maliyet birkaç bin lirayı geçmiyor.||Bir de, MAX dört seksen beş modülleri, dirençler, breadbord ve bükümlü kablo. Toplam maliyet, birkaç bin lirayı geçmiyor."],
+"USB RS-485 dönüştürücüler Mac'i ve saldırgan Pi'yi hatta bağlar. XY-485 modülleri de kartları ve bekçi Pi'yi. Üç virgül üç voltla çalıştıkları için Pi'ye güvenle takılır.||U S B, R S dört seksen beş dönüştürücüler, maki ve saldırgan payı hatta bağlar. İks ve dört seksen beş modülleri de, kartları ve bekçi payı. Üç virgül üç voltla çalıştıkları için, paya güvenle takılır.",
+"Bir de dirençler, breadboard, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet yaklaşık üç bin lira. Op-amp almıyoruz; dirençli bölücü yeterli.||Bir de dirençler, breadbord, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet, yaklaşık üç bin lira. Op amp almıyoruz. Dirençli bölücü yeterli."],
 html:`
-${[['pi5.jpg','Raspberry Pi 5','uç ağ geçidi · beyin',1,'SimonWaldherr, CC BY 4.0'],['nucleo.jpg','STM32 Nucleo','slave 1–2 + elektriksel göz',2,'Avandalen, CC BY-SA 4.0'],['uno.jpg','Arduino Uno','slave 3 · tank',3,'SparkFun, CC BY 2.0'],['esp32.jpg','ESP32','kablosuz sensör',4,'B. Krent, CC BY-SA 4.0'],['logic.jpg','Lojik analizör','sinyal ve zamanlama doğrulama',5,'Myself248, CC BY-SA 2.0'],['usb485.jpg','USB ↔ RS-485','master + saldırgan bağlantısı',6,'S.J. de Waard, CC BY-SA 3.0']].map((p,i)=>`
-<div class="abs" data-s="${p[3]}" data-a="p" style="left:${110+(i%3)*580}px;top:${170+Math.floor(i/3)*370}px;width:520px">
- <div class="photo" style="height:250px"><img src="${G}${p[0]}"></div>
- <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:28px;font-weight:900">${p[1]}</span><span class="cy" style="font-size:20px;font-weight:700">${p[2]}</span></div>
- <div class="cap" style="font-size:13px">Foto: ${p[4]} · temsili görsel</div>
+<div class="abs" data-s="0" data-o="1" style="left:110px;top:200px;width:1700px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+ ${[['pi5.jpg','Pi 5 ×2'],['nucleo.jpg','Nucleo'],['disco.jpg','Discovery'],['mac.jpg','Mac']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="gr" style="font-size:22px">elde var</span></div></div>`).join('')}
+</div>
+${[['pi5.jpg','Raspberry Pi 5 ×2','#1 bekçi · #2 saldırgan',1,'SimonWaldherr, CC BY 4.0','elde'],['nucleo.jpg','STM32 Nucleo','slave 1 · sıcaklık',2,'Ordercrazy, CC0','elde'],['blackpill.svg','Black Pill F411 ×2','slave 2 pompa · slave 3 tank',3,'çizim','al'],['disco.jpg','STM32 Discovery','elektriksel göz · dual ADC',4,'Viswesr, CC BY-SA 3.0','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · MQTT',5,'Edwiyanto, CC BY-SA 4.0','al'],['logic.jpg','Lojik analizör','zamanlama doğrulama',6,'Myself248, CC BY-SA 2.0','al'],['usb485.jpg','USB ↔ RS-485 ×2','Mac + saldırgan Pi',7,'S.J. de Waard, CC BY-SA 3.0','al'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi (3,3 V)',7,'çizim','al']].map((p,i)=>`
+<div class="abs" data-s="${p[3]}" data-a="p" data-d="${i==7?2.5:0}" style="left:${90+(i%4)*440}px;top:${150+Math.floor(i/4)*390}px;width:410px">
+ <div class="photo" style="height:250px"><img src="${G}${p[0]}" style="${p[0]=='disco.jpg'?'object-position:center 30%':''}${p[0].endsWith('.svg')?';object-fit:contain':''}"></div>
+ <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:26px;font-weight:900">${p[1]}</span><span style="font-size:17px;font-weight:800;padding:2px 10px;border-radius:20px;border:1.5px solid;${p[5]=='elde'?'color:var(--green)':'color:var(--orange)'}">${p[5]=='elde'?'ELDE':'ALINACAK'}</span></div>
+ <div class="cy" style="font-size:20px;font-weight:700">${p[2]}</div>
+ <div class="cap" style="font-size:13px">${p[4]=='çizim'?'temsili çizim':'Foto: '+p[4]+' · temsili görsel'}</div>
 </div>`).join('')}
-<div class="abs card" data-s="7" data-a="p" style="left:110px;top:150px;width:1700px;height:720px;background:#0a1422;border-color:var(--orange)">
+<div class="abs card" data-s="8" data-a="p" style="left:60px;top:130px;width:1800px;height:800px;background:#0a1422;border-color:var(--orange);padding:40px 60px">
  <div style="font-size:40px;font-weight:900;color:var(--orange)">Küçük ama kritik parçalar</div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;font-size:30px;margin-top:30px;line-height:1.4">
-  <div>🔌 MAX485 modül ×4 <span class="mu">— TTL ↔ RS-485</span></div><div>🟨 XY-485 ×1 <span class="mu">— Pi için 3,3 V</span></div>
-  <div>🟣 120 Ω ×2 <span class="mu">— uç sonlandırma</span></div><div>🟤 560 Ω ×2 <span class="mu">— failsafe bias</span></div>
-  <div>🧵 bükümlü çift (CAT5) <span class="mu">— A/B + GND</span></div><div>🍞 breadboard ×2 · jumper</div>
-  <div>📡 ESP32 DevKit ×2–3 <span class="mu">— yeni</span></div><div>🔢 dirençli bölücü <span class="mu">— ADC girişi (yeni)</span></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;font-size:29px;margin-top:26px;line-height:1.4">
+  <div>🟦 XY-485 ×4 <span class="mu">— 3,3 V, otomatik yön</span></div><div>🔌 USB-RS485 ×2 <span class="mu">— Mac + Pi #2</span></div>
+  <div>🟣 120 Ω ×2 <span class="mu">— yalnız iki uçta</span></div><div>🟤 560 Ω ×2 <span class="mu">— failsafe bias</span></div>
+  <div>🔢 10k / 15k bölücü <span class="mu">— 5 V → 3,0 V, Discovery ADC</span></div><div>🧵 bükümlü çift (CAT5) <span class="mu">— A/B + GND</span></div>
+  <div>🍞 breadboard ×2 · jumper ×3 tip</div><div>🚨 3 LED + buzzer <span class="mu">— alarm (Pi #1)</span></div>
+  <div>🌀 Active Cooler <span class="mu">— bekçi Pi</span></div><div>🚫 op-amp <span class="mu">— gerek yok (MCP6002 yavaş)</span></div>
  </div>
- <div style="font-size:34px;font-weight:900;margin-top:40px">Toplam: <span class="gr">≈ 2.000–2.500 TL</span> <span class="mu" style="font-size:24px">(Pi ve kartlar elde)</span></div>
+ <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 2.900 TL</span> <span class="mu" style="font-size:24px">(Pi'ler ve iki STM32 elde · ayrıntı: alışveriş PDF'i)</span></div>
 </div>`},
+
+/* 8b */{id:'masa',chap:'Masa düzeneği',
+lines:[
+"Şimdi bunları masaya yerleştirelim. Kuşbakışı bakıyoruz.",
+"Ortada RS-485 omurgası var: breadboard üstünde bükümlü çift, A ve B. 120 ohm dirençler yalnızca iki uçta.||Ortada R S dört seksen beş omurgası var: breadbord üstünde bükümlü çift, A ve B. Yüz yirmi ohm dirençler, yalnızca iki uçta.",
+"Sol üstte Mac: master ve operatör ekranı. USB dönüştürücüsü hattın sol ucuna bağlanır.||Sol üstte Mak: master ve operatör ekranı. U S B dönüştürücüsü, hattın sol ucuna bağlanır.",
+"Altta üç slave: Nucleo sıcaklık, iki Black Pill pompa ve tank. Her biri hatta bir XY-485 modülüyle bağlanır.||Altta üç sleyv: Nükleo sıcaklık, iki blek pil pompa ve tank. Her biri hatta, bir iks ve dört seksen beş modülüyle bağlanır.",
+"Pompa ve tank kartlarının hemen altında iki ESP32. Süreci kablodan bağımsız ölçer, Wi-Fi ile yayınlarlar.||Pompa ve tank kartlarının hemen altında iki E S P otuz iki. Süreci kablodan bağımsız ölçer, vay fay ile yayınlarlar.",
+"Sağ altta bekçi: birinci Pi. Hattın sağ ucunda, yalnızca dinler. Broker, model, panel ve alarm ışıkları onda.||Sağ altta bekçi: birinci pay. Hattın sağ ucunda, yalnızca dinler. Brokır, model, panel ve alarm ışıkları onda.",
+"Üstte ölçüm aletleri: Discovery kartı elektrik gözü, yanında lojik analizör. Discovery hatta en kısa kabloyla bağlanır.||Üstte ölçüm aletleri: Diskavıri kartı elektrik gözü, yanında lojik analizör. Diskavıri, hatta en kısa kabloyla bağlanır.",
+"Sağ üstte ikinci Pi: saldırgan. Hem kablolu hatta hem Wi-Fi ağında saldırı yapacak.||Sağ üstte ikinci pay: saldırgan. Hem kablolu hatta, hem vay fay ağında saldırı yapacak.",
+"Parçaların tam listesi, linkleri ve Samsun'a en hızlı nasıl geleceği alışveriş PDF'inde.||Parçaların tam listesi, linkleri, ve Samsun'a en hızlı nasıl geleceği, alışveriş pe de ef'inde."],
+css:`.ring{position:absolute;border:5px solid #fbbf24;border-radius:16px;box-shadow:0 0 0 4px #0008,0 0 30px #fbbf24}`,
+html:`
+<div class="abs" data-s="-1" data-a="i" style="left:50px;top:140px;width:1250px"><img src="${G}masa.png" style="width:1250px;display:block;border-radius:14px;box-shadow:0 20px 50px #0009"></div>
+${(()=>{const k=1250/1047,X=v=>50+v*k,Y=v=>140+v*k;
+const R=[[1,55,285,940,66],[2,10,10,240,225],[3,50,385,140,195],[3,340,385,130,85],[3,575,385,130,85],[4,432,522,88,100],[4,667,522,88,100],[5,815,380,225,205],[6,262,100,122,115],[6,442,110,122,98],[7,770,10,220,210]];
+return R.map(r=>`<div class="ring" data-s="${r[0]}" data-a="p" data-o="${r[0]+1}" style="left:${X(r[1])}px;top:${Y(r[2])}px;width:${r[3]*k}px;height:${r[4]*k}px"></div>`).join('')})()}
+${[[1,'RS-485 omurgası','A/B bükümlü çift · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · USB-RS485 #1 · sol uç','#f59e0b'],[3,'③④ 3 slave','Nucleo · Black Pill ×2 · XY-485 ile','#38bdf8'],[4,'⑦ ESP32 ×2','akış + seviye · Wi-Fi/MQTT','#22c55e'],[5,'⑧ Pi 5 #1 · bekçi','yalnız RX · broker · model · alarm','#22c55e'],[6,'⑤⑥ Ölçüm','Discovery elektrik gözü · lojik analizör','#a78bfa'],[7,'② Pi 5 #2 · saldırgan','USB-RS485 #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
+<div class="abs card" data-s="8" data-a="p" style="left:330px;top:330px;width:1000px;text-align:center;border:3px solid var(--orange);background:#0a1422f2;padding:36px">
+ <div style="font-size:64px">📄</div><div style="font-size:40px;font-weight:900;margin-top:10px" class="or">Bitirme_Alisveris_Listesi_ve_Masa_Duzenegi.pdf</div>
+ <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 2.900 TL</div></div>`},
 
 /* 9 */{id:'fikir',chap:'Ana fikir',
 lines:[
@@ -258,9 +287,9 @@ lines:[
 "Birinci katman: elektriksel parmak izi.",
 "Aynı baytı gönderen iki vericiye osiloskopla bakarsan sinyaller birbirinin aynısı değildir.",
 "Voltaj seviyesi biraz farklı, yükselme hızı farklı, köşelerdeki taşma farklı.",
-"Bunu yakalamak için bir STM32'nin analog dijital çeviricisini, yani ADC'sini kullanacağız.||Bunu yakalamak için, bir S T M otuz ikinin analog dijital çeviricisini, yani A D C'sini kullanacağız.",
-"19200 baud hızında bir bit 52 mikrosaniye sürer. STM32 saniyede yaklaşık 2 milyon örnek alır; bu da bit başına yaklaşık 100 ölçüm demek.||On dokuz bin iki yüz bod hızında, bir bit elli iki mikrosaniye sürer. S T M otuz iki, saniyede yaklaşık iki milyon örnek alır. Bu da, bit başına yaklaşık yüz ölçüm demek.",
-"A ve B tellerini birer dirençli bölücüyle STM32'ye bağlıyoruz; beş volt, üç virgül üç volta iner.||A ve B tellerini, birer dirençli bölücüyle S T M otuz ikiye bağlıyoruz. Beş volt, üç virgül üç volta iner.",
+"Bunu yakalamak için Discovery kartındaki STM32'nin analog dijital çeviricisini, yani ADC'sini kullanacağız.||Bunu yakalamak için, Diskavıri kartındaki S T M otuz ikinin analog dijital çeviricisini, yani A D C'sini kullanacağız.",
+"19200 baud hızında bir bit 52 mikrosaniye sürer. Discovery iki ADC'yi aynı anda çalıştırıp saniyede yaklaşık 2,4 milyon örnek alır; bu da bit başına yüzden fazla ölçüm demek.||On dokuz bin iki yüz bod hızında, bir bit elli iki mikrosaniye sürer. Diskavıri, iki A D C'yi aynı anda çalıştırıp, saniyede yaklaşık iki virgül dört milyon örnek alır. Bu da, bit başına yüzden fazla ölçüm demek.",
+"A ve B tellerini on ve on beş kiloohmluk birer bölücüyle Discovery'ye bağlıyoruz; beş volt, üç volta iner. Op-amp'a gerek yok.||A ve B tellerini, on ve on beş kiloohmluk birer bölücüyle Diskavıriye bağlıyoruz. Beş volt, üç volta iner. Op ampa gerek yok.",
 "Her çerçevenin imzasını çıkarıp Pi'ye gönderiyoruz. Kayıtlı vericinin imzasına uymuyorsa bu bir uyarı.||Her çerçevenin imzasını çıkarıp, paya gönderiyoruz. Kayıtlı vericinin imzasına uymuyorsa, bu bir uyarı.",
 "Arabalardaki CAN hattında bu fikir biliniyor; RS-485'te ise çok az çalışılmış.||Arabalardaki ken hattında bu fikir biliniyor. R S dört seksen beşte ise, çok az çalışılmış."],
 html:`
@@ -278,11 +307,11 @@ html:`
  </g>
  <g data-s="4" data-a="i">${Array.from({length:40},(_,i)=>`<circle cx="${510+i*9}" cy="${i<1?560:i<3?420:340}" r="6" fill="#a78bfa"/>`).join('')}</g>
 </svg>
-<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}nucleo.jpg"></div><div style="font-size:26px;font-weight:900;margin-top:8px">STM32 = “elektriksel göz”</div><div class="cap">ADC ≈ 2 Msps · Foto: Avandalen, CC BY-SA 4.0</div></div>
+<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}disco.jpg" style="object-position:center 30%"></div><div style="font-size:26px;font-weight:900;margin-top:8px">Discovery = “elektriksel göz”</div><div class="cap">dual ADC ≈ 2,4 Msps · Foto: Viswesr, CC BY-SA 3.0 · temsili</div></div>
 <div class="abs" style="left:1290px;top:470px;width:520px;display:grid;gap:12px">
- ${[['1 bit @19200','52 µs'],['ADC hızı','≈ 2 Msps'],['bit başına örnek','≈ 100']].map((r,i)=>`<div class="card" data-s="4" data-d="${i*.8}" style="display:flex;justify-content:space-between;font-size:28px;padding:14px 22px"><span class="mu">${r[0]}</span><b class="vi">${r[1]}</b></div>`).join('')}
+ ${[['1 bit @19200','52 µs'],['ADC hızı (dual)','≈ 2,4 Msps'],['bit başına örnek','≈ 125']].map((r,i)=>`<div class="card" data-s="4" data-d="${i*.8}" style="display:flex;justify-content:space-between;font-size:28px;padding:14px 22px"><span class="mu">${r[0]}</span><b class="vi">${r[1]}</b></div>`).join('')}
 </div>
-<div class="abs card" data-s="5" data-a="p" style="left:110px;top:720px;width:620px;font-size:24px;line-height:1.5"><b class="cy">A</b> ─[ 10k ]─┬─[ 20k ]─ GND<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──→ ADC1 (≤3,3 V) <span class="mu">· B için aynısı → ADC2</span></div>
+<div class="abs card" data-s="5" data-a="p" style="left:110px;top:720px;width:620px;font-size:24px;line-height:1.5"><b class="cy">A</b> ─[ 10k ]─┬─[ 15k ]─ GND<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──→ ADC1 (≈3,0 V) <span class="mu">· B için aynısı → ADC2</span></div>
 <div class="abs card" data-s="6" data-a="p" style="left:780px;top:720px;width:640px;font-size:24px;border-color:var(--red)">imza = [seviye, yükselme, taşma, bias…] → <b>Pi</b><br><b class="rd">kayıtlı “master” imzasına uymuyor → uyarı</b></div>
 <div class="abs card" data-s="7" data-a="p" style="left:1470px;top:720px;width:340px;font-size:22px;border-color:var(--violet)"><b class="vi">CAN</b>: Viden, Scission…<br><b class="or">RS-485</b>: az çalışılmış</div>`},
 
@@ -453,7 +482,7 @@ lines:[
 "Satın alabileceğin bir 6G modülü yok. Boş bir etiket olarak kullanırsak hakemler hemen yakalar.||Satın alabileceğin bir altı ge modülü yok. Boş bir etiket olarak kullanırsak, hakemler hemen yakalar.",
 "6G'nin ana fikirlerinden biri, zekânın ağın ucunda çalışması. Bizim Pi tam olarak bu.||Altı genin ana fikirlerinden biri, zekânın ağın ucunda çalışması. Bizim pay, tam olarak bu.",
 "İlk adım federated öğrenme: farklı tesislerdeki ağ geçitleri ham veriyi paylaşmadan, sadece model güncellemelerini paylaşarak birlikte öğrenir.||İlk adım, federe öğrenme. Farklı tesislerdeki ağ geçitleri, ham veriyi paylaşmadan, sadece model güncellemelerini paylaşarak birlikte öğrenir.",
-"İkinci adım: laptopta Open5GS ve UERANSIM ile yazılımsal bir 5G ağı kuracağız.||İkinci adım: laptopta, open beş ge es, ve yu-ran-sim ile, yazılımsal bir beş ge ağı kuracağız.",
+"İkinci adım: Mac'te Open5GS ve UERANSIM ile yazılımsal bir 5G ağı kuracağız. Çekirdek Mac'te çalışır, Pi'yi yormaz.||İkinci adım: makte, open beş ge es, ve yu-ran-sim ile, yazılımsal bir beş ge ağı kuracağız. Çekirdek makte çalışır, payı yormaz.",
 "Alarmlar ve model güncellemeleri bu ağ üzerinden taşınacak; gecikmeyi ve veri boyutunu ölçeceğiz.",
 "Böylece 6G iddiamız ölçülebilir ama mütevazı olur.||Böylece altı ge iddiamız, ölçülebilir ama mütevazı olur."],
 html:`
@@ -463,10 +492,10 @@ html:`
  <div class="card" data-s="1" style="margin-top:50px;border-color:var(--red);font-size:30px">❌ satın alınabilir 6G modülü yok<br>❌ “6G” etiketi tek başına → <b class="rd">ret sebebi</b></div>
  <div class="card" data-s="2" style="margin-top:24px;border-color:var(--green);font-size:30px">✅ 6G vizyonu: <b>AI-native, zekâ ağın ucunda</b> → <b class="or">bizim Pi</b></div>
 </div>
-${[[300,'Tesis A'],[960,'Tesis B'],[1620,'Tesis C']].map((t,i)=>`<div class="abs card" data-s="3" data-a="p" data-d="${i*.4}" style="left:${t[0]-150}px;top:640px;width:300px;text-align:center;border-color:var(--orange)"><div style="font-size:26px;font-weight:900">🏭 ${t[1]}</div><div class="mu" style="font-size:20px">Pi + yerel veri 🔒</div></div>`).join('')}
+${[[300,'Tesis A','Pi #1'],[960,'Tesis B','Pi #2'],[1620,'Tesis C','simüle']].map((t,i)=>`<div class="abs card" data-s="3" data-a="p" data-d="${i*.4}" style="left:${t[0]-150}px;top:640px;width:300px;text-align:center;border-color:var(--orange)"><div style="font-size:26px;font-weight:900">🏭 ${t[1]}</div><div class="mu" style="font-size:20px">${t[2]} + yerel veri 🔒</div></div>`).join('')}
 <div class="abs card" data-s="3" data-a="p" data-d="1.4" style="left:760px;top:240px;width:400px;text-align:center;border-color:var(--violet)"><div style="font-size:28px;font-weight:900" class="vi">Federated sunucu</div><div class="mu" style="font-size:20px">yalnızca ağırlıkları birleştirir</div></div>
 ${[300,960,1620].map((x,i)=>dot(`M${x},640 L960,330`,2,'#a78bfa',i*.33,3,2))}
-<div class="abs card" data-s="4" data-a="p" style="left:660px;top:420px;width:600px;text-align:center;border-color:var(--cyan)"><div style="font-size:28px;font-weight:900" class="cy">📶 Open5GS + UERANSIM</div><div class="mu" style="font-size:20px">yazılımsal 5G çekirdeği + baz istasyonu (laptop)</div></div>
+<div class="abs card" data-s="4" data-a="p" style="left:660px;top:420px;width:600px;text-align:center;border-color:var(--cyan)"><div style="font-size:28px;font-weight:900" class="cy">📶 Open5GS + UERANSIM</div><div class="mu" style="font-size:20px">yazılımsal 5G çekirdeği + baz istasyonu (Mac)</div></div>
 <div class="abs card" data-s="5" data-a="p" style="left:1300px;top:420px;width:500px;font-size:24px"><b>ölç</b>: alarm gecikmesi (ms) · güncelleme boyutu (KB) · tur sayısı</div>
 <div class="abs" data-s="6" data-a="p" style="left:140px;top:430px;width:460px;font-size:30px;font-weight:900;color:var(--violet)">6G = bağlam,<br>katkı değil ✔</div>`},
 
@@ -474,14 +503,14 @@ ${[300,960,1620].map((x,i)=>dot(`M${x},640 L960,330`,2,'#a78bfa',i*.33,3,2))}
 lines:[
 "Şimdi en pratik kısım: adım adım ne yapacağız?",
 "Adım bir: parçalar gelmeden önce Mac'te sanal seri portlarla master ve slave yazılımını test ediyoruz.||Adım bir: parçalar gelmeden önce, makte sanal seri portlarla, master ve sleyv yazılımını test ediyoruz.",
-"Adım iki: kablolu hattı kuruyoruz. Sonlandırma, bias dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.||Adım iki: kablolu hattı kuruyoruz. Sonlandırma, bayas dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.",
-"Adım üç: Pi dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.||Adım üç: pay dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.",
-"Adım dört: saldırı aracını yazıp ilk gece kaydını alıyoruz.",
-"Adım beş: STM32 ile elektriksel göz prototipi.||Adım beş: S T M otuz iki ile, elektriksel göz prototipi.",
+"Adım iki: parçalar gelince kablolu hattı kuruyoruz. XY-485 modülleri, sonlandırma, bias dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.||Adım iki: parçalar gelince kablolu hattı kuruyoruz. İks ve dört seksen beş modülleri, sonlandırma, bayas dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.",
+"Adım üç: bekçi Pi dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.||Adım üç: bekçi pay dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.",
+"Adım dört: saldırgan Pi'ye saldırı aracını yazıp ilk gece kaydını alıyoruz.||Adım dört: saldırgan paya saldırı aracını yazıp, ilk gece kaydını alıyoruz.",
+"Adım beş: Discovery kartıyla elektriksel göz prototipi.||Adım beş: Diskavıri kartıyla, elektriksel göz prototipi.",
 "Adım altı: ESP32 sensörler ve Mosquitto broker.||Adım altı: E S P otuz iki sensörler, ve Moskito brokır.",
 "Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: 6G deneyleri ve makale.||Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: altı ge deneyleri ve makale."],
 html:`
-${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','120 Ω · 560 Ω bias · GND · lojik analizör','#38bdf8'],['3','Pi dinler','UART RX · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','C/S saldırıları · log · ilk gece','#ef4444'],['5','Elektriksel göz','STM32 ADC · imza → Pi','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
+${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-485 · 120 Ω · 560 Ω bias · GND · analizör','#38bdf8'],['3','Pi #1 dinler','UART RX (pin 10) · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','Pi #2 · C/S saldırıları · ilk gece','#ef4444'],['5','Elektriksel göz','Discovery dual ADC · imza → Pi #1','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
 <div class="abs card" data-s="${i<7?i+1:7}" data-a="p" data-d="${i==7?2.5:0}" style="left:${110+(i%4)*435}px;top:${190+Math.floor(i/4)*330}px;width:400px;height:290px;border-color:${a[3]}">
  <div style="font-size:70px;font-weight:900;color:${a[3]};line-height:1">${a[0]}</div>
  <div style="font-size:34px;font-weight:900;margin-top:14px">${a[1]}</div>
@@ -502,7 +531,7 @@ html:`
 <div class="abs" data-s="1" data-d=".8" style="left:160px;top:380px;font-size:32px;font-weight:900" class="cy">Faz 1 · Bitirme</div>
 <div class="abs" data-s="3" data-a="x" style="left:930px;top:470px;width:850px;height:60px;background:#a78bfa55;border:2px solid var(--violet);border-radius:12px;transform-origin:left"></div>
 <div class="abs" data-s="3" data-d=".8" style="left:950px;top:380px;font-size:32px;font-weight:900" class="vi">Faz 2 · Makale</div>
-${[['2 Ara','bugün',140,0],['K2 · 12 Ara','',340,2],['K3 · 18 Ara','',520,2],['K4 · 27 Ara','',720,2],['1 Oca','teslim',900,1],['Şubat','',1300,3],['Mart','gönderim',1720,3]].map((m,i)=>`<div class="abs" data-s="${m[3]}" data-a="p" data-d="${i*.25}" style="left:${m[2]-70}px;top:560px;width:140px;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:var(--orange);margin:-48px auto 18px"></div><div style="font-size:24px;font-weight:900">${m[0]}</div><div class="mu" style="font-size:20px">${m[1]}</div></div>`).join('')}
+${[['6 Ara','bugün',140,0],['K2 · 12 Ara','',340,2],['K3 · 18 Ara','',520,2],['K4 · 27 Ara','',720,2],['1 Oca','teslim',900,1],['Şubat','',1300,3],['Mart','gönderim',1720,3]].map((m,i)=>`<div class="abs" data-s="${m[3]}" data-a="p" data-d="${i*.25}" style="left:${m[2]-70}px;top:560px;width:140px;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:var(--orange);margin:-48px auto 18px"></div><div style="font-size:24px;font-weight:900">${m[0]}</div><div class="mu" style="font-size:20px">${m[1]}</div></div>`).join('')}
 <div class="abs card" data-s="1" data-d="1.4" style="left:140px;top:690px;width:760px;font-size:24px;line-height:1.5">✔ kablolu hat + Pi + saldırılar + model<br>✔ 1–2 ESP32 / MQTT · ✔ elektriksel göz prototipi</div>
 <div class="abs card" data-s="3" data-d="1.4" style="left:960px;top:690px;width:820px;font-size:24px;line-height:1.5">✔ saldırgan merdiveni · ✔ C/D grubu saldırılar<br>✔ federated + Open5GS/UERANSIM · ✔ makale yazımı</div>
 <div class="abs" data-s="4" data-a="p" style="left:0;right:0;top:200px;text-align:center;font-size:30px;font-weight:800">Öncelik: <span class="cy">E1 › E2 › E4 › E3 › E6 › E5 › E7 › E8</span> · sondan kes, çekirdeği koru</div>`},
