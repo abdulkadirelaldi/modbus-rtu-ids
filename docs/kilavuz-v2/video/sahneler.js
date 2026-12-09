@@ -92,7 +92,7 @@ ${[
 lines:[
 "Şimdi güzel haber: bizim masa üstü düzeneğimiz zaten küçük bir SCADA.||Şimdi güzel haber: bizim masa üstü düzeneğimiz, zaten küçük bir Skada.",
 "Mac'te çalışan Python master, SCADA ana bilgisayarı ve operatör ekranı rolünde.||Makte çalışan paytın master, Skada ana bilgisayarı ve operatör ekranı rolünde.",
-"Üç STM32 kartı, yani Nucleo ve iki Black Pill, sahadaki RTU'lar.||Üç S T M otuz iki kartı, yani Nükleo ve iki blek pil, sahadaki R T U'lar.",
+"Bir STM32 Discovery ve iki Arduino Uno, sahadaki RTU'lar.||Bir S T M otuz iki Diskavıri ve iki Arduino Uno, sahadaki R T U'lar.",
 "Sıcaklık, pompa ve tank da seviye sıfırdaki fiziksel süreç.",
 "Yani hocanın 'bu zaten SCADA' demesi bu. Hiçbir şeyi çöpe atmıyoruz; projeyi daha büyük bir literatüre yerleştiriyoruz.||Yani hocanın, bu zaten Skada, demesi bu. Hiçbir şeyi çöpe atmıyoruz. Projeyi daha büyük bir literatüre yerleştiriyoruz."],
 html:`
@@ -101,7 +101,7 @@ html:`
 ${[['Seviye 2','SCADA + HMI','#38bdf8',1],['Seviye 1','RTU / PLC','#22c55e',2],['Seviye 0','Süreç','#f59e0b',3]].map((r,i)=>`
  <div class="abs card" data-s="0" data-d="${.3+i*.3}" style="left:160px;top:${250+i*200}px;width:560px;height:150px;border-color:${r[2]}"><div style="font-size:32px;font-weight:900;color:${r[2]}">${r[0]}</div><div style="font-size:28px;margin-top:8px">${r[1]}</div></div>`).join('')}
 ${box(1140,250,620,150,'💻 Mac · Python master','pymodbus ile her 500 ms\'de sorgu + basit panel','var(--cyan)',1,.6)}
-${box(1140,450,620,150,'STM32 ×3 · Nucleo + 2 Black Pill','Slave 1 sıcaklık · Slave 2 pompa · Slave 3 tank','var(--green)',2,.6)}
+${box(1140,450,620,150,'L-Discovery + Arduino Uno ×2','Slave 1 sıcaklık · Slave 2 pompa · Slave 3 tank','var(--green)',2,.6)}
 ${box(1140,650,620,150,'🌡️ Sıcaklık · ⚙️ Pompa · 🛢️ Tank','fiziksel olarak tutarlı sahte süreç','var(--orange)',3,.6)}
 <svg class="full">${[1,2,3].map((s,i)=>`<path d="M720,${325+i*200} C900,${325+i*200} 960,${325+i*200} 1140,${325+i*200}" stroke="${['#38bdf8','#22c55e','#f59e0b'][i]}" stroke-width="5" fill="none" stroke-dasharray="1" class="d" pathLength="1" data-s="${s}" data-a="d"/>`).join('')}</svg>
 <div class="abs card" data-s="4" data-a="p" style="left:410px;top:830px;width:1100px;text-align:center;border-color:var(--green);font-size:32px;font-weight:800;padding:16px">✅ Düzenek aynı kalıyor → çerçeve: <span class="cy">SCADA güvenliği</span></div>`},
@@ -168,7 +168,7 @@ lines:[
 "Hepsini birleştirelim. İşte yeni sistemimizin tamamı.",
 "Solda kablolu saha: master, üç slave ve RS-485 hattı.||Solda kablolu saha: master, üç sleyv, ve R S dört yüz seksen beş hattı.",
 "Sağda kablosuz saha: iki ESP32 sensör ve MQTT.||Sağda kablosuz saha: iki E S P otuz iki sensör, ve M Q T T.",
-"Ortada her şeyi gören tek göz: birinci Raspberry Pi 5, yani uç ağ geçidimiz. Discovery kartı da ona hattın elektriğini taşır.||Ortada her şeyi gören tek göz: birinci Raspberi pay beş, yani uç ağ geçidimiz. Diskavıri kartı da, ona hattın elektriğini taşır.",
+"Ortada her şeyi gören tek göz: birinci Raspberry Pi 5, yani uç ağ geçidimiz. Nucleo kartı da ona hattın elektriğini taşır.||Ortada her şeyi gören tek göz: birinci Raspberi pay beş, yani uç ağ geçidimiz. Nükleo kartı da, ona hattın elektriğini taşır.",
 "Pi iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar ve gerekirse alarm verir.||Pay, iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar, ve gerekirse alarm verir.",
 "Kablolu tarafta Pi'nin gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz; bu donanımla garanti.||Kablolu tarafta, payın gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz. Bu, donanımla garanti.",
 "Saldırgan ise ikinci Raspberry Pi. İki taraftan da saldırır: kendi RS-485 dönüştürücüsüyle hatta, Wi-Fi'yle de kablosuz ağda.||Saldırgan ise ikinci Raspberi pay. İki taraftan da saldırır: kendi R S dört seksen beş dönüştürücüsüyle hatta, vay fay'la da kablosuz ağda."],
@@ -204,25 +204,25 @@ ${dot('M120,648 L760,648',2.4,'#38bdf8',.2,4)}
 <div class="abs" data-s="4" data-a="p" data-d="1.4" style="left:930px;top:770px;width:180px;text-align:center"><div style="font-size:54px" class="blink">🚨</div></div>
 <div class="abs card" data-s="5" data-a="p" style="left:560px;top:200px;width:560px;border-color:var(--pink)"><div style="font-size:26px;font-weight:800;color:var(--pink)">GPIO14 (TX) → bilerek BOŞ</div><div class="mu" style="font-size:20px">pasif dinleme · hatta yazamaz · IPS değil, IDS</div></div>
 ${box(80,830,330,100,'💀 Pi 5 #2','USB-RS485 · hatta','var(--red)',6,0,'padding:14px 20px')}
-${box(560,470,300,110,'👁 Discovery','elektrik gözü → Pi #1','var(--violet)',3,.6)}
+${box(560,470,300,110,'👁 Nucleo','elektrik gözü → Pi #1','var(--violet)',3,.6)}
 ${box(1450,780,360,100,'💀 Pi 5 #2','aynı Wi-Fi · sahte MQTT','var(--red)',6,.6,'padding:14px 20px')}`},
 
 /* 8 */{id:'donanim',chap:'Donanım',
 lines:[
-"Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberry Pi 5, bir Nucleo ve bir Discovery var; eksikleri ucuza tamamlıyoruz.||Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberi pay beş, bir Nükleo ve bir Diskavıri var. Eksikleri ucuza tamamlıyoruz.",
+"Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberry Pi 5, iki STM32 kartı, iki Arduino Uno ve iki ESP32 var. Eksikler yalnızca hat parçaları ve ölçüm aleti.||Masada hangi parçalar olacak, gerçek hallerine bakalım. Elimizde iki Raspberi pay beş, iki S T M otuz iki kartı, iki Arduino Uno ve iki E S P otuz iki var. Eksikler, yalnızca hat parçaları ve ölçüm aleti.",
 "İki Raspberry Pi'nin iki ayrı görevi var: birincisi ağ geçidi, yani bekçimiz; ikincisi saldırgan.||İki Raspberi payın iki ayrı görevi var: birincisi ağ geçidi, yani bekçimiz. İkincisi saldırgan.",
-"STM32 Nucleo: birinci slave, sıcaklık.||S T M otuz iki Nükleo: birinci sleyv, sıcaklık.",
-"İki Black Pill: Nucleo'yla aynı aileden, ucuz STM32 kartları. Pompa ve tank slave'leri bunlar. Aynı kodu çalıştırırlar.||İki blek pil: Nükleoyla aynı aileden, ucuz S T M otuz iki kartları. Pompa ve tank sleyvleri bunlar. Aynı kodu çalıştırırlar.",
-"Discovery kartı ise elektriksel gözümüz: iki ADC'si aynı anda hattı örnekler.||Diskavıri kartı ise elektriksel gözümüz. İki A D C'si aynı anda hattı örnekler.",
-"İki ESP32: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.||İki E S P otuz iki: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.",
+"STM32L Discovery: birinci slave, sıcaklık. Slave'in hızlı ADC'ye ihtiyacı yok; UART yeter.||S T M otuz iki L Diskavıri: birinci sleyv, sıcaklık. Sleyvin hızlı A D C'ye ihtiyacı yok. U art yeter.",
+"İki Arduino Uno: pompa ve tank slave'leri. Aynı kodu çalıştırırlar. Beş voltla çalıştıkları için hatta farklı bir elektrik imzası da getirirler.||İki Arduino Uno: pompa ve tank sleyvleri. Aynı kodu çalıştırırlar. Beş voltla çalıştıkları için, hatta farklı bir elektrik imzası da getirirler.",
+"Nucleo F401RE ise elektriksel gözümüz: elimizdeki en hızlı ADC onda.||Nükleo F dört yüz bir ise, elektriksel gözümüz. Elimizdeki en hızlı A D C onda.",
+"İki ESP32, onlar da elde: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.||İki E S P otuz iki, onlar da elde: kablosuz sensörlerimiz. Pompa ve tankın yanına oturur, süreci bağımsız ölçerler.",
 "Lojik analizör: hattaki sinyali görüp zamanlamayı doğrulamamıza yarar.",
-"USB RS-485 dönüştürücüler Mac'i ve saldırgan Pi'yi hatta bağlar. XY-485 modülleri de kartları ve bekçi Pi'yi. Üç virgül üç voltla çalıştıkları için Pi'ye güvenle takılır.||U S B, R S dört seksen beş dönüştürücüler, maki ve saldırgan payı hatta bağlar. İks ve dört seksen beş modülleri de, kartları ve bekçi payı. Üç virgül üç voltla çalıştıkları için, paya güvenle takılır.",
-"Bir de dirençler, breadboard, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet yaklaşık üç bin lira. Op-amp almıyoruz; dirençli bölücü yeterli.||Bir de dirençler, breadbord, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet, yaklaşık üç bin lira. Op amp almıyoruz. Dirençli bölücü yeterli."],
+"USB RS-485 dönüştürücüler Mac'i ve saldırgan Pi'yi hatta bağlar. XY-485 modülleri de kartları ve bekçi Pi'yi. Hem üç virgül üç hem beş voltla çalıştıkları için Pi'ye de Arduino'ya da uyar.||U S B, R S dört seksen beş dönüştürücüler, maki ve saldırgan payı hatta bağlar. İks ve dört seksen beş modülleri de, kartları ve bekçi payı. Hem üç virgül üç, hem beş voltla çalıştıkları için, paya da Arduinoya da uyar.",
+"Bir de dirençler, breadboard, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet yaklaşık iki bin sekiz yüz lira. Op-amp almıyoruz; dirençli bölücü yeterli.||Bir de dirençler, breadbord, bükümlü kablo ve alarm ışıkları. Toplam ek maliyet, yaklaşık iki bin sekiz yüz lira. Op amp almıyoruz. Dirençli bölücü yeterli."],
 html:`
 <div class="abs" data-s="0" data-o="1" style="left:110px;top:200px;width:1700px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
- ${[['pi5.jpg','Pi 5 ×2'],['nucleo.jpg','Nucleo'],['disco.jpg','Discovery'],['mac.jpg','Mac']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="gr" style="font-size:22px">elde var</span></div></div>`).join('')}
+ ${[['pi5.jpg','Pi 5 ×2'],['nucleo.jpg','STM32 ×2'],['uno.jpg','Arduino Uno ×2'],['esp32.jpg','ESP32 ×2']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="gr" style="font-size:22px">elde var</span></div></div>`).join('')}
 </div>
-${[['pi5.jpg','Raspberry Pi 5 ×2','#1 bekçi · #2 saldırgan',1,'SimonWaldherr, CC BY 4.0','elde'],['nucleo.jpg','STM32 Nucleo','slave 1 · sıcaklık',2,'Ordercrazy, CC0','elde'],['blackpill.svg','Black Pill F411 ×2','slave 2 pompa · slave 3 tank',3,'çizim','al'],['disco.jpg','STM32 Discovery','elektriksel göz · dual ADC',4,'Viswesr, CC BY-SA 3.0','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · MQTT',5,'Edwiyanto, CC BY-SA 4.0','al'],['logic.jpg','Lojik analizör','zamanlama doğrulama',6,'Myself248, CC BY-SA 2.0','al'],['usb485.jpg','USB ↔ RS-485 ×2','Mac + saldırgan Pi',7,'S.J. de Waard, CC BY-SA 3.0','al'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi (3,3 V)',7,'çizim','al']].map((p,i)=>`
+${[['pi5.jpg','Raspberry Pi 5 ×2','#1 bekçi · #2 saldırgan',1,'SimonWaldherr, CC BY 4.0','elde'],['disco.jpg','STM32L Discovery','slave 1 · sıcaklık',2,'Viswesr, CC BY-SA 3.0 (Discovery ailesi)','elde'],['uno.jpg','Arduino Uno ×2','slave 2 pompa · slave 3 tank',3,'SparkFun, CC BY 2.0','elde'],['nucleo.jpg','Nucleo F401RE','elektriksel göz · USB → Pi',4,'Ordercrazy, CC0','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · MQTT',5,'Edwiyanto, CC BY-SA 4.0','elde'],['logic.jpg','Lojik analizör','zamanlama doğrulama',6,'Myself248, CC BY-SA 2.0','al'],['usb485.jpg','USB ↔ RS-485 ×2','Mac + saldırgan Pi',7,'S.J. de Waard, CC BY-SA 3.0','al'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi (3,3/5 V)',7,'çizim','al']].map((p,i)=>`
 <div class="abs" data-s="${p[3]}" data-a="p" data-d="${i==7?2.5:0}" style="left:${90+(i%4)*440}px;top:${150+Math.floor(i/4)*390}px;width:410px">
  <div class="photo" style="height:250px"><img src="${G}${p[0]}" style="${p[0]=='disco.jpg'?'object-position:center 30%':''}${p[0].endsWith('.svg')?';object-fit:contain':''}"></div>
  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:26px;font-weight:900">${p[1]}</span><span style="font-size:17px;font-weight:800;padding:2px 10px;border-radius:20px;border:1.5px solid;${p[5]=='elde'?'color:var(--green)':'color:var(--orange)'}">${p[5]=='elde'?'ELDE':'ALINACAK'}</span></div>
@@ -234,11 +234,11 @@ ${[['pi5.jpg','Raspberry Pi 5 ×2','#1 bekçi · #2 saldırgan',1,'SimonWaldherr
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;font-size:29px;margin-top:26px;line-height:1.4">
   <div>🟦 XY-485 ×4 <span class="mu">— 3,3 V, otomatik yön</span></div><div>🔌 USB-RS485 ×2 <span class="mu">— Mac + Pi #2</span></div>
   <div>🟣 120 Ω ×2 <span class="mu">— yalnız iki uçta</span></div><div>🟤 560 Ω ×2 <span class="mu">— failsafe bias</span></div>
-  <div>🔢 10k / 15k bölücü <span class="mu">— 5 V → 3,0 V, Discovery ADC</span></div><div>🧵 bükümlü çift (CAT5) <span class="mu">— A/B + GND</span></div>
+  <div>🔢 10k / 15k bölücü ×4 <span class="mu">— Nucleo ADC + Uno → ESP32</span></div><div>🧵 bükümlü çift (CAT5) <span class="mu">— A/B + GND</span></div>
   <div>🍞 breadboard ×2 · jumper ×3 tip</div><div>🚨 3 LED + buzzer <span class="mu">— alarm (Pi #1)</span></div>
   <div>🌀 Active Cooler <span class="mu">— bekçi Pi</span></div><div>🚫 op-amp <span class="mu">— gerek yok (MCP6002 yavaş)</span></div>
  </div>
- <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 2.900 TL</span> <span class="mu" style="font-size:24px">(Pi'ler ve iki STM32 elde · ayrıntı: alışveriş PDF'i)</span></div>
+ <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 2.800 TL</span> <span class="mu" style="font-size:24px">(Pi, STM32, Uno, ESP32 elde · ayrıntı: parça listesi PDF'i)</span></div>
 </div>`},
 
 /* 8b */{id:'masa',chap:'Masa düzeneği',
@@ -246,22 +246,22 @@ lines:[
 "Şimdi bunları masaya yerleştirelim. Kuşbakışı bakıyoruz.",
 "Ortada RS-485 omurgası var: breadboard üstünde bükümlü çift, A ve B. 120 ohm dirençler yalnızca iki uçta.||Ortada R S dört seksen beş omurgası var: breadbord üstünde bükümlü çift, A ve B. Yüz yirmi ohm dirençler, yalnızca iki uçta.",
 "Sol üstte Mac: master ve operatör ekranı. USB dönüştürücüsü hattın sol ucuna bağlanır.||Sol üstte Mak: master ve operatör ekranı. U S B dönüştürücüsü, hattın sol ucuna bağlanır.",
-"Altta üç slave: Nucleo sıcaklık, iki Black Pill pompa ve tank. Her biri hatta bir XY-485 modülüyle bağlanır.||Altta üç sleyv: Nükleo sıcaklık, iki blek pil pompa ve tank. Her biri hatta, bir iks ve dört seksen beş modülüyle bağlanır.",
+"Altta üç slave: Discovery sıcaklık, iki Arduino Uno pompa ve tank. Her biri hatta bir XY-485 modülüyle bağlanır.||Altta üç sleyv: Diskavıri sıcaklık, iki Arduino Uno pompa ve tank. Her biri hatta, bir iks ve dört seksen beş modülüyle bağlanır.",
 "Pompa ve tank kartlarının hemen altında iki ESP32. Süreci kablodan bağımsız ölçer, Wi-Fi ile yayınlarlar.||Pompa ve tank kartlarının hemen altında iki E S P otuz iki. Süreci kablodan bağımsız ölçer, vay fay ile yayınlarlar.",
 "Sağ altta bekçi: birinci Pi. Hattın sağ ucunda, yalnızca dinler. Broker, model, panel ve alarm ışıkları onda.||Sağ altta bekçi: birinci pay. Hattın sağ ucunda, yalnızca dinler. Brokır, model, panel ve alarm ışıkları onda.",
-"Üstte ölçüm aletleri: Discovery kartı elektrik gözü, yanında lojik analizör. Discovery hatta en kısa kabloyla bağlanır.||Üstte ölçüm aletleri: Diskavıri kartı elektrik gözü, yanında lojik analizör. Diskavıri, hatta en kısa kabloyla bağlanır.",
+"Üstte ölçüm aletleri: Nucleo kartı elektrik gözü, yanında lojik analizör. Nucleo hatta en kısa kabloyla bağlanır, verisini USB'den bekçi Pi'ye yollar.||Üstte ölçüm aletleri: Nükleo kartı elektrik gözü, yanında lojik analizör. Nükleo, hatta en kısa kabloyla bağlanır, verisini U S B'den bekçi paya yollar.",
 "Sağ üstte ikinci Pi: saldırgan. Hem kablolu hatta hem Wi-Fi ağında saldırı yapacak.||Sağ üstte ikinci pay: saldırgan. Hem kablolu hatta, hem vay fay ağında saldırı yapacak.",
-"Parçaların tam listesi, linkleri ve Samsun'a en hızlı nasıl geleceği alışveriş PDF'inde.||Parçaların tam listesi, linkleri, ve Samsun'a en hızlı nasıl geleceği, alışveriş pe de ef'inde."],
+"Parçaların tam listesi, linkleri ve Samsun'a en hızlı nasıl geleceği parça listesi PDF'inde.||Parçaların tam listesi, linkleri, ve Samsun'a en hızlı nasıl geleceği, parça listesi pe de ef'inde."],
 css:`.ring{position:absolute;border:5px solid #fbbf24;border-radius:16px;box-shadow:0 0 0 4px #0008,0 0 30px #fbbf24}`,
 html:`
 <div class="abs" data-s="-1" data-a="i" style="left:50px;top:140px;width:1250px"><img src="${G}masa.png" style="width:1250px;display:block;border-radius:14px;box-shadow:0 20px 50px #0009"></div>
 ${(()=>{const k=1250/1047,X=v=>50+v*k,Y=v=>140+v*k;
 const R=[[1,55,285,940,66],[2,10,10,240,225],[3,50,385,140,195],[3,340,385,130,85],[3,575,385,130,85],[4,432,522,88,100],[4,667,522,88,100],[5,815,380,225,205],[6,262,100,122,115],[6,442,110,122,98],[7,770,10,220,210]];
 return R.map(r=>`<div class="ring" data-s="${r[0]}" data-a="p" data-o="${r[0]+1}" style="left:${X(r[1])}px;top:${Y(r[2])}px;width:${r[3]*k}px;height:${r[4]*k}px"></div>`).join('')})()}
-${[[1,'RS-485 omurgası','A/B bükümlü çift · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · USB-RS485 #1 · sol uç','#f59e0b'],[3,'③④ 3 slave','Nucleo · Black Pill ×2 · XY-485 ile','#38bdf8'],[4,'⑦ ESP32 ×2','akış + seviye · Wi-Fi/MQTT','#22c55e'],[5,'⑧ Pi 5 #1 · bekçi','yalnız RX · broker · model · alarm','#22c55e'],[6,'⑤⑥ Ölçüm','Discovery elektrik gözü · lojik analizör','#a78bfa'],[7,'② Pi 5 #2 · saldırgan','USB-RS485 #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
+${[[1,'RS-485 omurgası','A/B bükümlü çift · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · USB-RS485 #1 · sol uç','#f59e0b'],[3,'③④ 3 slave','L-Discovery · Arduino Uno ×2 · XY-485 ile','#38bdf8'],[4,'⑦ ESP32 ×2','akış + seviye · Wi-Fi/MQTT','#22c55e'],[5,'⑧ Pi 5 #1 · bekçi','yalnız RX · broker · model · alarm','#22c55e'],[6,'⑤⑥ Ölçüm','Nucleo elektrik gözü · lojik analizör','#a78bfa'],[7,'② Pi 5 #2 · saldırgan','USB-RS485 #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
 <div class="abs card" data-s="8" data-a="p" style="left:330px;top:330px;width:1000px;text-align:center;border:3px solid var(--orange);background:#0a1422f2;padding:36px">
- <div style="font-size:64px">📄</div><div style="font-size:40px;font-weight:900;margin-top:10px" class="or">Bitirme_Alisveris_Listesi_ve_Masa_Duzenegi.pdf</div>
- <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 2.900 TL</div></div>`},
+ <div style="font-size:64px">📄</div><div style="font-size:40px;font-weight:900;margin-top:10px" class="or">Bitirme_Guncel_Eksik_Parca_Listesi.pdf</div>
+ <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 2.800 TL</div></div>`},
 
 /* 9 */{id:'fikir',chap:'Ana fikir',
 lines:[
@@ -287,9 +287,9 @@ lines:[
 "Birinci katman: elektriksel parmak izi.",
 "Aynı baytı gönderen iki vericiye osiloskopla bakarsan sinyaller birbirinin aynısı değildir.",
 "Voltaj seviyesi biraz farklı, yükselme hızı farklı, köşelerdeki taşma farklı.",
-"Bunu yakalamak için Discovery kartındaki STM32'nin analog dijital çeviricisini, yani ADC'sini kullanacağız.||Bunu yakalamak için, Diskavıri kartındaki S T M otuz ikinin analog dijital çeviricisini, yani A D C'sini kullanacağız.",
-"19200 baud hızında bir bit 52 mikrosaniye sürer. Discovery iki ADC'yi aynı anda çalıştırır. Op-amp kullanmadığımız için her ölçüme biraz daha uzun süre veriyoruz; saniyede yaklaşık 1,3 milyon örnek. Bu da bit başına yaklaşık 70 ölçüm demek, seviyeleri okumaya fazlasıyla yeter.||On dokuz bin iki yüz bod hızında, bir bit elli iki mikrosaniye sürer. Diskavıri, iki A D C'yi aynı anda çalıştırır. Op amp kullanmadığımız için, her ölçüme biraz daha uzun süre veriyoruz. Saniyede yaklaşık bir virgül üç milyon örnek. Bu da, bit başına yaklaşık yetmiş ölçüm demek. Seviyeleri okumaya fazlasıyla yeter.",
-"A ve B tellerini on ve on beş kiloohmluk birer bölücüyle Discovery'ye bağlıyoruz; beş volt, üç volta iner. Op-amp'a gerek yok.||A ve B tellerini, on ve on beş kiloohmluk birer bölücüyle Diskavıriye bağlıyoruz. Beş volt, üç volta iner. Op ampa gerek yok.",
+"Bunu yakalamak için Nucleo kartındaki STM32'nin analog dijital çeviricisini, yani ADC'sini kullanacağız. Elimizdeki en hızlı ADC bu.||Bunu yakalamak için, Nükleo kartındaki S T M otuz ikinin analog dijital çeviricisini, yani A D C'sini kullanacağız. Elimizdeki en hızlı A D C bu.",
+"19200 baud hızında bir bit 52 mikrosaniye sürer. Nucleo'nun tek ADC'si A ve B tellerini sırayla okur. Op-amp kullanmadığımız için her ölçüme biraz uzun süre veriyoruz: toplamda saniyede yaklaşık 1,3 milyon örnek, yani her tel için bit başına 35 civarı ölçüm. Seviyeleri okumaya yeter.||On dokuz bin iki yüz bod hızında, bir bit elli iki mikrosaniye sürer. Nükleonun tek A D C'si, A ve B tellerini sırayla okur. Op amp kullanmadığımız için, her ölçüme biraz uzun süre veriyoruz. Toplamda saniyede yaklaşık bir virgül üç milyon örnek, yani her tel için, bit başına otuz beş civarı ölçüm. Seviyeleri okumaya yeter.",
+"A ve B tellerini on ve on beş kiloohmluk birer bölücüyle Nucleo'ya bağlıyoruz; beş volt, üç volta iner. Op-amp'a gerek yok.||A ve B tellerini, on ve on beş kiloohmluk birer bölücüyle Nükleoya bağlıyoruz. Beş volt, üç volta iner. Op ampa gerek yok.",
 "Her çerçevenin imzasını çıkarıp Pi'ye gönderiyoruz. Kayıtlı vericinin imzasına uymuyorsa bu bir uyarı.||Her çerçevenin imzasını çıkarıp, paya gönderiyoruz. Kayıtlı vericinin imzasına uymuyorsa, bu bir uyarı.",
 "Arabalardaki CAN hattında bu fikir biliniyor; RS-485'te ise çok az çalışılmış.||Arabalardaki ken hattında bu fikir biliniyor. R S dört seksen beşte ise, çok az çalışılmış."],
 html:`
@@ -307,9 +307,9 @@ html:`
  </g>
  <g data-s="4" data-a="i">${Array.from({length:40},(_,i)=>`<circle cx="${510+i*9}" cy="${i<1?560:i<3?420:340}" r="6" fill="#a78bfa"/>`).join('')}</g>
 </svg>
-<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}disco.jpg" style="object-position:center 30%"></div><div style="font-size:26px;font-weight:900;margin-top:8px">Discovery = “elektriksel göz”</div><div class="cap">dual ADC · 15 çevrim örnekleme · Foto: Viswesr, CC BY-SA 3.0 · temsili</div></div>
+<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}nucleo.jpg"></div><div style="font-size:26px;font-weight:900;margin-top:8px">Nucleo F401RE = “elektriksel göz”</div><div class="cap">tek ADC · A/B tarama · 15 çevrim · Foto: Ordercrazy, CC0 · temsili</div></div>
 <div class="abs" style="left:1290px;top:470px;width:520px;display:grid;gap:12px">
- ${[['1 bit @19200','52 µs'],['ADC hızı (tamponsuz)','≈ 1,3 Msps'],['bit başına örnek','≈ 70']].map((r,i)=>`<div class="card" data-s="4" data-d="${i*.8}" style="display:flex;justify-content:space-between;font-size:28px;padding:14px 22px"><span class="mu">${r[0]}</span><b class="vi">${r[1]}</b></div>`).join('')}
+ ${[['1 bit @19200','52 µs'],['ADC (A+B toplam)','≈ 1,3 Msps'],['bit başına örnek (tel)','≈ 35']].map((r,i)=>`<div class="card" data-s="4" data-d="${i*.8}" style="display:flex;justify-content:space-between;font-size:28px;padding:14px 22px"><span class="mu">${r[0]}</span><b class="vi">${r[1]}</b></div>`).join('')}
 </div>
 <div class="abs card" data-s="5" data-a="p" style="left:110px;top:720px;width:620px;font-size:24px;line-height:1.5"><b class="cy">A</b> ─[ 10k ]─┬─[ 15k ]─ GND<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──→ ADC1 (≈3,0 V) <span class="mu">· B için aynısı → ADC2</span></div>
 <div class="abs card" data-s="6" data-a="p" style="left:780px;top:720px;width:640px;font-size:24px;border-color:var(--red)">imza = [seviye, yükselme, taşma, bias…] → <b>Pi</b><br><b class="rd">kayıtlı “master” imzasına uymuyor → uyarı</b></div>
@@ -506,11 +506,11 @@ lines:[
 "Adım iki: parçalar gelince kablolu hattı kuruyoruz. XY-485 modülleri, sonlandırma, bias dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.||Adım iki: parçalar gelince kablolu hattı kuruyoruz. İks ve dört seksen beş modülleri, sonlandırma, bayas dirençleri, ortak toprak. Lojik analizörle ilk çerçeveyi görüyoruz.",
 "Adım üç: bekçi Pi dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.||Adım üç: bekçi pay dinlemeye başlıyor, çerçeveleri zaman damgasıyla kaydediyor.",
 "Adım dört: saldırgan Pi'ye saldırı aracını yazıp ilk gece kaydını alıyoruz.||Adım dört: saldırgan paya saldırı aracını yazıp, ilk gece kaydını alıyoruz.",
-"Adım beş: Discovery kartıyla elektriksel göz prototipi.||Adım beş: Diskavıri kartıyla, elektriksel göz prototipi.",
+"Adım beş: Nucleo kartıyla elektriksel göz prototipi.||Adım beş: Nükleo kartıyla, elektriksel göz prototipi.",
 "Adım altı: ESP32 sensörler ve Mosquitto broker.||Adım altı: E S P otuz iki sensörler, ve Moskito brokır.",
 "Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: 6G deneyleri ve makale.||Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: altı ge deneyleri ve makale."],
 html:`
-${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-485 · 120 Ω · 560 Ω bias · GND · analizör','#38bdf8'],['3','Pi #1 dinler','UART RX (pin 10) · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','Pi #2 · C/S saldırıları · ilk gece','#ef4444'],['5','Elektriksel göz','Discovery dual ADC · imza → Pi #1','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
+${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-485 · 120 Ω · 560 Ω bias · GND · analizör','#38bdf8'],['3','Pi #1 dinler','UART RX (pin 10) · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','Pi #2 · C/S saldırıları · ilk gece','#ef4444'],['5','Elektriksel göz','Nucleo ADC · A/B tarama · USB → Pi #1','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
 <div class="abs card" data-s="${i<7?i+1:7}" data-a="p" data-d="${i==7?2.5:0}" style="left:${110+(i%4)*435}px;top:${190+Math.floor(i/4)*330}px;width:400px;height:290px;border-color:${a[3]}">
  <div style="font-size:70px;font-weight:900;color:${a[3]};line-height:1">${a[0]}</div>
  <div style="font-size:34px;font-weight:900;margin-top:14px">${a[1]}</div>
