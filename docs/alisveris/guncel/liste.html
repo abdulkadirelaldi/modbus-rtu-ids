@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Bitirme · Güncel Eksik Parça Listesi</title>
+<style>
+@page{size:A4;margin:14mm 13mm 16mm 13mm}
+:root{--ink:#0f1b2a;--mut:#5b6b7d;--cy:#0284c7;--or:#d97706;--rd:#dc2626;--gr:#16a34a;--vi:#7c3aed;--bg2:#f3f6fa;--ln:#d9e1ea}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:9.8pt;line-height:1.45;margin:0}
+h1{font-size:19pt;margin:0 0 4px;letter-spacing:-.3px}
+h2{font-size:12.5pt;margin:14px 0 5px;color:#0b3a5b;break-after:avoid}
+h2 .n{display:inline-block;background:var(--cy);color:#fff;border-radius:6px;padding:0 8px;margin-right:6px}
+p{margin:4px 0 6px}
+.hero{background:#0a1422;color:#e6f1fb;border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.hero h1{color:#fff}.hero p{color:#9fb6cc;margin:2px 0}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kpi div{border:1px solid #23415f;border-radius:8px;padding:8px 10px;background:#0e1d30}
+.kpi b{display:block;font-size:15pt;color:#38bdf8}.kpi span{font-size:8.3pt;color:#9fb6cc}
+table{width:100%;border-collapse:collapse;margin:5px 0 8px;font-size:8.8pt}
+tr{break-inside:avoid}
+th{background:#0f2135;color:#fff;text-align:left;padding:5px 6px}
+td{border-bottom:1px solid var(--ln);padding:4px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+td.r{text-align:right;white-space:nowrap}td.c{text-align:center}
+tr.tot td{background:#0f2135 !important;color:#fff;font-weight:800}
+a{color:var(--cy);text-decoration:none;font-weight:700}
+.box{border:1.5px solid var(--ln);border-left:5px solid var(--cy);background:var(--bg2);border-radius:8px;padding:7px 11px;margin:7px 0;break-inside:avoid}
+.box.or{border-left-color:var(--or);background:#fff8ec}.box.gr{border-left-color:var(--gr);background:#f1fbf4}.box.rd{border-left-color:var(--rd);background:#fff3f3}
+.box b.t{display:block;margin-bottom:2px}
+.roles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 4px}
+.role{border:1px solid var(--ln);border-radius:8px;padding:5px;text-align:center;font-size:8pt;background:#fff}
+.role img{width:100%;height:54px;object-fit:cover;border-radius:5px}
+.role b{display:block;font-size:8.6pt;margin-top:3px}
+.ok{color:var(--gr);font-weight:800}
+.chk{list-style:none;padding-left:0;margin:3px 0}
+.chk li{padding-left:20px;position:relative;margin:2px 0}
+.chk li:before{content:"☐";position:absolute;left:1px;color:var(--cy);font-size:10.5pt;line-height:1.2}
+.store{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:center}
+.store .addr{font-size:10.5pt;line-height:1.5}
+.sec{break-before:page}
+</style></head><body>
+
+<div class="hero">
+ <h1>Güncel Eksik Parça Listesi</h1>
+ <p>Hibrit SCADA/IIoT Saldırı Tespit Ağ Geçidi · Bitirme Projesi · 9 Aralık 2026</p>
+ <p>Elindekiler: 2× STM32 (Nucleo + Discovery) · 1× Arduino · 2× Raspberry Pi 5 · 2× ESP32</p>
+ <div class="kpi">
+  <div><b>≈ 3.100 TL</b><span>Zorunlu parçalar (1–3. bölüm), tahmini</span></div>
+  <div><b>Bugün</b><span>Temel parçalar Samsun / Atakum'dan elden</span></div>
+  <div><b>1–2 iş günü</b><span>Online siparişler Samsun'a</span></div>
+ </div>
+</div>
+
+<h2>Elindekilerin görevi</h2>
+<div class="roles">
+ <div class="role"><img src="../g/pi5.jpg"><b>Pi 5 #1</b>bekçi (IDS)</div>
+ <div class="role"><img src="../g/pi5.jpg" style="filter:hue-rotate(160deg) saturate(.8)"><b>Pi 5 #2</b>saldırgan</div>
+ <div class="role"><img src="../g/nucleo.jpg"><b>Nucleo</b>Slave 1 · sıcaklık</div>
+ <div class="role"><img src="../g/disco.jpg" style="object-position:center 30%"><b>Discovery</b>elektrik gözü</div>
+ <div class="role"><div style="height:54px;border-radius:5px;background:#00878f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">ARDUINO</div><b>Arduino</b>Slave 3 · tank</div>
+ <div class="role"><img src="../g/esp32.jpg" style="object-position:center 8%"><b>ESP32 ×2</b>kablosuz sensör</div>
+</div>
+<p style="font-size:8.6pt" class="mu">Alınacak tek kart: <b>1× Black Pill</b> → Slave 2 · pompa. Mac master + operatör ekranı olarak kalır.</p>
+
+<h2><span class="n">1</span>Samsun'dan bugün — en hızlı</h2>
+<div class="box gr store">
+ <div class="addr"><b>Sensormodul</b><br>52. Sk. No:3, Körfez, 55270 <b>Atakum / Samsun</b><br>☎ <b>0362 437 57 50</b> · <a href="https://www.sensormodul.com">sensormodul.com</a></div>
+ <div style="font-size:8.8pt">Gitmeden <b>telefonla stok sor</b>. Burada bulamadığını 2. bölümdeki online siparişe ekle. <span class="mu">(Adres mağazanın kendi sayfasından; haritada kontrol et.)</span></div>
+</div>
+<table>
+<tr><th style="width:4%">#</th><th style="width:30%">Parça</th><th style="width:7%">Adet</th><th style="width:11%">~Fiyat</th><th>Ne için</th></tr>
+<tr><td>1</td><td>Breadboard 830 nokta</td><td class="c">2</td><td class="r">120 TL</td><td>RS-485 omurgası + alarm/RC devresi</td></tr>
+<tr><td>2</td><td>Jumper kablo erkek-erkek (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Breadboard içi bağlantılar</td></tr>
+<tr><td>3</td><td>Jumper kablo erkek-dişi (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Kart pini → breadboard</td></tr>
+<tr><td>4</td><td>Jumper kablo dişi-dişi (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Pi GPIO → modül</td></tr>
+<tr><td>5</td><td>Direnç seti (1/4 W, karışık)</td><td class="c">1</td><td class="r">100 TL</td><td>Aşağıdaki değerler içinde olmalı</td></tr>
+<tr><td>6</td><td>5 mm LED — kırmızı, sarı, yeşil</td><td class="c">1'er (yedekli)</td><td class="r">15 TL</td><td>Pi #1 alarm ışıkları</td></tr>
+<tr><td>7</td><td>Aktif buzzer modülü (3,3–5 V)</td><td class="c">1</td><td class="r">30 TL</td><td>Sesli alarm</td></tr>
+<tr><td>8</td><td>10 µF elektrolitik kondansatör</td><td class="c">2</td><td class="r">10 TL</td><td>Tank seviyesi RC filtresi (+1 yedek)</td></tr>
+<tr><td>9</td><td><b>Black Pill STM32F411</b> (pinli)</td><td class="c">1</td><td class="r">300 TL</td><td>Slave 2 · pompa</td></tr>
+<tr><td>10</td><td><b>XY-485</b> TTL↔RS-485 modül</td><td class="c">4</td><td class="r">440 TL</td><td>Nucleo, Black Pill, Arduino ve Pi #1'in hat bağlantısı</td></tr>
+</table>
+<div class="box"><b class="t">Direnç setinde olması gereken değerler</b>
+<b>120 Ω ×2</b> hattın iki ucu · <b>560 Ω ×2</b> bias · <b>330 Ω ×3</b> LED'ler · <b>10 kΩ ×3</b> ve <b>15 kΩ ×3</b> Discovery bölücüsü ×2 + Arduino seviye çıkışı ×1</div>
+
+<h2 style="break-before:page;margin-top:0"><span class="n">2</span>Online sipariş — bugün ver, 1–2 iş gününde Samsun'da</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:30%">Parça</th><th style="width:7%">Adet</th><th style="width:11%">~Fiyat</th><th>Nereden (arama linki)</th></tr>
+<tr><td>11</td><td>USB–RS485 dönüştürücü</td><td class="c">2</td><td class="r">300 TL</td><td><a href="https://www.robotistan.com/arama?q=usb+rs485">Robotistan</a></td></tr>
+<tr><td>12</td><td>Lojik analizör 24 MHz 8 kanal</td><td class="c">1</td><td class="r">350 TL</td><td><a href="https://www.robotistan.com/arama?q=lojik+analizor">Robotistan</a></td></tr>
+<tr><td>13</td><td>Raspberry Pi 5 Active Cooler</td><td class="c">1</td><td class="r">250 TL</td><td><a href="https://www.robotistan.com/arama?q=raspberry+pi+5+active+cooler">Robotistan</a></td></tr>
+<tr><td>14</td><td>XY-485 ×4 <span class="mu">(Samsun'da yoksa)</span></td><td class="c">4</td><td class="r">440 TL</td><td><a href="https://www.motorobit.com/arama?q=xy-485">Motorobit</a> · <a href="https://www.direnc.net/arama?q=xy-485">direnc.net</a></td></tr>
+<tr><td>15</td><td>Black Pill F411 <span class="mu">(Samsun'da yoksa)</span></td><td class="c">1</td><td class="r">300 TL</td><td><a href="https://www.komponentci.net/arama?q=stm32f411">Komponentci</a> · <a href="https://www.motorobit.com/arama?q=black+pill">Motorobit</a></td></tr>
+</table>
+<p style="font-size:8.6pt">Robotistan'da 1.500 TL üstü kargo ücretsiz. Mümkünse tek sepette topla; erken saatte verilen sipariş genelde aynı gün kargoya çıkar.</p>
+
+<h2><span class="n">3</span>Samsun'da herhangi bir bilgisayarcı / AVM teknoloji mağazası</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:34%">Parça</th><th style="width:7%">Adet</th><th style="width:13%">~Fiyat</th><th>Ne için</th></tr>
+<tr><td>16</td><td>CAT5/CAT6 ağ kablosu, 1–2 m</td><td class="c">1</td><td class="r">30 TL</td><td>Bükümlü çift: A/B hattı + GND</td></tr>
+<tr><td>17</td><td>USB-C hub (en az 3× USB-A)</td><td class="c">1</td><td class="r">400–600 TL</td><td>Mac'e USB-RS485, lojik analizör ve kartları takmak</td></tr>
+<tr><td>18</td><td>Çok portlu USB şarj aleti (4+ port)</td><td class="c">1</td><td class="r">300 TL</td><td>Slave kartları ve ESP32'leri beslemek</td></tr>
+<tr><td>19</td><td>Kartlara uygun USB kablolar</td><td class="c">—</td><td class="r">150–250 TL</td><td>Aşağıdaki tabloya göre</td></tr>
+</table>
+<table>
+<tr><th>Kart</th><th>Kablo tipi</th><th>Kart</th><th>Kablo tipi</th></tr>
+<tr><td>Nucleo</td><td>mini-B veya micro-B (konnektöre bak)</td><td>Black Pill</td><td>USB-C</td></tr>
+<tr><td>Discovery</td><td>mini-B</td><td>ESP32 ×2</td><td>micro-USB veya USB-C</td></tr>
+<tr><td>Arduino</td><td>USB-B (yazıcı kablosu)</td><td>Pi 5 ×2</td><td>USB-C (güç)</td></tr>
+</table>
+
+<h2><span class="n">4</span>Elinde yoksa al</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:50%">Parça</th><th style="width:8%">Adet</th><th style="width:13%">~Fiyat</th><th>Not</th></tr>
+<tr><td>20</td><td>microSD 32 GB (A1/A2)</td><td class="c">2</td><td class="r">400 TL</td><td>İki Pi'nin işletim sistemi</td></tr>
+<tr><td>21</td><td>USB-C güç adaptörü 5 V / 3 A</td><td class="c">2</td><td class="r">—</td><td>Telefon şarj aleti de olur</td></tr>
+<tr><td>22</td><td>Multimetre</td><td class="c">1</td><td class="r">250 TL</td><td>Hat direnci (≈57–60 Ω) ve gerilimleri ölçmek</td></tr>
+<tr><td>23</td><td>Küçük düz tornavida</td><td class="c">1</td><td class="r">50 TL</td><td>XY-485 vida terminali</td></tr>
+</table>
+
+<table>
+<tr class="tot"><td>TOPLAM — zorunlu (1–3. bölüm)</td><td class="r">≈ 3.100 TL</td></tr>
+</table>
+<p style="font-size:8.6pt">4. bölüm, elinde olmayanlara göre bunun üstüne eklenir. Fiyatlar tahminidir; her sayfada fiyat, stok ve modeli kontrol et. Pinli Black Pill olduğu için havya/lehim gerekmiyor.</p>
+
+<h2>Almadan önce kontrol listesi</h2>
+<ul class="chk">
+ <li><b>Discovery'nin modeli:</b> kartın üstünde F407 ya da F3 yazıyorsa sorun yok. F0, VL veya L yazıyorsa elektrik gözü işini yapamaz; o durumda bir Black Pill daha al (+300 TL).</li>
+ <li><b>XY-485:</b> "3,3 V / 5 V uyumlu, otomatik yön" yazanı al (Pi 3,3 V, Arduino 5 V ile çalışacak).</li>
+ <li><b>Black Pill:</b> STM32<b>F411</b> olsun (F401 değil), pinleri lehimli.</li>
+ <li><b>Lojik analizör:</b> 24 MHz, 8 kanal; kablolarıyla gelsin.</li>
+ <li><b>Mac'in girişleri:</b> yalnızca USB-C ise hub şart.</li>
+</ul>
+
+<div class="box or"><b class="t">Kurulum notları</b>
+<b>Black Pill'i programlamak:</b> ekstra programlayıcı gerekmez; USB-C ile bağla, BOOT0 basılıyken NRST'ye bas → yükleme modu (DFU).<br>
+<b>Arduino = Slave 3 (tank):</b> donanım Serial'i <code>SERIAL_8E1</code> ile Modbus'a ayrılır; seviye çıkışı PWM → 10 kΩ + 10 µF RC → 10k/15k bölücü → ESP32 #2 ADC1 (GPIO34). Arduino 5 V verdiği için bölücü şart (5 V → 3,0 V).<br>
+<b>ESP32:</b> Wi-Fi açıkken ADC2 pinleri çalışmaz; ADC1 pinlerini (GPIO32–39) kullan.<br>
+<b>Op-amp almıyoruz:</b> dirençli bölücü + uzun ADC örnekleme yeterli.</div>
+<p class="mu" style="font-size:7.6pt;margin-top:10px">Fotoğraflar temsilîdir (Wikimedia Commons: Raspberry Pi 5 — SimonWaldherr, CC BY 4.0 · Nucleo — Ordercrazy, CC0 · Discovery — Viswesr, CC BY-SA 3.0 · ESP32 — Edwiyanto, CC BY-SA 4.0).</p>
+</body></html>
