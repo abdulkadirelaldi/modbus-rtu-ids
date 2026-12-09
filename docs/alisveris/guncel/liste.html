@@ -37,16 +37,18 @@ a{color:var(--cy);text-decoration:none;font-weight:700}
 .store{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:center}
 .store .addr{font-size:10.5pt;line-height:1.5}
 .sec{break-before:page}
+.opt th{background:#5b3a0a}.opt tr.tot td{background:#5b3a0a !important}
+.pr{display:inline-block;background:var(--or);color:#fff;border-radius:5px;padding:0 6px;font-size:8pt;font-weight:800}
 </style></head><body>
 
 <div class="hero">
- <h1>Güncel Eksik Parça Listesi</h1>
+ <h1>Güncel Eksik Parça Listesi — Minimum</h1>
  <p>Hibrit SCADA/IIoT Saldırı Tespit Ağ Geçidi · Bitirme Projesi · 9 Aralık 2026</p>
  <p>Elindekiler: Nucleo F401RE · STM32L-Discovery · 2× Arduino Uno · 2× Raspberry Pi 5 · 2× ESP32</p>
  <div class="kpi">
-  <div><b>≈ 2.800 TL</b><span>Zorunlu parçalar (1–3. bölüm), tahmini</span></div>
-  <div><b>Bugün</b><span>Temel parçalar Samsun / Atakum'dan elden</span></div>
-  <div><b>1–2 iş günü</b><span>Online siparişler Samsun'a</span></div>
+  <div><b>≈ 1.000 TL</b><span>Zorunlu minimum (1–3. bölüm), tahmini</span></div>
+  <div><b>Bugün</b><span>Çoğu parça Samsun / Atakum'dan elden</span></div>
+  <div><b>+ ≈ 1.600 TL</b><span>İsteğe bağlı (5. bölüm) — bütçe yeterse</span></div>
  </div>
 </div>
 
@@ -59,7 +61,7 @@ a{color:var(--cy);text-decoration:none;font-weight:700}
  <div class="role"><img src="../g/nucleo.jpg"><b>Nucleo F401RE</b>elektrik gözü</div>
  <div class="role"><img src="../g/esp32.jpg" style="object-position:center 8%"><b>ESP32 ×2</b>kablosuz sensör</div>
 </div>
-<p style="font-size:8.6pt" class="mu"><b>Yeni kart alınmıyor.</b> Mac master + operatör ekranı olarak kalır. Aşağıdakiler yalnızca hat parçaları, ölçüm aleti ve küçük malzeme.</p>
+<p style="font-size:8.6pt"><b>Yeni kart alınmıyor.</b> Mac master + operatör ekranı olarak kalır. Bu liste projenin ana hatlarını (RS-485 hattı, Pi'de saldırı tespiti, elektrik gözü, ESP32 kablosuz kısmı, saldırgan Pi, 3 slave, alarm) bozmadan alınması gereken <b>en az</b> parçadır.</p>
 
 <h2><span class="n">1</span>Samsun'dan bugün — en hızlı</h2>
 <div class="box gr store">
@@ -67,37 +69,30 @@ a{color:var(--cy);text-decoration:none;font-weight:700}
  <div style="font-size:8.8pt">Gitmeden <b>telefonla stok sor</b>. Burada bulamadığını 2. bölümdeki online siparişe ekle. <span class="mu">(Adres mağazanın kendi sayfasından; haritada kontrol et.)</span></div>
 </div>
 <table>
-<tr><th style="width:4%">#</th><th style="width:30%">Parça</th><th style="width:7%">Adet</th><th style="width:11%">~Fiyat</th><th>Ne için</th></tr>
-<tr><td>1</td><td>Breadboard 830 nokta</td><td class="c">2</td><td class="r">120 TL</td><td>RS-485 omurgası + alarm/RC devresi</td></tr>
-<tr><td>2</td><td>Jumper kablo erkek-erkek (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Breadboard içi bağlantılar</td></tr>
-<tr><td>3</td><td>Jumper kablo erkek-dişi (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Kart pini → breadboard</td></tr>
-<tr><td>4</td><td>Jumper kablo dişi-dişi (40'lı)</td><td class="c">1 set</td><td class="r">50 TL</td><td>Pi GPIO → modül</td></tr>
-<tr><td>5</td><td>Direnç seti (1/4 W, karışık)</td><td class="c">1</td><td class="r">100 TL</td><td>Aşağıdaki değerler içinde olmalı</td></tr>
-<tr><td>6</td><td>5 mm LED — kırmızı, sarı, yeşil</td><td class="c">1'er (yedekli)</td><td class="r">15 TL</td><td>Pi #1 alarm ışıkları</td></tr>
-<tr><td>7</td><td>Aktif buzzer modülü (3,3–5 V)</td><td class="c">1</td><td class="r">30 TL</td><td>Sesli alarm</td></tr>
-<tr><td>8</td><td>10 µF elektrolitik kondansatör</td><td class="c">2</td><td class="r">10 TL</td><td>Tank seviyesi RC filtresi (+1 yedek)</td></tr>
-<tr><td>9</td><td><b>XY-485</b> TTL↔RS-485 modül</td><td class="c">4</td><td class="r">440 TL</td><td>L-Discovery, 2× Uno ve Pi #1'in hat bağlantısı</td></tr>
+<tr><th style="width:4%">#</th><th style="width:31%">Parça</th><th style="width:9%">Adet</th><th style="width:10%">~Fiyat</th><th>Ne için</th></tr>
+<tr><td>1</td><td><b>XY-485</b> TTL↔RS-485 modül</td><td class="c">5</td><td class="r">550 TL</td><td>L-Discovery, 2× Uno, Pi #1 (dinleyici) ve <b>Pi #2 (saldırgan)</b> hat bağlantısı</td></tr>
+<tr><td>2</td><td>Breadboard 830 nokta</td><td class="c">1</td><td class="r">60 TL</td><td>RS-485 omurgası + alarm LED'leri + bölücüler + RC filtresi, hepsi tek tahtada</td></tr>
+<tr><td>3</td><td>Jumper kablo: erkek-erkek, erkek-dişi, dişi-dişi</td><td class="c">20'şer</td><td class="r">100 TL</td><td>Uno → breadboard (E-E) · kart pini → breadboard (E-D) · Pi GPIO → XY-485 (D-D)</td></tr>
+<tr><td>4</td><td>Direnç — <b>tane tane</b>, set değil (1/4 W)</td><td class="c">17</td><td class="r">40 TL</td><td>Değerler aşağıdaki kutuda</td></tr>
+<tr><td>5</td><td>5 mm LED — kırmızı, sarı, yeşil</td><td class="c">1'er (+yedek)</td><td class="r">15 TL</td><td>Pi #1 alarm ışıkları</td></tr>
+<tr><td>6</td><td>10 µF elektrolitik kondansatör</td><td class="c">2</td><td class="r">10 TL</td><td>Tank seviyesi RC filtresi (+1 yedek)</td></tr>
 </table>
-<div class="box"><b class="t">Direnç setinde olması gereken değerler</b>
-<b>120 Ω ×2</b> hattın iki ucu · <b>560 Ω ×2</b> bias · <b>330 Ω ×3</b> LED'ler · <b>10 kΩ ×5</b> ve <b>15 kΩ ×4</b> Nucleo göz bölücüsü ×2 + Uno → ESP32 bölücüsü ×2 + tank RC filtresi (10 kΩ ×1)</div>
+<div class="box"><b class="t">Tane tane alınacak dirençler (toplam 17)</b>
+<b>120 Ω ×2</b> hattın iki ucu · <b>560 Ω ×2</b> bias · <b>330 Ω ×3</b> LED'ler · <b>10 kΩ ×5</b> ve <b>15 kΩ ×4</b> Nucleo göz bölücüsü ×2 + Uno → ESP32 bölücüsü ×2 + tank RC filtresi (10 kΩ ×1). <span class="mu">Kasaya yaz, tek tek sayıp versinler; set almaya gerek yok.</span></div>
 
 <h2 style="break-before:page;margin-top:0"><span class="n">2</span>Online sipariş — bugün ver, 1–2 iş gününde Samsun'da</h2>
 <table>
-<tr><th style="width:4%">#</th><th style="width:30%">Parça</th><th style="width:7%">Adet</th><th style="width:11%">~Fiyat</th><th>Nereden (arama linki)</th></tr>
-<tr><td>10</td><td>USB–RS485 dönüştürücü</td><td class="c">2</td><td class="r">300 TL</td><td><a href="https://www.robotistan.com/arama?q=usb+rs485">Robotistan</a></td></tr>
-<tr><td>11</td><td>Lojik analizör 24 MHz 8 kanal</td><td class="c">1</td><td class="r">350 TL</td><td><a href="https://www.robotistan.com/arama?q=lojik+analizor">Robotistan</a></td></tr>
-<tr><td>12</td><td>Raspberry Pi 5 Active Cooler</td><td class="c">1</td><td class="r">250 TL</td><td><a href="https://www.robotistan.com/arama?q=raspberry+pi+5+active+cooler">Robotistan</a></td></tr>
-<tr><td>13</td><td>XY-485 ×4 <span class="mu">(Samsun'da yoksa)</span></td><td class="c">4</td><td class="r">440 TL</td><td><a href="https://www.motorobit.com/arama?q=xy-485">Motorobit</a> · <a href="https://www.direnc.net/arama?q=xy-485">direnc.net</a></td></tr>
+<tr><th style="width:4%">#</th><th style="width:31%">Parça</th><th style="width:9%">Adet</th><th style="width:10%">~Fiyat</th><th>Nereden (arama linki)</th></tr>
+<tr><td>7</td><td>USB–RS485 dönüştürücü</td><td class="c">1</td><td class="r">150 TL</td><td><a href="https://www.robotistan.com/arama?q=usb+rs485">Robotistan</a> — Mac'in (master) hatta bağlandığı tek parça. Samsun'da bulursan oradan al.</td></tr>
+<tr><td>—</td><td>XY-485 <span class="mu">(Samsun'da yoksa)</span></td><td class="c">5</td><td class="r">(1. satır)</td><td><a href="https://www.motorobit.com/arama?q=xy-485">Motorobit</a> · <a href="https://www.direnc.net/arama?q=xy-485">direnc.net</a></td></tr>
 </table>
-<p style="font-size:8.6pt">Robotistan'da 1.500 TL üstü kargo ücretsiz. Mümkünse tek sepette topla; erken saatte verilen sipariş genelde aynı gün kargoya çıkar.</p>
+<p style="font-size:8.6pt">Minimum sepet Robotistan'ın 1.500 TL ücretsiz kargo sınırının altında kalır; kargo ücretini hesaba kat. Tek sepette topla, erken saatte ver.</p>
 
 <h2><span class="n">3</span>Samsun'da herhangi bir bilgisayarcı / AVM teknoloji mağazası</h2>
 <table>
 <tr><th style="width:4%">#</th><th style="width:34%">Parça</th><th style="width:7%">Adet</th><th style="width:13%">~Fiyat</th><th>Ne için</th></tr>
-<tr><td>14</td><td>CAT5/CAT6 ağ kablosu, 1–2 m</td><td class="c">1</td><td class="r">30 TL</td><td>Bükümlü çift: A/B hattı + GND</td></tr>
-<tr><td>15</td><td>USB-C hub (en az 3× USB-A)</td><td class="c">1</td><td class="r">400–600 TL</td><td>Mac'e USB-RS485, lojik analizör ve kartları takmak</td></tr>
-<tr><td>16</td><td>Çok portlu USB şarj aleti (4+ port)</td><td class="c">1</td><td class="r">300 TL</td><td>Slave kartları ve ESP32'leri beslemek</td></tr>
-<tr><td>17</td><td>Kartlara uygun USB kablolar</td><td class="c">—</td><td class="r">150–250 TL</td><td>Aşağıdaki tabloya göre</td></tr>
+<tr><td>8</td><td>USB-C → USB-A çevirici (OTG)</td><td class="c">1</td><td class="r">70 TL</td><td>Mac'e USB-RS485'i takmak. Kartları programlarken birer birer bu çeviriciden takarsın. <span class="mu">(Mac'te USB-A varsa alma.)</span></td></tr>
+<tr><td>9</td><td>Kartlara uygun USB kablo — <b>sadece eksik olan</b></td><td class="c">—</td><td class="r">0–250 TL</td><td>Önce evde ara: Uno'lar genelde kablosuyla gelir; mini-B eski kamera / MP3 çalar kablosudur.</td></tr>
 </table>
 <table>
 <tr><th>Kart</th><th>Kablo tipi</th><th>Kart</th><th>Kablo tipi</th></tr>
@@ -106,33 +101,50 @@ a{color:var(--cy);text-decoration:none;font-weight:700}
 <tr><td colspan="2"></td><td>Pi 5 ×2</td><td>USB-C (güç)</td></tr>
 </table>
 
-<h2><span class="n">4</span>Elinde yoksa al</h2>
 <table>
-<tr><th style="width:4%">#</th><th style="width:50%">Parça</th><th style="width:8%">Adet</th><th style="width:13%">~Fiyat</th><th>Not</th></tr>
-<tr><td>18</td><td>microSD 32 GB (A1/A2)</td><td class="c">2</td><td class="r">400 TL</td><td>İki Pi'nin işletim sistemi</td></tr>
-<tr><td>19</td><td>USB-C güç adaptörü 5 V / 3 A</td><td class="c">2</td><td class="r">—</td><td>Telefon şarj aleti de olur</td></tr>
-<tr><td>20</td><td>Multimetre</td><td class="c">1</td><td class="r">250 TL</td><td>Hat direnci (≈57–60 Ω) ve gerilimleri ölçmek</td></tr>
-<tr><td>21</td><td>Küçük düz tornavida</td><td class="c">1</td><td class="r">50 TL</td><td>XY-485 vida terminali</td></tr>
+<tr class="tot"><td>TOPLAM — zorunlu minimum (1–3. bölüm)</td><td class="r">≈ 1.000 TL</td></tr>
+</table>
+<p style="font-size:8.6pt">+ eksik USB kablolar ve 4. bölümde elinde olmayanlar. Fiyatlar tahminidir; fiyat, stok ve modeli kontrol et. Lehim gerekmiyor.</p>
+
+<h2><span class="n">4</span>Elinde yoksa — önce ödünç bul</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:40%">Parça</th><th style="width:8%">Adet</th><th style="width:13%">~Fiyat</th><th>Not</th></tr>
+<tr><td>10</td><td>microSD 32 GB (A1/A2)</td><td class="c">2</td><td class="r">400 TL</td><td><b>Şart</b> — Pi'ler bunsuz açılmaz. Telefonda/kamerada boşta olan varsa onu kullan.</td></tr>
+<tr><td>11</td><td>USB-C güç adaptörü 5 V / 3 A</td><td class="c">2</td><td class="r">—</td><td>Telefon şarj aleti olur.</td></tr>
+<tr><td>12</td><td>Multimetre</td><td class="c">1</td><td class="r">250 TL</td><td>Okul laboratuvarından / arkadaştan ödünç al. Hat direnci ≈57–60 Ω ölçülür.</td></tr>
+<tr><td>13</td><td>Küçük düz tornavida</td><td class="c">1</td><td class="r">50 TL</td><td>XY-485 vida terminali; ödünç al.</td></tr>
 </table>
 
-<table>
-<tr class="tot"><td>TOPLAM — zorunlu (1–3. bölüm)</td><td class="r">≈ 2.800 TL</td></tr>
+<p class="mu" style="font-size:7.6pt;margin-top:10px">Fotoğraflar temsilîdir (Wikimedia Commons: Raspberry Pi 5 — SimonWaldherr, CC BY 4.0 · Nucleo — Ordercrazy, CC0 · Discovery (aile, temsili) — Viswesr, CC BY-SA 3.0 · Arduino Uno — SparkFun, CC BY 2.0 · ESP32 — Edwiyanto, CC BY-SA 4.0).</p>
+
+<h2 class="sec"><span class="n" style="background:var(--or)">5</span>Bütçen yeterse — isteğe bağlı</h2>
+<p style="font-size:8.8pt">Bunlar projeyi <b>değiştirmez</b>; işini kolaylaştırır. Öncelik sırasına göre dizildi: para kalırsa yukarıdan aşağı al.</p>
+<table class="opt">
+<tr><th style="width:4%">Sıra</th><th style="width:22%">Parça</th><th style="width:10%">~Fiyat</th><th style="width:32%">Ne kazandırır</th><th>Almazsan ne yaparsın</th></tr>
+<tr><td class="c"><span class="pr">1</span></td><td>Lojik analizör 24 MHz 8 kanal · <a href="https://www.robotistan.com/arama?q=lojik+analizor">Robotistan</a></td><td class="r">350 TL</td><td>Hattı bağımsız bir aletle görmek; çerçeve ve zamanlama hatalarını hızlı bulmak; elektrik gözünü doğrulamak (CH0 Pi RX · CH1 S1 TX).</td><td>Okul laboratuvarındaki osiloskobu kullan; Nucleo gözü zaten hattı ölçüyor. Hata ayıklarken gerçekten takılırsan o zaman al.</td></tr>
+<tr><td class="c"><span class="pr">2</span></td><td>Raspberry Pi 5 Active Cooler · <a href="https://www.robotistan.com/arama?q=raspberry+pi+5+active+cooler">Robotistan</a></td><td class="r">250 TL</td><td>Uzun ölçümlerde Pi #1 ısınıp yavaşlamaz; gecikme ölçümleri temiz çıkar.</td><td>Soğutucusuz çalıştır, <code>vcgencmd measure_temp</code> ile izle. 80 °C'yi geçerse 30–50 TL'lik pasif soğutucu yeter.</td></tr>
+<tr><td class="c"><span class="pr">3</span></td><td>USB-C hub (3+ USB-A)</td><td class="r">400–600 TL</td><td>Mac'e her şeyi aynı anda takılı tutmak; kart değiştirirken söküp takmamak.</td><td>Tek çeviriciyle çalış (8. satır); lojik analizör ve kartları Pi'lere tak.</td></tr>
+<tr><td class="c"><span class="pr">4</span></td><td>Çok portlu USB şarj aleti (4+ port)</td><td class="r">300 TL</td><td>Slave'leri ve ESP32'leri tek prizden, Pi'lerden bağımsız beslemek.</td><td>Kartları Pi'lerin USB'sinden ve evdeki telefon şarj aletlerinden besle (aşağıdaki güç notu).</td></tr>
+<tr><td class="c"><span class="pr">5</span></td><td>Direnç seti (karışık)</td><td class="r">100 TL</td><td>Yanlış ya da yanan direnci hemen değiştirmek.</td><td>Tane tane aldığın 17 direnç yeter; 1–2 yedek iste.</td></tr>
+<tr><td class="c"><span class="pr">6</span></td><td>2. breadboard</td><td class="r">60 TL</td><td>Hat ile alarm/bölücü devrelerini ayrı, daha düzenli kurmak.</td><td>Hepsi tek 830'luk tahtaya sığar.</td></tr>
+<tr><td class="c"><span class="pr">7</span></td><td>Aktif buzzer modülü</td><td class="r">30 TL</td><td>Sunumda sesli alarm.</td><td>LED'ler + web paneli alarmı yeterli.</td></tr>
+<tr><td class="c"><span class="pr">8</span></td><td>CAT5/CAT6 kablo 1–2 m</td><td class="r">30 TL</td><td>Fabrikadakine benzeyen, düzgün bükümlü A/B hattı.</td><td>A ve B jumper'larını elle birbirine bur; masa boyunda yeterli.</td></tr>
+<tr><td class="c"><span class="pr">9</span></td><td>2. USB–RS485 dönüştürücü</td><td class="r">150 TL</td><td>Saldırgan Pi #2'yi USB'den bağlamak (pinlere dokunmadan).</td><td>Pi #2, 5. XY-485 ile kendi UART pinlerinden bağlanır — zamanlama saldırılarında daha da hassas.</td></tr>
+<tr class="tot"><td colspan="2">TOPLAM — isteğe bağlı</td><td class="r" colspan="3">≈ 1.600–1.800 TL</td></tr>
 </table>
-<p style="font-size:8.6pt">4. bölüm, elinde olmayanlara göre bunun üstüne eklenir. Fiyatlar tahminidir; her sayfada fiyat, stok ve modeli kontrol et. Lehim gerekmiyor.</p>
 
 <h2>Almadan önce kontrol listesi</h2>
 <ul class="chk">
  <li><b>L-Discovery'nin tam adı:</b> kartın üstünde STM32L-DISCOVERY / 32L152CDISCOVERY / STM32L100C-DISCO yazar; üçü de slave olarak uygun.</li>
- <li><b>XY-485:</b> "3,3 V / 5 V uyumlu, otomatik yön" yazanı al (Pi ve L-Discovery 3,3 V, Uno'lar 5 V ile çalışacak).</li>
- 
- <li><b>Lojik analizör:</b> 24 MHz, 8 kanal; kablolarıyla gelsin.</li>
- <li><b>Mac'in girişleri:</b> yalnızca USB-C ise hub şart.</li>
+ <li><b>XY-485:</b> "3,3 V / 5 V uyumlu, otomatik yön" yazanı al (Pi'ler ve L-Discovery 3,3 V, Uno'lar 5 V ile çalışacak). 5 adet.</li>
+ <li><b>Mac'in girişleri:</b> USB-A varsa çeviriciyi de alma.</li>
+ <li><b>Evde ara:</b> USB kablolar, microSD, telefon şarj aletleri.</li>
 </ul>
 
 <div class="box or"><b class="t">Kurulum notları</b>
-<b>Nucleo F401RE = elektrik gözü:</b> A/B → 10k/15k bölücü → A0 (PA0) / A1 (PA1); verisi ST-LINK USB kablosundan Pi #1'e gider, ek UART kablosu yok.<br>
-<b>Uno #1 = Slave 2 (pompa), Uno #2 = Slave 3 (tank):</b> aynı kod; donanım Serial'i <code>SERIAL_8E1</code> ile Modbus'a ayrılır (kod yüklerken RO→D0 kablosunu çıkar). Pompa pini → 10k/15k → ESP32 #1; seviye PWM → 10 kΩ + 10 µF RC → 10k/15k → ESP32 #2 ADC1 (GPIO34). Uno 5 V verdiği için bölücüler şart.<br>
-<b>ESP32:</b> Wi-Fi açıkken ADC2 pinleri çalışmaz; ADC1 pinlerini (GPIO32–39) kullan.<br>
-<b>Op-amp almıyoruz:</b> dirençli bölücü + uzun ADC örnekleme yeterli.</div>
-<p class="mu" style="font-size:7.6pt;margin-top:10px">Fotoğraflar temsilîdir (Wikimedia Commons: Raspberry Pi 5 — SimonWaldherr, CC BY 4.0 · Nucleo — Ordercrazy, CC0 · Discovery (aile, temsili) — Viswesr, CC BY-SA 3.0 · Arduino Uno — SparkFun, CC BY 2.0 · ESP32 — Edwiyanto, CC BY-SA 4.0).</p>
+<b>Pi #2 (saldırgan) hatta:</b> XY-485 → GPIO14 TX (pin 8) / GPIO15 RX (pin 10), 3,3 V ve GND; <code>raspi-config</code> → Serial Port açık, konsol kapalı. Wi-Fi saldırıları (MQTT) değişmez.<br>
+<b>Güç:</b> Pi 5 resmî olmayan 3 A adaptörle USB portlarından toplam ≈600 mA verir. Yükü böl: Pi #1 → Nucleo (+ bir ESP32), Pi #2 → 2× Uno + L-Discovery; diğer ESP32 telefon şarj aletinden.<br>
+<b>Nucleo F401RE = elektrik gözü:</b> A/B → 10k/15k bölücü → A0 (PA0) / A1 (PA1); verisi ST-LINK USB kablosundan Pi #1'e gider.<br>
+<b>Uno #1 = Slave 2 (pompa), Uno #2 = Slave 3 (tank):</b> aynı kod; <code>SERIAL_8E1</code> (kod yüklerken RO→D0 kablosunu çıkar). Pompa pini → 10k/15k → ESP32 #1; seviye PWM → 10 kΩ + 10 µF RC → 10k/15k → ESP32 #2 ADC1 (GPIO34). Uno 5 V verdiği için bölücüler şart.<br>
+<b>ESP32:</b> Wi-Fi açıkken ADC2 pinleri çalışmaz; ADC1 pinlerini (GPIO32–39) kullan.</div>
 </body></html>
