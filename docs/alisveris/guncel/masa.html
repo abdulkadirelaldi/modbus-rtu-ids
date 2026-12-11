@@ -75,82 +75,68 @@ code{font-family:"SF Mono",Menlo,monospace;font-size:8.5pt;background:#eef3f8;bo
 </style></head><body style="margin:0"><div class="desk">
  <svg class="wires" viewBox="0 0 1047 640">
   <defs><pattern id="tw" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 2 Q4.5 8 9 2 T18 2" stroke="#16a34a" stroke-width="2.6" fill="none"/><path d="M0 8 Q4.5 2 9 8 T18 8" stroke="#eab308" stroke-width="2.6" fill="none"/></pattern></defs>
-  <!-- breadboard omurga -->
   <rect x="60" y="292" width="930" height="52" rx="6" fill="#f1efe6" stroke="#bdb6a2"/>
   <g stroke="#dc2626" stroke-width="1.2"><line x1="70" y1="298" x2="980" y2="298"/></g><g stroke="#2563eb" stroke-width="1.2"><line x1="70" y1="338" x2="980" y2="338"/></g>
-  <g fill="#cfc9b8"><circle cx="100" cy="318" r="1.6"/></g>
   <rect x="70" y="310" width="910" height="12" fill="url(#tw)"/>
-  <text x="440" y="336" font-size="10" font-family="Arial" fill="#0f1b2a" font-weight="bold">RS-485 OMURGASI · A (yeşil) / B (sarı) bükümlü çift · GND ortak · 19200 8E1</text>
-  <!-- uç sonlandırmalar -->
+  <text x="430" y="336" font-size="10" font-family="Arial" fill="#0f1b2a" font-weight="bold">RS-485 OMURGASI · A (yeşil) / B (sarı) bükümlü jumper · GND ortak · 19200 8E1</text>
   <rect x="64" y="303" width="22" height="26" rx="3" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="66" y="320" font-size="8" font-family="Arial" fill="#dc2626" font-weight="bold">120Ω</text>
   <rect x="962" y="303" width="22" height="26" rx="3" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="964" y="320" font-size="8" font-family="Arial" fill="#dc2626" font-weight="bold">120Ω</text>
-  <!-- master dongle -> bus -->
-  <path d="M190 210 C190 260 110 260 110 300" stroke="#0f1b2a" stroke-width="3" fill="none"/>
-  <!-- saldırgan dongle -> bus -->
-  <path d="M800 200 C800 250 720 260 720 300" stroke="#dc2626" stroke-width="3" fill="none" stroke-dasharray="1 0"/>
-  <!-- logic analyzer probes -->
-  <path d="M520 210 C520 260 905 250 905 300" stroke="#7c3aed" stroke-width="1.8" fill="none" stroke-dasharray="5 3"/>
-  <path d="M500 210 C500 270 190 260 190 380" stroke="#7c3aed" stroke-width="1.8" fill="none" stroke-dasharray="5 3"/>
-  <!-- discovery bölücü -->
-  <path d="M345 210 C345 260 400 260 400 300" stroke="#7c3aed" stroke-width="3" fill="none"/>
+  <path d="M150 232 C150 262 110 262 110 300" stroke="#0f1b2a" stroke-width="3" fill="none"/>
+  <path d="M232 240 C232 270 250 280 250 300" stroke="#0f1b2a" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <path d="M845 212 C845 255 720 260 720 300" stroke="#dc2626" stroke-width="3" fill="none"/>
+  <path d="M345 214 C345 260 400 260 400 300" stroke="#7c3aed" stroke-width="3" fill="none"/>
   <rect x="352" y="240" width="40" height="14" rx="3" fill="#fff" stroke="#7c3aed"/><text x="355" y="250" font-size="7.5" font-family="Arial" fill="#7c3aed" font-weight="bold">10k/15k</text>
-  <!-- slave taps -->
+  <path d="M374 200 C560 228 700 240 1010 250 C1035 260 1035 380 1000 440" stroke="#7c3aed" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+  <text x="600" y="228" font-size="9" font-family="Arial" fill="#5b21b6" font-weight="bold">göz verisi · USB (micro-B) → Pi #1</text>
   <g stroke="#0f1b2a" stroke-width="3" fill="none"><path d="M170 344 V392"/><path d="M405 344 V392"/><path d="M640 344 V392"/><path d="M890 344 V392"/></g>
-  <!-- S2/S3 -> ESP32 fiziksel bağlar -->
   <path d="M440 470 C470 500 470 520 470 535" stroke="#d97706" stroke-width="2.4" fill="none"/>
   <path d="M675 470 C705 500 705 520 705 535" stroke="#d97706" stroke-width="2.4" fill="none"/>
-  <!-- wifi MQTT -->
   <path d="M512 600 C600 655 800 655 862 575" stroke="#0284c7" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
   <path d="M747 585 C790 595 830 590 862 575" stroke="#0284c7" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
-  
-  <!-- saldırgan wifi -->
-  <path d="M900 200 C960 330 990 450 975 520" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M960 212 C985 330 995 420 985 470" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
  </svg>
 
- <!-- Üst sıra -->
- <div class="it" style="left:18px;top:18px;width:210px"><img src="../g/mac.jpg"></div>
- <div class="it" style="left:168px;top:168px;width:46px"><svg viewBox="0 0 40 50"><rect x="8" y="0" width="24" height="12" fill="#c0c0c0"/><rect x="2" y="10" width="36" height="34" rx="5" fill="#111827"/><rect x="10" y="40" width="20" height="10" fill="#16a34a"/></svg></div>
- <div class="lb or" style="left:236px;top:28px"><b>① Mac · MASTER + HMI</b><br>pymodbus, 1 sn'de bir sorgu<br>USB-RS485 #1 → hattın sol ucu</div>
+ <div class="it" style="left:18px;top:18px;width:200px"><img src="mac.jpg"></div>
+ <div class="it" style="left:110px;top:168px;width:82px"><img src="waveshare.jpg"></div>
+ <div class="it" style="left:200px;top:186px;width:62px;opacity:.9"><img src="waveshare.jpg"></div>
+ <div class="lb or" style="left:226px;top:18px"><b>① Mac · MASTER + HMI</b><br>pymodbus · USB-C hub<br>Waveshare #1 → hattın sol ucu<br>Waveshare #3 · kayıtçı (yalnız dinler)</div>
 
- <div class="it" style="left:270px;top:110px;width:105px"><img src="../g/nucleo.jpg" style="height:96px;width:105px;object-fit:cover"></div>
- <div class="lb vi" style="left:255px;top:70px"><b>⑤ Nucleo F401RE · ELEKTRİK GÖZÜ</b><br>A/B bölücüyle ADC'ye · USB → Pi #1</div>
+ <div class="it" style="left:282px;top:104px;width:92px"><img src="f407.jpg" style="height:112px;object-fit:cover"></div>
+ <div class="lb vi" style="left:232px;top:78px;z-index:3"><b>⑤ F407G-DISC1 · ELEKTRİK GÖZÜ</b> · çift ADC, A/B aynı anda</div>
 
- <div class="it" style="left:450px;top:120px;width:105px"><img src="../g/logic.jpg"></div>
- <div class="lb vi" style="left:445px;top:82px"><b>⑥ Lojik analizör</b><br>CH0 Pi RX · CH1 S1 TX</div>
+ <div class="it" style="left:452px;top:104px;width:96px"><img src="pi5u.jpg" style="height:104px;object-fit:cover"></div>
+ <div class="lb" style="left:552px;top:110px"><b>⑥ Pi 5 #2 · TESİS B</b><br>Faz 2 · federated öğrenme<br>küçük pasif soğutucu</div>
 
- <div class="it" style="left:780px;top:18px;width:200px"><img src="../g/pi5.jpg" style="filter:hue-rotate(160deg) saturate(.8)"></div>
- <div class="it" style="left:777px;top:155px;width:46px"><svg viewBox="0 0 40 50"><rect x="8" y="0" width="24" height="12" fill="#c0c0c0"/><rect x="2" y="10" width="36" height="34" rx="5" fill="#7f1d1d"/><rect x="10" y="40" width="20" height="10" fill="#16a34a"/></svg></div>
- <div class="lb rd" style="left:600px;top:28px"><b>② Pi 5 #2 · SALDIRGAN</b><br>USB-RS485 #2 (kablolu saldırılar)<br>Wi-Fi: sahte MQTT (B1–B8)</div>
+ <div class="it" style="left:780px;top:18px;width:170px"><img src="pi4.jpg"></div>
+ <div class="it" style="left:806px;top:160px;width:80px"><img src="waveshare.jpg"></div>
+ <div class="lb rd" style="left:650px;top:28px;z-index:3"><b>② Pi 4 · SALDIRGAN</b><br>Waveshare #2 → hat<br>Wi-Fi: sahte MQTT</div>
 
- <!-- Alt sıra slaveler -->
  <div class="it" style="left:120px;top:392px;width:56px"><svg viewBox="0 0 60 40"><rect x="2" y="4" width="56" height="32" rx="4" fill="#1f5fa8"/><rect x="38" y="10" width="16" height="20" fill="#13a34a"/><rect x="16" y="12" width="14" height="14" fill="#111"/></svg></div>
- <div class="it" style="left:60px;top:438px;width:120px"><img src="../g/disco.jpg" style="height:134px;object-fit:cover;object-position:center 30%"></div>
- <div class="lb" style="left:184px;top:452px"><b>③ L-Discovery · SLAVE 1</b><br>adres 1 · sıcaklık<br>XY-485 + USART (3,3 V)</div>
+ <div class="it" style="left:60px;top:438px;width:120px"><img src="g071.jpg" style="height:134px;object-fit:cover"></div>
+ <div class="lb" style="left:184px;top:452px"><b>③ NUCLEO-G071RB · SLAVE 1</b><br>adres 1 · sıcaklık · G0 (M0+)</div>
 
  <div class="it" style="left:356px;top:392px;width:56px"><svg viewBox="0 0 60 40"><rect x="2" y="4" width="56" height="32" rx="4" fill="#1f5fa8"/><rect x="38" y="10" width="16" height="20" fill="#13a34a"/><rect x="16" y="12" width="14" height="14" fill="#111"/></svg></div>
- <div class="it" style="left:350px;top:436px;width:110px"><img src="../g/uno.jpg" style="height:78px;object-fit:cover"></div>
- <div class="lb" style="left:300px;top:488px"><b>④a Arduino Uno · SLAVE 2</b><br>adres 2 · pompa (coil) · 5 V</div>
+ <div class="it" style="left:350px;top:436px;width:110px"><img src="f401.jpg" style="height:80px;object-fit:cover"></div>
+ <div class="lb" style="left:290px;top:490px"><b>④a NUCLEO-F401RE · SLAVE 2</b><br>adres 2 · pompa · F4 (M4)</div>
 
  <div class="it" style="left:591px;top:392px;width:56px"><svg viewBox="0 0 60 40"><rect x="2" y="4" width="56" height="32" rx="4" fill="#1f5fa8"/><rect x="38" y="10" width="16" height="20" fill="#13a34a"/><rect x="16" y="12" width="14" height="14" fill="#111"/></svg></div>
- <div class="it" style="left:585px;top:436px;width:110px"><img src="../g/uno.jpg" style="height:78px;object-fit:cover"></div>
- <div class="lb" style="left:540px;top:488px"><b>④b Arduino Uno · SLAVE 3</b><br>adres 3 · tank (PWM çıkışı) · 5 V</div>
+ <div class="it" style="left:585px;top:436px;width:110px"><img src="l152.jpg" style="height:80px;object-fit:cover"></div>
+ <div class="lb" style="left:530px;top:490px"><b>④b NUCLEO-L152RE · SLAVE 3</b><br>adres 3 · tank · L1 (M3) · DAC</div>
 
- <div class="it" style="left:440px;top:530px;width:72px"><img src="../g/esp32.jpg" style="height:84px;object-fit:cover;object-position:center 15%"></div>
- <div class="lb or" style="left:330px;top:572px"><b>⑦a ESP32 #1</b><br>akış (pompa pini, 10k/15k)</div>
- <div class="it" style="left:675px;top:530px;width:72px"><img src="../g/esp32.jpg" style="height:84px;object-fit:cover;object-position:center 15%"></div>
- <div class="lb or" style="left:752px;top:596px"><b>⑦b ESP32 #2</b><br>seviye (RC + 10k/15k)</div>
+ <div class="it" style="left:440px;top:530px;width:72px"><img src="esp32.jpg" style="height:84px;object-fit:cover;object-position:center 15%"></div>
+ <div class="lb or" style="left:322px;top:574px"><b>⑦a ESP32 #1</b><br>akış (pompa pini, doğrudan)</div>
+ <div class="it" style="left:675px;top:530px;width:72px"><img src="esp32.jpg" style="height:84px;object-fit:cover;object-position:center 15%"></div>
+ <div class="lb or" style="left:752px;top:600px"><b>⑦b ESP32 #2</b><br>seviye (DAC PA4 → GPIO34)</div>
 
- <!-- Ağ geçidi -->
  <div class="it" style="left:862px;top:392px;width:56px"><svg viewBox="0 0 60 40"><rect x="2" y="4" width="56" height="32" rx="4" fill="#1f5fa8"/><rect x="38" y="10" width="16" height="20" fill="#13a34a"/><rect x="16" y="12" width="14" height="14" fill="#111"/></svg></div>
- <div class="it" style="left:825px;top:438px;width:175px"><img src="../g/pi5cool.jpg"></div>
- <div class="it" style="left:1005px;top:440px;width:30px"><svg viewBox="0 0 30 90"><circle cx="15" cy="12" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="15" cy="40" r="9" fill="#f59e0b" stroke="#fff" stroke-width="2"/><circle cx="15" cy="68" r="9" fill="#22c55e" stroke="#fff" stroke-width="2"/></svg></div>
- <div class="lb gr" style="left:820px;top:352px;z-index:3"><b>⑧ Pi 5 #1 · AĞ GEÇİDİ (IDS)</b> · yalnız RX</div>
- <div class="lb gr" style="left:885px;top:578px"><b>Mosquitto · ONNX · panel</b><br>alarm LED GPIO17/27/22<br>bias 2×560Ω · sağ uç</div>
+ <div class="it" style="left:825px;top:440px;width:160px"><img src="pi5.jpg"></div>
+ <div class="it" style="left:990px;top:452px;width:52px"><img src="trafik.jpg" style="height:90px;object-fit:cover;object-position:22% 50%"></div>
+ <div class="lb gr" style="left:812px;top:352px;z-index:3"><b>⑧ Pi 5 #1 · BEKÇİ (IDS)</b> · yalnız RX</div>
+ <div class="lb gr" style="left:880px;top:580px"><b>Mosquitto · ONNX · panel</b><br>trafik ışığı GPIO22/27/17<br>bias 2×560Ω · sağ uç</div>
 
- <!-- numara rozetleri ince yer işaretleri -->
  <div class="no or" style="left:10px;top:10px">1</div><div class="no rd" style="left:770px;top:10px">2</div><div class="no" style="left:52px;top:430px">3</div>
  <div class="no" style="left:342px;top:432px">4</div><div class="no" style="left:577px;top:432px">4</div>
- <div class="no vi" style="left:262px;top:102px">5</div><div class="no vi" style="left:442px;top:112px">6</div>
+ <div class="no vi" style="left:272px;top:98px">5</div><div class="no" style="left:444px;top:98px">6</div>
  <div class="no or" style="left:432px;top:522px">7</div><div class="no or" style="left:667px;top:522px">7</div><div class="no gr" style="left:817px;top:430px">8</div>
 </div>
-<div class="legend"><span><i style="background:repeating-linear-gradient(90deg,#16a34a 0 6px,#eab308 6px 12px)"></i>RS-485 A/B (bükümlü çift)</span><span><i style="background:#0f1b2a"></i>Kablolu bağlantı</span><span><i style="background:#dc2626"></i>Saldırgan</span><span><i style="background:repeating-linear-gradient(90deg,#7c3aed 0 5px,transparent 5px 8px)"></i>Ölçüm probları</span><span><i style="background:#d97706"></i>Fiziksel süreç sinyali (RTU → ESP32)</span><span><i style="background:repeating-linear-gradient(90deg,#0284c7 0 7px,transparent 7px 11px)"></i>Wi-Fi / MQTT</span><span><b style="color:#dc2626">120Ω</b> yalnız iki uçta</span></div></body></html>
+<div class="legend"><span><i style="background:repeating-linear-gradient(90deg,#16a34a 0 6px,#eab308 6px 12px)"></i>RS-485 A/B (bükümlü)</span><span><i style="background:#0f1b2a"></i>Kablolu bağlantı</span><span><i style="background:#dc2626"></i>Saldırgan</span><span><i style="background:#7c3aed"></i>Elektrik gözü (bölücü + USB)</span><span><i style="background:#d97706"></i>Süreç sinyali (slave → ESP32, 3,3 V)</span><span><i style="background:repeating-linear-gradient(90deg,#0284c7 0 7px,transparent 7px 11px)"></i>Wi-Fi / MQTT</span><span><b style="color:#dc2626">120Ω</b> yalnız iki uçta</span></div></body></html>

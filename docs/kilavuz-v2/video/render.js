@@ -36,5 +36,5 @@ global.window={};eval(fs.readFileSync(__dirname+'/zaman.js','utf8'));const Z=win
    console.log('sahne',i,S[i].id,n,'kare',((Date.now()-t0)/1000).toFixed(0)+'s');
   }
  }
- await br.close();
+ await Promise.race([br.close(),new Promise(r=>setTimeout(r,3000))]);process.exit(0);
 })();
