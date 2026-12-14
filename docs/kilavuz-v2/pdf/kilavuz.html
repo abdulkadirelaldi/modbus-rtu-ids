@@ -70,11 +70,11 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 
 <!-- KAPAK -->
 <section class="cover"><div class="bg"></div>
-<span class="pill">BİTİRME PROJESİ → MAKALE · UYGULAMA VE ÖĞRENME KILAVUZU · v6</span>
+<span class="pill">BİTİRME PROJESİ → MAKALE · UYGULAMA VE ÖĞRENME KILAVUZU · v7</span>
 <h1>Hibrit SCADA / IIoT Ağları için<br><span>Uçta Çalışan</span> Derin Öğrenme Tabanlı Saldırı Tespit Ağ Geçidi</h1>
 <div class="st">Bayttan fiziğe: çok katmanlı kanıt füzyonu, saldırgan merdiveni ile değerlendirme ve 6G'ye hazır uç zekâ</div>
 <img src="sekil/mimari.jpg">
-<div class="meta"><b>Hazırlayan:</b> Abdulkadir Elaldı · Yazılım Mühendisliği, Samsun Üniversitesi<br><b>Danışman:</b> Doç. Dr. Muammer Türkoğlu<br><b>Sürüm:</b> 14 Aralık 2026 · son envanterle: Pi 5 (bekçi), Pi 4 (saldırgan), F407G-DISC1 (göz), Nucleo G071RB / F401RE / L152RE (slave), 2× ESP32, Waveshare ×3<br><b>Eşlik eden video:</b> “Projeyi baştan sona anlatıyorum” (≈16 dk, v6)</div>
+<div class="meta"><b>Hazırlayan:</b> Abdulkadir Elaldı · Yazılım Mühendisliği, Samsun Üniversitesi<br><b>Danışman:</b> Doç. Dr. Muammer Türkoğlu<br><b>Sürüm:</b> 14 Aralık 2026 · son envanterle: HP laptop (master), Pi 5 (bekçi), Pi 4 (saldırgan), F407G-DISC1 (göz), Nucleo G071RB / F401RE / L152RE (slave), 2× ESP32, Waveshare ×3<br><b>Eşlik eden video:</b> “Projeyi baştan sona anlatıyorum” (≈16 dk, v7)</div>
 </section>
 
 <!-- NASIL OKUNUR + İÇİNDEKİLER -->
@@ -94,7 +94,7 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <tr><td><b>Özgün katkı</b></td><td>(K1) zaman senkronlu, çok katmanlı (bayt + analog sinyal + MQTT + süreç) açık veri seti; (K2) uçta 4 katmanlı kanıt füzyonu; (K3) “saldırgan merdiveni” ile dürüst değerlendirme.</td></tr>
 <tr><td><b>Yeni olanlar</b></td><td>SCADA çerçevesi, ESP32/MQTT kablosuz saha, STM32 tabanlı “elektriksel göz”, çapraz alan ve ağ geçidine yönelik saldırılar, federated öğrenme + 5G çekirdek emülasyonu (6G bağlamı).</td></tr>
 <tr><td><b>Değişmeyenler</b></td><td>Masa üstü düzenek, 3 slave, pasif dinleme, gece bazlı veri toplama, otomatik etiketleme, CNN–BiGRU–dikkat modeli, E1–E8 deneyleri.</td></tr>
-<tr><td><b>Zaman</b></td><td>Faz 1 (bitirme): 1 Ocak 2027'ye kadar. Faz 2 (makale): Ocak–Mart 2027.</td></tr></table>
+<tr><td><b>Zaman</b></td><td>Faz 1 (bitirme): teslim 21 Aralık 2026, sergi 23 Aralık 2026. Faz 2 (makale): Ocak–Mart 2027.</td></tr></table>
 </section>
 
 <!-- 1 -->
@@ -110,11 +110,11 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <div class="box or"><b class="t">Neden “her şeyi ekle” değil, “tek fikir”?</b>Dergilerde “IoT + derin öğrenme + yeni saldırılar” başlıklı yüzlerce makale var. Hakem önce şunu sorar: <i>“Bu çalışmanın tek cümlelik katkısı ne?”</i> Bizim cevabımız: <b>saldırganın aynı anda taklit edemeyeceği kanıt katmanlarını uçta birleştirip, giderek güçlenen saldırganlara karşı ölçmek.</b> Diğer her şey (SCADA, IoT, 6G) bu fikrin bağlamı ve deney ortamıdır.</div>
 <div class="box gr"><b class="t">Hiçbir şey çöpe gitmiyor</b>Ders 1 (çerçeve + CRC) ve Ders 2 (düzenek kurulumu) aynen geçerli. Kablolama, bias hesabı, pasif dinleme kararı, gece planı ve model mimarisi korunuyor. Yeni parçalar bunların <b>üzerine</b> ekleniyor.</div>
 <h2>İki faz: bitirme ve makale</h2>
-<table><tr><th>Bileşen</th><th>Faz 1 · Bitirme (→ 1 Oca)</th><th>Faz 2 · Makale (Oca–Mar)</th></tr>
+<table><tr><th>Bileşen</th><th>Faz 1 · Bitirme (→ 21 Ara)</th><th>Faz 2 · Makale (Oca–Mar)</th></tr>
 <tr><td>Kablolu RS-485 + Pi dinleme</td><td class="yes">Tam</td><td>—</td></tr>
-<tr><td>C1–C5, S1–S4 saldırıları + gece verisi</td><td class="yes">Tam</td><td>Ek geceler</td></tr>
-<tr><td>CNN–BiGRU + tabanlar, E1–E4, E6</td><td class="yes">Tam</td><td>E5, E7, E8</td></tr>
-<tr><td>ESP32 + MQTT</td><td class="mid">1–2 düğüm, 3–4 temel saldırı</td><td class="yes">B grubu tamamı</td></tr>
+<tr><td>Kablolu saldırılar + gece verisi</td><td class="mid">C1–C4, S2 · 3 gece</td><td class="yes">C5, S1, S3, S4 · ek geceler</td></tr>
+<tr><td>CNN–BiGRU + tabanlar</td><td class="mid">E1, E2, E4, E6 (3 geceyle ilk bulgular)</td><td class="yes">E3, E5, E7, E8</td></tr>
+<tr><td>ESP32 + MQTT</td><td class="mid">2 düğüm, B1; X1 gösterisi</td><td class="yes">B grubu tamamı</td></tr>
 <tr><td>Elektriksel göz (STM32 ADC)</td><td class="mid">Prototip + ilk imza ölçümü</td><td class="yes">Tam deney (E10)</td></tr>
 <tr><td>Süreç fiziği + çapraz alan (C grubu)</td><td class="mid">Kural tabanlı kontrol</td><td class="yes">Model + E11</td></tr>
 <tr><td>Ağ geçidine saldırılar (D grubu)</td><td class="mid">Yük/çerçeve kaybı ölçümü</td><td class="yes">Adversarial, zehirleme</td></tr>
@@ -166,7 +166,7 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <figure><img src="sekil/purdue.jpg"><figcaption>Şekil 3.1 — Purdue modeli. Modbus gibi saha protokolleri Seviye 1 ile 2 arasında konuşur; projemiz tam bu sınırda.</figcaption></figure>
 <table><tr><th style="width:15%">Seviye</th><th style="width:38%">Endüstride</th><th style="width:30%">Bizim düzenekte</th><th>Saldırı yüzeyi</th></tr>
 <tr><td><b>3–5</b></td><td>Historian, MES, kurumsal ağ, internet</td><td>Parquet kayıtları, (Faz 2) 5G üzerinden merkez</td><td>Uzaktan erişim, IT'den OT'ye sızma</td></tr>
-<tr><td><b>2</b></td><td>SCADA master, HMI, mühendislik istasyonu</td><td>Mac'te Python master + HMI</td><td>Ele geçirilmiş master (S4)</td></tr>
+<tr><td><b>2</b></td><td>SCADA master, HMI, mühendislik istasyonu</td><td>HP laptopta Python master + HMI</td><td>Ele geçirilmiş master (S4)</td></tr>
 <tr><td><b>1</b></td><td>PLC, RTU, akıllı sensör ağ geçitleri</td><td>Nucleo G071RB / F401RE / L152RE, ESP32 ×2</td><td>Sahte komut, sahte cevap, keşif</td></tr>
 <tr><td><b>0</b></td><td>Sensör, pompa, vana, motor</td><td>Sıcaklık, pompa (LED), tank (sanal fizik)</td><td>Fiziksel etki — saldırının amacı</td></tr></table>
 <figure><img src="sekil/mini.jpg"><figcaption>Şekil 3.2 — Masa üstü düzeneğimiz zaten küçük bir SCADA: hocanın “bu zaten SCADA olarak geçiyor” sözünün anlamı.</figcaption></figure>
@@ -226,7 +226,7 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <h1><span class="n">6</span>Yeni sistem mimarisi</h1>
 <figure><img src="sekil/mimari.jpg"><figcaption>Şekil 6.1 — Hibrit mimari. Solda kablolu RS-485 sahası, sağda kablosuz MQTT sahası, ortada her ikisini de gören Raspberry Pi 5; saldırgan Raspberry Pi 4 her iki sahada.</figcaption></figure>
 <table><tr><th style="width:20%">Bileşen</th><th style="width:40%">Görevi</th><th>Yazılım / bağlantı</th></tr>
-<tr><td>Mac (master + HMI)</td><td>SCADA master + HMI: her 500 ms'de 3 slave'i sorgular, senaryoya göre yazar. Faz 2'de Open5GS + UERANSIM de burada.</td><td>Python, pymodbus, Waveshare #1 (hattın sol ucu, 120 Ω) · USB hub (USB-C → USB-A çeviriciyle) · Waveshare #3 yalnız dinleyen kayıtçı</td></tr>
+<tr><td>HP laptop (master + HMI)</td><td>SCADA master + HMI: her 500 ms'de 3 slave'i sorgular, senaryoya göre yazar. Kartlar buradan programlanır. Mac düzenekte değil; kod, model eğitimi ve rapor için.</td><td>Windows, Python, pymodbus, Waveshare #1 (hattın sol ucu, 120 Ω) · USB hub · Waveshare #3 yalnız dinleyen kayıtçı</td></tr>
 <tr><td>Nucleo G071RB · S1</td><td>Sıcaklık/ısıtıcı slave'i (adres 1); G0 ailesi (Cortex-M0+)</td><td>C (HAL), USART1 PA9 (D8) TX / PA10 (D2) RX + XY-485; hata ayıklama USART2 → ST-LINK sanal COM</td></tr>
 <tr><td>Nucleo F401RE · S2 · Nucleo L152RE · S3</td><td>Pompa (adres 2, F4 / Cortex-M4) ve tank (adres 3, L1 / Cortex-M3) slave'leri; fiziksel tutarlı seviye. Hepsi 3,3 V: S2 pompa pini → doğrudan ESP32 #1; S3 seviyesi L152'nin DAC'ından (PA4 / A2) → doğrudan ESP32 #2 GPIO34</td><td>Aynı STM32 HAL Modbus çekirdeği (adres/rol derleme bayrağıyla), USART1 PA9/PA10 <code>8E1</code> + XY-485; hata ayıklama ST-LINK sanal COM</td></tr>
 <tr><td><b>STM32F407G-DISC1 “göz”</b> (yeni)</td><td>A ve B'yi iki ADC ile <b>aynı anda</b> örnekler, her çerçevenin elektriksel imzasını Pi 5'e yollar</td><td>ADC1 + ADC2 eşzamanlı (dual regular simultaneous) PA1/PA2 + DMA; USB OTG FS (CN5, micro-B) CDC → Pi 5</td></tr>
@@ -258,7 +258,7 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <!-- 7 -->
 <section class="sec">
 <h1><span class="n">7</span>Donanım: gerçek görsellerle parça parça</h1>
-<p><b>Kart satın alınmıyor.</b> Elde: Raspberry Pi 5, STM32F407G-DISC1, Nucleo G071RB / F401RE / L152RE, Waveshare USB/RS-485 dönüştürücüler, trafik ışığı, yarım breadboard, USB hub, Mac. Hocadan ödünç: Raspberry Pi 4 (4 GB) ve 2× ESP32. Kesin alınacak: <b>4× XY-485, jumper kablolar, 120 Ω / 560 Ω dirençler ve USB-C → USB-A çevirici (≈700 TL)</b>; evde yoksa microSD, adaptör, kablo ve multimetre (≈1.800 TL); ayrıntı: <b>Bitirme_Guncel_Eksik_Parca_Listesi.pdf</b>. Kart fotoğrafları <b>senin kendi kartların</b>; ESP32 görseli açık lisanslı Wikimedia görselidir, XY-485 çizimdir.</p>
+<p><b>Kart satın alınmıyor.</b> Elde: Raspberry Pi 5, STM32F407G-DISC1, Nucleo G071RB / F401RE / L152RE, Waveshare USB/RS-485 dönüştürücüler, trafik ışığı, yarım breadboard, USB hub, HP laptop. Hocadan ödünç: Raspberry Pi 4 (4 GB) ve 2× ESP32. Kesin alınacak: <b>4× XY-485, jumper kablolar, 120 Ω / 560 Ω dirençler (≈600 TL)</b>; evde yoksa microSD, adaptör, kablo ve multimetre (≈1.800 TL); ayrıntı: <b>Bitirme_Guncel_Eksik_Parca_Listesi.pdf</b>. Kart fotoğrafları <b>senin kendi kartların</b>; ESP32 görseli açık lisanslı Wikimedia görselidir, XY-485 çizimdir.</p>
 <div class="three">
 <div class="card"><img src="../gorseller/pi5u.jpg"><h4>Raspberry Pi 5 <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> bekçi — dinleme, broker, model, panel, alarm. Küçük soğutucusu üstünde yapışık; ek soğutucu gerekmez.</p><p><b>Neden değil Jetson:</b> pahalı; GPU gereksiz (&lt;100k parametre).</p></div>
 <div class="card"><img src="../gorseller/pi4.jpg"><h4>Raspberry Pi 4 (4 GB) <span class="tag cy">HOCADAN</span></h4><p><b>Görev:</b> saldırgan — kablolu (Waveshare #2) ve Wi-Fi (sahte MQTT) saldırıları.</p><p><b>Neden ayrı:</b> saldırgan ayrı donanım = gerçekçi tehdit; bekçinin CPU'su saldırı yazılımıyla paylaşılmaz. Saldırı için Pi 4 fazlasıyla yeterli.</p></div>
@@ -267,21 +267,20 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 <div class="card"><img src="../gorseller/f401.jpg"><h4>Nucleo F401RE <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> S2 pompa slave'i.</p><p><b>Neden:</b> F4 ailesi (Cortex-M4). Pompa pini 3,3 V → ESP32 #1'e doğrudan (bölücü yok).</p></div>
 <div class="card"><img src="../gorseller/l152.jpg"><h4>Nucleo L152RE <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> S3 tank slave'i.</p><p><b>Neden:</b> L1 ailesi (Cortex-M3) → üçüncü farklı aile. <b>Gerçek DAC</b>: tank seviyesi PA4 (A2) çıkışından voltaj olarak ESP32 #2'ye gider; RC filtre gerekmez.</p></div>
 <div class="card"><img src="../gorseller/esp32.jpg" style="object-position:center 8%"><h4>ESP-32S ×2 <span class="tag cy">HOCADAN</span></h4><p><b>Görev:</b> kablosuz sensörler (akış, seviye).</p><p><b>Neden:</b> dahili Wi-Fi, gerçek IIoT cihazına benzer. Slave'ler 3,3 V olduğu için doğrudan bağlanır. Wi-Fi açıkken yalnız ADC1 (GPIO32–39).</p></div>
-<div class="card"><img src="../gorseller/waveshare.jpg"><h4>Waveshare USB/RS-485 ×3 <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> #1 Mac master (sol uç) · #2 Pi 4 saldırgan · #3 Mac'te yalnız dinleyen kayıtçı (veri seti için bağımsız referans).</p><p><b>Dikkat:</b> aynı anda tek mod; içindeki 120 Ω yalnız uçtaki #1'de açık olmalı — A–B ≈60 Ω ölç.</p></div>
+<div class="card"><img src="../gorseller/waveshare.jpg"><h4>Waveshare USB/RS-485 ×3 <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> #1 HP laptop, master (sol uç) · #2 Pi 4 saldırgan · #3 HP'de yalnız dinleyen kayıtçı (veri seti için bağımsız referans).</p><p><b>Dikkat:</b> aynı anda tek mod; içindeki 120 Ω yalnız uçtaki #1'de açık olmalı — A–B ≈60 Ω ölç.</p></div>
 <div class="card"><img src="../gorseller/xy485.svg" style="object-fit:contain"><h4>XY-485 ×4 <span class="tag or">AL</span></h4><p><b>Görev:</b> S1–S3 ve Pi 5'in hat arayüzü.</p><p><b>Neden:</b> 3,3 V'ta çalışır, yönü kendi değiştirir, kartta 120 Ω var — <b>yalnız hat ucundaki (Pi 5)</b> modülde açık.</p><p><b>Neden Pi 5'te Waveshare değil:</b> TX'i fiziksel olarak boş bırakmak = pasiflik donanımla garanti; USB gecikmesi de zaman damgasını bozar.</p></div>
 <div class="card"><img src="../gorseller/trafik.jpg"><h4>Trafik ışığı modülü <span class="tag gr">ELDE</span></h4><p><b>Görev:</b> Pi 5 alarmı: yeşil normal (GPIO22, pin 15), sarı şüpheli (GPIO27, pin 13), kırmızı saldırı (GPIO17, pin 11), GND pin 9.</p><p>Dirençleri üzerinde; ayrı LED/330 Ω gerekmez.</p></div>
-<div class="card"><img src="../gorseller/hub.jpg"><h4>USB hub · breadboard <span class="tag gr">ELDE</span></h4><p>Hub: Mac'e iki Waveshare + kart programlama. Ucu USB-A; Mac'in USB-C girişi için <b>USB-C → USB-A çevirici</b> gerekir. Yarım breadboard: A/B rayları, uç dirençleri, göz bölücüsü.</p></div>
+<div class="card"><img src="../gorseller/hub.jpg"><h4>USB hub · breadboard <span class="tag gr">ELDE</span></h4><p>Hub: HP'nin portları yetmezse iki Waveshare + kart programlama için. Ucu USB-A. Yarım breadboard: A/B rayları, uç dirençleri, göz bölücüsü.</p></div>
 <div class="card"><img src="../gorseller/plc.jpg" style="object-fit:contain"><h4>Gerçek PLC'ler (karşılaştırma)</h4><p>Endüstride slave'lerimizin yerini bu cihazlar alır. STM32 slave'lerimiz aynı Modbus davranışını taklit eden “eğitim PLC'leri”. <b>LoRa (Ra-02)</b> Faz 2'ye, isteğe bağlı.</p></div>
 </div>
 <p class="mu" style="font-size:8.6pt">Yedekte: Nucleo F413ZH, STM32F411E-DISCO, F407 klonu, 2× Arduino Uno, alüminyum soğutucu — Faz 1'de kullanılmıyor.</p>
 <h2>Masa test düzeneği</h2>
-<figure><img src="../gorseller/masa.png" style="width:84%;display:block;margin:0 auto"><figcaption>Şekil 7.1 — Kuşbakışı masa: ① Mac master + Waveshare #1 (sol uç) ve #3 kayıtçı · ② Pi 4 saldırgan · ③ G071RB S1 · ④ F401RE S2 / L152RE S3 · ⑤ F407 göz · ⑥ ESP32 ×2 · ⑦ Pi 5 bekçi (sağ uç). 120 Ω yalnızca iki uçta.</figcaption></figure>
+<figure><img src="../gorseller/masa.png" style="width:84%;display:block;margin:0 auto"><figcaption>Şekil 7.1 — Kuşbakışı masa: ① HP laptop, master + Waveshare #1 (sol uç) ve #3 kayıtçı · ② Pi 4 saldırgan · ③ G071RB S1 · ④ F401RE S2 / L152RE S3 · ⑤ F407 göz · ⑥ ESP32 ×2 · ⑦ Pi 5 bekçi (sağ uç). 120 Ω yalnızca iki uçta.</figcaption></figure>
 <h2>Alışveriş özeti (ayrıntı: parça listesi PDF'i)</h2>
 <table><tr><th>Parça</th><th>Adet</th><th>Amaç</th><th>Faz</th><th>Yaklaşık</th></tr>
 <tr><td>XY-485 modül (3,3/5 V, otomatik yön)</td><td>4</td><td>S1–S3 + Pi 5 hat arayüzü</td><td>1</td><td>≈440 TL</td></tr>
 <tr><td>Jumper D-D / E-E / E-D</td><td>40 / 40 / 20</td><td>Kart pinleri, breadboard, trafik ışığı</td><td>1</td><td>≈150 TL</td></tr>
 <tr><td>Direnç 120 Ω ×2, 560 Ω ×2 (+2'şer yedek)</td><td>8</td><td>Sonlandırma, failsafe bias</td><td>1</td><td>≈10 TL</td></tr>
-<tr><td>USB-C → USB-A çevirici (veri destekli)</td><td>1</td><td>USB hub'ı Mac'e takmak</td><td>1</td><td>≈100 TL</td></tr>
 <tr><td>Evde yoksa: microSD ×2, kart okuyucu, USB-C adaptör ×2, mini-B ×3, micro-B ×4, multimetre, tornavida</td><td>—</td><td>Pi'lerin sistemi ve beslemesi, kart programlama, ölçüm</td><td>1</td><td>≈1.800 TL</td></tr>
 <tr><td>10k ×2, 15k ×2 · Waveshare ×3 · USB hub · trafik ışığı · breadboard</td><td>—</td><td>Göz bölücüsü, hat bağlantıları, alarm</td><td>1</td><td>elde</td></tr>
 <tr><td>Lojik analizör · Active Cooler · op-amp</td><td>—</td><td>Gerekmiyor (laboratuvar osiloskobu / pasif soğutucu / uzun örnekleme)</td><td>—</td><td>alınmıyor</td></tr>
@@ -441,6 +440,7 @@ T[k+1] = T[k] + Δt · (α · pompa_açık − β · (T[k] − T_ortam)) + gür�
 <tr><td>D5</td><td>Host saldırıları</td><td>SSH kaba kuvvet, varsayılan şifre, SD kart erişimi</td><td>auth log, dosya bütünlüğü</td><td>2</td></tr></table>
 <figure><img src="sekil/pi.jpg"><figcaption>Şekil 12.1 — D grubu: hedef tesis değil, bekçinin kendisi.</figcaption></figure>
 <div class="box rd"><b class="t">Etik ve yasal sınır</b>Tüm saldırılar yalnızca kendi kurduğumuz izole test ağında ve kendi cihazlarımıza uygulanır. RF karıştırma (jamming) Türkiye'de BTK mevzuatına göre yasaktır; yalnızca simülasyon olarak (ör. paket kaybı enjeksiyonu) modellenir. Wi-Fi deauth testi, başka ağların bulunmadığı/etkilenmediği bir ortamda kısa süreli yapılır veya simülasyonla değiştirilir.</div>
+<div class="box gr"><b class="t">21 Aralık teslimi için seçilenler</b>C1 flooding, C2 sahte komut, C3 replay, C4 sahte cevap, S2 yavaş kayma, B1 sahte MQTT verisi; zaman kalırsa X1 (B1 + C2) gösterisi. Faz sütununda 1 yazan diğerleri ilk fırsatta, makale için eklenir.</div>
 </section>
 
 <!-- 13 -->
@@ -457,7 +457,7 @@ T[k+1] = T[k] + Δt · (α · pompa_açık − β · (T[k] − T_ortam)) + gür�
 <table><tr><th style="width:7%">Kod</th><th style="width:24%">Deney</th><th>Soru</th><th style="width:9%">Faz</th></tr>
 <tr><td>E1</td><td>Model karşılaştırması</td><td>Derin modeller klasiklerden anlamlı ölçüde iyi mi? (5 tohum, istatistiksel test)</td><td>1</td></tr>
 <tr><td>E2</td><td>Görülmemiş saldırı</td><td>Leave-one-attack-out</td><td>1</td></tr>
-<tr><td>E3</td><td>Sinsi saldırılar</td><td>S1–S3'te modeller nasıl ayrışıyor?</td><td>1</td></tr>
+<tr><td>E3</td><td>Sinsi saldırılar</td><td>S1–S3'te modeller nasıl ayrışıyor?</td><td>2</td></tr>
 <tr><td>E4</td><td>Parmak izi kontrolü</td><td>Model saldırıyı mı, saldırgan cihazını mı öğreniyor?</td><td>1</td></tr>
 <tr><td>E5</td><td>Konfigürasyon genellemesi</td><td>9600 baud / farklı periyot (G6)</td><td>2</td></tr>
 <tr><td>E6</td><td>Uç performansı</td><td>PC FP32 / Pi FP32 / Pi INT8: gecikme, doğruluk</td><td>1</td></tr>
@@ -469,7 +469,7 @@ T[k+1] = T[k] + Δt · (α · pompa_açık − β · (T[k] − T_ortam)) + gür�
 <tr><td><b>E12</b></td><td>Ağ geçidi dayanıklılığı</td><td>D1 yükünde çerçeve kaybı; D2/D3 etkisi</td><td>1→2</td></tr>
 <tr><td><b>E13</b></td><td>Federated vs merkezi</td><td>3 “tesis” (gece/senaryo bölümleri) FedAvg ile merkezi eğitime ne kadar yaklaşır?</td><td>2</td></tr>
 <tr><td><b>E14</b></td><td>5G emülasyon gecikmesi</td><td>Alarm ve model güncellemesinin Open5GS/UERANSIM üzerinden taşınma süresi ve boyutu</td><td>2</td></tr></table>
-<p><b>Öncelik:</b> E1 &gt; E2 &gt; E4 &gt; E3 &gt; E6 &gt; <b>E10 &gt; E11 &gt; E9</b> &gt; E12 &gt; E5 &gt; E13 &gt; E14 &gt; E7 &gt; E8.</p>
+<p><b>21 Aralık'a:</b> E1, E2, E4, E6; E10'dan yalnız ilk ölçüm. <b>Öncelik:</b> E1 &gt; E2 &gt; E4 &gt; E6 &gt; E3 &gt; <b>E10 &gt; E11 &gt; E9</b> &gt; E12 &gt; E5 &gt; E13 &gt; E14 &gt; E7 &gt; E8.</p>
 <h2>Metrikler</h2>
 <table><tr><th>Metrik</th><th>Neden?</th></tr>
 <tr><td>Macro-F1 (sınıf bazında da)</td><td>Saldırı sınıfları dengesiz; doğruluk yanıltır</td></tr>
@@ -485,12 +485,13 @@ T[k+1] = T[k] + Δt · (α · pompa_açık − β · (T[k] − T_ortam)) + gür�
 <h1><span class="n">14</span>Veri toplama ve etiketleme</h1>
 <figure><img src="sekil/veri.jpg"><figcaption>Şekil 14.1 — Gece oturumları, saldırı logu ve otomatik eşleştirme. Bölme gece bazlıdır.</figcaption></figure>
 <table><tr><th>Gece</th><th>Kullanım</th><th>İçerik (genişletilmiş)</th></tr>
-<tr><td>G1–G3</td><td>Eğitim</td><td>3 senaryo; C, S, A, B, X saldırıları; göz + MQTT kaydı açık</td></tr>
-<tr><td>G4</td><td>Doğrulama</td><td>Eşik/hiperparametre</td></tr>
-<tr><td>G5</td><td>Test</td><td>Geliştirmede bakılmaz</td></tr>
-<tr><td>G6</td><td>Genelleme</td><td>9600 baud, farklı periyot</td></tr>
-<tr><td>G7</td><td>Kontrol (E4)</td><td>S4 + saldırgan porttan normal trafik</td></tr>
-<tr><td>G8–G9 (yeni)</td><td>Merdiven / D grubu</td><td>L3 saldırgan, D1 yük testleri, zehirleme deneyi için ayrı gece</td></tr></table>
+<tr><td>G1–G2 (17–18 Ara)</td><td>Eğitim</td><td>C1–C4, S2, B1; MQTT kaydı açık. G2'nin son bölümü doğrulama (eşik/hiperparametre)</td></tr>
+<tr><td>G3 (19 Ara)</td><td>Test</td><td>Geliştirmede bakılmaz; yalnız son değerlendirmede açılır</td></tr>
+<tr><td>Kısa kontrol (20 Ara)</td><td>Kontrol (E4)</td><td>Gündüz ≈1 saat: saldırı master portundan, normal trafik saldırgan portundan</td></tr>
+<tr><td>G4–G5 (Faz 2)</td><td>Ek eğitim/test</td><td>Kalan C, S, A, B, X saldırıları; göz kaydı açık</td></tr>
+<tr><td>G6 (Faz 2)</td><td>Genelleme</td><td>9600 baud, farklı periyot</td></tr>
+<tr><td>G7 (Faz 2)</td><td>Kontrol (E4)</td><td>S4 + saldırgan porttan normal trafik</td></tr>
+<tr><td>G8–G9 (Faz 2)</td><td>Merdiven / D grubu</td><td>L3 saldırgan, D1 yük testleri, zehirleme deneyi için ayrı gece</td></tr></table>
 <h2>Dosyalar ve şema</h2>
 <pre><span class="c"># data/raw/G1/</span>
 rs485.parquet      t_ns, yon, adres, fc, ham_bayt, crc_ok, bosluk_max_us, kaynak_yol(uart|usb)
@@ -519,8 +520,8 @@ saldiri_log.jsonl  {"tur":"X1","baslangic_ns":..., "bitis_ns":..., "parametre":{
 <figure><img src="sekil/6g.jpg"><figcaption>Şekil 15.2 — Federated öğrenme ve Open5GS + UERANSIM ile yazılımsal 5G ağı.</figcaption></figure>
 <div class="box rd"><b class="t">Gerçekler</b>6G standartları 3GPP'de çalışma aşamasında; ticari kullanım ≈2030 bekleniyor. Satın alınabilir 6G modülü yok. Çalışmada “6G ağı kurduk” denemez. Denebilecek olan: <b>“6G'nin AI-native uç zekâ vizyonuna uygun bir mimari önerdik ve bunu 5G çekirdek emülasyonu ve federated öğrenmeyle ölçtük.”</b></div>
 <table><tr><th style="width:24%">Bileşen</th><th>Ne yapacağız?</th><th style="width:26%">Ölçüm</th></tr>
-<tr><td>Federated öğrenme</td><td>Veri 3 “tesise” bölünür (farklı senaryolar/geceler). Her tesis kendi Pi'sinde (veya Pi + laptop'ta iki süreç) yerel eğitir; yalnızca ağırlıklar FedAvg ile birleştirilir. Araç: Flower (flwr) çerçevesi.</td><td>Merkezi eğitime göre F1 farkı; tur sayısı; güncelleme boyutu (KB)</td></tr>
-<tr><td>5G çekirdek emülasyonu</td><td>Laptop'ta Docker ile Open5GS (çekirdek) + UERANSIM (gNB + UE). Pi'nin alarm ve model güncellemeleri UE tüneli (uesimtun0) üzerinden merkeze gider.</td><td>Uçtan uca gecikme (ms), jitter, paket kaybı; Wi-Fi/Ethernet ile karşılaştırma</td></tr>
+<tr><td>Federated öğrenme</td><td>Veri 3 “tesise” bölünür (farklı senaryolar/geceler). Her tesis kendi Pi'sinde (veya Pi + Mac'te iki süreç) yerel eğitir; yalnızca ağırlıklar FedAvg ile birleştirilir. Araç: Flower (flwr) çerçevesi.</td><td>Merkezi eğitime göre F1 farkı; tur sayısı; güncelleme boyutu (KB)</td></tr>
+<tr><td>5G çekirdek emülasyonu</td><td>Mac'te Docker ile Open5GS (çekirdek) + UERANSIM (gNB + UE). Pi'nin alarm ve model güncellemeleri UE tüneli (uesimtun0) üzerinden merkeze gider.</td><td>Uçtan uca gecikme (ms), jitter, paket kaybı; Wi-Fi/Ethernet ile karşılaştırma</td></tr>
 <tr><td>6G bağlamı</td><td>Tartışma bölümünde: AI-native ağ, ağ içi zekâ, düşük gecikmeli kritik IoT; sonuçlarımızın 6G gereksinimleriyle ilişkisi</td><td>Nitel</td></tr></table>
 </section>
 
@@ -530,7 +531,7 @@ saldiri_log.jsonl  {"tur":"X1","baslangic_ns":..., "bitis_ns":..., "parametre":{
 <figure><img src="sekil/adim.jpg"><figcaption>Şekil 16.1 — Sekiz adım. Her adımın sonunda bir “kabul kriteri” var: o sağlanmadan sonrakine geçilmez.</figcaption></figure>
 
 <div class="step"><div class="hd"><span class="no">0</span><span class="ttl">Hazırlık (bugün)</span><span class="ph cy">Faz 1</span></div>
-<ul class="chk"><li>Parça listesi: XY-485 ×4, jumper, 120/560 Ω dirençler ve USB-C → USB-A çevirici Samsun'dan (Sensormodul) aynı gün</li><li>Hocadan Raspberry Pi 4 ile 2× ESP32'yi al; Pi 4'ün açıldığını gör</li><li>İki Pi: Raspberry Pi OS (64-bit, Lite), SSH anahtarı, adlar <code>ids.local</code> (Pi 5, bekçi), <code>saldirgan.local</code> (Pi 4)</li><li>F407 kartının üstünde <b>MB997</b> yazdığını kontrol et (MB1115 ise F411'dir, göz için uygun değil)</li><li>Repo: <code>firmware/esp32</code>, <code>firmware/stm32-goz</code>, <code>gateway/mqtt</code>, <code>saldiri/</code> klasörleri</li></ul>
+<ul class="chk"><li>Parça listesi: XY-485 ×4, jumper ve 120/560 Ω dirençler Samsun'dan (Sensormodul) aynı gün</li><li>Hocadan Raspberry Pi 4 ile 2× ESP32'yi al; Pi 4'ün açıldığını gör</li><li>İki Pi: Raspberry Pi OS (64-bit, Lite), SSH anahtarı, adlar <code>ids.local</code> (Pi 5, bekçi), <code>saldirgan.local</code> (Pi 4)</li><li>HP laptop: uyku ve otomatik yeniden başlatma kapalı, şarjda; Python, STM32CubeIDE ve Arduino IDE kurulu</li><li>F407 kartının üstünde <b>MB997</b> yazdığını kontrol et (MB1115 ise F411'dir, göz için uygun değil)</li><li>Repo: <code>firmware/esp32</code>, <code>firmware/stm32-goz</code>, <code>gateway/mqtt</code>, <code>saldiri/</code> klasörleri</li></ul>
 <div class="ok">Kabul: Pi'ye SSH ile bağlanılıyor, repo Pi'de klonlu, <code>pytest</code> 6/6 geçiyor.</div></div>
 
 <div class="step"><div class="hd"><span class="no">1</span><span class="ttl">Sanal hat (donanımsız)</span><span class="ph cy">Faz 1</span></div>
@@ -550,24 +551,24 @@ python gateway/dinle.py --port /dev/ttyAMA0 --baud 19200 --parity E --out data/r
 <div class="ok">Kabul: Pi'nin çıkardığı çerçeve sayısı, master'ın gönderdiğiyle ±0,1 % eşleşiyor; damga hatası göz kartının zaman damgasına göre &lt;100 µs.</div></div>
 
 <div class="step"><div class="hd"><span class="no">4</span><span class="ttl">Saldırı aracı + ilk gece</span><span class="ph cy">Faz 1</span></div>
-<ul class="chk"><li>Pi 4'te (saldırgan) <code>saldiri/kablolu.py</code>: C1–C5, S1–S4, A1–A2; her olay <code>saldiri_log.jsonl</code>'a</li><li><code>gece.sh</code> + systemd timer: 22:00–07:00 senaryo döngüsü</li><li>Sabah <code>etiketle.py</code> → <code>data/labeled/</code></li></ul>
-<div class="ok">Kabul: G1 kaydı; etiket sayıları logla birebir; ilk RF taban modeli çalışıyor. <b>(K2 kontrol noktası: 12 Ara)</b></div></div>
+<ul class="chk"><li>Pi 4'te (saldırgan) <code>saldiri/kablolu.py</code>: önce C1–C4 ve S2 (diğerleri Faz 2); her olay <code>saldiri_log.jsonl</code>'a</li><li><code>gece.sh</code> + systemd timer: 22:00–07:00 senaryo döngüsü</li><li>Sabah <code>etiketle.py</code> → <code>data/labeled/</code></li></ul>
+<div class="ok">Kabul: G1 kaydı; etiket sayıları logla birebir; ilk RF taban modeli çalışıyor. <b>(17 Ara gecesi)</b></div></div>
 
 <div class="step"><div class="hd"><span class="no">5</span><span class="ttl">Elektriksel göz prototipi</span><span class="ph vi">Faz 1→2</span></div>
 <ul class="chk"><li>10k/15k bölücü (Bölüm 9); önce multimetreyle ADC girişi ≈3,0 V (≤3,3 V) doğrula</li><li>F407G-DISC1, CubeIDE: SYSCLK 144 MHz (USB için 48 MHz), ADC1+ADC2 eşzamanlı PA1/PA2, örnekleme 15 çevrim, DMA dairesel; USB OTG FS CDC → Pi 5 (micro-B)</li><li>Pi'de <code>goz.py</code>: paketleri oku, çerçeveyle eşleştir</li><li>İlk deney: master vs saldırgan vs S1–S3 imzaları scatter grafiği</li></ul>
-<div class="ok">Kabul: “göz takılı/çıkık” CRC hata oranı farkı yok; en az iki verici görsel olarak ayrışıyor. <b>(K3: 18 Ara)</b></div></div>
+<div class="ok">Kabul: “göz takılı/çıkık” CRC hata oranı farkı yok; en az iki verici görsel olarak ayrışıyor. <b>(19 Ara)</b></div></div>
 
 <div class="step"><div class="hd"><span class="no">6</span><span class="ttl">Kablosuz saha</span><span class="ph gr">Faz 1→2</span></div>
 <pre>sudo apt install mosquitto mosquitto-clients chrony tcpdump
 <span class="c"># /etc/mosquitto/conf.d/lab.conf → listener 1883 · allow_anonymous true  (bilerek güvensiz: saldırı yüzeyi)</span>
 mosquitto_sub -h localhost -t 'tesis/#' -v          <span class="c"># test</span>
 sudo tcpdump -i wlan0 -w data/raw/G1/mqtt.pcap port 1883</pre>
-<ul class="chk"><li>ESP32 #2: S3 (L152RE) DAC PA4 (A2) → doğrudan ADC1 GPIO34 (ortak GND); Wi-Fi + NTP (Pi) + 1 Hz <code>tesis/depo/seviye</code></li><li>ESP32 #1: S2 (F401RE) pompa pini → doğrudan GPIO; <code>tesis/hat/akis</code></li><li>Pi 4'te <code>saldiri/kablosuz.py</code>: B1–B4; X1 koordineli senaryo</li></ul>
+<ul class="chk"><li>ESP32 #2: S3 (L152RE) DAC PA4 (A2) → doğrudan ADC1 GPIO34 (ortak GND); Wi-Fi + NTP (Pi) + 1 Hz <code>tesis/depo/seviye</code></li><li>ESP32 #1: S2 (F401RE) pompa pini → doğrudan GPIO; <code>tesis/hat/akis</code></li><li>Pi 4'te <code>saldiri/kablosuz.py</code>: önce B1, zaman kalırsa X1; B2–B4 Faz 2</li></ul>
 <div class="ok">Kabul: kablolu ve kablosuz olaylar aynı zaman ekseninde; X1 sırasında kural tabanlı fizik dedektörü alarm veriyor.</div></div>
 
 <div class="step"><div class="hd"><span class="no">7</span><span class="ttl">Model, füzyon, panel</span><span class="ph pk">Faz 1</span></div>
-<ul class="chk"><li>Jupyter: tabanlar → CNN–BiGRU → otokodlayıcı (E1–E4)</li><li>ONNX/INT8 dışa aktarım, Pi'de gecikme (E6)</li><li>FastAPI + WebSocket panel: canlı çerçeveler, katman skorları, alarm nedeni; trafik ışığı (GPIO22/27/17)</li><li>systemd: <code>ids-dinle</code>, <code>ids-model</code>, <code>ids-panel</code></li></ul>
-<div class="ok">Kabul: canlı demo — saldırı gönder → 1 s içinde trafik ışığı kırmızı ve panelde neden. <b>(K4: 27 Ara)</b> → rapor → <b>1 Oca teslim</b>.</div></div>
+<ul class="chk"><li>Jupyter: tabanlar → CNN–BiGRU (E1, E2, E4); otokodlayıcı zaman kalırsa</li><li>ONNX/INT8 dışa aktarım, Pi'de gecikme (E6)</li><li>FastAPI + WebSocket panel: canlı çerçeveler, katman skorları, alarm nedeni; trafik ışığı (GPIO22/27/17)</li><li>systemd: <code>ids-dinle</code>, <code>ids-model</code>, <code>ids-panel</code></li></ul>
+<div class="ok">Kabul: canlı demo — saldırı gönder → 1 s içinde trafik ışığı kırmızı ve panelde neden. <b>(20 Ara)</b> → rapor → <b>21 Ara teslim</b> → <b>23 Ara sergi</b>.</div></div>
 
 <div class="step"><div class="hd"><span class="no">8</span><span class="ttl">6G deneyleri ve makale</span><span class="ph vi">Faz 2</span></div>
 <ul class="chk"><li>Open5GS + UERANSIM (Docker), Pi trafiğini UE tüneline yönlendir (E14)</li><li>Flower ile 3 istemcili FedAvg: Pi 5 = Tesis A, ödünç Pi 4 (ya da Mac'te simülasyon) = Tesis B, Mac'te simüle Tesis C (E13). 5G çekirdeği Mac'te; Pi'lerde yalnız UE tüneli</li><li>Saldırgan merdiveni (E9), çapraz alan (E11), D2/D3 (E12)</li><li>Veri setini yayımla (Zenodo DOI), makale taslağı, hedef dergi formatı</li></ul>
@@ -577,20 +578,22 @@ sudo tcpdump -i wlan0 -w data/raw/G1/mqtt.pcap port 1883</pre>
 <!-- 17 -->
 <section class="sec">
 <h1><span class="n">17</span>Takvim ve öncelikler</h1>
-<figure><img src="sekil/takvim.jpg"><figcaption>Şekil 17.1 — Faz 1 bitirme teslimine, Faz 2 makaleye ayrılmış takvim.</figcaption></figure>
+<figure><img src="sekil/takvim.jpg" style="width:80%;display:block;margin:0 auto"><figcaption>Şekil 17.1 — Faz 1 bitirme teslimine, Faz 2 makaleye ayrılmış takvim.</figcaption></figure>
 <table><tr><th style="width:18%">Tarih</th><th>Hedef</th><th style="width:24%">Teslim/kanıt</th></tr>
-<tr><td>2–5 Ara</td><td>Sipariş; sanal hat (Adım 1); Pi kurulumu</td><td>master/slave sim çalışıyor</td></tr>
-<tr><td>6–11 Ara</td><td>Kablolu hat, Pi dinleme, saldırı aracı, G1</td><td>ilk gece verisi</td></tr>
-<tr><td><b>12 Ara · K2</b></td><td>Düzenek + veri + RF tabanı</td><td>demo + kısa rapor</td></tr>
-<tr><td>13–17 Ara</td><td>G2–G4; CNN–BiGRU; elektriksel göz prototipi</td><td>E1 ilk sonuç</td></tr>
-<tr><td><b>18 Ara · K3</b></td><td>Model sonuçları + göz ilk ölçüm + ESP32 düğümü</td><td>grafikler</td></tr>
-<tr><td>19–26 Ara</td><td>G5–G7; E2, E4, E6; panel; X1 senaryosu</td><td>Pi'de canlı demo</td></tr>
-<tr><td><b>27 Ara · K4</b></td><td>Tam sistem + rapor taslağı</td><td>rapor + video</td></tr>
-<tr><td><b>1 Oca</b></td><td>Bitirme teslimi</td><td>rapor, kod, demo</td></tr>
-<tr><td>Ocak</td><td>E9–E12, G8–G9, B/X/D grupları</td><td>makale sonuçları</td></tr>
+<tr><td>14 Ara Pzt</td><td>Alışveriş; hocadan Pi 4 ve ESP32'ler</td><td>parçalar tamam</td></tr>
+<tr><td>15 Ara Salı</td><td>Sanal hat (Adım 1); Pi'lere ve HP'ye kurulum</td><td>master/slave sim çalışıyor</td></tr>
+<tr><td>16 Ara Çar</td><td>Kablolu hat, 3 slave</td><td>HP üç kartı okuyor</td></tr>
+<tr><td><b>17 Ara Per</b></td><td>Pi 5 dinler, Pi 4 saldırır</td><td><b>G1</b> ilk gece</td></tr>
+<tr><td>18 Ara Cum</td><td>RF tabanı; ESP32 + MQTT</td><td><b>G2</b>, ilk sonuç</td></tr>
+<tr><td><b>19 Ara Cmt</b></td><td>CNN–BiGRU (E1); elektriksel göz ilk ölçüm</td><td><b>G3</b> (test), grafikler</td></tr>
+<tr><td><b>20 Ara Paz</b></td><td>E2, E4, E6; Pi'de model + panel; rapor</td><td>canlı demo</td></tr>
+<tr><td><b>21 Ara Pzt</b></td><td><b>Bitirme teslimi</b></td><td>rapor, kod, demo</td></tr>
+<tr><td>22 Ara Salı</td><td>Sergi hazırlığı: poster, demo provası</td><td>yedek demo videosu</td></tr>
+<tr><td><b>23 Ara Çar</b></td><td><b>Bitirme sergisi</b></td><td>canlı düzenek</td></tr>
+<tr><td>Ocak</td><td>Ek geceler (G4–G9), E3, E5, E9–E12, kalan saldırılar</td><td>makale sonuçları</td></tr>
 <tr><td>Şubat</td><td>E13–E14 (federated, 5G), veri seti yayını</td><td>Zenodo DOI</td></tr>
 <tr><td>Mart</td><td>Makale yazımı ve gönderim</td><td>gönderim</td></tr></table>
-<div class="box or"><b class="t">Zaman sıkışırsa ne kesilir?</b>Sıradan: E8 → E7 → E14 → E13 → LoRa/B7–B8 → A3–A5. <b>Asla kesilmeyenler:</b> pasif kablolu dinleme, gece verisi, E1/E2/E4, canlı demo. Bitirme notunu bunlar belirler; makale katmanları bunların üzerine kurulur.</div>
+<div class="box or"><b class="t">Zaman sıkışırsa ne kesilir?</b>21 Aralık için sıradan: elektriksel göz ölçümü (Faz 2'ye kalır) → X1 gösterisi → ikinci ESP32. Üç gece az veridir; raporda sonuçlar “ilk bulgular” olarak sunulur. <b>Asla kesilmeyenler:</b> pasif kablolu dinleme, gece verisi, E1/E2/E4, canlı demo. Bitirme notunu bunlar belirler; makale katmanları bunların üzerine kurulur.</div>
 </section>
 
 <!-- 18 -->
@@ -639,14 +642,14 @@ sudo tcpdump -i wlan0 -w data/raw/G1/mqtt.pcap port 1883</pre>
 <h1><span class="n">20</span>Hocaya götürülecek sorular</h1>
 <ol>
 <li><b>“6G'den kastınız nedir?”</b> Federated/uç zekâ çerçevesi mi, ağ simülasyonu mu, yoksa yalnızca tartışma bölümü mü? Cevap Bölüm 15'teki kapsamı belirler.</li>
-<li><b>“Bitirme teslim kapsamı aynı mı kalıyor?”</b> Önerimiz: Faz 1 bitirme (Bölüm 1 tablosu), Faz 2 makale.</li>
+<li><b>“21 Aralık teslimi için Faz 1 kapsamını uygun buluyor musunuz?”</b> Önerimiz: Faz 1 bitirme (Bölüm 1 tablosu), Faz 2 makale.</li>
 <li><b>“Hedef dergi/konferans hangisi?”</b> Q1 bir IoT dergisi ile Q2–Q3 bir dergi arasında beklenen derinlik ve süre çok farklı.</li>
 <li><b>“Elektriksel parmak izi + saldırgan merdiveni fikrini katkı olarak onaylıyor musunuz?”</b> (1 sayfalık öneri ile)</li>
 <li><b>“İkinci hocanın rolü ne olacak?”</b> (ortak yazar, 5G/6G tarafı, laboratuvar/ekipman desteği)</li>
 </ol>
 <div class="big1" style="font-size:13pt">Tek fikir · üç katkı · bir tablo<br><span class="a">bayttan fiziğe</span> · <span class="b">K1 veri seti · K2 uçta füzyon · K3 saldırgan merdiveni</span> · kapsama matrisi</div>
 <h2>Ek A · Komut kartı</h2>
-<pre><span class="c"># Mac</span>
+<pre><span class="c"># Mac (geliştirme)</span>
 cd ~/Desktop/"02 Okul"/"Bitirme Projesi"/modbus-rtu-ids &amp;&amp; source .venv/bin/activate &amp;&amp; pytest -q
 socat -d -d pty,raw,echo=0,link=/tmp/ttyM pty,raw,echo=0,link=/tmp/ttyS
 <span class="c"># Pi</span>
@@ -661,8 +664,8 @@ st-flash write build/goz.bin 0x08000000
 arduino-cli compile -b esp32:esp32:esp32 firmware/esp32/sensor &amp;&amp; arduino-cli upload -p /dev/cu.usbserial-* -b esp32:esp32:esp32 firmware/esp32/sensor
 <span class="c"># 5G emülasyonu (Faz 2)</span>
 docker compose -f 6g/open5gs-ueransim.yml up -d ; ping -I uesimtun0 10.45.0.1</pre>
-<h2>Ek B · Görsel kaynakları ve lisanslar</h2>
-<table style="font-size:8pt"><tr><th>Görsel</th><th>Yazar</th><th>Lisans</th></tr>
+<h2 style="margin-top:8px">Ek B · Görsel kaynakları ve lisanslar</h2>
+<table style="font-size:7.2pt;line-height:1.25;margin:3px 0"><tr><th>Görsel</th><th>Yazar</th><th>Lisans</th></tr>
 <tr><td>Raspberry Pi 5 (Şekil 12.1)</td><td>SimonWaldherr</td><td>CC BY 4.0</td></tr>
 <tr><td>ESP32 Dev Board</td><td>Edwiyanto</td><td>CC BY-SA 4.0</td></tr>
 <tr><td>NEWater SCADA odası</td><td>Z22</td><td>CC BY-SA 4.0</td></tr>
@@ -670,6 +673,6 @@ docker compose -f 6g/open5gs-ueransim.yml up -d ; ping -I uesimtun0 10.45.0.1</p
 <tr><td>PLC örnekleri</td><td>Wikimedia Commons</td><td>CC BY-SA 3.0</td></tr>
 <tr><td>5G antenleri</td><td>Yumikember</td><td>CC BY-SA 4.0</td></tr>
 <tr><td>Pi 4, Pi 5, STM32 kartları, Waveshare, trafik ışığı, USB hub</td><td>Proje sahibinin kendi fotoğrafları</td><td>—</td></tr></table>
-<p class="mu" style="font-size:8.4pt">Diğer tüm şekiller bu proje için üretilmiş animasyon karelerinden ve çizimlerden alınmıştır. Bu belge eşlik eden videoyla birlikte okunmak üzere hazırlanmıştır.</p>
+<p class="mu" style="font-size:7.4pt;margin:0">Diğer tüm şekiller bu proje için üretilmiş animasyon karelerinden ve çizimlerden alınmıştır. Bu belge eşlik eden videoyla birlikte okunmak üzere hazırlanmıştır.</p>
 </section>
 </body></html>

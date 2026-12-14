@@ -40,7 +40,7 @@ svg{display:block;width:100%;margin:4px 0}
 <path d="M292,20 C300,4 306,4 316,4 H505 V60" stroke="#6d4fc0" marker-end="url(#a)"/>
 <path d="M414,36 H468 V60" stroke="#b3302c" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
 <g text-anchor="middle" fill="#17212c">
-<text x="68" y="33" font-weight="700">Bilgisayar (Mac)</text><text x="68" y="48" font-size="9.5">SCADA merkezi</text>
+<text x="68" y="33" font-weight="700">Dizüstü bilgisayar</text><text x="68" y="48" font-size="9.5">SCADA merkezi</text>
 <text x="222" y="33" font-weight="700">STM32F407</text><text x="222" y="48" font-size="9.5">hattın voltajını ölçer</text>
 <text x="366" y="33" font-weight="700">Raspberry Pi 4</text><text x="366" y="48" font-size="9.5">saldırgan</text>
 <text x="50" y="149" font-weight="700">STM32 G071</text><text x="50" y="163" font-size="9.5">sıcaklık</text><text x="152" y="149" font-weight="700">STM32 F401</text><text x="152" y="163" font-size="9.5">pompa</text><text x="254" y="149" font-weight="700">STM32 L152</text><text x="254" y="163" font-size="9.5">su tankı</text>
@@ -53,6 +53,7 @@ svg{display:block;width:100%;margin:4px 0}
 <h2>2. Neyi, nerede, niçin kullanacağım</h2>
 <table>
 <tr><th style="width:25%">Malzeme</th><th style="width:36%">Nerede / görevi</th><th>Niçin</th></tr>
+<tr><td><b>Dizüstü bilgisayar</b> ×1 (HP)</td><td>SCADA merkezi: üç kontrol cihazını düzenli sorgular, operatör ekranını gösterir</td><td>Gerçek tesisteki merkez bilgisayarın yerini tutar</td></tr>
 <tr><td><b>Raspberry Pi 5</b> ×1</td><td>Tespit cihazı: hattı ve MQTT trafiğini dinler, modeli çalıştırır, alarm verir</td><td>Modeli buluta göndermeden yerinde çalıştırabilir. Gönderme pini boş bırakılır, böylece tesise müdahale edemez</td></tr>
 <tr><td><b>Raspberry Pi 4</b> ×1 (ödünç)</td><td>Saldırgan: kablolu hatta ve Wi-Fi'de saldırıları üretir</td><td>Ayrı cihaz olmalı; aynı cihazda saldırı yazılımı ölçümleri bozar</td></tr>
 <tr><td><b>STM32 Nucleo</b> ×3 (G071RB, F401RE, L152RE)</td><td>Sahadaki kontrol cihazları: sıcaklık, pompa, su tankı</td><td>PLC'lerin yerini tutar. Üç farklı işlemci ailesi, elektriksel izleri karşılaştırmayı sağlar</td></tr>
@@ -61,27 +62,28 @@ svg{display:block;width:100%;margin:4px 0}
 <tr><td><b>XY-485</b> ×4, <b>Waveshare</b> ×3</td><td>Kartları, bilgisayarı ve saldırganı RS-485 hattına bağlar; bir Waveshare yalnız kayıt tutar</td><td>Kartların doğrudan RS-485 çıkışı yoktur</td></tr>
 <tr><td><b>Yazılım</b></td><td>Python, PyTorch, ONNX, Mosquitto (MQTT), FastAPI</td><td>Eğitim bilgisayarda, çalıştırma Pi 5'te; hepsi açık kaynak</td></tr>
 </table>
-<p>Kartlar elimde veya ödünç. Satın alınacak parçalar: XY-485, kablo, direnç ve çevirici (≈700 TL); gerekirse hafıza kartı, adaptör ve ölçü aleti (en fazla ≈1.800 TL).</p>
+<p>Kartlar elimde veya ödünç. Satın alınacak parçalar: XY-485, kablo ve direnç (≈600 TL); gerekirse hafıza kartı, adaptör ve ölçü aleti (en fazla ≈1.800 TL).</p>
 
 <h2 style="break-before:page;margin-top:0">3. Ne yapacağım</h2>
-<p><b>Faz 1: bitirme teslimi (1 Ocak 2027)</b></p>
+<p><b>Faz 1: bitirme teslimi (21 Aralık 2026) ve sergi (23 Aralık 2026)</b></p>
 <ol>
 <li><b>Hattı kurmak:</b> bilgisayar üç STM32'yi düzenli sorgular, Pi 5 tüm trafiği zaman damgasıyla kaydeder.</li>
 <li><b>Saldırı üretmek:</b> sahte komut, sahte cevap, tekrar oynatma, yavaş değer kaydırma, hattı boğma, sahte MQTT verisi. Saldırı yazılımı her olayı kaydettiği için veri otomatik etiketlenir.</li>
-<li><b>Gece kayıtlarıyla veri seti oluşturmak:</b> eğitim ve test farklı gecelerden alınır; model test gecesini önceden görmez.</li>
+<li><b>Üç gecelik veri seti oluşturmak:</b> iki gece eğitim, bir gece test. Model test gecesini önceden görmez.</li>
 <li><b>Model eğitmek:</b> CNN–BiGRU modelini kural tabanlı yöntem, Random Forest ve XGBoost gibi yöntemlerle karşılaştırmak.</li>
-<li><b>Elektriksel iz ölçümünün prototipi:</b> gerçek merkez ile saldırganın sinyali ayırt edilebiliyor mu?</li>
+<li><b>Elektriksel izin ilk ölçümü:</b> gerçek merkez ile saldırganın sinyali ayırt edilebiliyor mu? Süre yetmezse bu adım Faz 2'ye kalır.</li>
 <li><b>Canlı gösterim:</b> saldırı başlayınca panelde nedeniyle birlikte alarm. Hedef, 1 saniye içinde uyarı.</li>
 </ol>
 <p><b>Ölçütler:</b> Macro-F1, saatte yanlış alarm, tespit gecikmesi, görülmemiş saldırıda başarı, Pi 5'te çalışma süresi.</p>
-<p><b>Faz 2: makale (Ocak–Mart 2027).</b> Saldırı sayısını yaklaşık 30 senaryoya çıkarmak, giderek güçlenen bir saldırgana karşı sistemi sınamak, veri setini yayımlamak ve 6G başlığındaki iki deneyi yapmak.</p>
+<p><b>Takvim:</b> kurulum 16 Aralık · ilk gece kaydı 17 Aralık · model ve test gecesi 19 Aralık · canlı gösterim 20 Aralık · teslim 21 Aralık · sergi 23 Aralık. Üç gece sınırlı bir veri olduğu için raporda sonuçları “ilk bulgular” olarak sunacağım.</p>
+<p><b>Faz 2: makale (Ocak–Mart 2027).</b> Yeni gece kayıtları almak, saldırı sayısını yaklaşık 30 senaryoya çıkarmak, giderek güçlenen bir saldırgana karşı sistemi sınamak, veri setini yayımlamak ve 6G başlığındaki iki deneyi yapmak.</p>
 
 <h2>4. 6G projenin neresinde</h2>
 <p>6G henüz ticari olarak bulunmadığı için “6G kullandım” demeyeceğim. Proje, 6G'de öne çıkan “yapay zekânın ağın ucunda çalışması” fikrine dayanır. Bunu Faz 2'de iki deneyle ölçeceğim: tesislerin ham veri paylaşmadan birlikte öğrenmesi (federated öğrenme) ve alarmların yazılımsal bir 5G ağından (Open5GS + UERANSIM) taşınma gecikmesi. Radyo kısmı simülasyondur.</p>
 
 <h2>5. Onayınıza sunduğum konular</h2>
 <table class="on">
-<tr><td>☐</td><td><b>Kapsam:</b> Bitirme tesliminin Faz 1 ile sınırlı olması, Faz 2'nin makaleye bırakılması.</td></tr>
+<tr><td>☐</td><td><b>Kapsam:</b> 21 Aralık tesliminin Faz 1 ile sınırlı olması, Faz 2'nin makaleye bırakılması.</td></tr>
 <tr><td>☐</td><td><b>Ana katkı:</b> Elektriksel iz ile tesis fiziğini birlikte kullanarak saldırı tespiti.</td></tr>
 <tr><td>☐</td><td><b>6G:</b> 4. bölümdeki çerçevenin yeterli olması. Ayrı bir 6G simülasyonu bekliyorsanız Faz 2'yi buna göre genişletirim.</td></tr>
 <tr><td>☐</td><td><b>Donanım:</b> 2. bölümdeki malzeme listesi ve görev dağılımı.</td></tr>

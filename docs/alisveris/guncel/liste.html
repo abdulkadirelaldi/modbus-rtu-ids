@@ -44,9 +44,9 @@ body{zoom:.92}</style></head><body>
 <div class="hero">
  <h1>Parça Listesi — Elimdekiler ve Eksikler</h1>
  <p>Hibrit SCADA/IIoT Saldırı Tespit Ağ Geçidi · Bitirme Projesi · 14 Aralık 2026</p>
- <p>Kart satın alınmıyor. İki Raspberry yetiyor: Pi 5 (bekçi) ve hocadan gelecek Pi 4 (saldırgan).</p>
+ <p>Kart satın alınmıyor. Merkez bilgisayar elindeki HP laptop. İki Raspberry yetiyor: Pi 5 (bekçi) ve hocadan gelecek Pi 4 (saldırgan).</p>
  <div class="kpi">
-  <div><b>≈ 700 TL</b><span>Kesin alınacaklar (2. bölüm), tahmini</span></div>
+  <div><b>≈ 600 TL</b><span>Kesin alınacaklar (2. bölüm), tahmini</span></div>
   <div><b>≈ 1.800 TL</b><span>Evde veya hocada yoksa (3. bölüm), en fazla</span></div>
   <div><b>İsteğe bağlı</b><span>4. bölüm — bütçe yeterse</span></div>
  </div>
@@ -61,7 +61,7 @@ body{zoom:.92}</style></head><body>
  <div class="role"><img src="../../kilavuz-v2/gorseller/esp32.jpg" style="object-position:center 8%"><b>ESP-32S ×2 · hocadan</b>kablosuz akış ve seviye</div>
  <div class="role"><img src="../../kilavuz-v2/gorseller/waveshare.jpg"><b>Waveshare ×3</b>master · saldırgan · kayıtçı</div>
  <div class="role"><img src="../../kilavuz-v2/gorseller/trafik.jpg"><b>Trafik ışığı ×1</b>Pi 5 alarmı</div>
- <div class="role"><img src="../../kilavuz-v2/gorseller/hub.jpg"><b>USB hub ×1</b>Mac bağlantısı (ucu USB-A)</div>
+ <div class="role"><img src="../../kilavuz-v2/gorseller/hub.jpg"><b>USB hub ×1</b>HP laptopa ek port</div>
 </div>
 <p style="font-size:8.6pt">Ayrıca elde: yarım breadboard, Waveshare USB kabloları, USB-A şarj aleti, ethernet kablosu, 10 kΩ ve 15 kΩ dirençler (2'şer tane kullanılacak; 33k, 100k ve 330k gerekmiyor). Yedekte: F413ZH, F411E-DISCO, F407 klonu, 2× Arduino Uno, alüminyum soğutucu. <b>Takıma geri verilecek:</b> 2× Raspberry Pi 4.</p>
 <div class="box rd"><b class="t">Önce kontrol et</b>Mavi STM32 kartının üstünde <b>MB997</b> yazmalı (F407). <b>MB1115</b> yazıyorsa o kart F411'dir ve göz için uygun değildir.</div>
@@ -75,8 +75,7 @@ body{zoom:.92}</style></head><body>
 <tr><td>4</td><td>Jumper <b>erkek-dişi</b></td><td class="c">20</td><td>Göz kartı ve Pi 5'ten breadboard'a</td></tr>
 <tr><td>5</td><td>Direnç <b>120 Ω</b> (1/4 W)</td><td class="c">2 (+2)</td><td class="r">5 TL</td><td>Hattın iki ucunda sinyal yansımasını önler</td></tr>
 <tr><td>6</td><td>Direnç <b>560 Ω</b> (1/4 W)</td><td class="c">2 (+2)</td><td class="r">5 TL</td><td>Kimse konuşmazken hattı sabit tutar (failsafe bias)</td></tr>
-<tr><td>7</td><td><b>USB-C → USB-A çevirici</b> (veri destekli)</td><td class="c">1</td><td class="r">100 TL</td><td>USB hub'ı Mac'e takar</td></tr>
-<tr class="tot"><td colspan="3">TOPLAM — kesin</td><td class="r" colspan="2">≈ 700 TL</td></tr>
+<tr class="tot"><td colspan="3">TOPLAM — kesin</td><td class="r" colspan="2">≈ 600 TL</td></tr>
 </table>
 <div class="box gr store">
  <div class="addr"><b>Sensormodul</b><br>52. Sk. No:3, Körfez, 55270 <b>Atakum / Samsun</b><br>☎ <b>0362 437 57 50</b> · <a href="https://www.sensormodul.com">sensormodul.com</a></div>
@@ -86,17 +85,17 @@ body{zoom:.92}</style></head><body>
 <h2 style="break-before:page;margin-top:0"><span class="n">3</span>Evde veya hocada yoksa alınacaklar</h2>
 <table>
 <tr><th style="width:4%">#</th><th style="width:37%">Parça</th><th style="width:9%">Adet</th><th>Neden</th></tr>
-<tr><td>8</td><td>microSD 32 GB (A1)</td><td class="c">2</td><td>Pi 5 ve Pi 4'ün sistemi; kartsız açılmazlar</td></tr>
-<tr><td>9</td><td>microSD kart okuyucu</td><td class="c">1</td><td>Sistemi karta Mac'ten yazmak</td></tr>
-<tr><td>10</td><td>USB-C adaptör 5 V / 3 A</td><td class="c">2</td><td>Pi 5 ve Pi 4'ün beslemesi</td></tr>
-<tr><td>11</td><td><b>mini-B</b> USB kablosu (veri taşıyan)</td><td class="c">3</td><td>F407, F401RE ve L152RE'yi programlamak</td></tr>
-<tr><td>12</td><td><b>micro-B</b> USB kablosu (veri taşıyan)</td><td class="c">4</td><td>F407'nin veri portu → Pi 5, G071RB, 2× ESP32</td></tr>
-<tr><td>13</td><td>Multimetre</td><td class="c">1</td><td>Güç vermeden önce A–B ≈60 Ω, bölücü çıkışı ≈3,0 V kontrolü</td></tr>
-<tr><td>14</td><td>Küçük düz tornavida</td><td class="c">1</td><td>XY-485 ve Waveshare vidaları</td></tr>
-<tr><td>15</td><td>İzole bant, etiket</td><td class="c">1'er</td><td>Açık uçları kapatmak; A / B / GND kablolarını işaretlemek</td></tr>
+<tr><td>7</td><td>microSD 32 GB (A1)</td><td class="c">2</td><td>Pi 5 ve Pi 4'ün sistemi; kartsız açılmazlar</td></tr>
+<tr><td>8</td><td>microSD kart okuyucu</td><td class="c">1</td><td>Sistemi karta yazmak. HP'de SD yuvası varsa alma</td></tr>
+<tr><td>9</td><td>USB-C adaptör 5 V / 3 A</td><td class="c">2</td><td>Pi 5 ve Pi 4'ün beslemesi</td></tr>
+<tr><td>10</td><td><b>mini-B</b> USB kablosu (veri taşıyan)</td><td class="c">3</td><td>F407, F401RE ve L152RE'yi programlamak</td></tr>
+<tr><td>11</td><td><b>micro-B</b> USB kablosu (veri taşıyan)</td><td class="c">4</td><td>F407'nin veri portu → Pi 5, G071RB, 2× ESP32</td></tr>
+<tr><td>12</td><td>Multimetre</td><td class="c">1</td><td>Güç vermeden önce A–B ≈60 Ω, bölücü çıkışı ≈3,0 V kontrolü</td></tr>
+<tr><td>13</td><td>Küçük düz tornavida</td><td class="c">1</td><td>XY-485 ve Waveshare vidaları</td></tr>
+<tr><td>14</td><td>İzole bant, etiket</td><td class="c">1'er</td><td>Açık uçları kapatmak; A / B / GND kablolarını işaretlemek</td></tr>
 <tr class="tot"><td colspan="3">Hepsi alınırsa</td><td>≈ 1.800 TL — laboratuvardan ödünç bulunan her parça bunu düşürür</td></tr>
 </table>
-<p style="font-size:8.8pt"><b>Alma:</b> LED, buzzer, kondansatör, USB-RS485 çevirici, termal ped, HDMI kablo. Projede gerekmiyor. Fiyatlar tahminidir.</p>
+<p style="font-size:8.8pt"><b>Alma:</b> LED, buzzer, kondansatör, USB-RS485 çevirici, termal ped, HDMI kablo, USB-C çevirici (yalnız HP'de USB-A port yoksa gerekir). Projede gerekmiyor. Fiyatlar tahminidir.</p>
 
 <h2><span class="n" style="background:var(--or)">4</span>Bütçen yeterse — isteğe bağlı</h2>
 <p style="font-size:8.8pt">Projeyi <b>değiştirmez</b>; işi kolaylaştırır. Öncelik sırasına göre.</p>
@@ -104,13 +103,13 @@ body{zoom:.92}</style></head><body>
 <tr><th style="width:4%">Sıra</th><th style="width:22%">Parça</th><th style="width:10%">~Fiyat</th><th style="width:32%">Ne kazandırır</th><th>Almazsan ne yaparsın</th></tr>
 <tr><td class="c"><span class="pr">1</span></td><td>Lojik analizör 24 MHz 8 kanal · <a href="https://www.robotistan.com/arama?q=lojik+analizor">Robotistan</a></td><td class="r">350 TL</td><td>Hattı bağımsız aletle görmek; çerçeve/zamanlama hatasını hızlı bulmak.</td><td>Kayıtçı Waveshare + F407 gözü; hassas ölçüm için okul laboratuvarının osiloskobu.</td></tr>
 <tr><td class="c"><span class="pr">2</span></td><td>Raspberry Pi 5 Active Cooler · <a href="https://www.robotistan.com/arama?q=raspberry+pi+5+active+cooler">Robotistan</a></td><td class="r">250 TL</td><td>Uzun ölçümlerde Pi 5 hiç ısınmaz.</td><td>Üstünde yapışık küçük soğutucu; <code>vcgencmd measure_temp</code> 80 °C'yi geçmiyorsa yeter.</td></tr>
-<tr><td class="c"><span class="pr">3</span></td><td>Çok portlu USB şarj aleti (4+ port)</td><td class="r">300 TL</td><td>Slave'leri ve ESP32'leri tek prizden beslemek.</td><td>Kartları Pi'lerin ve Mac'in USB'sinden, telefon şarj aletlerinden besle.</td></tr>
+<tr><td class="c"><span class="pr">3</span></td><td>Çok portlu USB şarj aleti (4+ port)</td><td class="r">300 TL</td><td>Slave'leri ve ESP32'leri tek prizden beslemek.</td><td>Kartları Pi'lerin ve HP'nin USB'sinden, telefon şarj aletlerinden besle.</td></tr>
 <tr><td class="c"><span class="pr">4</span></td><td>CAT5/CAT6 kablo 1–2 m</td><td class="r">30 TL</td><td>Fabrikadakine benzer bükümlü A/B hattı.</td><td>A ve B jumper'larını elle bur.</td></tr>
 <tr><td class="c"><span class="pr">5</span></td><td>2. breadboard (830)</td><td class="r">60 TL</td><td>Daha ferah yerleşim.</td><td>Yarım breadboard yeter (A/B rayları + dirençler + bölücü).</td></tr>
 </table>
 
 <div class="box or"><b class="t">Kurulum notları</b>
-<b>Hat:</b> Waveshare #1 (Mac, sol uç) ve Pi 5'in XY-485'i (sağ uç) 120 Ω'lu; slave'lerin XY-485'lerinde ve Waveshare #2/#3'te 120 Ω kapalı. Güç kapalıyken A–B ≈60 Ω.<br>
+<b>Hat:</b> Waveshare #1 (HP laptop, sol uç) ve Pi 5'in XY-485'i (sağ uç) 120 Ω'lu; slave'lerin XY-485'lerinde ve Waveshare #2/#3'te 120 Ω kapalı. Güç kapalıyken A–B ≈60 Ω.<br>
 <b>Slave'ler:</b> G071RB / F401RE / L152RE — USART1 PA9 (D8) TX, PA10 (D2) RX → XY-485; 19200 8E1. Hata ayıklama ST-LINK sanal COM'dan.<br>
 <b>ESP32'ler:</b> F401RE pompa pini → ESP32 #1 doğrudan; L152RE DAC PA4 (A2) → ESP32 #2 GPIO34 doğrudan. Hepsi 3,3 V, GND ortak. Wi-Fi açıkken yalnız ADC1 (GPIO32–39).<br>
 <b>Göz (F407G-DISC1):</b> A/B → 10k/15k bölücü → PA1 / PA2 (ADC1 + ADC2 eşzamanlı); veri alttaki micro-B (USB USER) → Pi 5.<br>

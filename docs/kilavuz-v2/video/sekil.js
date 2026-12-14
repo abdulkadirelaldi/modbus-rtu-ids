@@ -2,7 +2,7 @@
 const puppeteer=require('../render/node_modules/puppeteer-core');const fs=require('fs');const path=require('path');
 global.window={};eval(fs.readFileSync(__dirname+'/zaman.js','utf8'));const Z=window.ZAMAN;const S=require('./sahneler.js');
 // [ad, sahne idx, satır idx (son için -1), ek saniye]
-const L=[['mimari',6,-1,0],['elektrik',10,4,3],['6g',18,-1,0],['adim',19,-1,0]];
+const L=[['mini',3,-1,0],['veri',16,-1,0],['takvim',20,-1,0]];
 (async()=>{
  const br=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--allow-file-access-from-files']});
  const page=await br.newPage();await page.setViewport({width:1920,height:1080});

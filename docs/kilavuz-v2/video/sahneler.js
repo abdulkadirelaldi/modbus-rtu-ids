@@ -91,7 +91,7 @@ ${[
 /* 4 */{id:'mini',chap:'SCADA nedir?',
 lines:[
 "Şimdi güzel haber: bizim masa üstü düzeneğimiz zaten küçük bir SCADA.||Şimdi güzel haber: bizim masa üstü düzeneğimiz, zaten küçük bir Skada.",
-"Mac'te çalışan Python master, SCADA ana bilgisayarı ve operatör ekranı rolünde.||Makte çalışan paytın master, Skada ana bilgisayarı ve operatör ekranı rolünde.",
+"HP dizüstü bilgisayarda çalışan Python master, SCADA ana bilgisayarı ve operatör ekranı rolünde.||Makte çalışan paytın master, Skada ana bilgisayarı ve operatör ekranı rolünde.",
 "Üç farklı STM32 Nucleo kartı, sahadaki RTU'lar.||Üç farklı S T M otuz iki Nükleo kartı, sahadaki R T U'lar.",
 "Sıcaklık, pompa ve tank da seviye sıfırdaki fiziksel süreç.",
 "Yani hocanın 'bu zaten SCADA' demesi bu. Hiçbir şeyi çöpe atmıyoruz; projeyi daha büyük bir literatüre yerleştiriyoruz.||Yani hocanın, bu zaten Skada, demesi bu. Hiçbir şeyi çöpe atmıyoruz. Projeyi daha büyük bir literatüre yerleştiriyoruz."],
@@ -100,7 +100,7 @@ html:`
 <div class="abs" style="left:1180px;top:170px;font-size:34px;font-weight:800" data-s="0" data-d=".3">Bizim masa</div>
 ${[['Seviye 2','SCADA + HMI','#38bdf8',1],['Seviye 1','RTU / PLC','#22c55e',2],['Seviye 0','Süreç','#f59e0b',3]].map((r,i)=>`
  <div class="abs card" data-s="0" data-d="${.3+i*.3}" style="left:160px;top:${250+i*200}px;width:560px;height:150px;border-color:${r[2]}"><div style="font-size:32px;font-weight:900;color:${r[2]}">${r[0]}</div><div style="font-size:28px;margin-top:8px">${r[1]}</div></div>`).join('')}
-${box(1140,250,620,150,'💻 Mac · Python master','pymodbus ile her 500 ms\'de sorgu + basit panel','var(--cyan)',1,.6)}
+${box(1140,250,620,150,'💻 HP laptop · Python master','pymodbus ile her 500 ms\'de sorgu + basit panel','var(--cyan)',1,.6)}
 ${box(1140,450,620,150,'Nucleo G071RB · F401RE · L152RE','Slave 1 sıcaklık · Slave 2 pompa · Slave 3 tank','var(--green)',2,.6)}
 ${box(1140,650,620,150,'🌡️ Sıcaklık · ⚙️ Pompa · 🛢️ Tank','fiziksel olarak tutarlı sahte süreç','var(--orange)',3,.6)}
 <svg class="full">${[1,2,3].map((s,i)=>`<path d="M720,${325+i*200} C900,${325+i*200} 960,${325+i*200} 1140,${325+i*200}" stroke="${['#38bdf8','#22c55e','#f59e0b'][i]}" stroke-width="5" fill="none" stroke-dasharray="1" class="d" pathLength="1" data-s="${s}" data-a="d"/>`).join('')}</svg>
@@ -214,15 +214,15 @@ lines:[
 "Üç slave üç farklı STM32 ailesinden: G071 sıcaklık, F401 pompa, L152 tank. Çekirdekleri ve saatleri farklı; hatta bıraktıkları elektrik imzaları da farklı olur.||Üç sleyv, üç farklı S T M otuz iki ailesinden: G sıfır yetmiş bir sıcaklık, F dört yüz bir pompa, L yüz elli iki tank. Çekirdekleri ve saatleri farklı. Hatta bıraktıkları elektrik imzaları da farklı olur.",
 "F407 Discovery elektriksel gözümüz: iki ADC'yi aynı anda çalıştırıp A ve B tellerini eşzamanlı okur.||F dört yüz yedi Diskavıri, elektriksel gözümüz. İki A D C'yi aynı anda çalıştırıp, A ve B tellerini eşzamanlı okur.",
 "İki ESP32 kablosuz sensörlerimiz. Slave'lerin hepsi 3,3 volt olduğu için ESP32'lere doğrudan bağlanırlar, bölücüye gerek yok.||İki E S P otuz iki, kablosuz sensörlerimiz. Sleyvlerin hepsi üç virgül üç volt olduğu için, E S P'lere doğrudan bağlanırlar. Bölücüye gerek yok.",
-"Waveshare dönüştürücüler Mac'i ve saldırgan Pi'yi hatta bağlar. Üçüncüsü yalnızca dinleyip kayıt tutar.||Veyvşer dönüştürücüler, maki ve saldırgan payı hatta bağlar. Üçüncüsü, yalnızca dinleyip kayıt tutar.",
+"Waveshare dönüştürücüler HP laptopu ve saldırgan Pi'yi hatta bağlar. Üçüncüsü yalnızca dinleyip kayıt tutar.||Veyvşer dönüştürücüler, maki ve saldırgan payı hatta bağlar. Üçüncüsü, yalnızca dinleyip kayıt tutar.",
 "XY-485 modülleri üç slave'i ve bekçi Pi'yi hatta bağlar. Alınacak tek ciddi parça bunlar.||İks ve dört seksen beş modülleri, üç sleyvi ve bekçi payı hatta bağlar. Alınacak tek ciddi parça bunlar.",
-"Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, USB hub Mac'e, yarım breadboard da hat için. Pi 5'in soğutucusu zaten üstünde.||Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, U S B hab maka, yarım breadbord da hat için. Pay beşin soğutucusu, zaten üstünde.",
-"Kesin alınacaklar: dört XY-485, jumper kablolar, birkaç direnç ve Mac için USB çevirici. Yaklaşık yedi yüz lira. Op-amp ve lojik analizör almıyoruz.||Kesin alınacaklar: dört iks ve dört seksen beş, jumper kablolar, birkaç direnç, ve mak için U S B çevirici. Yaklaşık yedi yüz lira. Op amp ve lojik analizör almıyoruz."],
+"Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, USB hub HP laptopa, yarım breadboard da hat için. Pi 5'in soğutucusu zaten üstünde.||Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, U S B hab maka, yarım breadbord da hat için. Pay beşin soğutucusu, zaten üstünde.",
+"Kesin alınacaklar: dört XY-485, jumper kablolar, birkaç direnç. Yaklaşık altı yüz lira. Op-amp ve lojik analizör almıyoruz.||Kesin alınacaklar: dört iks ve dört seksen beş, jumper kablolar, birkaç direnç, ve mak için U S B çevirici. Yaklaşık yedi yüz lira. Op amp ve lojik analizör almıyoruz."],
 html:`
 <div class="abs" data-s="0" data-o="1" style="left:110px;top:200px;width:1700px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
  ${[['pi5u.jpg','Pi 5','elde'],['f407.jpg','STM32 ×4','elde'],['pi4.jpg','Pi 4','hocadan'],['esp32.jpg','ESP32 ×2','hocadan']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="${p[2]=='elde'?'gr':'cy'}" style="font-size:22px">${p[2]}</span></div></div>`).join('')}
 </div>
-${[['pi5u.jpg','Raspberry Pi 5','bekçi · saldırı tespiti',1,'kendi','elde'],['pi4.jpg','Raspberry Pi 4','saldırgan · kablolu + Wi-Fi',1,'kendi','hoca'],['g071.jpg','Nucleo G071RB','S1 sıcaklık · G0 (M0+)',2,'kendi','elde'],['f401.jpg','Nucleo F401RE','S2 pompa · F4 (M4)',2,'kendi','elde'],['l152.jpg','Nucleo L152RE','S3 tank · L1 (M3) · DAC',2,'kendi','elde'],['f407.jpg','F407G-DISC1','elektriksel göz · çift ADC',3,'kendi','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · 3,3 V doğrudan',4,'Edwiyanto, CC BY-SA 4.0','hoca'],['waveshare.jpg','Waveshare ×3','Mac · saldırgan · kayıtçı',5,'kendi','elde'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi',6,'çizim','al'],['trafik.jpg','Trafik ışığı','alarm · GPIO22/27/17',7,'kendi','elde']].map((p,i)=>`
+${[['pi5u.jpg','Raspberry Pi 5','bekçi · saldırı tespiti',1,'kendi','elde'],['pi4.jpg','Raspberry Pi 4','saldırgan · kablolu + Wi-Fi',1,'kendi','hoca'],['g071.jpg','Nucleo G071RB','S1 sıcaklık · G0 (M0+)',2,'kendi','elde'],['f401.jpg','Nucleo F401RE','S2 pompa · F4 (M4)',2,'kendi','elde'],['l152.jpg','Nucleo L152RE','S3 tank · L1 (M3) · DAC',2,'kendi','elde'],['f407.jpg','F407G-DISC1','elektriksel göz · çift ADC',3,'kendi','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · 3,3 V doğrudan',4,'Edwiyanto, CC BY-SA 4.0','hoca'],['waveshare.jpg','Waveshare ×3','HP laptop · saldırgan · kayıtçı',5,'kendi','elde'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi',6,'çizim','al'],['trafik.jpg','Trafik ışığı','alarm · GPIO22/27/17',7,'kendi','elde']].map((p,i)=>`
 <div class="abs" data-s="${p[3]}" data-a="p" data-d="${[0,.5,0,.5,1,0,0,0,0,0][i]}" style="left:${70+(i%5)*360}px;top:${140+Math.floor(i/5)*350}px;width:340px">
  <div class="photo" style="height:215px"><img src="${G}${p[0]}" style="${p[0]=='esp32.jpg'?'object-position:center 8%':''}${p[0].endsWith('.svg')?';object-fit:contain':''}"></div>
  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:25px;font-weight:900">${p[1]}</span><span style="font-size:16px;font-weight:800;padding:2px 10px;border-radius:20px;border:1.5px solid;color:var(--${{elde:'green',hoca:'cyan',al:'orange'}[p[5]]})">${{elde:'ELDE',hoca:'HOCADAN',al:'ALINACAK'}[p[5]]}</span></div>
@@ -235,17 +235,17 @@ ${[['pi5u.jpg','Raspberry Pi 5','bekçi · saldırı tespiti',1,'kendi','elde'],
   <div>🟦 XY-485 ×4 <span class="mu">— 3,3/5 V, otomatik yön</span></div><div>🧵 jumper E-E · E-D · D-D <span class="mu">— 40 · 20 · 40</span></div>
   <div>🟣 120 Ω ×2 <span class="mu">— yalnız iki uçta</span></div><div>🟤 560 Ω ×2 <span class="mu">— failsafe bias</span></div>
   <div>🔢 10k + 15k ×2 <span class="mu">— göz bölücüsü (elde)</span></div><div>🔌 Waveshare ×3 <span class="mu">— USB-RS485 yerine (elde)</span></div>
-  <div>🔌 USB-C → USB-A çevirici <span class="mu">— hub'ı Mac'e takmak için</span></div><div>🚦 trafik ışığı · breadboard · USB hub <span class="mu">(elde)</span></div>
+  <div>💻 HP laptop <span class="mu">— master + HMI (elde)</span></div><div>🚦 trafik ışığı · breadboard · USB hub <span class="mu">(elde)</span></div>
   <div>🚫 op-amp <span class="mu">— gerek yok</span></div><div>🚫 lojik analizör <span class="mu">— gerekirse laboratuvar</span></div>
  </div>
- <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 700 TL</span> <span class="mu" style="font-size:24px">(+ evde yoksa microSD, adaptör, kablo · ayrıntı: parça listesi PDF'i)</span></div>
+ <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 600 TL</span> <span class="mu" style="font-size:24px">(+ evde yoksa microSD, adaptör, kablo · ayrıntı: parça listesi PDF'i)</span></div>
 </div>`},
 
 /* 8b */{id:'masa',chap:'Masa düzeneği',
 lines:[
 "Şimdi bunları masaya yerleştirelim. Kuşbakışı bakıyoruz.",
 "Ortada RS-485 omurgası var: breadboard üstünde bükümlü jumper çifti, A ve B. 120 ohm dirençler yalnızca iki uçta.||Ortada R S dört seksen beş omurgası var: breadbord üstünde bükümlü jumper çifti, A ve B. Yüz yirmi ohm dirençler, yalnızca iki uçta.",
-"Sol üstte Mac: master ve operatör ekranı. Waveshare dönüştürücüsü hattın sol ucuna bağlanır; ikinci Waveshare yalnızca dinleyip kayıt tutar.||Sol üstte Mak: master ve operatör ekranı. Veyvşer dönüştürücüsü, hattın sol ucuna bağlanır. İkinci Veyvşer, yalnızca dinleyip kayıt tutar.",
+"Sol üstte HP laptop: master ve operatör ekranı. Waveshare dönüştürücüsü hattın sol ucuna bağlanır; ikinci Waveshare yalnızca dinleyip kayıt tutar.||Sol üstte Mak: master ve operatör ekranı. Veyvşer dönüştürücüsü, hattın sol ucuna bağlanır. İkinci Veyvşer, yalnızca dinleyip kayıt tutar.",
 "Altta üç slave: G071 sıcaklık, F401 pompa, L152 tank. Her biri hatta bir XY-485 modülüyle bağlanır.||Altta üç sleyv: G sıfır yetmiş bir sıcaklık, F dört yüz bir pompa, L yüz elli iki tank. Her biri hatta, bir iks ve dört seksen beş modülüyle bağlanır.",
 "Pompa ve tank kartlarının hemen altında iki ESP32. Kartlara doğrudan bağlılar; süreci kablodan bağımsız ölçer, Wi-Fi ile yayınlarlar.||Pompa ve tank kartlarının hemen altında iki E S P otuz iki. Kartlara doğrudan bağlılar. Süreci kablodan bağımsız ölçer, vay fay ile yayınlarlar.",
 "Sağ altta bekçi: Pi 5. Hattın sağ ucunda, yalnızca dinler. Broker, model, panel ve trafik ışığı alarmı onda.||Sağ altta bekçi: pay beş. Hattın sağ ucunda, yalnızca dinler. Brokır, model, panel, ve trafik ışığı alarmı onda.",
@@ -258,10 +258,10 @@ html:`
 ${(()=>{const k=1250/1047,X=v=>50+v*k,Y=v=>140+v*k;
 const R=[[1,55,285,940,66],[2,10,10,262,232],[3,50,385,140,195],[3,340,385,130,85],[3,575,385,130,85],[4,432,522,88,100],[4,667,522,88,100],[5,815,380,228,205],[6,274,92,108,130],[7,772,10,188,212]];
 return R.map(r=>`<div class="ring" data-s="${r[0]}" data-a="p" data-o="${r[0]+1}" style="left:${X(r[1])}px;top:${Y(r[2])}px;width:${r[3]*k}px;height:${r[4]*k}px"></div>`).join('')})()}
-${[[1,'RS-485 omurgası','A/B bükümlü · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · Waveshare #1 sol uç · #3 kayıtçı','#f59e0b'],[3,'③④ 3 slave','G071RB · F401RE · L152RE · XY-485 ile','#38bdf8'],[4,'⑥ ESP32 ×2','akış + seviye · 3,3 V doğrudan · Wi-Fi/MQTT','#22c55e'],[5,'⑦ Pi 5 · bekçi','yalnız RX · broker · model · trafik ışığı','#22c55e'],[6,'⑤ Elektrik gözü','F407 · çift ADC · 10k/15k bölücü → USB → Pi 5','#a78bfa'],[7,'② Pi 4 · saldırgan','Waveshare #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
+${[[1,'RS-485 omurgası','A/B bükümlü · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① HP laptop','master + HMI · Waveshare #1 sol uç · #3 kayıtçı','#f59e0b'],[3,'③④ 3 slave','G071RB · F401RE · L152RE · XY-485 ile','#38bdf8'],[4,'⑥ ESP32 ×2','akış + seviye · 3,3 V doğrudan · Wi-Fi/MQTT','#22c55e'],[5,'⑦ Pi 5 · bekçi','yalnız RX · broker · model · trafik ışığı','#22c55e'],[6,'⑤ Elektrik gözü','F407 · çift ADC · 10k/15k bölücü → USB → Pi 5','#a78bfa'],[7,'② Pi 4 · saldırgan','Waveshare #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
 <div class="abs card" data-s="8" data-a="p" style="left:330px;top:330px;width:1000px;text-align:center;border:3px solid var(--orange);background:#0a1422f2;padding:36px">
  <div style="font-size:64px">📄</div><div style="font-size:40px;font-weight:900;margin-top:10px" class="or">Bitirme_Guncel_Eksik_Parca_Listesi.pdf</div>
- <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 700 TL</div></div>`},
+ <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 600 TL</div></div>`},
 
 /* 9 */{id:'fikir',chap:'Ana fikir',
 lines:[
@@ -443,14 +443,14 @@ ${[['L0','hiçbir şey gizlemez'],['L1','+ protokolü taklit'],['L2','+ zamanlam
 /* 16 */{id:'veri',chap:'Veri',
 lines:[
 "Model için veri lazım. Bu veriyi hiçbir yerden indirmiyoruz, kendimiz üretiyoruz.",
-"Düzenek her gece sekiz ila on saat kendi kendine çalışır.",
+"Düzenek geceleri sekiz ila on saat kendi kendine çalışır. Bitirme için üç gece, makale için kalan geceler.",
 "Saldırı aracı ne zaman hangi saldırıyı yaptığını bir kayıt dosyasına yazar.",
 "Sabah bir betik, Pi'nin yakaladığı her çerçeveyi bu kayıtla eşleştirir. Elle tek bir etiket bile yok.||Sabah bir betik, payın yakaladığı her çerçeveyi bu kayıtla eşleştirir. Elle tek bir etiket bile yok.",
-"Eğitim, doğrulama ve test verileri farklı gecelerden gelir. Böylece model sınavda ezberden cevap veremez.",
-"Bir de kontrol gecesi var: aynı saldırıları master'ın kendi portundan gönderiyoruz. Model saldırıyı mı öğrenmiş, saldırganın cihazını mı, işte bunu ayırıyor."],
+"İlk iki gece eğitim, üçüncü gece test. Model test gecesini hiç görmediği için sınavda ezberden cevap veremez.",
+"Bir de kontrol kaydı var: aynı saldırıları master'ın kendi portundan gönderiyoruz. Model saldırıyı mı öğrenmiş, saldırganın cihazını mı, işte bunu ayırıyor."],
 html:`
 <div class="abs" style="left:120px;top:190px;display:flex;gap:20px">
- ${[['G1','eğitim','#38bdf8'],['G2','eğitim','#38bdf8'],['G3','eğitim','#38bdf8'],['G4','doğrulama','#f59e0b'],['G5','test','#22c55e'],['G6','9600 baud','#a78bfa'],['G7','kontrol (E4)','#f472b6']].map((g,i)=>`<div class="card" data-s="1" data-a="p" data-d="${i*.35}" style="width:220px;text-align:center;padding:18px"><div style="font-size:44px">🌙</div><div style="font-size:30px;font-weight:900">${g[0]}</div><div data-s="${i==6?5:4}" style="font-size:22px;font-weight:800;color:${g[2]};margin-top:6px">${g[1]}</div></div>`).join('')}
+ ${[['G1','eğitim','#38bdf8'],['G2','eğitim','#38bdf8'],['G3','test','#22c55e'],['Kısa','kontrol (E4)','#f472b6'],['G4+','Faz 2 · makale','#a78bfa']].map((g,i)=>`<div class="card" data-s="1" data-a="p" data-d="${i*.35}" style="width:220px;text-align:center;padding:18px"><div style="font-size:44px">🌙</div><div style="font-size:30px;font-weight:900">${g[0]}</div><div data-s="${i==3?5:4}" style="font-size:22px;font-weight:800;color:${g[2]};margin-top:6px">${g[1]}</div></div>`).join('')}
 </div>
 <div class="abs card" data-s="2" data-a="l" style="left:120px;top:470px;width:640px;border-color:var(--red);font:22px/1.6 Menlo,monospace"><div style="font-weight:800" class="rd">saldiri_log.csv</div>02:14:07.512 S1_dusuk_hiz BAŞLA<br>02:14:31.004 S1_dusuk_hiz BİTİR<br>03:41:12.230 C2_sahte_yazma BAŞLA<br>03:41:20.118 C2_sahte_yazma BİTİR</div>
 <div class="abs card" data-s="3" data-a="r" style="left:1160px;top:470px;width:640px;border-color:var(--cyan);font:22px/1.6 Menlo,monospace"><div style="font-weight:800" class="cy">pi_yakalama.parquet</div>02:14:07.513 02 06 00 01 … → <b class="rd">S1</b><br>02:14:08.010 02 03 00 00 … → <b class="gr">normal</b><br>03:41:12.231 02 05 00 00 … → <b class="rd">C2</b></div>
@@ -521,8 +521,8 @@ ${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-
 /* 20 */{id:'takvim',chap:'Takvim',
 lines:[
 "Takvim sıkı, o yüzden iki faza bölüyoruz.",
-"Faz bir, bitirme: bir Ocak'a kadar. Kablolu sistem, temel kablosuz düğüm ve elektriksel göz prototipi.",
-"Kontrol noktaları: on iki Aralık, on sekiz Aralık ve yirmi yedi Aralık.",
+"Faz bir, bitirme: teslim yirmi bir Aralık, sergi yirmi üç Aralık. Kablolu sistem, temel kablosuz düğüm ve elektriksel göz prototipi.",
+"Kurulum on altı Aralık'ta başlıyor. İlk gece kaydı on yedi, model on dokuz, canlı demo yirmi Aralık.",
 "Faz iki, makale: Ocak'tan Mart'a. Saldırgan merdiveni, koordineli saldırılar, federated öğrenme ve 5G deneyleri.||Faz iki, makale: Ocaktan marta. Saldırgan merdiveni, koordineli saldırılar, federe öğrenme ve beş ge deneyleri.",
 "Zaman sıkışırsa öncelik sırasının sonundan keseriz; çekirdek hiçbir zaman riske girmez."],
 html:`
@@ -531,10 +531,10 @@ html:`
 <div class="abs" data-s="1" data-d=".8" style="left:160px;top:380px;font-size:32px;font-weight:900" class="cy">Faz 1 · Bitirme</div>
 <div class="abs" data-s="3" data-a="x" style="left:930px;top:470px;width:850px;height:60px;background:#a78bfa55;border:2px solid var(--violet);border-radius:12px;transform-origin:left"></div>
 <div class="abs" data-s="3" data-d=".8" style="left:950px;top:380px;font-size:32px;font-weight:900" class="vi">Faz 2 · Makale</div>
-${[['11 Ara','bugün',140,0],['K2 · 12 Ara','',340,2],['K3 · 18 Ara','',520,2],['K4 · 27 Ara','',720,2],['1 Oca','teslim',900,1],['Şubat','',1300,3],['Mart','gönderim',1720,3]].map((m,i)=>`<div class="abs" data-s="${m[3]}" data-a="p" data-d="${i*.25}" style="left:${m[2]-70}px;top:560px;width:140px;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:var(--orange);margin:-48px auto 18px"></div><div style="font-size:24px;font-weight:900">${m[0]}</div><div class="mu" style="font-size:20px">${m[1]}</div></div>`).join('')}
-<div class="abs card" data-s="1" data-d="1.4" style="left:140px;top:690px;width:760px;font-size:24px;line-height:1.5">✔ kablolu hat + Pi + saldırılar + model<br>✔ 1–2 ESP32 / MQTT · ✔ elektriksel göz prototipi</div>
+${[['16 Ara','kurulum',150,0],['17 Ara','1. gece',300,2],['19 Ara','model · test',450,2],['20 Ara','canlı demo',600,2],['21 Ara','TESLİM',750,1],['23 Ara','SERGİ',890,1],['Ocak','ek geceler',1080,3],['Şubat','6G deneyleri',1400,3],['Mart','gönderim',1720,3]].map((m,i)=>`<div class="abs" data-s="${m[3]}" data-a="p" data-d="${i*.25}" style="left:${m[2]-70}px;top:560px;width:140px;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:var(--orange);margin:-48px auto 18px"></div><div style="font-size:24px;font-weight:900">${m[0]}</div><div class="mu" style="font-size:20px">${m[1]}</div></div>`).join('')}
+<div class="abs card" data-s="1" data-d="1.4" style="left:140px;top:690px;width:760px;font-size:24px;line-height:1.5">✔ kablolu hat + Pi + saldırılar + model<br>✔ ESP32 / MQTT · ✔ elektriksel göz: ilk ölçüm</div>
 <div class="abs card" data-s="3" data-d="1.4" style="left:960px;top:690px;width:820px;font-size:24px;line-height:1.5">✔ saldırgan merdiveni · ✔ C/D grubu saldırılar<br>✔ federated + Open5GS/UERANSIM · ✔ makale yazımı</div>
-<div class="abs" data-s="4" data-a="p" style="left:0;right:0;top:200px;text-align:center;font-size:30px;font-weight:800">Öncelik: <span class="cy">E1 › E2 › E4 › E3 › E6 › E5 › E7 › E8</span> · sondan kes, çekirdeği koru</div>`},
+<div class="abs" data-s="4" data-a="p" style="left:0;right:0;top:200px;text-align:center;font-size:30px;font-weight:800">Öncelik: <span class="cy">E1 › E2 › E4 › E6 › E3 › E5 › E7 › E8</span> · sondan kes, çekirdeği koru</div>`},
 
 /* 21 */{id:'kapanis',chap:'Kapanış',
 lines:[
