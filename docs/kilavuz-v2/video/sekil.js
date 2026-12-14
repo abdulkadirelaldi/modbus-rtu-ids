@@ -2,7 +2,7 @@
 const puppeteer=require('../render/node_modules/puppeteer-core');const fs=require('fs');const path=require('path');
 global.window={};eval(fs.readFileSync(__dirname+'/zaman.js','utf8'));const Z=window.ZAMAN;const S=require('./sahneler.js');
 // [ad, sahne idx, satır idx (son için -1), ek saniye]
-const L=[['mimari',6,-1,0],['mqtt',5,6,2.5],['elektrik',10,4,3],['mini',3,-1,0],['adim',19,-1,0],['takvim',20,-1,0]];
+const L=[['mimari',6,-1,0],['elektrik',10,4,3],['6g',18,-1,0],['adim',19,-1,0]];
 (async()=>{
  const br=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--allow-file-access-from-files']});
  const page=await br.newPage();await page.setViewport({width:1920,height:1080});
@@ -13,5 +13,5 @@ const L=[['mimari',6,-1,0],['mqtt',5,6,2.5],['elektrik',10,4,3],['mini',3,-1,0],
   await page.evaluate(t=>seek(t),t);
   await page.screenshot({path:`${__dirname}/../pdf/sekil/${ad}.jpg`,type:'jpeg',quality:90});
  }
- await br.close();console.log('ok');
+ console.log('ok');await Promise.race([br.close(),new Promise(r=>setTimeout(r,3000))]);process.exit(0);
 })();

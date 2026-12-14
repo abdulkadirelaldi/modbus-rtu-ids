@@ -1,0 +1,91 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Bitirme Projesi Özeti</title><style>
+@page{size:A4;margin:15mm 16mm 16mm}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#17212c;font-size:9.8pt;line-height:1.43;margin:0}
+h1{font-size:15.6pt;line-height:1.2;margin:0 0 5px}
+.meta{color:#55636f;font-size:9.2pt;border-bottom:1.5px solid #17212c;padding-bottom:7px;margin-bottom:8px}
+h2{font-size:12pt;margin:13px 0 4px;color:#0b4a72;break-after:avoid}
+p{margin:3px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin:4px 0 6px}
+th{text-align:left;border-bottom:1.5px solid #17212c;padding:4px 6px 4px 0}
+td{border-bottom:1px solid #d5dce3;padding:4.5px 8px 4.5px 0;vertical-align:top}
+tr{break-inside:avoid}
+ol{margin:3px 0 6px;padding-left:18px}li{margin:2.5px 0}
+.on td:first-child{width:22px;font-size:13pt;line-height:1}
+.imza{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px;break-inside:avoid}
+.imza div{border-top:1px solid #17212c;padding-top:4px;font-size:8.8pt;color:#55636f;margin-top:80px}
+svg{display:block;width:100%;margin:4px 0}
+</style></head><body>
+<h1>Hibrit SCADA/IIoT Ağları için Uçta Çalışan Saldırı Tespit Ağ Geçidi</h1>
+<div class="meta">Bitirme projesi özeti, görüş ve onay için · Abdulkadir Elaldı, Yazılım Mühendisliği · Danışman: Doç. Dr. Muammer Türkoğlu · 14 Aralık 2026</div>
+
+<p><b>Amaç.</b> Fabrika ve su tesislerindeki cihazların sık kullandığı Modbus RTU protokolünde kimlik doğrulama yoktur; hatta erişen biri sahte komut gönderebilir. Bu projede, küçük bir tesis modelini masa üstünde kurup hem kablolu hattı (RS-485) hem kablosuz sensör trafiğini (MQTT) dinleyen ve saldırıyı yerinde tespit eden bir cihaz geliştireceğim.</p>
+<p><b>Farkı.</b> Cihaz yalnızca mesajın içeriğine bakmaz; dört kanıtı birleştirir: mesaj içeriği, zamanlama, mesajı gönderen cihazın elektriksel izi ve tesisin fiziği (ör. pompa kapalıyken su akıyor görünmesi). Sınamak istediğim varsayım şu: saldırgan ilk ikisini taklit edebilir, dördünü birden taklit etmesi çok daha zordur.</p>
+
+<h2>1. Düzenek</h2>
+<svg viewBox="0 0 700 232" font-family="Helvetica Neue,Arial" font-size="10.5">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#55636f"/></marker></defs>
+<g fill="#f4f7fa" stroke="#55636f">
+<rect x="4" y="14" width="128" height="44" rx="5"/><rect x="152" y="14" width="140" height="44" rx="5" fill="#f3effc" stroke="#6d4fc0"/>
+<rect x="4" y="132" width="92" height="40" rx="5"/><rect x="106" y="132" width="92" height="40" rx="5"/><rect x="208" y="132" width="92" height="40" rx="5"/>
+<rect x="106" y="190" width="92" height="36" rx="5" fill="#eef8f1" stroke="#23804a"/><rect x="208" y="190" width="92" height="36" rx="5" fill="#eef8f1" stroke="#23804a"/>
+<rect x="430" y="62" width="150" height="78" rx="5" fill="#e6f2fa" stroke="#0b4a72" stroke-width="2"/>
+<rect x="318" y="14" width="96" height="44" rx="5" fill="#fdeeee" stroke="#b3302c"/>
+<rect x="614" y="80" width="82" height="42" rx="5"/></g>
+<path d="M14,96 H400" stroke="#0b4a72" stroke-width="4"/>
+<text x="264" y="114" font-size="9.5" fill="#0b4a72" font-weight="700">RS-485 hattı (Modbus RTU)</text>
+<g stroke="#55636f" fill="none" stroke-width="1.4"><path d="M68,58 V94"/><path d="M222,58 V94" stroke="#6d4fc0"/><path d="M366,58 V94" stroke="#b3302c" marker-end="url(#a)"/><path d="M50,98 V132"/><path d="M152,98 V132"/><path d="M254,98 V132"/><path d="M152,172 V190"/><path d="M254,172 V190"/>
+<path d="M400,96 H428" marker-end="url(#a)"/><path d="M580,101 H612" marker-end="url(#a)"/>
+<path d="M300,208 H505 V142" stroke="#23804a" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M292,20 C300,4 306,4 316,4 H505 V60" stroke="#6d4fc0" marker-end="url(#a)"/>
+<path d="M414,36 H468 V60" stroke="#b3302c" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
+<g text-anchor="middle" fill="#17212c">
+<text x="68" y="33" font-weight="700">Bilgisayar (Mac)</text><text x="68" y="48" font-size="9.5">SCADA merkezi</text>
+<text x="222" y="33" font-weight="700">STM32F407</text><text x="222" y="48" font-size="9.5">hattın voltajını ölçer</text>
+<text x="366" y="33" font-weight="700">Raspberry Pi 4</text><text x="366" y="48" font-size="9.5">saldırgan</text>
+<text x="50" y="149" font-weight="700">STM32 G071</text><text x="50" y="163" font-size="9.5">sıcaklık</text><text x="152" y="149" font-weight="700">STM32 F401</text><text x="152" y="163" font-size="9.5">pompa</text><text x="254" y="149" font-weight="700">STM32 L152</text><text x="254" y="163" font-size="9.5">su tankı</text>
+<text x="152" y="205" font-weight="700">ESP32</text><text x="152" y="218" font-size="9.5">akış sensörü</text><text x="254" y="205" font-weight="700">ESP32</text><text x="254" y="218" font-size="9.5">seviye sensörü</text>
+<text x="505" y="85" font-weight="700" font-size="12">Raspberry Pi 5</text><text x="505" y="102">saldırı tespit cihazı</text><text x="505" y="119" font-size="9.5">yalnız dinler, hatta yazmaz</text>
+<text x="655" y="98" font-weight="700">Alarm</text><text x="655" y="112" font-size="9.5">panel + ışık</text>
+<text x="400" y="202" font-size="9.5" fill="#23804a">Wi-Fi (MQTT)</text></g>
+</svg>
+
+<h2>2. Neyi, nerede, niçin kullanacağım</h2>
+<table>
+<tr><th style="width:25%">Malzeme</th><th style="width:36%">Nerede / görevi</th><th>Niçin</th></tr>
+<tr><td><b>Raspberry Pi 5</b> ×1</td><td>Tespit cihazı: hattı ve MQTT trafiğini dinler, modeli çalıştırır, alarm verir</td><td>Modeli buluta göndermeden yerinde çalıştırabilir. Gönderme pini boş bırakılır, böylece tesise müdahale edemez</td></tr>
+<tr><td><b>Raspberry Pi 4</b> ×1 (ödünç)</td><td>Saldırgan: kablolu hatta ve Wi-Fi'de saldırıları üretir</td><td>Ayrı cihaz olmalı; aynı cihazda saldırı yazılımı ölçümleri bozar</td></tr>
+<tr><td><b>STM32 Nucleo</b> ×3 (G071RB, F401RE, L152RE)</td><td>Sahadaki kontrol cihazları: sıcaklık, pompa, su tankı</td><td>PLC'lerin yerini tutar. Üç farklı işlemci ailesi, elektriksel izleri karşılaştırmayı sağlar</td></tr>
+<tr><td><b>STM32F407 Discovery</b> ×1</td><td>Hattın iki telinin voltajını ölçer, sonucu Pi 5'e yollar</td><td>İki teli aynı anda örnekleyebilir (tel başına ≈1,3 milyon örnek/s hedefi)</td></tr>
+<tr><td><b>ESP32</b> ×2 (ödünç)</td><td>Kablosuz akış ve seviye sensörleri</td><td>Aynı süreci ikinci bir yoldan ölçer; sahte değer bu farkla yakalanır</td></tr>
+<tr><td><b>XY-485</b> ×4, <b>Waveshare</b> ×3</td><td>Kartları, bilgisayarı ve saldırganı RS-485 hattına bağlar; bir Waveshare yalnız kayıt tutar</td><td>Kartların doğrudan RS-485 çıkışı yoktur</td></tr>
+<tr><td><b>Yazılım</b></td><td>Python, PyTorch, ONNX, Mosquitto (MQTT), FastAPI</td><td>Eğitim bilgisayarda, çalıştırma Pi 5'te; hepsi açık kaynak</td></tr>
+</table>
+<p>Kartlar elimde veya ödünç. Satın alınacak parçalar: XY-485, kablo, direnç ve çevirici (≈700 TL); gerekirse hafıza kartı, adaptör ve ölçü aleti (en fazla ≈1.800 TL).</p>
+
+<h2 style="break-before:page;margin-top:0">3. Ne yapacağım</h2>
+<p><b>Faz 1: bitirme teslimi (1 Ocak 2027)</b></p>
+<ol>
+<li><b>Hattı kurmak:</b> bilgisayar üç STM32'yi düzenli sorgular, Pi 5 tüm trafiği zaman damgasıyla kaydeder.</li>
+<li><b>Saldırı üretmek:</b> sahte komut, sahte cevap, tekrar oynatma, yavaş değer kaydırma, hattı boğma, sahte MQTT verisi. Saldırı yazılımı her olayı kaydettiği için veri otomatik etiketlenir.</li>
+<li><b>Gece kayıtlarıyla veri seti oluşturmak:</b> eğitim ve test farklı gecelerden alınır; model test gecesini önceden görmez.</li>
+<li><b>Model eğitmek:</b> CNN–BiGRU modelini kural tabanlı yöntem, Random Forest ve XGBoost gibi yöntemlerle karşılaştırmak.</li>
+<li><b>Elektriksel iz ölçümünün prototipi:</b> gerçek merkez ile saldırganın sinyali ayırt edilebiliyor mu?</li>
+<li><b>Canlı gösterim:</b> saldırı başlayınca panelde nedeniyle birlikte alarm. Hedef, 1 saniye içinde uyarı.</li>
+</ol>
+<p><b>Ölçütler:</b> Macro-F1, saatte yanlış alarm, tespit gecikmesi, görülmemiş saldırıda başarı, Pi 5'te çalışma süresi.</p>
+<p><b>Faz 2: makale (Ocak–Mart 2027).</b> Saldırı sayısını yaklaşık 30 senaryoya çıkarmak, giderek güçlenen bir saldırgana karşı sistemi sınamak, veri setini yayımlamak ve 6G başlığındaki iki deneyi yapmak.</p>
+
+<h2>4. 6G projenin neresinde</h2>
+<p>6G henüz ticari olarak bulunmadığı için “6G kullandım” demeyeceğim. Proje, 6G'de öne çıkan “yapay zekânın ağın ucunda çalışması” fikrine dayanır. Bunu Faz 2'de iki deneyle ölçeceğim: tesislerin ham veri paylaşmadan birlikte öğrenmesi (federated öğrenme) ve alarmların yazılımsal bir 5G ağından (Open5GS + UERANSIM) taşınma gecikmesi. Radyo kısmı simülasyondur.</p>
+
+<h2>5. Onayınıza sunduğum konular</h2>
+<table class="on">
+<tr><td>☐</td><td><b>Kapsam:</b> Bitirme tesliminin Faz 1 ile sınırlı olması, Faz 2'nin makaleye bırakılması.</td></tr>
+<tr><td>☐</td><td><b>Ana katkı:</b> Elektriksel iz ile tesis fiziğini birlikte kullanarak saldırı tespiti.</td></tr>
+<tr><td>☐</td><td><b>6G:</b> 4. bölümdeki çerçevenin yeterli olması. Ayrı bir 6G simülasyonu bekliyorsanız Faz 2'yi buna göre genişletirim.</td></tr>
+<tr><td>☐</td><td><b>Donanım:</b> 2. bölümdeki malzeme listesi ve görev dağılımı.</td></tr>
+</table>
+<p>Tüm saldırılar yalnızca kendi kurduğum, dışarıya kapalı test ağında ve kendi düzeneğimde denenecektir.</p>
+<div class="imza"><div>Görüş ve düzeltmeler</div><div>Tarih / imza</div></div>
+</body></html>

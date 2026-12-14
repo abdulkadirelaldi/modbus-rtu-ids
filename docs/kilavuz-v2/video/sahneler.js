@@ -168,7 +168,7 @@ lines:[
 "Hepsini birleştirelim. İşte yeni sistemimizin tamamı.",
 "Solda kablolu saha: master, üç slave ve RS-485 hattı.||Solda kablolu saha: master, üç sleyv, ve R S dört yüz seksen beş hattı.",
 "Sağda kablosuz saha: iki ESP32 sensör ve MQTT.||Sağda kablosuz saha: iki E S P otuz iki sensör, ve M Q T T.",
-"Ortada her şeyi gören tek göz: birinci Raspberry Pi 5, yani uç ağ geçidimiz. F407 Discovery kartı da ona hattın elektriğini taşır.||Ortada her şeyi gören tek göz: birinci Raspberi pay beş, yani uç ağ geçidimiz. F dört yüz yedi Diskavıri kartı da, ona hattın elektriğini taşır.",
+"Ortada her şeyi gören tek göz: Raspberry Pi 5, yani uç ağ geçidimiz. F407 Discovery kartı da ona hattın elektriğini taşır.||Ortada her şeyi gören tek göz: Raspberi pay beş, yani uç ağ geçidimiz. F dört yüz yedi Diskavıri kartı da, ona hattın elektriğini taşır.",
 "Pi iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar ve gerekirse alarm verir.||Pay, iki tarafı da aynı anda dinler, zaman damgası basar, modeline sorar, ve gerekirse alarm verir.",
 "Kablolu tarafta Pi'nin gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz; bu donanımla garanti.||Kablolu tarafta, payın gönderme pinini bilerek boş bırakıyoruz. Yani hatta asla yazamaz. Bu, donanımla garanti.",
 "Saldırgan ise ayrı bir Raspberry Pi 4. İki taraftan da saldırır: kendi RS-485 dönüştürücüsüyle hatta, Wi-Fi'yle de kablosuz ağda.||Saldırgan ise ayrı bir Raspberi pay dört. İki taraftan da saldırır: kendi R S dört seksen beş dönüştürücüsüyle hatta, vay fay'la da kablosuz ağda."],
@@ -193,8 +193,8 @@ ${['S1 sıcaklık','S2 pompa','S3 tank'].map((s,i)=>box(285+i*180,720,170,90,s.s
 ${box(1440,330,360,120,'📡 ESP32 #1','hat akışı (pompa)','var(--green)',2,.2)}
 ${box(1440,560,360,120,'📡 ESP32 #2','tank seviyesi','var(--green)',2,.5)}
 <div class="abs card" data-s="3" data-a="p" style="left:900px;top:330px;width:230px;height:420px;border-color:var(--orange);text-align:center;padding:18px 10px">
- <img src="${G}pi5.jpg" style="width:200px;border-radius:10px">
- <div style="font-size:28px;font-weight:900;color:var(--orange);margin-top:10px">Pi 5 #1</div>
+ <img src="${G}pi5y.jpg" style="width:200px;border-radius:10px">
+ <div style="font-size:28px;font-weight:900;color:var(--orange);margin-top:10px">Pi 5</div>
  <div style="font-size:18px;margin-top:10px;line-height:1.6;text-align:left;padding-left:12px">Kol 1 · RS-485 dinle<br>Kol 2 · MQTT broker<br>Füzyon modeli<br>Panel · alarm</div>
 </div>
 ${dot('M760,648 C860,648 860,520 900,520',1.4,'#38bdf8',0,4)}
@@ -204,41 +204,41 @@ ${dot('M120,648 L760,648',2.4,'#38bdf8',.2,4)}
 <div class="abs" data-s="4" data-a="p" data-d="1.4" style="left:930px;top:770px;width:180px;text-align:center"><div style="font-size:54px" class="blink">🚨</div></div>
 <div class="abs card" data-s="5" data-a="p" style="left:560px;top:200px;width:560px;border-color:var(--pink)"><div style="font-size:26px;font-weight:800;color:var(--pink)">GPIO14 (TX) → bilerek BOŞ</div><div class="mu" style="font-size:20px">pasif dinleme · hatta yazamaz · IPS değil, IDS</div></div>
 ${box(80,830,330,100,'💀 Pi 4','Waveshare · hatta','var(--red)',6,0,'padding:14px 20px')}
-${box(560,470,300,110,'👁 F407 Disco','elektrik gözü → Pi #1','var(--violet)',3,.6)}
+${box(560,470,300,110,'👁 F407 Disco','elektrik gözü → Pi 5','var(--violet)',3,.6)}
 ${box(1450,780,360,100,'💀 Pi 4','aynı Wi-Fi · sahte MQTT','var(--red)',6,.6,'padding:14px 20px')}`},
 
 /* 8 */{id:'donanim',chap:'Donanım',
 lines:[
-"Masada hangi parçalar olacak, gerçek hallerine bakalım. Kartların hepsi zaten elde: iki Raspberry Pi 5, bir Raspberry Pi 4, dört STM32 kartı ve iki ESP32. Fotoğraflar senin kartların.||Masada hangi parçalar olacak, gerçek hallerine bakalım. Kartların hepsi zaten elde: iki Raspberi pay beş, bir Raspberi pay dört, dört S T M otuz iki kartı, ve iki E S P otuz iki. Fotoğraflar, senin kartların.",
-"Birinci Pi 5 bekçimiz. İkinci Pi 5, ikinci fazda Tesis B'nin ağ geçidi olacak. Pi 4 ise saldırgan.||Birinci pay beş, bekçimiz. İkinci pay beş, ikinci fazda Tesis B'nin ağ geçidi olacak. Pay dört ise saldırgan.",
+"Masada hangi parçalar olacak, gerçek hallerine bakalım. Kart satın almıyoruz: bir Raspberry Pi 5 ve dört STM32 kartı elde; Raspberry Pi 4 ile iki ESP32 hocadan ödünç.||Masada hangi parçalar olacak, gerçek hallerine bakalım. Kart satın almıyoruz. Bir Raspberi pay beş, ve dört S T M otuz iki kartı elde. Raspberi pay dört ile iki E S P otuz iki, hocadan ödünç.",
+"Sadece iki Raspberry yetiyor. Pi 5 bekçimiz, Pi 4 saldırgan. İkisi ayrı cihaz olmalı ki saldırı yazılımı bekçinin ölçümünü bozmasın.||Sadece iki Raspberi yetiyor. Pay beş bekçimiz, pay dört saldırgan. İkisi ayrı cihaz olmalı ki, saldırı yazılımı bekçinin ölçümünü bozmasın.",
 "Üç slave üç farklı STM32 ailesinden: G071 sıcaklık, F401 pompa, L152 tank. Çekirdekleri ve saatleri farklı; hatta bıraktıkları elektrik imzaları da farklı olur.||Üç sleyv, üç farklı S T M otuz iki ailesinden: G sıfır yetmiş bir sıcaklık, F dört yüz bir pompa, L yüz elli iki tank. Çekirdekleri ve saatleri farklı. Hatta bıraktıkları elektrik imzaları da farklı olur.",
 "F407 Discovery elektriksel gözümüz: iki ADC'yi aynı anda çalıştırıp A ve B tellerini eşzamanlı okur.||F dört yüz yedi Diskavıri, elektriksel gözümüz. İki A D C'yi aynı anda çalıştırıp, A ve B tellerini eşzamanlı okur.",
 "İki ESP32 kablosuz sensörlerimiz. Slave'lerin hepsi 3,3 volt olduğu için ESP32'lere doğrudan bağlanırlar, bölücüye gerek yok.||İki E S P otuz iki, kablosuz sensörlerimiz. Sleyvlerin hepsi üç virgül üç volt olduğu için, E S P'lere doğrudan bağlanırlar. Bölücüye gerek yok.",
 "Waveshare dönüştürücüler Mac'i ve saldırgan Pi'yi hatta bağlar. Üçüncüsü yalnızca dinleyip kayıt tutar.||Veyvşer dönüştürücüler, maki ve saldırgan payı hatta bağlar. Üçüncüsü, yalnızca dinleyip kayıt tutar.",
 "XY-485 modülleri üç slave'i ve bekçi Pi'yi hatta bağlar. Alınacak tek ciddi parça bunlar.||İks ve dört seksen beş modülleri, üç sleyvi ve bekçi payı hatta bağlar. Alınacak tek ciddi parça bunlar.",
-"Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, alüminyum soğutucu bekçi Pi'ye, USB-C hub Mac'e, yarım breadboard da hat için.||Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, alüminyum soğutucu bekçi paya, U S B C hab maka, yarım breadbord da hat için.",
-"Alınacaklar sadece dört XY-485, jumper kablolar ve birkaç direnç: yaklaşık altı yüz lira. Op-amp ve lojik analizör almıyoruz.||Alınacaklar sadece dört iks ve dört seksen beş, jumper kablolar, ve birkaç direnç. Yaklaşık altı yüz lira. Op amp ve lojik analizör almıyoruz."],
+"Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, USB hub Mac'e, yarım breadboard da hat için. Pi 5'in soğutucusu zaten üstünde.||Elde olan küçükler de işe yarıyor: trafik ışığı modülü alarm için, U S B hab maka, yarım breadbord da hat için. Pay beşin soğutucusu, zaten üstünde.",
+"Kesin alınacaklar: dört XY-485, jumper kablolar, birkaç direnç ve Mac için USB çevirici. Yaklaşık yedi yüz lira. Op-amp ve lojik analizör almıyoruz.||Kesin alınacaklar: dört iks ve dört seksen beş, jumper kablolar, birkaç direnç, ve mak için U S B çevirici. Yaklaşık yedi yüz lira. Op amp ve lojik analizör almıyoruz."],
 html:`
 <div class="abs" data-s="0" data-o="1" style="left:110px;top:200px;width:1700px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
- ${[['pi5u.jpg','Pi 5 ×2 + Pi 4'],['f407.jpg','STM32 ×4'],['esp32.jpg','ESP32 ×2'],['waveshare.jpg','Waveshare ×3']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="gr" style="font-size:22px">elde var</span></div></div>`).join('')}
+ ${[['pi5u.jpg','Pi 5','elde'],['f407.jpg','STM32 ×4','elde'],['pi4.jpg','Pi 4','hocadan'],['esp32.jpg','ESP32 ×2','hocadan']].map((p,i)=>`<div data-s="0" data-a="p" data-d="${.8+i*.5}"><div class="photo" style="height:300px"><img src="${G}${p[0]}"></div><div style="font-size:30px;font-weight:900;margin-top:12px">✅ ${p[1]} <span class="${p[2]=='elde'?'gr':'cy'}" style="font-size:22px">${p[2]}</span></div></div>`).join('')}
 </div>
-${[['pi5u.jpg','Raspberry Pi 5 ×2','#1 bekçi · #2 Tesis B (Faz 2)',1,'kendi','elde'],['pi4.jpg','Raspberry Pi 4','saldırgan · kablolu + Wi-Fi',1,'kendi','elde'],['g071.jpg','Nucleo G071RB','S1 sıcaklık · G0 (M0+)',2,'kendi','elde'],['f401.jpg','Nucleo F401RE','S2 pompa · F4 (M4)',2,'kendi','elde'],['l152.jpg','Nucleo L152RE','S3 tank · L1 (M3) · DAC',2,'kendi','elde'],['f407.jpg','F407G-DISC1','elektriksel göz · çift ADC',3,'kendi','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · 3,3 V doğrudan',4,'Edwiyanto, CC BY-SA 4.0','elde'],['waveshare.jpg','Waveshare ×3','Mac · saldırgan · kayıtçı',5,'kendi','elde'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi',6,'çizim','al'],['trafik.jpg','Trafik ışığı','alarm · GPIO22/27/17',7,'kendi','elde']].map((p,i)=>`
+${[['pi5u.jpg','Raspberry Pi 5','bekçi · saldırı tespiti',1,'kendi','elde'],['pi4.jpg','Raspberry Pi 4','saldırgan · kablolu + Wi-Fi',1,'kendi','hoca'],['g071.jpg','Nucleo G071RB','S1 sıcaklık · G0 (M0+)',2,'kendi','elde'],['f401.jpg','Nucleo F401RE','S2 pompa · F4 (M4)',2,'kendi','elde'],['l152.jpg','Nucleo L152RE','S3 tank · L1 (M3) · DAC',2,'kendi','elde'],['f407.jpg','F407G-DISC1','elektriksel göz · çift ADC',3,'kendi','elde'],['esp32.jpg','ESP32 ×2','kablosuz sensör · 3,3 V doğrudan',4,'Edwiyanto, CC BY-SA 4.0','hoca'],['waveshare.jpg','Waveshare ×3','Mac · saldırgan · kayıtçı',5,'kendi','elde'],['xy485.svg','XY-485 ×4','3 slave + bekçi Pi',6,'çizim','al'],['trafik.jpg','Trafik ışığı','alarm · GPIO22/27/17',7,'kendi','elde']].map((p,i)=>`
 <div class="abs" data-s="${p[3]}" data-a="p" data-d="${[0,.5,0,.5,1,0,0,0,0,0][i]}" style="left:${70+(i%5)*360}px;top:${140+Math.floor(i/5)*350}px;width:340px">
  <div class="photo" style="height:215px"><img src="${G}${p[0]}" style="${p[0]=='esp32.jpg'?'object-position:center 8%':''}${p[0].endsWith('.svg')?';object-fit:contain':''}"></div>
- <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:25px;font-weight:900">${p[1]}</span><span style="font-size:16px;font-weight:800;padding:2px 10px;border-radius:20px;border:1.5px solid;${p[5]=='elde'?'color:var(--green)':'color:var(--orange)'}">${p[5]=='elde'?'ELDE':'ALINACAK'}</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><span style="font-size:25px;font-weight:900">${p[1]}</span><span style="font-size:16px;font-weight:800;padding:2px 10px;border-radius:20px;border:1.5px solid;color:var(--${{elde:'green',hoca:'cyan',al:'orange'}[p[5]]})">${{elde:'ELDE',hoca:'HOCADAN',al:'ALINACAK'}[p[5]]}</span></div>
  <div class="cy" style="font-size:19px;font-weight:700">${p[2]}</div>
  <div class="cap" style="font-size:13px">${p[4]=='çizim'?'temsili çizim':p[4]=='kendi'?'Foto: senin kartın':'Foto: '+p[4]+' · temsili'}</div>
 </div>`).join('')}
 <div class="abs card" data-s="8" data-a="p" style="left:60px;top:130px;width:1800px;height:800px;background:#0a1422;border-color:var(--orange);padding:40px 60px">
- <div style="font-size:40px;font-weight:900;color:var(--orange)">Alınacaklar · hepsi Sensormodul (Atakum)</div>
+ <div style="font-size:40px;font-weight:900;color:var(--orange)">Kesin alınacaklar</div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;font-size:29px;margin-top:26px;line-height:1.4">
-  <div>🟦 XY-485 ×4 <span class="mu">— 3,3/5 V, otomatik yön</span></div><div>🧵 jumper E-E · E-D · D-D <span class="mu">— 20'şer</span></div>
+  <div>🟦 XY-485 ×4 <span class="mu">— 3,3/5 V, otomatik yön</span></div><div>🧵 jumper E-E · E-D · D-D <span class="mu">— 40 · 20 · 40</span></div>
   <div>🟣 120 Ω ×2 <span class="mu">— yalnız iki uçta</span></div><div>🟤 560 Ω ×2 <span class="mu">— failsafe bias</span></div>
   <div>🔢 10k + 15k ×2 <span class="mu">— göz bölücüsü (elde)</span></div><div>🔌 Waveshare ×3 <span class="mu">— USB-RS485 yerine (elde)</span></div>
-  <div>🍞 yarım breadboard · USB-C hub <span class="mu">(elde)</span></div><div>🚦 trafik ışığı · soğutucu <span class="mu">(elde)</span></div>
+  <div>🔌 USB-C → USB-A çevirici <span class="mu">— hub'ı Mac'e takmak için</span></div><div>🚦 trafik ışığı · breadboard · USB hub <span class="mu">(elde)</span></div>
   <div>🚫 op-amp <span class="mu">— gerek yok</span></div><div>🚫 lojik analizör <span class="mu">— gerekirse laboratuvar</span></div>
  </div>
- <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 600 TL</span> <span class="mu" style="font-size:24px">(kartların hepsi elde · ayrıntı: parça listesi PDF'i)</span></div>
+ <div style="font-size:34px;font-weight:900;margin-top:34px">Ek maliyet: <span class="gr">≈ 700 TL</span> <span class="mu" style="font-size:24px">(+ evde yoksa microSD, adaptör, kablo · ayrıntı: parça listesi PDF'i)</span></div>
 </div>`},
 
 /* 8b */{id:'masa',chap:'Masa düzeneği',
@@ -248,20 +248,20 @@ lines:[
 "Sol üstte Mac: master ve operatör ekranı. Waveshare dönüştürücüsü hattın sol ucuna bağlanır; ikinci Waveshare yalnızca dinleyip kayıt tutar.||Sol üstte Mak: master ve operatör ekranı. Veyvşer dönüştürücüsü, hattın sol ucuna bağlanır. İkinci Veyvşer, yalnızca dinleyip kayıt tutar.",
 "Altta üç slave: G071 sıcaklık, F401 pompa, L152 tank. Her biri hatta bir XY-485 modülüyle bağlanır.||Altta üç sleyv: G sıfır yetmiş bir sıcaklık, F dört yüz bir pompa, L yüz elli iki tank. Her biri hatta, bir iks ve dört seksen beş modülüyle bağlanır.",
 "Pompa ve tank kartlarının hemen altında iki ESP32. Kartlara doğrudan bağlılar; süreci kablodan bağımsız ölçer, Wi-Fi ile yayınlarlar.||Pompa ve tank kartlarının hemen altında iki E S P otuz iki. Kartlara doğrudan bağlılar. Süreci kablodan bağımsız ölçer, vay fay ile yayınlarlar.",
-"Sağ altta bekçi: birinci Pi 5. Hattın sağ ucunda, yalnızca dinler. Broker, model, panel ve trafik ışığı alarmı onda.||Sağ altta bekçi: birinci pay beş. Hattın sağ ucunda, yalnızca dinler. Brokır, model, panel, ve trafik ışığı alarmı onda.",
-"Üstte F407 Discovery elektrik gözü: hatta bölücüyle bağlanır, verisini USB'den bekçi Pi'ye yollar. Yanında ikinci Pi 5; ikinci fazda Tesis B olacak.||Üstte F dört yüz yedi Diskavıri, elektrik gözü. Hatta bölücüyle bağlanır, verisini U S B'den bekçi paya yollar. Yanında ikinci pay beş. İkinci fazda Tesis B olacak.",
+"Sağ altta bekçi: Pi 5. Hattın sağ ucunda, yalnızca dinler. Broker, model, panel ve trafik ışığı alarmı onda.||Sağ altta bekçi: pay beş. Hattın sağ ucunda, yalnızca dinler. Brokır, model, panel, ve trafik ışığı alarmı onda.",
+"Üstte F407 Discovery elektrik gözü: hatta bölücüyle bağlanır, verisini USB'den bekçi Pi'ye yollar.||Üstte F dört yüz yedi Diskavıri, elektrik gözü. Hatta bölücüyle bağlanır, verisini U S B'den bekçi paya yollar.",
 "Sağ üstte Pi 4: saldırgan. Hem kablolu hatta hem Wi-Fi ağında saldırı yapacak.||Sağ üstte pay dört: saldırgan. Hem kablolu hatta, hem vay fay ağında saldırı yapacak.",
 "Parçaların tam listesi ve nereden alınacağı parça listesi PDF'inde.||Parçaların tam listesi ve nereden alınacağı, parça listesi pe de ef'inde."],
 css:`.ring{position:absolute;border:5px solid #fbbf24;border-radius:16px;box-shadow:0 0 0 4px #0008,0 0 30px #fbbf24}`,
 html:`
 <div class="abs" data-s="-1" data-a="i" style="left:50px;top:140px;width:1250px"><img src="${G}masa.png" style="width:1250px;display:block;border-radius:14px;box-shadow:0 20px 50px #0009"></div>
 ${(()=>{const k=1250/1047,X=v=>50+v*k,Y=v=>140+v*k;
-const R=[[1,55,285,940,66],[2,10,10,262,232],[3,50,385,140,195],[3,340,385,130,85],[3,575,385,130,85],[4,432,522,88,100],[4,667,522,88,100],[5,815,380,228,205],[6,274,92,108,130],[6,444,92,112,122],[7,772,10,188,212]];
+const R=[[1,55,285,940,66],[2,10,10,262,232],[3,50,385,140,195],[3,340,385,130,85],[3,575,385,130,85],[4,432,522,88,100],[4,667,522,88,100],[5,815,380,228,205],[6,274,92,108,130],[7,772,10,188,212]];
 return R.map(r=>`<div class="ring" data-s="${r[0]}" data-a="p" data-o="${r[0]+1}" style="left:${X(r[1])}px;top:${Y(r[2])}px;width:${r[3]*k}px;height:${r[4]*k}px"></div>`).join('')})()}
-${[[1,'RS-485 omurgası','A/B bükümlü · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · Waveshare #1 sol uç · #3 kayıtçı','#f59e0b'],[3,'③④ 3 slave','G071RB · F401RE · L152RE · XY-485 ile','#38bdf8'],[4,'⑦ ESP32 ×2','akış + seviye · 3,3 V doğrudan · Wi-Fi/MQTT','#22c55e'],[5,'⑧ Pi 5 #1 · bekçi','yalnız RX · broker · model · trafik ışığı','#22c55e'],[6,'⑤ Göz · ⑥ Tesis B','F407 çift ADC → USB → Pi #1 · Pi 5 #2 (Faz 2)','#a78bfa'],[7,'② Pi 4 · saldırgan','Waveshare #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
+${[[1,'RS-485 omurgası','A/B bükümlü · 120 Ω iki uçta · ortak GND','#38bdf8'],[2,'① Mac','master + HMI · Waveshare #1 sol uç · #3 kayıtçı','#f59e0b'],[3,'③④ 3 slave','G071RB · F401RE · L152RE · XY-485 ile','#38bdf8'],[4,'⑥ ESP32 ×2','akış + seviye · 3,3 V doğrudan · Wi-Fi/MQTT','#22c55e'],[5,'⑦ Pi 5 · bekçi','yalnız RX · broker · model · trafik ışığı','#22c55e'],[6,'⑤ Elektrik gözü','F407 · çift ADC · 10k/15k bölücü → USB → Pi 5','#a78bfa'],[7,'② Pi 4 · saldırgan','Waveshare #2 · Wi-Fi saldırıları','#ef4444']].map((c,i)=>`<div class="abs card" data-s="${c[0]}" data-a="r" style="left:1340px;top:${140+i*112}px;width:530px;height:100px;padding:12px 18px;border-color:${c[3]}"><div style="font-size:25px;font-weight:900;color:${c[3]}">${c[1]}</div><div class="mu" style="font-size:18px;margin-top:4px">${c[2]}</div></div>`).join('')}
 <div class="abs card" data-s="8" data-a="p" style="left:330px;top:330px;width:1000px;text-align:center;border:3px solid var(--orange);background:#0a1422f2;padding:36px">
  <div style="font-size:64px">📄</div><div style="font-size:40px;font-weight:900;margin-top:10px" class="or">Bitirme_Guncel_Eksik_Parca_Listesi.pdf</div>
- <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 600 TL</div></div>`},
+ <div style="font-size:28px;margin-top:14px">ne · nereden · neden · nerede · ≈ 700 TL</div></div>`},
 
 /* 9 */{id:'fikir',chap:'Ana fikir',
 lines:[
@@ -307,7 +307,7 @@ html:`
  </g>
  <g data-s="4" data-a="i">${Array.from({length:40},(_,i)=>`<circle cx="${510+i*9}" cy="${i<1?560:i<3?420:340}" r="6" fill="#a78bfa"/>`).join('')}</g>
 </svg>
-<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}f407.jpg" style="object-position:center 35%"></div><div style="font-size:26px;font-weight:900;margin-top:8px">STM32F407G-DISC1 = “elektriksel göz”</div><div class="cap">ADC1 + ADC2 eşzamanlı · PA1 / PA2 · USB → Pi #1</div></div>
+<div class="abs" data-s="3" data-a="r" style="left:1290px;top:170px;width:520px"><div class="photo" style="height:200px"><img src="${G}f407.jpg" style="object-position:center 35%"></div><div style="font-size:26px;font-weight:900;margin-top:8px">STM32F407G-DISC1 = “elektriksel göz”</div><div class="cap">ADC1 + ADC2 eşzamanlı · PA1 / PA2 · USB → Pi 5</div></div>
 <div class="abs" style="left:1290px;top:470px;width:520px;display:grid;gap:12px">
  ${[['1 bit @19200','52 µs'],['ADC (her tel, eşzamanlı)','≈ 1,3 Msps'],['bit başına örnek (tel)','≈ 70']].map((r,i)=>`<div class="card" data-s="4" data-d="${i*.8}" style="display:flex;justify-content:space-between;font-size:28px;padding:14px 22px"><span class="mu">${r[0]}</span><b class="vi">${r[1]}</b></div>`).join('')}
 </div>
@@ -492,7 +492,7 @@ html:`
  <div class="card" data-s="1" style="margin-top:50px;border-color:var(--red);font-size:30px">❌ satın alınabilir 6G modülü yok<br>❌ “6G” etiketi tek başına → <b class="rd">ret sebebi</b></div>
  <div class="card" data-s="2" style="margin-top:24px;border-color:var(--green);font-size:30px">✅ 6G vizyonu: <b>AI-native, zekâ ağın ucunda</b> → <b class="or">bizim Pi</b></div>
 </div>
-${[[300,'Tesis A','Pi #1'],[960,'Tesis B','Pi #2'],[1620,'Tesis C','simüle']].map((t,i)=>`<div class="abs card" data-s="3" data-a="p" data-d="${i*.4}" style="left:${t[0]-150}px;top:640px;width:300px;text-align:center;border-color:var(--orange)"><div style="font-size:26px;font-weight:900">🏭 ${t[1]}</div><div class="mu" style="font-size:20px">${t[2]} + yerel veri 🔒</div></div>`).join('')}
+${[[300,'Tesis A','Pi 5'],[960,'Tesis B','Pi 4 / simüle'],[1620,'Tesis C','simüle (Mac)']].map((t,i)=>`<div class="abs card" data-s="3" data-a="p" data-d="${i*.4}" style="left:${t[0]-150}px;top:640px;width:300px;text-align:center;border-color:var(--orange)"><div style="font-size:26px;font-weight:900">🏭 ${t[1]}</div><div class="mu" style="font-size:20px">${t[2]} + yerel veri 🔒</div></div>`).join('')}
 <div class="abs card" data-s="3" data-a="p" data-d="1.4" style="left:760px;top:240px;width:400px;text-align:center;border-color:var(--violet)"><div style="font-size:28px;font-weight:900" class="vi">Federated sunucu</div><div class="mu" style="font-size:20px">yalnızca ağırlıkları birleştirir</div></div>
 ${[300,960,1620].map((x,i)=>dot(`M${x},640 L960,330`,2,'#a78bfa',i*.33,3,2))}
 <div class="abs card" data-s="4" data-a="p" style="left:660px;top:420px;width:600px;text-align:center;border-color:var(--cyan)"><div style="font-size:28px;font-weight:900" class="cy">📶 Open5GS + UERANSIM</div><div class="mu" style="font-size:20px">yazılımsal 5G çekirdeği + baz istasyonu (Mac)</div></div>
@@ -510,12 +510,12 @@ lines:[
 "Adım altı: ESP32 sensörler ve Mosquitto broker.||Adım altı: E S P otuz iki sensörler, ve Moskito brokır.",
 "Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: 6G deneyleri ve makale.||Adım yedi: modeller, füzyon ve canlı panel. Adım sekiz: altı ge deneyleri ve makale."],
 html:`
-${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-485 · 120 Ω · 560 Ω bias · GND · kayıtçı','#38bdf8'],['3','Pi #1 dinler','UART RX (pin 10) · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','Pi 4 · C/S saldırıları · ilk gece','#ef4444'],['5','Elektriksel göz','F407 · çift ADC · USB → Pi #1','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
+${[['1','Sanal hat','socat + pymodbus · Mac','#38bdf8'],['2','Kablolu hat','XY-485 · 120 Ω · 560 Ω bias · GND · kayıtçı','#38bdf8'],['3','Pi 5 dinler','UART RX (pin 10) · µs damga · parquet','#f59e0b'],['4','Saldırı aracı','Pi 4 · C/S saldırıları · ilk gece','#ef4444'],['5','Elektriksel göz','F407 · çift ADC · USB → Pi 5','#a78bfa'],['6','Kablosuz','ESP32 · Mosquitto · MQTT yakalama','#22c55e'],['7','Model + panel','dedektörler · füzyon · FastAPI','#f472b6'],['8','6G + makale','federated · Open5GS · yazım','#a78bfa']].map((a,i)=>`
 <div class="abs card" data-s="${i<7?i+1:7}" data-a="p" data-d="${i==7?2.5:0}" style="left:${110+(i%4)*435}px;top:${190+Math.floor(i/4)*330}px;width:400px;height:290px;border-color:${a[3]}">
  <div style="font-size:70px;font-weight:900;color:${a[3]};line-height:1">${a[0]}</div>
  <div style="font-size:34px;font-weight:900;margin-top:14px">${a[1]}</div>
  <div class="mu" style="font-size:22px;margin-top:10px;line-height:1.35">${a[2]}</div>
- <div style="position:absolute;right:20px;top:18px;font-size:22px;font-weight:800" class="${i<4?'gr':'mu'}">${i<4?'Faz 1':i<6?'Faz 1–2':'Faz 2'}</div>
+ <div style="position:absolute;right:20px;top:18px;font-size:22px;font-weight:800" class="${i<4||i==6?'gr':'mu'}">${i<4||i==6?'Faz 1':i<6?'Faz 1–2':'Faz 2'}</div>
 </div>`).join('')}`},
 
 /* 20 */{id:'takvim',chap:'Takvim',
