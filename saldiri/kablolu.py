@@ -98,13 +98,16 @@ class Arac:
             time.sleep(self.r.uniform(0.3, 1.5))
 
     def _C3(self, sure: float) -> None:
-        """Replay: daha önce hatta görülmüş gerçek istekleri rastgele anda tekrar oynat."""
-        havuz = [c.ham for c in self.gecmis if c.crc_ok and c.yon == "istek"]
-        if not havuz:                                 # geçmiş boşsa önce dinle
-            self.kaydet(olay="atlandi", tur="C3", neden="gecmis bos")
-            return
+        """Replay: daha önce hatta görülmüş gerçek istekleri rastgele anda tekrar oynat.
+
+        Gerçek replay saldırganı önce dinler: geçmiş boşsa dolana kadar bekler ve
+        süre boyunca havuzu tazeler (yeni görülen istekler de oynatılabilir)."""
         son = time.monotonic() + sure
         while time.monotonic() < son:
+            havuz = [c.ham for c in self.gecmis if c.crc_ok and c.yon == "istek"]
+            if not havuz:                             # henüz yeterince dinlemedi
+                time.sleep(0.2)
+                continue
             self.sessizligi_bekle()
             self.gonder("C3", self.r.choice(havuz))
             time.sleep(self.r.uniform(0.2, 1.0))
