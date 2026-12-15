@@ -1,0 +1,10 @@
+# Raspberry Pi 5 bekçi (dinleyici + panel + model çalıştırma) bağımlılıkları.
+# Eğitim yok; yalnız ONNX ile çıkarım. Kurulum: pip install -r requirements-beckci.txt
+pyserial==3.5
+numpy==2.5.5
+onnxruntime==1.32.0
+fastapi==0.165.0
+uvicorn==0.54.0
+websockets==17.4
+# Trafik ışığı için (Pi üzerinde):
+RPi.GPIO==0.7.1 ; platform_machine == "aarch64"

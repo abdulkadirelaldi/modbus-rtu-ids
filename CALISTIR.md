@@ -43,6 +43,23 @@ python -m saldiri.etiketle --gece data/raw/deneme --cikti data/labeled
 
 Kurulum: `pip install -r requirements-duzenek.txt` (model eğitimi için Mac'te `requirements.txt`).
 
+## 3. Panel (canlı demo ekranı + trafik ışığı)
+
+Bekçinin kararını web ekranında ve trafik ışığında gösterir.
+
+```bash
+# Donanımsız demo (G3 kaydını oynatır, sergide de kullanılabilir):
+PYTHONPATH=. python -m gateway.panel --kaynak tekrar --dosya data/labeled/G3.csv --fps 25
+
+# Pi 5, gerçek hat (pasif okur, hiçbir şey yazmaz):
+PYTHONPATH=. python -m gateway.panel --kaynak seri --port /dev/ttyAMA0
+```
+
+Ekran: `http://<pi-ip>:8000` (sergide dizüstünün tarayıcısından açılır). Trafik
+ışığı: yeşil=normal, sarı=şüphe, kırmızı=saldırı (GPIO 22/27/17; Pi dışında sahte
+mod, sadece ekranda). Bekçi bağımlılıkları: `pip install -r requirements-beckci.txt`.
+Model dosyaları (`models/model.onnx`, `olcek.npz`) hazır olmalı (`model/disa_aktar.py`).
+
 ## Saldırılar (21 Aralık kapsamı)
 
 C1 sel · C2 sahte komut · C3 replay · C4 sahte cevap · S2 yavaş değer kayması.

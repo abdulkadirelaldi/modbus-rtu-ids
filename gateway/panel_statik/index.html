@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modbus RTU Bekçi — Canlı Tespit</title>
+<style>
+  :root{
+    --bg:#0b1220; --kart:#121c31; --cizgi:#223049; --yazi:#e6edf7; --soluk:#8da2c0;
+    --yesil:#22c55e; --sari:#eab308; --kirmizi:#ef4444; --mavi:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--yazi);
+       font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  header{padding:14px 22px;border-bottom:1px solid var(--cizgi);display:flex;
+         justify-content:space-between;align-items:center}
+  header h1{font-size:17px;margin:0;font-weight:650}
+  #bagli{font-size:12px;color:var(--soluk)}
+  .sar{display:grid;grid-template-columns:260px 1fr 320px;gap:16px;padding:16px;
+       max-width:1200px;margin:0 auto}
+  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px}
+  .baslik{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soluk);margin:0 0 12px}
+
+  /* trafik ışığı */
+  .isik{display:flex;flex-direction:column;align-items:center;gap:14px;
+        background:#0a1020;border-radius:16px;padding:18px 0}
+  .lamba{width:68px;height:68px;border-radius:50%;background:#1b2740;transition:.2s;
+         border:2px solid #0a1020}
+  .lamba.k{background:var(--kirmizi);box-shadow:0 0 28px var(--kirmizi)}
+  .lamba.s{background:var(--sari);box-shadow:0 0 28px var(--sari)}
+  .lamba.y{background:var(--yesil);box-shadow:0 0 28px var(--yesil)}
+
+  #durum{font-size:30px;font-weight:800;margin:14px 0 4px;text-align:center}
+  #altbilgi{text-align:center;color:var(--soluk);font-size:14px}
+
+  .gosterge{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+  .gosterge:last-child{border-bottom:none}
+  .gosterge b{font-size:18px}
+
+  .cubuk{height:10px;background:#0a1020;border-radius:6px;overflow:hidden;margin-top:4px}
+  .cubuk>span{display:block;height:100%;background:var(--mavi)}
+  .pr{margin-bottom:9px}
+  .pr .ad{display:flex;justify-content:space-between;font-size:12px;color:var(--soluk)}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td,th{padding:5px 6px;text-align:left;border-bottom:1px solid var(--cizgi)}
+  th{color:var(--soluk);font-weight:600}
+  .nokta{display:inline-block;width:9px;height:9px;border-radius:50%}
+  .n-normal{background:var(--yesil)} .n-supheli{background:var(--sari)} .n-saldiri{background:var(--kirmizi)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡️ Modbus RTU Bekçi — Uçta Saldırı Tespiti</h1>
+  <span id="bagli">bağlanıyor…</span>
+</header>
+
+<div class="sar">
+  <!-- Sol: trafik ışığı + durum -->
+  <div class="kart" style="display:flex;flex-direction:column">
+    <div class="isik">
+      <div class="lamba" id="l-k"></div>
+      <div class="lamba" id="l-s"></div>
+      <div class="lamba" id="l-y"></div>
+    </div>
+    <div id="durum">—</div>
+    <div id="altbilgi">bekleniyor</div>
+  </div>
+
+  <!-- Orta: tesis + sınıf olasılıkları -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="kart">
+      <p class="baslik">Tesis durumu (canlı)</p>
+      <div class="gosterge"><span>🌡️ Sıcaklık</span><b id="g-sic">—</b></div>
+      <div class="gosterge"><span>⚡ Pompa akımı</span><b id="g-akim">—</b></div>
+      <div class="gosterge"><span>🛢️ Tank seviyesi</span><b id="g-sev">—</b></div>
+    </div>
+    <div class="kart">
+      <p class="baslik">Model olasılıkları</p>
+      <div id="puanlar"></div>
+    </div>
+  </div>
+
+  <!-- Sağ: son kararlar -->
+  <div class="kart">
+    <p class="baslik">Son kararlar</p>
+    <table>
+      <thead><tr><th></th><th>Karar</th><th>Çerçeve</th><th>Güven</th></tr></thead>
+      <tbody id="kayit"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const ETIKET = {normal:"NORMAL", supheli:"ŞÜPHE", saldiri:"SALDIRI"};
+const RENK = {normal:"var(--yesil)", supheli:"var(--sari)", saldiri:"var(--kirmizi)"};
+
+function isikAyarla(d){
+  document.getElementById("l-k").className = "lamba" + (d==="saldiri"?" k":"");
+  document.getElementById("l-s").className = "lamba" + (d==="supheli"?" s":"");
+  document.getElementById("l-y").className = "lamba" + (d==="normal"?" y":"");
+}
+
+function puanlariCiz(p){
+  const kap = document.getElementById("puanlar");
+  kap.innerHTML = "";
+  Object.entries(p).sort((a,b)=>b[1]-a[1]).forEach(([ad,v])=>{
+    const d = document.createElement("div"); d.className="pr";
+    d.innerHTML = `<div class="ad"><span>${ad}</span><span>${(v*100).toFixed(0)}%</span></div>
+      <div class="cubuk"><span style="width:${(v*100).toFixed(0)}%"></span></div>`;
+    kap.appendChild(d);
+  });
+}
+
+function kayitEkle(k){
+  const tb = document.getElementById("kayit");
+  const tr = document.createElement("tr");
+  const c = k.son;
+  tr.innerHTML = `<td><span class="nokta n-${k.durum}"></span></td>
+    <td>${k.durum==="saldiri"?k.sinif:ETIKET[k.durum]}</td>
+    <td>${c.yon} a${c.adres} fc${c.fc}${c.crc_ok?"":" ⚠"}</td>
+    <td>${(k.guven*100).toFixed(0)}%</td>`;
+  tb.prepend(tr);
+  while(tb.children.length>15) tb.removeChild(tb.lastChild);
+}
+
+function uygula(k){
+  isikAyarla(k.durum);
+  document.getElementById("durum").textContent = k.durum==="saldiri" ? k.sinif : ETIKET[k.durum];
+  document.getElementById("durum").style.color = RENK[k.durum];
+  document.getElementById("altbilgi").textContent =
+    k.durum==="saldiri" ? `saldırı tespit edildi · güven %${(k.guven*100).toFixed(0)}`
+    : k.durum==="supheli" ? "model emin değil" : "hat normal";
+  const t = k.tesis;
+  document.getElementById("g-sic").textContent = t.sicaklik!=null ? t.sicaklik+" °C" : "—";
+  document.getElementById("g-akim").textContent = t.akim!=null ? t.akim+" A" : "—";
+  document.getElementById("g-sev").textContent = t.seviye!=null ? t.seviye+" %" : "—";
+  puanlariCiz(k.puanlar);
+  kayitEkle(k);
+}
+
+function baglan(){
+  const ws = new WebSocket(`ws://${location.host}/ws`);
+  const b = document.getElementById("bagli");
+  ws.onopen = ()=> b.textContent = "● canlı";
+  ws.onclose = ()=>{ b.textContent = "bağlantı koptu, yeniden…"; setTimeout(baglan,1500); };
+  ws.onmessage = e => uygula(JSON.parse(e.data));
+}
+baglan();
+</script>
+</body>
+</html>
