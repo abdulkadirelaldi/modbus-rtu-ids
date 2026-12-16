@@ -34,6 +34,19 @@ SINIFLAR = ["normal", "C1", "C2", "C3", "C4", "C5", "C6", "C7",
             "S2", "S4", "S5", "S6", "S7", "X1", "X2"]
 SINIF_INDEKS = {s: i for i, s in enumerate(SINIFLAR)}
 
+# Saldırı VEKTÖRÜ (hatta nasıl geldiği): protokol düzeyinde ayırt edilebilen sınıf.
+# C4 ve tüm fiziksel saldırılar (S*) aynı "sahte cevap" vektörüdür — aralarındaki
+# fark yalnız enjekte edilen DEĞER örüntüsüdür; bunu fizik-kanıt katmanı ayırır.
+VEKTOR = ["normal", "sel", "komut", "replay", "sahte_cevap",
+          "kesif", "bicimsiz", "yayin", "low_slow", "koordineli"]
+_SINIF_VEKTOR = {"normal": "normal", "C1": "sel", "C2": "komut", "C3": "replay",
+                 "C4": "sahte_cevap", "C5": "kesif", "C6": "bicimsiz", "C7": "yayin",
+                 "S2": "sahte_cevap", "S4": "sahte_cevap", "S5": "sahte_cevap",
+                 "S6": "sahte_cevap", "S7": "sahte_cevap", "X1": "low_slow", "X2": "koordineli"}
+VEKTOR_INDEKS = {v: i for i, v in enumerate(VEKTOR)}
+# ince sınıf indeksi -> vektör indeksi
+SINIF_VEKTOR_IDX = {i: VEKTOR_INDEKS[_SINIF_VEKTOR[s]] for i, s in enumerate(SINIFLAR)}
+
 
 def _deger16(ham: str) -> int:
     """Çerçevenin ilk yük (adres+fc sonrası) 16-bitlik değeri; yoksa 0."""

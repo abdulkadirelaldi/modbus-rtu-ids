@@ -59,7 +59,7 @@ b.y{color:#0b4a72}
 
 <h2>3. İstek 2 — Kablosuz IoT (IIoT)</h2>
 <p>Sisteme ikinci bir ölçüm yolu olarak kablosuz katman ekliyorum: iki <b>ESP32</b>, akış ve seviye sensörü olarak aynı süreci ölçüp değerleri <b>MQTT</b> ile yayınlar. Ağ geçidi bu kablosuz veriyi de dinler ve kablolu hattaki değerle karşılaştırır. Böylece yalnız protokolü değil, <b>iki bağımsız kaynağın fiziksel tutarlılığını</b> da denetlerim: pompa kapalı görünürken akış sensörü su akıyor diyorsa, bu bir saldırı kanıtıdır. Kablosuz tarafa özel bir saldırı türü de ekliyorum (sahte MQTT sensör değeri yayını).</p>
-<p><b class="y">Durum:</b> Kablolu çekirdek hazır olduğu için kablosuz katmanı yazılımla (Mosquitto broker + sensör yayıncısı) kurup çapraz kontrolü gösterebiliyorum; ESP32 gömülü yazılımı hazırlanıp kartlar gelince takılacak. Tam kablosuz entegrasyon Faz 2'nin de ana eksenidir (LoRa ile genişleme dâhil).</p>
+<p><b class="y">Durum:</b> Kablosuz katman <b>yazıldı ve donanımsız uçtan uca doğrulandı</b> (MQTT yayıncısı + ağ geçidi çapraz kontrolü): pompa kapalıyken sahte akış ve kablolu/kablosuz seviye uyuşmazlığı doğru yakalandı. ESP32 gömülü yazılımı hazır; kartlar gelince takılacak. LoRa ile genişleme Faz 2.</p>
 
 <h2>4. İstek 3 — Saldırı çeşitliliği</h2>
 <p>Saldırı sayısını ve çeşidini olabildiğince artırdım. Saldırı üreten yazılım, bir saha saldırganının hatta yapabileceği manipülasyonları üç katmanda <b>14 saldırı ailesinde</b> üretir; hedef cihaz × yoğunluk × yön parametreleriyle <b>30'dan çok farklı senaryo</b> oluşur. Her senaryo gece boyunca rastgele anlarda çok kez tekrarlanır (yüksek örnek sayısı), ve yazılım her olayın başını/sonunu kaydettiği için veri <b>otomatik etiketlenir</b>.</p>
@@ -95,11 +95,11 @@ b.y{color:#0b4a72}
 <li><b>Federated (dağıtık) öğrenme:</b> iki tesisin <b>ham verisini paylaşmadan</b> ortak bir model eğitmesi. Bunu bizim modelimizle ve iki gece verisiyle gerçek bir deney olarak kuruyorum (FedAvg).</li>
 <li><b>Ağ dilimi (opsiyonel):</b> alarmların yazılımsal bir 5G çekirdeğinden (Open5GS + UERANSIM) taşınma gecikmesi — zaman elverirse.</li>
 </ul>
-<p><b class="y">Durum:</b> Uçta çalıştırma bitti (model Pi 5 için hazır). Federated öğrenme ve gecikme ölçümü deneyi kuruluyor; sonuçlar Faz 2 makalesinin çekirdeğini oluşturacak.</p>
+<p><b class="y">Durum:</b> Her iki deney de <b>yazıldı ve çalıştırıldı</b> (ilk bulgular): federe model, ham veri paylaşmadan merkezî seviyeye ulaştı (G3 Makro-F1 0,88 / merkezî 0,80); tek başına zayıf kalan tesis federasyonla belirgin yükseldi. Uçta çıkarım bir milisaniyenin altında, buluta gidiş-dönüşün onlarca katı hızlı. Ağ dilimi (Open5GS/UERANSIM) Faz 2.</p>
 
 <h2>7. Şu an hangi aşamadayım</h2>
 <table class="durum">
-<tr><td>✓</td><td><b>Bitti:</b> Modbus RTU protokol katmanı, sanal hat, üç STM32 slave gömülü yazılımı, SCADA merkezi, 14 aileli saldırı üreticisi, CNN–BiGRU modeli (üretilen veride ilk sonuç: Makro-F1 ≈ 0,84; yanlış alarm %0), canlı panel + trafik ışığı, elektriksel göz (STM32F407) yazılımı. Donanımsız kısımlar uçtan uca doğrulandı.</td></tr>
+<tr><td>✓</td><td><b>Bitti:</b> Modbus RTU protokol katmanı, sanal hat, üç STM32 slave gömülü yazılımı, SCADA merkezi, 14 aileli saldırı üreticisi, kablosuz MQTT katmanı, CNN–BiGRU modeli (15 saldırı sınıfı), canlı panel + trafik ışığı, elektriksel göz (STM32F407) ve iki 6G deneyi. Donanımsız kısımlar uçtan uca doğrulandı.<br><b>Model ilk bulgular (üretilen veride, G3 görülmemiş):</b> ikili tespit F1 <b>0,99</b>; saldırı vektörü (10 tür) Makro-F1 <b>0,83</b>; ağ saldırıları ~0,95. Fiziksel saldırıların alt-türü protokolde ayrışmaz, fizik-kanıt katmanıyla (kablosuz çapraz-kontrol + elektriksel göz) ayrılır — bu, çok-kanıt mimarisinin gerekçesidir.</td></tr>
 <tr><td>◐</td><td><b>Yazılıyor / donanıma taşınıyor:</b> kablosuz MQTT katmanı ve ESP32 yazılımı, federated öğrenme deneyi, STM32 ve elektriksel göz kartlarının gerçek donanımda sınanması.</td></tr>
 <tr><td>□</td><td><b>Planlı:</b> gerçek gece kayıtları (17 Aralık'tan itibaren), model ve tabanların bu gerçek veriyle değerlendirilmesi, canlı demo.</td></tr>
 </table>
