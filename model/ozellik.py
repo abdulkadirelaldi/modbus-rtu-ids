@@ -26,8 +26,12 @@ import numpy as np
 OZELLIK_SAYISI = 12
 PENCERE = 64
 
-# Sınıf sırası sabit: normal = 0. Faz 1 saldırıları. (Faz 2'de C5/S1/S3 eklenir.)
-SINIFLAR = ["normal", "C1", "C2", "C3", "C4", "S2"]
+# Sınıf sırası sabit: normal = 0. Genişletilmiş katalog (3 katman, 14 saldırı ailesi).
+#   Ağ:    C1 sel  C2 komut  C3 replay  C4 sahte cevap  C5 keşif  C6 biçimsiz  C7 yayın
+#   Fizik: S2 drift  S4 spike  S5 freeze  S6 bias  S7 salınım
+#   Gizli: X1 low-and-slow  X2 koordineli
+SINIFLAR = ["normal", "C1", "C2", "C3", "C4", "C5", "C6", "C7",
+            "S2", "S4", "S5", "S6", "S7", "X1", "X2"]
 SINIF_INDEKS = {s: i for i, s in enumerate(SINIFLAR)}
 
 
