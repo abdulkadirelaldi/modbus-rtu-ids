@@ -1,0 +1,120 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Bitirme Projesi İlerleme Raporu</title><style>
+@page{size:A4;margin:15mm 16mm 16mm}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#17212c;font-size:9.8pt;line-height:1.45;margin:0}
+h1{font-size:15.6pt;line-height:1.2;margin:0 0 5px}
+.meta{color:#55636f;font-size:9.2pt;border-bottom:1.5px solid #17212c;padding-bottom:7px;margin-bottom:9px}
+h2{font-size:12pt;margin:14px 0 4px;color:#0b4a72;break-after:avoid}
+h3{font-size:10.4pt;margin:9px 0 2px;color:#17212c}
+p{margin:3px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:8.9pt;margin:5px 0 7px}
+th{text-align:left;border-bottom:1.5px solid #17212c;padding:4px 6px 4px 0;vertical-align:bottom}
+td{border-bottom:1px solid #d5dce3;padding:4.5px 8px 4.5px 0;vertical-align:top}
+tr{break-inside:avoid}
+ol,ul{margin:3px 0 6px;padding-left:18px}li{margin:2.5px 0}
+.durum td:first-child{width:17px;font-size:11pt;line-height:1.1}
+svg{display:block;width:100%;margin:5px 0}
+.not{background:#f4f7fa;border-left:3px solid #0b4a72;padding:5px 9px;margin:6px 0;font-size:9.1pt}
+.imza{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px;break-inside:avoid}
+.imza div{border-top:1px solid #17212c;padding-top:4px;font-size:8.8pt;color:#55636f;margin-top:60px}
+b.y{color:#0b4a72}
+</style></head><body>
+<h1>Hibrit SCADA/IIoT Ağları için Uçta Çalışan Saldırı Tespit Ağ Geçidi</h1>
+<div class="meta"><b>İlerleme ve Yol Haritası Raporu</b> · Abdulkadir Elaldı, Yazılım Mühendisliği · Danışman: Doç. Dr. Muammer Türkoğlu · 16 Aralık 2026</div>
+
+<p>Hocam, son görüşmemizde projeyi makaleye taşıyabilmek için üç yönde genişletmemi istemiştiniz: <b>(1) kablosuz IoT eklemek</b>, <b>(2) saldırı çeşitliliğini artırmak</b> ve <b>(3) 6G boyutunu işlemek</b>. Bu rapor, projeyi bu üç isteğe göre nasıl kurguladığımı, hangilerini hâlihazırda yaptığımı, neyi nasıl kullanacağımı, şu an hangi aşamada olduğumu ve teslimde (21 Aralık) elimde ne olacağını özetler. Raporu, bu üç başlığı ve bunları bağlayan SCADA sistemini tek tek ele alarak düzenledim.</p>
+
+<h2>1. Sistemin bütünü</h2>
+<p>Masa üstünde küçük ama gerçekçi bir tesis kuruyorum: bir SCADA merkezi üç sahada cihazı (PLC yerine üç farklı STM32) <b>Modbus RTU / RS-485</b> hattı üzerinden sürekli sorgular; aynı süreci iki <b>ESP32</b> kablosuz sensör <b>MQTT</b> ile ikinci bir yoldan ölçer. Hattı ve kablosuz trafiği <b>yalnızca dinleyen</b> bir Raspberry Pi 5, üzerindeki derin öğrenme modeliyle saldırıyı yerinde (uçta) tespit eder ve alarm verir. Ayrı bir Raspberry Pi 4 saldırganı canlandırır.</p>
+<svg viewBox="0 0 700 232" font-family="Helvetica Neue,Arial" font-size="10.5">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#55636f"/></marker></defs>
+<g fill="#f4f7fa" stroke="#55636f">
+<rect x="4" y="14" width="128" height="44" rx="5"/><rect x="152" y="14" width="140" height="44" rx="5" fill="#f3effc" stroke="#6d4fc0"/>
+<rect x="4" y="132" width="92" height="40" rx="5"/><rect x="106" y="132" width="92" height="40" rx="5"/><rect x="208" y="132" width="92" height="40" rx="5"/>
+<rect x="106" y="190" width="92" height="36" rx="5" fill="#eef8f1" stroke="#23804a"/><rect x="208" y="190" width="92" height="36" rx="5" fill="#eef8f1" stroke="#23804a"/>
+<rect x="430" y="62" width="150" height="78" rx="5" fill="#e6f2fa" stroke="#0b4a72" stroke-width="2"/>
+<rect x="318" y="14" width="96" height="44" rx="5" fill="#fdeeee" stroke="#b3302c"/>
+<rect x="614" y="80" width="82" height="42" rx="5"/></g>
+<path d="M14,96 H400" stroke="#0b4a72" stroke-width="4"/>
+<text x="264" y="114" font-size="9.5" fill="#0b4a72" font-weight="700">RS-485 hattı (Modbus RTU)</text>
+<g stroke="#55636f" fill="none" stroke-width="1.4"><path d="M68,58 V94"/><path d="M222,58 V94" stroke="#6d4fc0"/><path d="M366,58 V94" stroke="#b3302c" marker-end="url(#a)"/><path d="M50,98 V132"/><path d="M152,98 V132"/><path d="M254,98 V132"/><path d="M152,172 V190"/><path d="M254,172 V190"/>
+<path d="M400,96 H428" marker-end="url(#a)"/><path d="M580,101 H612" marker-end="url(#a)"/>
+<path d="M300,208 H505 V142" stroke="#23804a" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M292,20 C300,4 306,4 316,4 H505 V60" stroke="#6d4fc0" marker-end="url(#a)"/>
+<path d="M414,36 H468 V60" stroke="#b3302c" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
+<g text-anchor="middle" fill="#17212c">
+<text x="68" y="33" font-weight="700">Dizüstü bilgisayar</text><text x="68" y="48" font-size="9.5">SCADA merkezi</text>
+<text x="222" y="33" font-weight="700">STM32F407</text><text x="222" y="48" font-size="9.5">hattın voltajını ölçer</text>
+<text x="366" y="33" font-weight="700">Raspberry Pi 4</text><text x="366" y="48" font-size="9.5">saldırgan</text>
+<text x="50" y="149" font-weight="700">STM32 G071</text><text x="50" y="163" font-size="9.5">sıcaklık</text><text x="152" y="149" font-weight="700">STM32 F401</text><text x="152" y="163" font-size="9.5">pompa</text><text x="254" y="149" font-weight="700">STM32 L152</text><text x="254" y="163" font-size="9.5">su tankı</text>
+<text x="152" y="205" font-weight="700">ESP32</text><text x="152" y="218" font-size="9.5">akış sensörü</text><text x="254" y="205" font-weight="700">ESP32</text><text x="254" y="218" font-size="9.5">seviye sensörü</text>
+<text x="505" y="85" font-weight="700" font-size="12">Raspberry Pi 5</text><text x="505" y="102">saldırı tespit cihazı</text><text x="505" y="119" font-size="9.5">yalnız dinler, hatta yazmaz</text>
+<text x="655" y="98" font-weight="700">Alarm</text><text x="655" y="112" font-size="9.5">panel + ışık</text>
+<text x="400" y="202" font-size="9.5" fill="#23804a">Wi-Fi (MQTT)</text></g>
+</svg>
+
+<h2>2. İstek 1 — SCADA sistemi</h2>
+<p>Çekirdeği gerçek bir SCADA düzeneği olarak kurdum. SCADA merkezi (dizüstü) üç STM32'yi düzenli sorgular, pompayı tank seviyesine göre kontrol eder ve operatör ekranını gösterir. Üç kart <b>bilerek üç farklı işlemci ailesinden</b> (G0 / F4 / L1); böylece ileride elektriksel iz karşılaştırması anlamlı olur. Cihazların ölçtüğü değerler birbirine fiziksel olarak bağlı (pompa açılınca akım artar, tank dolar); bu, "fizik tutarlılığı" ile saldırı yakalamanın temeli.</p>
+<p><b class="y">Durum:</b> SCADA merkezi, üç slave cihazın gömülü yazılımı (STM32) ve tüm protokol katmanı yazıldı ve donanımsız sanal hatta uçtan uca çalıştı; 16 Aralık'ta gerçek karta taşınıyor.</p>
+
+<h2>3. İstek 2 — Kablosuz IoT (IIoT)</h2>
+<p>Sisteme ikinci bir ölçüm yolu olarak kablosuz katman ekliyorum: iki <b>ESP32</b>, akış ve seviye sensörü olarak aynı süreci ölçüp değerleri <b>MQTT</b> ile yayınlar. Ağ geçidi bu kablosuz veriyi de dinler ve kablolu hattaki değerle karşılaştırır. Böylece yalnız protokolü değil, <b>iki bağımsız kaynağın fiziksel tutarlılığını</b> da denetlerim: pompa kapalı görünürken akış sensörü su akıyor diyorsa, bu bir saldırı kanıtıdır. Kablosuz tarafa özel bir saldırı türü de ekliyorum (sahte MQTT sensör değeri yayını).</p>
+<p><b class="y">Durum:</b> Kablolu çekirdek hazır olduğu için kablosuz katmanı yazılımla (Mosquitto broker + sensör yayıncısı) kurup çapraz kontrolü gösterebiliyorum; ESP32 gömülü yazılımı hazırlanıp kartlar gelince takılacak. Tam kablosuz entegrasyon Faz 2'nin de ana eksenidir (LoRa ile genişleme dâhil).</p>
+
+<h2>4. İstek 3 — Saldırı çeşitliliği</h2>
+<p>Saldırı sayısını ve çeşidini olabildiğince artırdım. Saldırı üreten yazılım, bir saha saldırganının hatta yapabileceği manipülasyonları üç katmanda <b>14 saldırı ailesinde</b> üretir; hedef cihaz × yoğunluk × yön parametreleriyle <b>30'dan çok farklı senaryo</b> oluşur. Her senaryo gece boyunca rastgele anlarda çok kez tekrarlanır (yüksek örnek sayısı), ve yazılım her olayın başını/sonunu kaydettiği için veri <b>otomatik etiketlenir</b>.</p>
+<table>
+<tr><th style="width:27%">Katman</th><th>Saldırı aileleri</th></tr>
+<tr><td><b>Ağ / protokol</b><br>(hat üzerinde)</td><td>Keşif-tarama (adres ve fonksiyon kodu süpürme) · hattı boğma (DoS) · sahte yazma komutu (bobin / kayıt / çoklu yazma) · tekrar oynatma (replay) · sahte cevap · biçimsiz çerçeve (geçersiz fonksiyon kodu, bozuk CRC) · yayın adresi istismarı</td></tr>
+<tr><td><b>Fiziksel / sensör</b><br>(ölçüm değerine)</td><td>Yavaş kayma (drift) · ani sıçrama / aykırı değer (spike) · donuk-takılı değer · sabit sapma (bias) · salınım</td></tr>
+<tr><td><b>Gizli / birleşik</b></td><td>Düşük-hızlı gizli komut (low-and-slow) · eşzamanlı çok noktalı koordineli saldırı</td></tr>
+</table>
+<p><b class="y">Durum:</b> 14 saldırı ailesinin tamamı yazıldı, doğrulandı ve sürüm denetimine alındı. Gerçek gece kayıtlarında bu katalogla veri üretilecek.</p>
+
+<h2>5. Saldırıları nasıl yakalayacağım</h2>
+<p>Tespit cihazı tek bir ipucuna bakmaz; <b>dört kanıtı</b> birleştirir ve bunları bir derin öğrenme modeliyle (CNN–BiGRU + dikkat) değerlendirir. Kanıtlar: <b>(a) mesaj içeriği</b>, <b>(b) zamanlama</b>, <b>(c) gönderen cihazın elektriksel izi</b> (STM32F407 hattın voltajını ölçer), <b>(d) tesisin fiziği</b> (kablolu ve kablosuz ölçümün tutarlılığı). Temel tez: saldırgan ilk iki kanıtı taklit edebilir, dördünü birden taklit etmesi çok daha zordur. Aşağıda her saldırı ailesini öncelikle hangi kanıtın yakaladığı özetlenmiştir.</p>
+<table>
+<tr><th style="width:38%">Saldırı ailesi</th><th>Öncelikli yakalama kanıtı</th></tr>
+<tr><td>Hattı boğma (DoS)</td><td>Zamanlama (anormal yüksek istek hızı) + içerik (bozuk/çöp çerçeve)</td></tr>
+<tr><td>Sahte yazma komutu</td><td>İçerik (beklenmeyen yazma) + zamanlama (ikinci bir master) + elektriksel iz</td></tr>
+<tr><td>Tekrar oynatma (replay)</td><td>Zamanlama ve bağlam (aynı isteğin kurala aykırı anda yinelenmesi)</td></tr>
+<tr><td>Sahte cevap</td><td>Zamanlama (cevap gerçek cihazdan erken) + fizik tutarsızlığı + elektriksel iz</td></tr>
+<tr><td>Keşif / tarama</td><td>Örüntü (ardışık adres ve fonksiyon kodu süpürme)</td></tr>
+<tr><td>Biçimsiz çerçeve</td><td>İçerik (geçersiz fonksiyon kodu, CRC hatası, yanlış uzunluk)</td></tr>
+<tr><td>Yayın adresi istismarı</td><td>İçerik (adres 0'a toplu yazma)</td></tr>
+<tr><td>Fiziksel saldırılar (drift, spike, freeze, bias, salınım)</td><td>Fizik tutarlılığı (kablosuz ESP32 ölçümüyle çapraz kontrol) + değer örüntüsü</td></tr>
+<tr><td>Düşük-hızlı gizli komut</td><td>Pencere tabanlı derin öğrenme (basit eşik yöntemleri kaçırır; model örüntüyü yakalar)</td></tr>
+<tr><td>Koordineli çok noktalı</td><td>Birden çok kanıtın aynı pencerede birleşmesi</td></tr>
+</table>
+<p>Modeli ayrıca kural tabanlı yöntem, Random Forest ve XGBoost gibi klasik yöntemlerle karşılaştıracağım; amaç, derin modelin katkısını sayıyla göstermek.</p>
+
+<h2>6. İstek bağlamı — 6G</h2>
+<p>6G henüz ticari olarak bulunmadığı için "6G kullandım" demeyeceğim; bunun yerine 6G'nin omurgasını oluşturan iki fikri <b>çalışan deneylerle</b> gösteriyorum ve radyo kısmını açıkça simülasyon olarak işaretliyorum:</p>
+<ul>
+<li><b>Yapay zekânın ağın ucunda çalışması:</b> model buluta gitmeden Raspberry Pi 5 üzerinde çalışır (ONNX'e çevrilmiş, nicemlenmiş). Uçta çıkarım süresi ile bulut gidiş-dönüş gecikmesini ölçüp karşılaştıracağım.</li>
+<li><b>Federated (dağıtık) öğrenme:</b> iki tesisin <b>ham verisini paylaşmadan</b> ortak bir model eğitmesi. Bunu bizim modelimizle ve iki gece verisiyle gerçek bir deney olarak kuruyorum (FedAvg).</li>
+<li><b>Ağ dilimi (opsiyonel):</b> alarmların yazılımsal bir 5G çekirdeğinden (Open5GS + UERANSIM) taşınma gecikmesi — zaman elverirse.</li>
+</ul>
+<p><b class="y">Durum:</b> Uçta çalıştırma bitti (model Pi 5 için hazır). Federated öğrenme ve gecikme ölçümü deneyi kuruluyor; sonuçlar Faz 2 makalesinin çekirdeğini oluşturacak.</p>
+
+<h2>7. Şu an hangi aşamadayım</h2>
+<table class="durum">
+<tr><td>✓</td><td><b>Bitti:</b> Modbus RTU protokol katmanı, sanal hat, üç STM32 slave gömülü yazılımı, SCADA merkezi, 14 aileli saldırı üreticisi, CNN–BiGRU modeli (üretilen veride ilk sonuç: Makro-F1 ≈ 0,84; yanlış alarm %0), canlı panel + trafik ışığı, elektriksel göz (STM32F407) yazılımı. Donanımsız kısımlar uçtan uca doğrulandı.</td></tr>
+<tr><td>◐</td><td><b>Yazılıyor / donanıma taşınıyor:</b> kablosuz MQTT katmanı ve ESP32 yazılımı, federated öğrenme deneyi, STM32 ve elektriksel göz kartlarının gerçek donanımda sınanması.</td></tr>
+<tr><td>□</td><td><b>Planlı:</b> gerçek gece kayıtları (17 Aralık'tan itibaren), model ve tabanların bu gerçek veriyle değerlendirilmesi, canlı demo.</td></tr>
+</table>
+
+<h2>8. Teslimde (21 Aralık) elimde ne olacak</h2>
+<ol>
+<li>Çalışan bir SCADA + IIoT test düzeneği (kablolu Modbus RTU + kablosuz MQTT).</li>
+<li>14 saldırı ailesiyle üretilmiş, otomatik etiketlenmiş gece veri seti (iki gece eğitim, bir gece test — model test gecesini önceden görmez).</li>
+<li>Eğitilmiş CNN–BiGRU modeli ve klasik yöntemlerle sayısal karşılaştırma.</li>
+<li>Saldırı başlayınca <b>nedeniyle birlikte</b> alarm veren canlı panel (hedef: 1 saniye içinde uyarı).</li>
+<li>Elektriksel iz ile saldırgan–merkez ayrımının ilk ölçümü.</li>
+<li>Rapor: üç gece sınırlı veri olduğu için sonuçları dürüstçe "ilk bulgular" olarak sunacağım.</li>
+</ol>
+<div class="not"><b>Faz 2 (makale, Ocak–Mart 2027):</b> yeni gece kayıtları, kablosuz katmanın LoRa ile genişletilmesi, giderek güçlenen/öğrenen bir saldırgana (adversarial) karşı sınama, elektriksel iz analizinin derinleştirilmesi, veri setinin yayımlanması ve 6G başlığındaki federated + ağ dilimi deneyleri.</div>
+
+<p>Görüş ve yönlendirmelerinizi rica ederim hocam.</p>
+<div class="imza"><div>Görüş ve düzeltmeler</div><div>Tarih / imza</div></div>
+</body></html>
