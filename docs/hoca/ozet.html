@@ -17,7 +17,7 @@ ol{margin:3px 0 6px;padding-left:18px}li{margin:2.5px 0}
 svg{display:block;width:100%;margin:4px 0}
 </style></head><body>
 <h1>Hibrit SCADA/IIoT Ağları için Uçta Çalışan Saldırı Tespit Ağ Geçidi</h1>
-<div class="meta">Bitirme projesi özeti, görüş ve onay için · Abdulkadir Elaldı, Yazılım Mühendisliği · Danışman: Doç. Dr. Muammer Türkoğlu · 15 Aralık 2026</div>
+<div class="meta">Bitirme projesi özeti, görüş ve onay için · Abdulkadir Elaldı, Yazılım Mühendisliği · Danışman: Doç. Dr. Muammer Türkoğlu · 16 Aralık 2026</div>
 
 <p><b>Amaç.</b> Fabrika ve su tesislerindeki cihazların sık kullandığı Modbus RTU protokolünde kimlik doğrulama yoktur; hatta erişen biri sahte komut gönderebilir. Bu projede, küçük bir tesis modelini masa üstünde kurup hem kablolu hattı (RS-485) hem kablosuz sensör trafiğini (MQTT) dinleyen ve saldırıyı yerinde tespit eden bir cihaz geliştireceğim.</p>
 <p><b>Farkı.</b> Cihaz yalnızca mesajın içeriğine bakmaz; dört kanıtı birleştirir: mesaj içeriği, zamanlama, mesajı gönderen cihazın elektriksel izi ve tesisin fiziği (ör. pompa kapalıyken su akıyor görünmesi). Sınamak istediğim varsayım şu: saldırgan ilk ikisini taklit edebilir, dördünü birden taklit etmesi çok daha zordur.</p>
@@ -68,15 +68,22 @@ svg{display:block;width:100%;margin:4px 0}
 <p><b>Faz 1: bitirme teslimi (21 Aralık 2026) ve sergi (23 Aralık 2026)</b></p>
 <ol>
 <li><b>Hattı kurmak:</b> bilgisayar üç STM32'yi düzenli sorgular, Pi 5 tüm trafiği zaman damgasıyla kaydeder.</li>
-<li><b>Saldırı üretmek:</b> sahte komut, sahte cevap, tekrar oynatma, yavaş değer kaydırma, hattı boğma, sahte MQTT verisi. Saldırı yazılımı her olayı kaydettiği için veri otomatik etiketlenir.</li>
+<li><b>Saldırı üretmek:</b> aşağıdaki geniş katalogla (üç katman, 14 saldırı ailesi, 30'dan çok senaryo). Saldırı yazılımı her olayın başını ve sonunu kaydettiği için veri otomatik etiketlenir.</li>
 <li><b>Üç gecelik veri seti oluşturmak:</b> iki gece eğitim, bir gece test. Model test gecesini önceden görmez.</li>
 <li><b>Model eğitmek:</b> CNN–BiGRU modelini kural tabanlı yöntem, Random Forest ve XGBoost gibi yöntemlerle karşılaştırmak.</li>
 <li><b>Elektriksel izin ilk ölçümü:</b> gerçek merkez ile saldırganın sinyali ayırt edilebiliyor mu? Süre yetmezse bu adım Faz 2'ye kalır.</li>
 <li><b>Canlı gösterim:</b> saldırı başlayınca panelde nedeniyle birlikte alarm. Hedef, 1 saniye içinde uyarı.</li>
 </ol>
+<p><b>Saldırı kataloğu — çeşitlilik.</b> Danışman görüşü doğrultusunda saldırı sayısını ve çeşidini olabildiğince artırdım: üç katmanda 14 saldırı ailesi, hedef cihaz × yoğunluk × yön parametreleriyle 30'dan çok farklı senaryo. Her senaryo gece boyunca rastgele anlarda çok kez tekrarlanır; böylece hem örnek sayısı hem çeşitlilik yüksek olur. Her saldırının amacı, modeli yalnız tek bir imzayı değil davranış örüntüsünü öğrenmeye zorlamaktır.</p>
+<table>
+<tr><th style="width:27%">Katman</th><th>Saldırı aileleri</th></tr>
+<tr><td><b>Ağ / protokol</b><br>(hat üzerinde)</td><td>Keşif-tarama (adres ve fonksiyon kodu süpürme) · hattı boğma (DoS) · sahte yazma komutu (bobin / kayıt / çoklu yazma) · tekrar oynatma (replay) · sahte cevap (gerçek cihazdan önce) · biçimsiz çerçeve (geçersiz fonksiyon kodu, bozuk uzunluk/CRC) · yayın adresi istismarı</td></tr>
+<tr><td><b>Fiziksel / sensör</b><br>(ölçüm değerine)</td><td>Yavaş kayma (drift) · ani sıçrama / aykırı değer (spike) · donuk-takılı değer · sabit sapma (bias offset) · salınım</td></tr>
+<tr><td><b>Gizli / birleşik</b></td><td>Düşük-hızlı gizli komut (low-and-slow) · eşzamanlı çok noktalı koordineli saldırı</td></tr>
+</table>
 <p><b>Ölçütler:</b> Macro-F1, saatte yanlış alarm, tespit gecikmesi, görülmemiş saldırıda başarı, Pi 5'te çalışma süresi.</p>
 <p><b>Takvim:</b> kurulum 16 Aralık · ilk gece kaydı 17 Aralık · model ve test gecesi 19 Aralık · canlı gösterim 20 Aralık · teslim 21 Aralık · sergi 23 Aralık. Üç gece sınırlı bir veri olduğu için raporda sonuçları “ilk bulgular” olarak sunacağım.</p>
-<p><b>Faz 2: makale (Ocak–Mart 2027).</b> Yeni gece kayıtları almak, saldırı sayısını yaklaşık 30 senaryoya çıkarmak, giderek güçlenen bir saldırgana karşı sistemi sınamak, veri setini yayımlamak ve 6G başlığındaki iki deneyi yapmak.</p>
+<p><b>Faz 2: makale (Ocak–Mart 2027).</b> Yeni gece kayıtları almak, giderek güçlenen ve öğrenen bir saldırgana (adversarial) karşı sistemi sınamak, elektriksel iz analizini derinleştirmek, veri setini yayımlamak ve 6G başlığındaki iki deneyi yapmak.</p>
 
 <h2>4. 6G projenin neresinde</h2>
 <p>6G henüz ticari olarak bulunmadığı için “6G kullandım” demeyeceğim. Proje, 6G'de öne çıkan “yapay zekânın ağın ucunda çalışması” fikrine dayanır. Bunu Faz 2'de iki deneyle ölçeceğim: tesislerin ham veri paylaşmadan birlikte öğrenmesi (federated öğrenme) ve alarmların yazılımsal bir 5G ağından (Open5GS + UERANSIM) taşınma gecikmesi. Radyo kısmı simülasyondur.</p>
