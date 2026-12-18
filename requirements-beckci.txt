@@ -8,5 +8,6 @@ uvicorn==0.54.0
 websockets==17.4
 # Kablosuz (IIoT/MQTT) katmanı için (broker: mosquitto, apt ile ayrıca kurulur):
 paho-mqtt>=2.0
-# Trafik ışığı için (Pi üzerinde):
-RPi.GPIO==0.7.1 ; platform_machine == "aarch64"
+# Trafik ışığı: Pi 5'te klasik RPi.GPIO ÇALIŞMAZ (GPIO yeni RP1 çipinde).
+# Aynı arayüzü veren rpi-lgpio apt ile kurulur, venv --system-site-packages ile görülür:
+#   sudo apt install python3-rpi-lgpio      (kurulum/pi5_bekci_kur.sh yapar)

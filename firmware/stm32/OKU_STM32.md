@@ -10,6 +10,20 @@ ayrışır.
 | NUCLEO-F401RE | S2 Pompa | 2 | `s2_pompa/uygulama_s2_pompa.c` |
 | NUCLEO-L152RE | S3 Tank | 3 | `s3_tank/uygulama_s3_tank.c` |
 
+## 0. KISA YOL — CubeIDE'siz (önerilen)
+`derle/` klasörü üç kartı doğrudan `arm-none-eabi-gcc` + ST'nin resmî HAL'iyle
+derler; CubeMX'in üreteceği kurulum (saat HSI 16 MHz, USART1 8E1, PA8 DE, PA5 LED)
+`derle/main_kart.c` içinde elle yazılı.
+```bash
+cd firmware/stm32/derle
+./paketleri_indir.sh          # bir kez: ST CMSIS + HAL (~85 MB, ~/stm32-paketler)
+make hepsi                    # build/s1/s1.bin, s2/s2.bin, s3/s3.bin
+make KART=s2 yukle            # st-flash ile karta yaz
+```
+Ya da `.bin`'i kart takılınca çıkan `NODE_xxx` USB diskine sürükle-bırak.
+Aşağıdaki CubeIDE yolu yedek/öğrenme amaçlı.
+
+## CubeIDE yolu
 Her kart için ayrı CubeIDE projesi açılır; adımlar aynı, sadece uygulama dosyası
 değişir.
 

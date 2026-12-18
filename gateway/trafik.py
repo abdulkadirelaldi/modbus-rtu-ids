@@ -22,8 +22,13 @@ class TrafikIsigi:
             for pin in (YESIL, SARI, KIRMIZI):
                 GPIO.setup(pin, GPIO.OUT, initial=GPIO.LOW)
             self.gercek = True
-        except Exception:
+        except Exception as e:
             self.GPIO = None     # Pi değil: sahte mod
+            import platform
+            if platform.machine() == "aarch64":
+                # Pi'deyiz ama GPIO açılamadı: sessizce geçme, sebebini söyle.
+                print(f"[trafik] UYARI: GPIO açılamadı ({e}); ışık SAHTE modda. "
+                      "Pi 5'te 'sudo apt install python3-rpi-lgpio' gerekir.")
 
     def ayarla(self, durum: str) -> None:
         if durum == self._durum:

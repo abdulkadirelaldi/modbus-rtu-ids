@@ -177,9 +177,9 @@ RS-485 hattının **iki fiziksel ucuna** A–B arası birer sonlandırma:
 1. **Güç öncesi göz kontrolü:** A↔A, B↔B ters mi? GND'ler ortak mı? 5V'ler ayrı mı?
 2. Multimetre süreklilik: tüm GND'ler birbirine bağlı (beep). A ile B **birbirine
    bağlı DEĞİL** (beep yok).
-3. Nucleo'ları tak (mini-USB), kodlarını yükle (CubeIDE). LED'leri yanar.
+3. Nucleo'ları tak (mini-USB), kodlarını yükle (`.bin` sürükle-bırak ya da `make KART=sX yukle`, bkz. `kurulum/ONCE_BUNU_OKU.md`). Yeşil LED her çerçevede kısa yanıp söner.
 4. Pi 5'i aç, UART'ı etkinleştir.
-5. **İlk yazılım testi — tek slave:** HP'de master'ı tek adrese sorgulat,
+5. **İlk yazılım testi — tek slave:** HP'de `python -m testbed.hat_testi --port COM5 --adres 1` (teşhisli),
    bekçide `python -m gateway.dinle --port /dev/ttyAMA0 --kayit data/raw/deneme --goster`.
    Çerçeveler akıyor mu? CRC geçerli mi (bozuk=0)?
 6. Üç slave'i de ekle, master tam döngü. `master.py` hata vermemeli.

@@ -52,6 +52,16 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     }
 }
 
+/* ÖNEMLİ: parite/çerçeve/gürültü hatasında HAL alımı DURDURUR. Burada yeniden
+ * başlatmazsak kart ilk bozuk bayttan sonra sağırlaşır (açılış paraziti,
+ * saldırganın çakıştırdığı çerçeveler). */
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == USART1) {
+        HAL_UARTEx_ReceiveToIdle_IT(&huart1, rx_tampon, RX_BOY);
+    }
+}
+
 /* ======================================================================
  * 4) /* USER CODE BEGIN 2 */   (main içinde, while'dan ÖNCE — kurulum)
  * ==================================================================== */
@@ -71,9 +81,11 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         size_t nc = modbus_isle(cerceve, cerceve_uz, cevap, sizeof cevap);
         cerceve_var = 0;             // tamponu serbest bırak
         if (nc > 0) {
+            HAL_UART_AbortReceive(&huart1);               // kendi yankımızı okumayalım
             DE_GONDER();                                  // sürücüyü aç
             HAL_UART_Transmit(&huart1, cevap, nc, 100);   // TC'yi bekler
             DE_DINLE();                                   // tekrar dinle
+            HAL_UARTEx_ReceiveToIdle_IT(&huart1, rx_tampon, RX_BOY);
         }
     }
 
