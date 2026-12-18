@@ -48,6 +48,8 @@ YAPILAR: dict[str, tuple[str, list[int]]] = {
     # önerilen model (K1+K2+K3) üzerinden ablasyon:
     "k2_k3":     ("K2+K3 (öneriden − K1)", K1 + K4),
     "k1_k3":     ("K1+K3 (öneriden − K2)", K2 + K4),
+    # panelde çalışan model: yalnız hattan çözülen 12 öznitelik (kablosuz ve göz yok)
+    "hat12":     ("CNN–BiGRU, hat öznitelikleri (12)", K4 + [14, 15]),
 }
 SAHTE_CEVAP = [SINIF_INDEKS[s] for s in ("C4", "S2", "S4", "S5", "S6", "S7")]
 CIKTI = Path("docs/model/ablasyon")      # main() göz kipine göre alt klasör seçer

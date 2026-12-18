@@ -6,6 +6,7 @@ etiketleme betiği bu logla dinleyici kaydını eşleştirir.
 
     Tek saldırı:  python -m saldiri.kablolu --port /dev/ttyUSB0 --kayit data/raw/G1 tek C2 --sure 20
     Gece planı:   python -m saldiri.kablolu --port /dev/ttyUSB0 --kayit data/raw/G1 gece --saat 9 --tohum 17
+    Kısa oturum:  python -m saldiri.kablolu --port /dev/ttyUSB0 --kayit data/raw/G1 --tohum 11 oturum --tur 3
 """
 from __future__ import annotations
 
@@ -100,10 +101,11 @@ class Arac:
         self.kaydet(olay="bitis", tur=tur)
 
     def _N0(self, sure: float) -> None:
-        """Masum trafik: geçerli adres/register'lara meşru FC03/FC04 okumaları, sakin tempoda."""
+        """Masum trafik: mühendislik istasyonu gibi AYAR okumaları (FC03 eşik/hız, FC01 pompa
+        durumu), sakin tempoda. Bilerek master'ın süreç sorgularının (FC04) kopyası DEĞİL:
+        bayt bayt aynı bir okuma, içerikçe tekrar oynatmadan (C3) ayırt edilemez."""
         son = time.monotonic() + sure
-        secim = [(1, 4, 0, 2), (1, 3, 0, 1), (2, 4, 0, 1), (2, 3, 0, 1), (2, 1, 0, 1),
-                 (3, 4, 0, 1), (3, 3, 0, 1)]          # (adres, fc, reg, adet)
+        secim = [(1, 3, 0, 1), (2, 3, 0, 1), (2, 1, 0, 1), (3, 3, 0, 1)]   # (adres, fc, reg, adet)
         while time.monotonic() < son:
             adr, fc, reg, adet = self.r.choice(secim)
             self.sessizligi_bekle()
@@ -335,6 +337,34 @@ def gece_plani(arac: Arac, saat: float, tohum: int | None) -> None:
     arac.kaydet(olay="gece_bitti")
 
 
+# Sıkıştırılmış oturum (gerçek donanımda kısa kayıt): veri_uret.sh'deki turun aynısı.
+# Her tur 14 ailenin hepsini + 4 masum (N0) bloğu içerir, ~6 dk sürer. Fiziksel
+# saldırıların hedefi turdan tura döner ki her slave hem eğitimde hem testte görülsün.
+TUR_PROGRAMI = [("N0", 20, None), ("C1", 10, None), ("C5", 10, None), ("C2", 12, None),
+                ("C6", 10, None), ("S4", 26, "h1"), ("C3", 14, None), ("C7", 10, None),
+                ("N0", 20, None), ("S6", 26, "h2"), ("C4", 10, None), ("S5", 26, "h1"),
+                ("X2", 14, None), ("N0", 20, None), ("S7", 26, "h2"), ("S2", 30, "h1"),
+                ("X1", 40, "h2"), ("N0", 20, None)]
+
+
+def oturum(arac: Arac, tur_sayisi: int, h1: int, h2: int, acilis: float, ara: float) -> None:
+    arac.kaydet(olay="oturum_basladi", tur_sayisi=tur_sayisi, h1=h1, h2=h2)
+    print(f"açılış referansı {acilis:.0f} s (saldırısız)", flush=True)
+    time.sleep(acilis)
+    hedefler = [1, 2, 3]
+    for t in range(tur_sayisi):
+        a = hedefler[(hedefler.index(h1) + t) % 3]       # her turda hedefleri döndür
+        b = hedefler[(hedefler.index(h2) + t) % 3]
+        for tur, sure, h in TUR_PROGRAMI:
+            p = {"hedef": a if h == "h1" else b} if h else {}
+            print(f"tur {t + 1}/{tur_sayisi}  {tur:3s} {sure:3.0f} s  {p}", flush=True)
+            arac.calistir(tur, sure, **p)
+            time.sleep(ara)
+    print(f"kapanış referansı {acilis:.0f} s", flush=True)
+    time.sleep(acilis)
+    arac.kaydet(olay="oturum_bitti")
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--port", required=True)
@@ -347,6 +377,12 @@ def main() -> None:
     t.add_argument("--hedef", type=int, default=1)
     g = alt.add_parser("gece", help="gece planı")
     g.add_argument("--saat", type=float, default=9)
+    o = alt.add_parser("oturum", help="sıkıştırılmış kayıt oturumu (tüm aileler, ~6 dk/tur)")
+    o.add_argument("--tur", type=int, default=3, help="tur sayısı")
+    o.add_argument("--h1", type=int, default=1, help="ilk turda S4/S5/S2 hedefi")
+    o.add_argument("--h2", type=int, default=3, help="ilk turda S6/S7/X1 hedefi")
+    o.add_argument("--acilis", type=float, default=60, help="baştaki/sondaki saldırısız süre (s)")
+    o.add_argument("--ara", type=float, default=4, help="saldırılar arası normal trafik (s)")
     p = a.parse_args()
 
     arac = Arac(p.port, p.kayit, p.tohum)
@@ -355,6 +391,8 @@ def main() -> None:
         if p.komut == "tek":
             kw = {"hedef": p.hedef} if p.tur in HEDEFLI else {}
             arac.calistir(p.tur, p.sure, **kw)
+        elif p.komut == "oturum":
+            oturum(arac, p.tur, p.h1, p.h2, p.acilis, p.ara)
         else:
             gece_plani(arac, p.saat, p.tohum)
     except KeyboardInterrupt:

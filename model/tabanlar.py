@@ -38,7 +38,21 @@ def kural_tabanli(satirlar: list[dict], pencere=64, adim=32) -> tuple[np.ndarray
 
 
 def main():
-    kok = Path("data/labeled")
+    import argparse
+    a = argparse.ArgumentParser()
+    a.add_argument("--veri", type=Path, default=Path("data/labeled"),
+                   help="etiketli gece klasörü (gerçek veri: data/labeled_gercek)")
+    a.add_argument("--json", type=Path, default=Path("docs/model/sonuclar/tabanlar.json"))
+    args = a.parse_args()
+    kok = args.veri
+    sonuc = {}
+
+    def olc(ad, gercek, tahmin, makro=True):
+        r = {"ikili_f1": float(f1_score(gercek != 0, tahmin != 0, zero_division=0)),
+             "yanlis_alarm": float((tahmin[gercek == 0] != 0).mean()) if (gercek == 0).any() else 0.0}
+        if makro:
+            r["makro_f1"] = float(f1_score(gercek, tahmin, average="macro", zero_division=0))
+        sonuc[ad] = r
     d = hazirla([kok / "G1.csv", kok / "G2.csv"], [kok / "G3.csv"])
     Xtr = d["Xtr"].reshape(len(d["Xtr"]), -1)
     Xte = d["Xte"].reshape(len(d["Xte"]), -1)
@@ -49,7 +63,9 @@ def main():
     rf = RandomForestClassifier(n_estimators=200, class_weight="balanced",
                                 random_state=0, n_jobs=-1)
     rf.fit(Xtr, ytr)
-    f_rf = f1_score(yte, rf.predict(Xte), average="macro", zero_division=0)
+    t_rf = rf.predict(Xte)
+    f_rf = f1_score(yte, t_rf, average="macro", zero_division=0)
+    olc("RandomForest", yte, t_rf)
     print(f"RandomForest : {f_rf:.3f}")
 
     try:
@@ -58,7 +74,9 @@ def main():
                             subsample=0.8, eval_metric="mlogloss",
                             num_class=len(SINIFLAR), random_state=0, n_jobs=-1)
         xgb.fit(Xtr, ytr)
-        f_xgb = f1_score(yte, xgb.predict(Xte), average="macro", zero_division=0)
+        t_xgb = xgb.predict(Xte)
+        f_xgb = f1_score(yte, t_xgb, average="macro", zero_division=0)
+        olc("XGBoost", yte, t_xgb)
         print(f"XGBoost      : {f_xgb:.3f}")
     except Exception as e:
         print(f"XGBoost atlandi: {e}")
@@ -70,6 +88,12 @@ def main():
         yakala = (kt[kg == 1] == 1).mean() if (kg == 1).any() else 0.0
         print(f"\n=== Kural tabanlı (ikili: normal/saldırı) ===")
         print(f"Macro-F1: {f_kural:.3f} | saldırı yakalama: {yakala:.3f}")
+        olc("Kural tabanlı", kg, kt, makro=False)
+
+    import json
+    args.json.parent.mkdir(parents=True, exist_ok=True)
+    args.json.write_text(json.dumps(sonuc, indent=1, ensure_ascii=False))
+    print("->", args.json)
 
 
 if __name__ == "__main__":

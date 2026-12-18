@@ -191,6 +191,10 @@ def main():
     fark = sonuc["federe"] - sonuc["merkezi"]          # + = federe daha iyi
     print(f"\nFedere, merkezîye göre {fark:+.3f} fark; ham veri HİÇ paylaşılmadı.")
     grafik(sonuc, p.grafik)
+    import json
+    j = Path("docs/model/sonuclar/federe") / f"tohum_{p.tohum}.json"
+    j.parent.mkdir(parents=True, exist_ok=True)
+    j.write_text(json.dumps({"tohum": p.tohum, **sonuc}, indent=1))
 
 
 if __name__ == "__main__":
