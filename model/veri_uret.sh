@@ -32,6 +32,7 @@ saldir() {
 # Tüm 14 aileyi kapsayan bir tur. Fiziksel türlerde hedef döndürülür.
 tur_hepsi() {
   local h1=$1 h2=$2    # bu gecede fizik saldırılarının hedef cihazları
+  saldir N0 20;      sleep 3    # saldırgan cihaz MASUM okuma (etiket normal)
   saldir C1 10;      sleep 4
   saldir C5 10;      sleep 4    # keşif
   saldir C2 12;      sleep 4
@@ -39,13 +40,16 @@ tur_hepsi() {
   saldir S4 26 "$h1"; sleep 4   # spike
   saldir C3 14;      sleep 4    # replay (geçmiş zenginken)
   saldir C7 10;      sleep 4    # yayın
+  saldir N0 20;      sleep 3
   saldir S6 26 "$h2"; sleep 4   # bias
   saldir C4 10;      sleep 4
   saldir S5 26 "$h1"; sleep 4   # freeze
   saldir X2 14;      sleep 4    # koordineli
+  saldir N0 20;      sleep 3
   saldir S7 26 "$h2"; sleep 4   # salınım
   saldir S2 30 "$h1"; sleep 4   # drift
   saldir X1 40 "$h2"; sleep 6   # low-and-slow (seyrek)
+  saldir N0 20;      sleep 3
 }
 
 # uret_gece AD SENARYO TOHUM HEDEF1 HEDEF2

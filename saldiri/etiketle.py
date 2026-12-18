@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 EPS_NS = 60_000_000          # 60 ms: saldırı anı ile dinleyici damgası arası tolerans
+MASUM = {"N0"}               # saldırgan cihazın masum trafiği: olay penceresi açmaz, etiketi normal
 
 
 def olaylari_oku(jsonl: Path) -> list[dict]:
@@ -23,6 +24,8 @@ def olaylari_oku(jsonl: Path) -> list[dict]:
         if not satir.strip():
             continue
         k = json.loads(satir)
+        if k.get("tur") in MASUM:
+            continue
         if k["olay"] == "baslangic":
             acik[k["tur"]] = k["t_ns"]
         elif k["olay"] == "bitis" and k["tur"] in acik:
@@ -53,6 +56,14 @@ def etiketle(t_ns: int, ham: str, olaylar: list[dict], gonderilen: dict[str, lis
     return "normal"
 
 
+def verici(t_ns: int, ham: str, yon: str, gonderilen: dict[str, list[int]]) -> str:
+    """Çerçeveyi fiziksel olarak kim gönderdi? (elektriksel göz kanıtının doğrusu)
+    Saldırgan cihazın her gönderimi (saldırı ya da masum) logda; gerisi yöne göre."""
+    if any(abs(t_ns - a) <= EPS_NS for a in gonderilen.get(ham, [])):
+        return "saldirgan_cihaz"
+    return "master" if yon == "istek" else "slave"
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--gece", type=Path, required=True, help="data/raw/G1")
@@ -67,14 +78,15 @@ def main() -> None:
     sayac: dict[str, int] = {}
     with open(p.cikti / f"{p.gece.name}.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["t_ns", "yon", "adres", "fc", "ham", "crc_ok", "bosluk_us", "etiket", "pencere_etiket"])
+        w.writerow(["t_ns", "yon", "adres", "fc", "ham", "crc_ok", "bosluk_us", "etiket", "pencere_etiket", "verici"])
         etiketler = [etiketle(int(s["t_ns"]), s["ham"], olaylar, gonderilen) for s in satirlar]
         for i, s in enumerate(satirlar):
             pen = etiketler[i:i + p.pencere]
             saldiri = next((e for e in pen if e != "normal" and not e.endswith("_etkilenmis")), "")
             pencere_et = saldiri or ("normal" if all(e == "normal" for e in pen) else "etkilenmis")
             w.writerow([s["t_ns"], s["yon"], s["adres"], s["fc"], s["ham"], s["crc_ok"],
-                        s["bosluk_us"], etiketler[i], pencere_et])
+                        s["bosluk_us"], etiketler[i], pencere_et,
+                        verici(int(s["t_ns"]), s["ham"], s["yon"], gonderilen)])
             sayac[etiketler[i]] = sayac.get(etiketler[i], 0) + 1
 
     print(f"{len(satirlar)} cerceve etiketlendi -> {p.cikti / (p.gece.name + '.csv')}")

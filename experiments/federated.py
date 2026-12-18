@@ -188,7 +188,7 @@ def main():
     print("\n=== SONUÇ (G3 Makro-F1) ===")
     for k in ("merkezi", "federe", "yerel-A", "yerel-B"):
         print(f"  {k:8s}: {sonuc[k]:.3f}")
-    fark = sonuc["merkezi"] - sonuc["federe"]
+    fark = sonuc["federe"] - sonuc["merkezi"]          # + = federe daha iyi
     print(f"\nFedere, merkezîye göre {fark:+.3f} fark; ham veri HİÇ paylaşılmadı.")
     grafik(sonuc, p.grafik)
 

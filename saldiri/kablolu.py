@@ -36,6 +36,10 @@ SALDIRILAR = ["C1", "C2", "C3", "C4", "C5", "C6", "C7",
 HEDEFLI = {"S2", "S4", "S5", "S6", "S7", "X1"}
 # Her hedefin fiziksel taban değeri (sahte cevabın etrafında gezineceği nokta).
 TABAN = {1: 240, 2: 50, 3: 500}
+# Saldırgan CİHAZDAN gelen MASUM trafik (danışman önerisi, 18 Ara): Pi 4 bir mühendislik
+# istasyonu gibi meşru okumalar da yapar. Böylece model "Pi 4 = saldırı" diye cihazı
+# ezberleyemez; saldırının DAVRANIŞINI öğrenmek zorunda kalır. Etiketi: normal.
+MASUM = ["N0"]
 
 
 def yaz_cmd(adres: int, fc: int, reg: int, deger: int) -> bytes:
@@ -94,6 +98,17 @@ class Arac:
         self.kaydet(olay="baslangic", tur=tur, parametre=p)
         getattr(self, "_" + tur)(sure, **p)
         self.kaydet(olay="bitis", tur=tur)
+
+    def _N0(self, sure: float) -> None:
+        """Masum trafik: geçerli adres/register'lara meşru FC03/FC04 okumaları, sakin tempoda."""
+        son = time.monotonic() + sure
+        secim = [(1, 4, 0, 2), (1, 3, 0, 1), (2, 4, 0, 1), (2, 3, 0, 1), (2, 1, 0, 1),
+                 (3, 4, 0, 1), (3, 3, 0, 1)]          # (adres, fc, reg, adet)
+        while time.monotonic() < son:
+            adr, fc, reg, adet = self.r.choice(secim)
+            self.sessizligi_bekle()
+            self.gonder("N0", yaz_cmd(adr, fc, reg, adet))
+            time.sleep(self.r.uniform(0.6, 1.8))
 
     def _C1(self, sure: float) -> None:
         """Sel. 19200 baud'da 8 baytlık istek ~4,6 ms sürer: teorik tavan ~150 çerçeve/s."""
@@ -311,7 +326,12 @@ def gece_plani(arac: Arac, saat: float, tohum: int | None) -> None:
             if tur == "S2":
                 p["adim"] = r.choice([0.05, 0.1, 0.2])
         arac.calistir(tur, min(sure, bitis - time.monotonic()), **p)
-        time.sleep(r.uniform(120, 300))               # normal trafik arası
+        ara = r.uniform(120, 300)                     # normal trafik arası
+        if r.random() < 0.5:                          # aranın bir kısmında Pi 4 masum okur
+            masum = ara * r.uniform(0.3, 0.7)
+            arac.calistir("N0", masum)
+            ara -= masum
+        time.sleep(ara)
     arac.kaydet(olay="gece_bitti")
 
 
@@ -322,7 +342,7 @@ def main() -> None:
     a.add_argument("--tohum", type=int)
     alt = a.add_subparsers(dest="komut", required=True)
     t = alt.add_parser("tek", help="tek saldırı")
-    t.add_argument("tur", choices=SALDIRILAR)
+    t.add_argument("tur", choices=SALDIRILAR + MASUM)
     t.add_argument("--sure", type=float, default=20)
     t.add_argument("--hedef", type=int, default=1)
     g = alt.add_parser("gece", help="gece planı")
