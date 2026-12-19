@@ -90,6 +90,16 @@ Sırada:
 6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
    (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
    `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
-7. Raporda 6 sarı kaynak alanı; zaman kalırsa F407 gözü ve ESP32
+7. Raporda 6 sarı kaynak alanı
 
-Teslim tarihi notlarda iki farklı geçiyor (21 Aralık ve 1 Ocak): kullanıcıya teyit ettir.
+## TESLİM: 22 Aralık 2026 (kullanıcı teyit etti)
+Saat ve teslim biçimi (PDF/sunum/demo) bilinmiyor, sor. Hedef takvim:
+- **19 Aralık:** Windows kurulumu, S1 → S2 → S3 hat testi, Pi 5 bekçi dinlemesi.
+- **20 Aralık:** Pi 4 saldırgan; G1, G2, G3 (her biri ~21 dk) ve her birinde kalite ✅; gerçek veriyle eğitim.
+- **21 Aralık:** rapor Bölüm 12 + özet/sonuç, 6 kaynak alanı, panel demosu provası ve yedek video. Akşam rapor donar.
+- **22 Aralık:** son okuma ve teslim; yeni özellik yok.
+
+Teslime kadar KAPSAM DIŞI: F407 elektriksel göz, ESP32/MQTT, yeni model denemeleri (raporda gelecek çalışma).
+Karar noktası: 20 Aralık akşamı üç kayıt tamam değilse eksik kayıtla sonuç uydurma; sentetik sonuçlar +
+eldeki gerçek hat testi dürüstçe, ayrı verilir. Tek gerçek oturum varsa yalnız test olarak kullanılır
+(sentetikle eğitilmiş model) ve böyle yazılır.
