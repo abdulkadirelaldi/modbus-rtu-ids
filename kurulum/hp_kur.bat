@@ -1,17 +1,22 @@
 @echo off
-REM HP laptop (Windows) master + kayitci kurulumu. Repo klasorunde CIFT TIKLA.
-REM Gerekli: Python 3.11+ (python.org, kurarken "Add python.exe to PATH" isaretli).
+REM Windows laptop kurulumu (master + gelistirme + model egitimi). CIFT TIKLA.
+REM Gerekli: Python 3.12  ->  winget install Python.Python.3.12
 chcp 65001 >nul
 cd /d "%~dp0\.."
-where python >nul 2>nul || (echo [X] Python yok: python.org'dan kur, "Add to PATH" isaretle & pause & exit /b 1)
-python --version
-if not exist .venv python -m venv .venv
+py -3.12 --version || (echo [X] Python 3.12 yok: winget install Python.Python.3.12 & pause & exit /b 1)
+REM Turkce dosyalar UTF-8; bu ayar olmadan Windows cp1254 ile okuyup hata verir.
+setx PYTHONUTF8 1 >nul
+set PYTHONUTF8=1
+if not exist .venv py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -q --upgrade pip
-.venv\Scripts\python -m pip install -q -r requirements-duzenek.txt
+echo Paketler kuruluyor (torch buyuk, birkac dakika surebilir)...
+.venv\Scripts\python -m pip install -q -r requirements.txt || (echo [X] Paket kurulumu basarisiz & pause & exit /b 1)
+echo.
+echo === Testler ===
+.venv\Scripts\python -m pytest -q
 echo.
 echo === Bagli seri portlar (Waveshare = FT232R / USB Serial Port) ===
 .venv\Scripts\python -m serial.tools.list_ports -v
 echo.
-echo Hat testi ornegi:  .venv\Scripts\python -m testbed.hat_testi --port COM5
-echo (COM numarasini yukaridaki listeden al; Waveshare'i takip cikarinca kaybolan port odur)
+echo Hat testi ornegi:  .venv\Scripts\python -m testbed.hat_testi --port COM5 --adres 1
 pause

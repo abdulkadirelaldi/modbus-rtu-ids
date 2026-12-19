@@ -1,0 +1,12 @@
+# Windows'ta da LF kalsın: CRLF'li .sh dosyası Pi'de çalışmaz.
+* text=auto eol=lf
+*.bat text eol=crlf
+data/** -text
+*.bin binary
+*.onnx binary
+*.pt binary
+*.npz binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.mp4 binary

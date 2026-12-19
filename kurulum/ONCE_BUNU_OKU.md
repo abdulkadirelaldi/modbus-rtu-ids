@@ -9,16 +9,14 @@
   **SSH açık** (parola ile). Yaz, Pi'ye tak, güç ver, ~2 dk bekle.
 - Mac'ten: `ssh <kullanici>@bekci.local`
 
-**2. Kodu Pi'ye kopyala** (Mac'te, repo kökünde):
+**2. Kodu Pi'ye kopyala** (Windows'ta: `CLAUDE.md` → "Pi'ye kod gönderme"; Mac'te, repo kökünde):
 ```bash
 rsync -av --exclude .venv --exclude data --exclude '__pycache__' ./ <kullanici>@bekci.local:~/modbus-rtu-ids/
 ```
 Pi'de: `cd ~/modbus-rtu-ids && bash kurulum/pi5_bekci_kur.sh && sudo reboot`
 Açılınca: `.venv/bin/python -m kurulum.isik_testi` (trafik ışığı takılıysa).
 
-**3. HP laptop (Windows)** — GitHub'dan *Code → Download ZIP* (ya da USB bellek),
-klasöre aç, `kurulum\hp_kur.bat`'a çift tıkla. Python yoksa önce python.org
-(kurarken **Add python.exe to PATH** işaretli).
+**3. HP laptop (Windows)** — `kurulum/WINDOWS_GECIS.md` (Git, Python 3.12, `hp_kur.bat`).
 
 **4. STM32 kodları** — CubeIDE GEREKMEZ, `.bin` dosyaları hazır:
 

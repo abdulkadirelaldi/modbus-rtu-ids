@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 data/raw/
-data/labeled/
+data/labeled/*
+!data/labeled/G?.csv
 *.onnx
 !models/model.onnx

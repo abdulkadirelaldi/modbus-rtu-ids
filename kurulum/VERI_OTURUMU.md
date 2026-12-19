@@ -45,23 +45,23 @@ cd ~/modbus-rtu-ids
 Ekranda o anki saldırı yazar (`tur 2/3  S6  26 s {'hedef': 1}`). Bittiğinde
 "kapanış referansı" yazar ve kendisi çıkar. **Sonra** HP'de ve Pi 5'te Ctrl+C.
 
-**4. Mac — topla, etiketle, kontrol et:**
-```bash
-KULLANICI=<pi-kullanıcı-adı> bash kurulum/topla.sh G1
+**4. Windows laptop — topla, etiketle, kontrol et:**
+```
+.venv\Scripts\python -m kurulum.topla G1 --kullanici <pi-kullanıcı-adı>
 ```
 Saat farkını ölçer, iki dosyayı çeker, `data/labeled_gercek/G1.csv` dosyasını üretir ve
 kalite raporu verir. **"kullanılabilir ✅"** görmeden sonraki oturuma geçme. ❌ varsa
 rapor nedenini yazar (ör. bir aile hatta görünmüyor → saldırganın kablosu / saat farkı).
 
 G2 ve G3 için aynı adımları tablodaki senaryo, tohum ve hedeflerle tekrarla
-(`--kayit data/raw/G2`, `topla.sh G2` …).
+(`--kayit data/raw/G2`, `kurulum.topla G2` …).
 
-## Sonra (Mac)
+## Sonra (Windows laptop)
 
 ```bash
 # ana model, gerçek veriyle (gece bazlı: G1+G2 eğitim, G3 test)
-PYTHONPATH=. .venv/bin/python -m model.egit --veri data/labeled_gercek --cikti models/gercek
-PYTHONPATH=. .venv/bin/python -m model.tabanlar --veri data/labeled_gercek
+.venv\Scripts\python -m model.egit --veri data/labeled_gercek --cikti models/gercek
+.venv\Scripts\python -m model.tabanlar --veri data/labeled_gercek
 ```
 Gerçek sonuçlar raporda **sentetik tablolardan ayrı** verilir. Kablosuz (ESP32) ve
 elektriksel göz gerçek ölçümü bu oturumlarda yoksa K3 yalnız değer özniteliklerinden

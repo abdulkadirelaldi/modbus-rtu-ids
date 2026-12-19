@@ -22,7 +22,12 @@ R = KOK / "docs/rapor"
 M = KOK / "docs/model"
 ABL = M / "ablasyon"
 KIP_ANA = "tutarlilik_rastgele"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = next((y for y in (
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+) if Path(y).exists()), "chrome")
 
 
 def sayi(x: float, b: int = 3) -> str:

@@ -1,0 +1,95 @@
+# Modbus RTU IDS — bitirme projesi (Claude için proje hafızası)
+
+Samsun Üniversitesi Yazılım Mühendisliği bitirme projesi. Öğrenci: Abdulkadir Elaldı.
+Danışman: Doç. Dr. Muammer Türkoğlu. Geliştirme 19 Aralık 2026'da Mac'ten Windows laptopa taşındı;
+Mac'teki sohbet ve hafıza buraya gelmez, gereken her şey bu dosyada ve depoda.
+
+## Nasıl çalışılır
+- Türkçe, sade dil. Kullanıcı sistemi **nedenleriyle** öğrenmek istiyor: önce neden, sonra nasıl;
+  alternatifi ve neden seçilmediğini de söyle.
+- Donanımda **tek adım ver, sonucu bekle**, sonra sıradakine geç. Çıktıyı/fotoğrafı iste; görmeden
+  "çalışıyor" deme. Enerji vermeden önce kabloları birlikte kontrol et.
+- Her doğrulanmış değişiklikte commit + push (depo private, dal `master`).
+- Sayı ve kaynak uydurma. Sentetik ve gerçek sonuçları her zaman ayrı ver.
+- Saldırılar yalnız kendi izole test hattımızda çalıştırılır.
+- Bir aşama bitince aşağıdaki "Durum" bölümünü güncelle.
+
+## Sistem
+RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldırı görünce kırmızı ışık yakar.
+
+| Düğüm | Donanım | Görev |
+|---|---|---|
+| Master | Windows laptop + Waveshare USB-RS485 | `testbed.master` |
+| S1 sıcaklık, adres 1 | NUCLEO-G071RB + MAX485 | `build/s1/s1.bin` |
+| S2 pompa, adres 2 | NUCLEO-F401RE + MAX485 | `build/s2/s2.bin` |
+| S3 tank, adres 3 | NUCLEO-L152RE + MAX485 | `build/s3/s3.bin` |
+| Bekçi (`bekci.local`) | Pi 5 + MAX485 (DE=RE=GND), `/dev/ttyAMA0`, trafik ışığı GPIO22/27/17 | `gateway.dinle`, `gateway.panel` |
+| Saldırgan (`saldirgan.local`) | Pi 4 + Waveshare, `/dev/ttyUSB0` | `saldiri.kablolu` |
+| Elektriksel göz (Faz 2) | STM32F407 Discovery | `firmware/stm32/goz/` (CubeIDE ister) |
+| Kablosuz (Faz 2) | 2× ESP32, MQTT | `firmware/esp32/` |
+
+İki Raspberry kararı kesin (tek Pi önerilmedi): saldırgan ile bekçi ayrı cihaz olmalı.
+
+## Nereye bakılır
+- `kurulum/ONCE_BUNU_OKU.md`: kurulum sırası · `docs/MONTAJ.md`: kablolama · `CALISTIR.md`: komutlar
+- `kurulum/VERI_OTURUMU.md`: G1–G3 gerçek kayıt · `docs/model/ABLASYON_OZET.md`: güncel sonuçlar
+- Kod: `ortak/` çerçeve+CRC · `testbed/` master, sahte slave, `hat_testi` · `gateway/` bekçi+panel ·
+  `saldiri/` 14 aile + N0 masum trafik, etiketleme, kalite · `model/` · `experiments/` · `docs/rapor/`
+- `docs/hoca/ilerleme.html` ve `ozet.html` ESKİ iddialar içerir (federe > merkezî gibi), kaynak alma.
+
+## Danışman geri bildirimi (18 Aralık) ve kararlar
+- Gece bazlı ayrım korunur: G1+G2 eğitim, G3 test.
+- Pi 4 normal trafik de gönderir (N0); yoksa model saldırıyı değil cihazı öğrenir.
+- Katkı, dört kanıtı (K1 içerik, K2 zamanlama, K3 süreç fiziği, K4 elektriksel iz) birlikte sınamak ve
+  her birini çıkarıp düşüşü ölçmek. RS-485 sinyal tespiti ve CNN-GRU+federe literatürde var: "ilk" deme.
+- Yerel çıkarım = gizlilik. LLM eklenirse yerel (Ollama).
+- Hocaya kısa bir mesaj taslağı hazırlandı; yeni belge göndermek gerekmiyor.
+
+## Güncel sonuçlar (SENTETİK, 5 tohum)
+- Ana/panel modeli = 12 hat özniteliği (K1+K2+register değeri): ikili F1 0,990, yanlış alarm 0,035,
+  Makro-F1 (15 sınıf) 0,557. Saldırı var/yok iyi, tür ayırma zayıf.
+- En belirleyici kanıt K1. Simüle K3 ek kazanç vermedi. K4 modele girince cihazı ezberletiyor
+  (görülmemiş cihazda 0,539 → 0,288) → modele girmez, ayrı beyaz liste kontrolü olarak önerilir.
+- Federe 0,551 ≈ merkezî 0,542 (denk); zayıf tesis +0,086.
+- Eski sayılar (0,841; 0,650; "K3 yanlış alarmı 4,5 kat azaltır") GEÇERSİZ. Ders: N0 master
+  sorgularının kopyası olmamalı, yoksa tekrar oynatmadan ayırt edilemez.
+
+## Windows notları
+- Python: `.venv\Scripts\python`. Belgelerdeki `.venv/bin/python` Mac/Pi içindir. Komutları depo
+  kökünden `-m` ile çalıştır; `PYTHONPATH=.` gerekmez.
+- `PYTHONUTF8=1` şart (`hp_kur.bat` kalıcı ayarlar; sonra terminali/editörü yeniden aç).
+- `testbed.sanal_hat` Windows'ta çalışmaz (pty); gerekirse WSL. Gerçek hat için gerekmez.
+- `model/veri_uret.sh` bu yüzden Windows'ta çalışmaz; sentetik etiketli G1–G3 depoda hazır.
+- STM32'ye `.bin` dosyasını `NODE_...` diskine sürükle. Yeniden derleme `make` + arm-none-eabi-gcc ister.
+- Waveshare gecikmesi: Aygıt Yöneticisi → COM portu → Bağlantı Noktası Ayarları → Gelişmiş → Latency Timer 1 ms.
+- Pi'ye kod gönderme (rsync yerine):
+  ```
+  git archive -o kod.tar HEAD ortak gateway saldiri testbed models kurulum requirements-beckci.txt requirements-duzenek.txt
+  scp kod.tar KULLANICI@bekci.local:
+  ssh KULLANICI@bekci.local "mkdir -p modbus-rtu-ids && tar xf kod.tar -C modbus-rtu-ids"
+  ```
+  Pi 5'te sonra `bash kurulum/pi5_bekci_kur.sh`. Pi 4 için aynı adımlar `saldirgan.local` ile, sonra
+  `python3 -m venv .venv && .venv/bin/pip install -r requirements-duzenek.txt`.
+
+## Donanımda dikkat
+- 5V'ler birleştirilmez, GND ortaktır. MAX485 RO → Pi 5 arasında gerilim bölücü şart, yoksa pin yanar.
+- `docs/MONTAJ.md` bias (failsafe) direncini anlatmıyor. Hat boştayken çöp bayt/bozuk CRC görülürse
+  ilk şüpheli budur; eldeki dirençlere göre hesaplayıp karar ver.
+- STM32 `.bin` dosyaları derlendi ama gerçek kartta henüz DENENMEDİ.
+
+## Durum (19 Aralık 2026)
+Bitti: tüm yazılım, sanal hatta testler, sentetik deneyler, 13 sayfalık rapor taslağı.
+Donanımın ne kadarının kurulduğu bilinmiyor: **ilk oturumda kullanıcıya sor.**
+
+Sırada:
+1. `hp_kur.bat` + testler
+2. Tek slave (S1) + master: `hat_testi --adres 1` → sonra S2, S3
+3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
+4. Pi 4 saldırgan, tek saldırı denemesi
+5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
+6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
+   (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
+   `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
+7. Raporda 6 sarı kaynak alanı; zaman kalırsa F407 gözü ve ESP32
+
+Teslim tarihi notlarda iki farklı geçiyor (21 Aralık ve 1 Ocak): kullanıcıya teyit ettir.
