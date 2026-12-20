@@ -31,6 +31,7 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 İki Raspberry kararı kesin (tek Pi önerilmedi): saldırgan ile bekçi ayrı cihaz olmalı.
 
 ## Nereye bakılır
+- **`kurulum/ENVANTER.md`: eldeki parçalar, fotoğraflar, RO/pull-up ve bias kararı. MONTAJ.md ile çelişirse bu geçerli.**
 - `kurulum/ONCE_BUNU_OKU.md`: kurulum sırası · `docs/MONTAJ.md`: kablolama · `CALISTIR.md`: komutlar
 - `kurulum/VERI_OTURUMU.md`: G1–G3 gerçek kayıt · `docs/model/ABLASYON_OZET.md`: güncel sonuçlar
 - Kod: `ortak/` çerçeve+CRC · `testbed/` master, sahte slave, `hat_testi` · `gateway/` bekçi+panel ·
@@ -73,8 +74,8 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 
 ## Donanımda dikkat
 - 5V'ler birleştirilmez, GND ortaktır. MAX485 RO → Pi 5 arasında gerilim bölücü şart, yoksa pin yanar.
-- `docs/MONTAJ.md` bias (failsafe) direncini anlatmıyor. Hat boştayken çöp bayt/bozuk CRC görülürse
-  ilk şüpheli budur; eldeki dirençlere göre hesaplayıp karar ver.
+- `docs/MONTAJ.md` bias direncini anlatmıyor; hat boştayken çöp bayt görülürse `kurulum/ENVANTER.md` bölüm 5.
+- STM32 RX: `sX_harici.bin` + RO'dan 5 V'a 10 kΩ (`kurulum/ENVANTER.md` bölüm 2).
 - STM32 `.bin` dosyaları derlendi ama gerçek kartta henüz DENENMEDİ.
 
 ## Durum (19 Aralık 2026)

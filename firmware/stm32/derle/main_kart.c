@@ -110,7 +110,13 @@ void HAL_UART_MspInit(UART_HandleTypeDef *h)
     g.Mode = GPIO_MODE_AF_PP;
     /* Pull-up: gönderirken MAX485'in RE'si kapanır ve RO boşta kalır;
      * pull-up olmazsa RX pini boşta salınıp sahte bayt/parite hatası üretir. */
+#ifdef RX_HARICI_PULLUP
+    /* RO 5V verir. ST: VDD+0,3 V üstündeki FT bacakta dahili pull-up/down KAPALI
+     * olmalı. Boşta kalmayı önleyen direnç dışarıda: RO -> 10k -> MAX485'in 5V'u. */
+    g.Pull = GPIO_NOPULL;
+#else
     g.Pull = GPIO_PULLUP;
+#endif
     g.Speed = GPIO_SPEED_FREQ_HIGH;
     g.Alternate = USART_AF;
     HAL_GPIO_Init(GPIOA, &g);

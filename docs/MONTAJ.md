@@ -6,6 +6,9 @@ hata gevşek GND ve ters A/B'dir.
 
 ---
 
+> **20 Aralık düzeltmesi:** RO → STM32 bağlantısı, sonlandırma ve USB kablo türleri için önce
+> `kurulum/ENVANTER.md` dosyasına bak; çelişen yerde o geçerli.
+
 ## 0. Altın kurallar (önce bunları oku)
 
 1. **ORTAK GND ŞART.** Tüm kartların (3 Nucleo, Pi 5, Pi 4, F407, tüm MAX485'ler,

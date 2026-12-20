@@ -40,6 +40,8 @@ endif
 HALD := $(PAKET)/stm32$(AILE)xx_hal_driver
 DEVD := $(PAKET)/cmsis_device_$(AILE)
 B    := build/$(KART)
+# Harici pull-up sürümü: make KART=s1 EK=-DRX_HARICI_PULLUP B=build/s1_harici
+EK   ?=
 
 HAL_MOD := hal hal_cortex hal_rcc hal_rcc_ex hal_gpio hal_uart hal_dma \
            hal_pwr hal_pwr_ex hal_flash hal_$(HALX)
@@ -53,7 +55,7 @@ OC := arm-none-eabi-objcopy
 SZ := arm-none-eabi-size
 
 CFLAGS := $(CPU) -mthumb $(DEF) -DUSE_HAL_DRIVER -Os -g -std=gnu11 -ffreestanding \
-          -Wall -ffunction-sections -fdata-sections \
+          $(EK) -Wall -ffunction-sections -fdata-sections \
           -I. -I$(B) -I../ortak -I$(HALD)/Inc -I$(DEVD)/Include \
           -I$(PAKET)/cmsis_core/CMSIS/Core/Include
 LDFLAGS := $(CPU) -mthumb -T$(LD) -Wl,--gc-sections -Wl,-Map=$(B)/$(KART).map \
