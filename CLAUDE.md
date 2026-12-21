@@ -115,14 +115,12 @@ Sırada:
    `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
 7. Raporda 6 sarı kaynak alanı
 
-## TESLİM: 22 Aralık 2026 (kullanıcı teyit etti)
-Saat ve teslim biçimi (PDF/sunum/demo) bilinmiyor, sor. Hedef takvim:
-- **19 Aralık:** Windows kurulumu, S1 → S2 → S3 hat testi, Pi 5 bekçi dinlemesi.
-- **20 Aralık:** Pi 4 saldırgan; G1, G2, G3 (her biri ~21 dk) ve her birinde kalite ✅; gerçek veriyle eğitim.
-- **21 Aralık:** rapor Bölüm 12 + özet/sonuç, 6 kaynak alanı, panel demosu provası ve yedek video. Akşam rapor donar.
-- **22 Aralık:** son okuma ve teslim; yeni özellik yok.
-
-Teslime kadar KAPSAM DIŞI: F407 elektriksel göz, ESP32/MQTT, yeni model denemeleri (raporda gelecek çalışma).
+## TESLİM: Çarşamba 23 Aralık 2026, en geç Cuma 25 Aralık (kullanıcı 21 Aralık'ta değiştirdi)
+Eski hedef 22 Aralık'tı. **Kapsam değişti (21 Aralık):** düzenek, hocaya en son gönderilen rapordaki haline
+getirilecek; F407 elektriksel göz ve 2× ESP32/MQTT artık KAPSAM İÇİ. Rapor (`docs/rapor/rapor.html`, 19 Aralık)
+şunları vaat ediyor: S1 G071 + S2 F401 + S3 L152 (üç STM32 ailesi), F407 göz, 2 ESP32 (akış, seviye) MQTT,
+Pi 4 saldırgan, Pi 5 bekçi, Test B için eğitimde görülmemiş MAX485'li ikinci saldırgan cihaz.
+Saat ve teslim biçimi (PDF/sunum/demo) bilinmiyor, sor.
 Karar noktası: 20 Aralık akşamı üç kayıt tamam değilse eksik kayıtla sonuç uydurma; sentetik sonuçlar +
 eldeki gerçek hat testi dürüstçe, ayrı verilir. Tek gerçek oturum varsa yalnız test olarak kullanılır
 (sentetikle eğitilmiş model) ve böyle yazılır.
