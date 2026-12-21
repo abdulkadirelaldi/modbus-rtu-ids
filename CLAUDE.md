@@ -76,7 +76,8 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 - 5V'ler birleştirilmez, GND ortaktır. MAX485 RO → Pi 5 arasında gerilim bölücü şart, yoksa pin yanar.
 - `docs/MONTAJ.md` bias direncini anlatmıyor; hat boştayken çöp bayt görülürse `kurulum/ENVANTER.md` bölüm 5.
 - STM32 RX: `sX_harici.bin` + RO'dan 5 V'a 10 kΩ (`kurulum/ENVANTER.md` bölüm 2).
-- `s2_harici.bin` F401RE'de GERÇEK hatta doğrulandı (21 Aralık). `s3_harici` denendi, çalışmadı (Durum'a bak).
+- `s2_harici.bin` F401RE'de GERÇEK hatta doğrulandı (21 Aralık). `s3_harici` L152RE'de doğrulandı (21 Aralık akşam).
+- Jumper kabloları kopuk olabiliyor: sessiz kart görünce önce kabloyu OpenOCD ile ölç (Durum'a bak).
 - Pasif USB çoklayıcı (VID_214B) aygıt takılınca tüm COM portlarını bir an düşürdü; kartları mümkünse
   doğrudan laptopa tak.
 - Waveshare USB'si takılı değilken hat boşta yüzer: LD2 sürekli yanar (gürültü baytları). Master
@@ -95,18 +96,23 @@ F401RE daha gelecek. S1 kodu F401 için derlendi: `build/s1_f401_harici/s1_f401_
 içinde yalnız F4 paketleri). İçerik kontrol edildi (adres 1, sıcaklık/nem değişkenleri) ama KARTTA DENENMEDİ;
 bu derleyiciyle üretilen hiçbir .bin henüz kartta doğrulanmadı.
 
-**S3 (L152RE) ÇALIŞMADI, bırakıldı (21 Aralık):** `s3_harici.bin` yüklendi. Hatta bağlanınca S3 0/200,
-S2 158–189/200 (tek başına 200/200). S2'nin bozuk çerçeveleri = sağlam çerçeve + sonda tek çöp bayt.
-S3 sorgularda LD2 yakıyor (LED her bayt grubunda yanar, geçerli çerçeve demek DEĞİL), cevabı sessiz ya
-da 1–2 çöp bayt. Elenenler: kablolama sıfırdan kuruldu (çip 10–13. sütun), ikinci çip denendi, A/B ters
-(sürekli 00 verdi, geri alındı), bias 10k/10k (A→5V, B→GND), L152 doğrudan laptop portunda (çoklayıcı
-değil). Not: enerjisiz MAX485 hattı yükler, "S3 enerjisizken de S2 bozuk" testi çip arızası kanıtı DEĞİL.
-Kalan başlıca şüpheli: L152 kodu (hiç denenmedi). Sonraki deneme: S3 kodunu F401'de koşturmak ya da
-F401 kablolarını S3 çipine taşıyarak çip/kod ayrımı.
+**S3 (L152RE) ÇALIŞTI (21 Aralık akşam):** `s3_harici.bin`, çip 14–17. sütun (çentik 14), 5V→j14,
+GND j17→ray, 10k c14–h14, D2→a14, b15–b16 köprü, D7→a16, D8→a17, hat h5→h15 (B), i6→i16 (A).
+S2+S3 aynı hatta 200/200 + 200/200, ort. 13,3 ms; bias/sonlandırma yok. **Gün boyu süren arızanın nedeni
+BOZUK JUMPER KABLOSUYDU** (D2 sarısı: kart pinine hiç ulaşmıyordu). Öğleden sonraki A/B, bias, çip
+değişimi denemeleri bu yüzden sonuçsuzdu; o sıradaki "S2 bozuluyor" belirtisi ayrı (kablolar o zaman
+farklı yerdeydi), bugünkü düzende tekrar etmedi.
+**Teşhis yöntemi (işe yaradı):** OpenOCD (xPack 0.12, winget) ile kartın yazmaçlarını çalışırken OKU
+(yazmadan): `adapter serial <seri>` + `target/stm32l1.cfg` ya da `stm32f4x.cfg`, `read_memory`.
+GPIOA_IDR bit10 = D2. Kablo ucunu bilinen 5V (S2'nin g4'ü) ve GND'ye götürüp değişen biti bul.
+Betikler: scratchpad `pa10.tcl`, `portlar.tcl`. Kart seri sonları: eski F401 (S2) …082126,
+yeni F401 …054117, L152 …104318.
+Yeni F401RE (S1 adayı): S1 kodu yüklendi, sessiz; S2 kodu ve S2'nin sağlam kablolarıyla da sessiz,
+D2 sürekli 0 → aynı temas/kablo sorunu olası, aynı yöntemle bakılacak. Şu an flash'ında s2_harici var.
 
 Sırada:
 1. ~~`hp_kur.bat` + testler~~ ✅
-2. ~~S2 tek kart~~ ✅ → ~~S3~~ ❌ (yukarıda) → akşam S1 yerine gelecek F401RE (`s1_f401_harici.bin`)
+2. ~~S2 tek kart~~ ✅ → ~~S3~~ ✅ → S1: yeni F401RE (`s1_f401_harici.bin`); 22 Aralık sabah G071 SWD denemesi
 3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
