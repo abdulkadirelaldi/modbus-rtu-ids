@@ -76,15 +76,23 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 - 5V'ler birleştirilmez, GND ortaktır. MAX485 RO → Pi 5 arasında gerilim bölücü şart, yoksa pin yanar.
 - `docs/MONTAJ.md` bias direncini anlatmıyor; hat boştayken çöp bayt görülürse `kurulum/ENVANTER.md` bölüm 5.
 - STM32 RX: `sX_harici.bin` + RO'dan 5 V'a 10 kΩ (`kurulum/ENVANTER.md` bölüm 2).
-- STM32 `.bin` dosyaları derlendi ama gerçek kartta henüz DENENMEDİ.
+- `s2_harici.bin` F401RE'de GERÇEK hatta doğrulandı (21 Aralık). `s1_harici`/`s3_harici` henüz denenmedi.
+- Waveshare USB'si takılı değilken hat boşta yüzer: LD2 sürekli yanar (gürültü baytları). Master
+  takılınca söndü; ayrı bias direnci şimdilik gerekmedi.
 
-## Durum (19 Aralık 2026)
+## Durum (21 Aralık 2026)
 Bitti: tüm yazılım, sanal hatta testler, sentetik deneyler, 13 sayfalık rapor taslağı.
-Donanımın ne kadarının kurulduğu bilinmiyor: **ilk oturumda kullanıcıya sor.**
+HP kurulumu: `.venv` + `requirements.txt`, pytest 31 geçti / 1 atlandı (amqtt yok, kapsam dışı).
+**İlk gerçek hat:** HP + Waveshare (COM4) + F401RE (S2, `s2_harici.bin`) + MAX485 breadboard;
+`hat_testi --port COM4 --adres 2`: 10/10 ve 200/200 doğru, ort. cevap 13,3 ms. Sonlandırma/bias yok.
+Breadboard: çip 4–7. sütun, çentik solda; 5V→j4, GND rayı→j7, 10k c4–h4, D2→a4, D7→a6, b5–b6
+köprü, D8→a7, Waveshare B-→g5, A+→g6, ⏚→GND rayı.
+S1 (G071RB) arızalı: micro-USB girişi temassız, JP2/CN4 kapakları da denendi, olmadı. Yerine bir
+F401RE daha gelecek → sıcaklık kodu F401 için yeniden derlenmeli (arm-none-eabi-gcc HP'de yok).
 
 Sırada:
-1. `hp_kur.bat` + testler
-2. Tek slave (S1) + master: `hat_testi --adres 1` → sonra S2, S3
+1. ~~`hp_kur.bat` + testler~~ ✅
+2. ~~S2 tek kart~~ ✅ → S3 (L152RE, `s3_harici.bin`) → S1 yerine gelecek F401RE
 3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
