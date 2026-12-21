@@ -76,7 +76,9 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 - 5V'ler birleştirilmez, GND ortaktır. MAX485 RO → Pi 5 arasında gerilim bölücü şart, yoksa pin yanar.
 - `docs/MONTAJ.md` bias direncini anlatmıyor; hat boştayken çöp bayt görülürse `kurulum/ENVANTER.md` bölüm 5.
 - STM32 RX: `sX_harici.bin` + RO'dan 5 V'a 10 kΩ (`kurulum/ENVANTER.md` bölüm 2).
-- `s2_harici.bin` F401RE'de GERÇEK hatta doğrulandı (21 Aralık). `s1_harici`/`s3_harici` henüz denenmedi.
+- `s2_harici.bin` F401RE'de GERÇEK hatta doğrulandı (21 Aralık). `s3_harici` denendi, çalışmadı (Durum'a bak).
+- Pasif USB çoklayıcı (VID_214B) aygıt takılınca tüm COM portlarını bir an düşürdü; kartları mümkünse
+  doğrudan laptopa tak.
 - Waveshare USB'si takılı değilken hat boşta yüzer: LD2 sürekli yanar (gürültü baytları). Master
   takılınca söndü; ayrı bias direnci şimdilik gerekmedi.
 
@@ -88,11 +90,23 @@ HP kurulumu: `.venv` + `requirements.txt`, pytest 31 geçti / 1 atlandı (amqtt 
 Breadboard: çip 4–7. sütun, çentik solda; 5V→j4, GND rayı→j7, 10k c4–h4, D2→a4, D7→a6, b5–b6
 köprü, D8→a7, Waveshare B-→g5, A+→g6, ⏚→GND rayı.
 S1 (G071RB) arızalı: micro-USB girişi temassız, JP2/CN4 kapakları da denendi, olmadı. Yerine bir
-F401RE daha gelecek → sıcaklık kodu F401 için yeniden derlenmeli (arm-none-eabi-gcc HP'de yok).
+F401RE daha gelecek. S1 kodu F401 için derlendi: `build/s1_f401_harici/s1_f401_harici.bin`
+(`derle_win.ps1 -Kart s1 -Mcu f401 -Harici`; HP'de Arm GNU Toolchain 14.2 + `%USERPROFILE%\stm32-paketler`
+içinde yalnız F4 paketleri). İçerik kontrol edildi (adres 1, sıcaklık/nem değişkenleri) ama KARTTA DENENMEDİ;
+bu derleyiciyle üretilen hiçbir .bin henüz kartta doğrulanmadı.
+
+**S3 (L152RE) ÇALIŞMADI, bırakıldı (21 Aralık):** `s3_harici.bin` yüklendi. Hatta bağlanınca S3 0/200,
+S2 158–189/200 (tek başına 200/200). S2'nin bozuk çerçeveleri = sağlam çerçeve + sonda tek çöp bayt.
+S3 sorgularda LD2 yakıyor (LED her bayt grubunda yanar, geçerli çerçeve demek DEĞİL), cevabı sessiz ya
+da 1–2 çöp bayt. Elenenler: kablolama sıfırdan kuruldu (çip 10–13. sütun), ikinci çip denendi, A/B ters
+(sürekli 00 verdi, geri alındı), bias 10k/10k (A→5V, B→GND), L152 doğrudan laptop portunda (çoklayıcı
+değil). Not: enerjisiz MAX485 hattı yükler, "S3 enerjisizken de S2 bozuk" testi çip arızası kanıtı DEĞİL.
+Kalan başlıca şüpheli: L152 kodu (hiç denenmedi). Sonraki deneme: S3 kodunu F401'de koşturmak ya da
+F401 kablolarını S3 çipine taşıyarak çip/kod ayrımı.
 
 Sırada:
 1. ~~`hp_kur.bat` + testler~~ ✅
-2. ~~S2 tek kart~~ ✅ → S3 (L152RE, `s3_harici.bin`) → S1 yerine gelecek F401RE
+2. ~~S2 tek kart~~ ✅ → ~~S3~~ ❌ (yukarıda) → akşam S1 yerine gelecek F401RE (`s1_f401_harici.bin`)
 3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
