@@ -1,0 +1,16 @@
+init
+echo "FLASH [read_memory 0x08000000 32 4]"
+echo "IDCODE [read_memory 0xE0042000 32 1]"
+echo "GPIOA_MODER [read_memory 0x40020000 32 1]"
+echo "GPIOA_PUPDR [read_memory 0x4002000C 32 1]"
+echo "GPIOA_IDR [read_memory 0x40020010 32 1]"
+echo "GPIOA_ODR [read_memory 0x40020014 32 1]"
+echo "GPIOA_AFRH [read_memory 0x40020024 32 1]"
+echo "USART1_SR [read_memory 0x40013800 32 1]"
+echo "USART1_BRR [read_memory 0x40013808 32 1]"
+echo "USART1_CR1 [read_memory 0x4001380C 32 1]"
+echo "RCC_CR [read_memory 0x40023800 32 1]"
+echo "RCC_CFGR [read_memory 0x40023808 32 1]"
+echo "RCC_APB2ENR [read_memory 0x40023820 32 1]"
+echo "PC [reg pc]"
+shutdown

@@ -105,14 +105,22 @@ farklı yerdeydi), bugünkü düzende tekrar etmedi.
 **Teşhis yöntemi (işe yaradı):** OpenOCD (xPack 0.12, winget) ile kartın yazmaçlarını çalışırken OKU
 (yazmadan): `adapter serial <seri>` + `target/stm32l1.cfg` ya da `stm32f4x.cfg`, `read_memory`.
 GPIOA_IDR bit10 = D2. Kablo ucunu bilinen 5V (S2'nin g4'ü) ve GND'ye götürüp değişen biti bul.
-Betikler: scratchpad `pa10.tcl`, `portlar.tcl`. Kart seri sonları: eski F401 (S2) …082126,
-yeni F401 …054117, L152 …104318.
-Yeni F401RE (S1 adayı): S1 kodu yüklendi, sessiz; S2 kodu ve S2'nin sağlam kablolarıyla da sessiz,
-D2 sürekli 0 → aynı temas/kablo sorunu olası, aynı yöntemle bakılacak. Şu an flash'ında s2_harici var.
+Betikler: `kurulum/openocd/` (`pa10.tcl`, `portlar.tcl`, `oku_l1.tcl`). Kart seri sonları: eski F401 (S2)
+…082126, yeni F401 (S1) …054117, L152 (S3) …104318.
+Yükleme: sürükle-bırak, hedef enerjisizken takılırsa "no embedded flash" FAIL.TXT verip takılı kalıyor;
+OpenOCD `program <bin> 0x08000000 verify reset exit` güvenilir.
+
+**ÜÇ SLAVE'Lİ HAT ÇALIŞIYOR (21 Aralık gece):** S1 = yeni F401RE (`s1_f401_harici.bin`, BU LAPTOPTA
+derlendi → Windows derleyici kartta doğrulandı), çip 24–27 (çentik 24), 5V→j24, GND j27→ray, 10k c24–h24,
+D2→a24, b25–b26, D7→a26, D8→a27, hat i15→i25 (B), j16→j26 (A).
+`hat_testi --adres 1 2 3 --tekrar 200`: 200/200 ×3, ort. 13,3 ms. Bias/sonlandırma yok.
+S1 arızalarının nedeni de kablo/temas: yeni kartın JP6 atlaması oynamıştı (hedef 0 V), sonra bir kablo
+değiştirilince düzeldi. `hat_testi` etiketi hâlâ "S1 (G071RB)" yazıyor; S1 şu an F401RE.
 
 Sırada:
 1. ~~`hp_kur.bat` + testler~~ ✅
-2. ~~S2 tek kart~~ ✅ → ~~S3~~ ✅ → S1: yeni F401RE (`s1_f401_harici.bin`); 22 Aralık sabah G071 SWD denemesi
+2. ~~S2~~ ✅ → ~~S3~~ ✅ → ~~S1 (F401RE)~~ ✅; 22 Aralık sabah G071 SWD denemesi (en çok 1 saat; tutarsa
+   G1–G3'ten ÖNCE S1 = G071 yapılır, "üç farklı aile" sözü için)
 3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
