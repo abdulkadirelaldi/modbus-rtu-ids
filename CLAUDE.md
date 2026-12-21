@@ -119,8 +119,10 @@ değiştirilince düzeldi. `hat_testi` etiketi hâlâ "S1 (G071RB)" yazıyor; S1
 
 Sırada:
 1. ~~`hp_kur.bat` + testler~~ ✅
-2. ~~S2~~ ✅ → ~~S3~~ ✅ → ~~S1 (F401RE)~~ ✅; 22 Aralık sabah G071 SWD denemesi (en çok 1 saat; tutarsa
-   G1–G3'ten ÖNCE S1 = G071 yapılır, "üç farklı aile" sözü için)
+2. ~~S2~~ ✅ → ~~S3~~ ✅ → ~~S1 (F401RE)~~ ✅. **G071 KESİN ÇIKARILDI (kullanıcı kararı, 21 Aralık):**
+   S1 = F401RE kalır. Hoca belgelerindeki "üç farklı işlemci ailesi (G071/F401/L152)" artık İKİ aile
+   (F4 ×2, L1). Final raporda açıkça yazılacak: G071'in USB girişi arızalandı, yerine F401RE; elektriksel
+   iz karşılaştırması iki aile + aynı modelden iki kart üzerinden yapılır.
 3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
