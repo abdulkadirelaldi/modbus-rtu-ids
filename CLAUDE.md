@@ -116,10 +116,20 @@ Sırada:
 7. Raporda 6 sarı kaynak alanı
 
 ## TESLİM: Çarşamba 23 Aralık 2026, en geç Cuma 25 Aralık (kullanıcı 21 Aralık'ta değiştirdi)
-Eski hedef 22 Aralık'tı. **Kapsam değişti (21 Aralık):** düzenek, hocaya en son gönderilen rapordaki haline
-getirilecek; F407 elektriksel göz ve 2× ESP32/MQTT artık KAPSAM İÇİ. Rapor (`docs/rapor/rapor.html`, 19 Aralık)
-şunları vaat ediyor: S1 G071 + S2 F401 + S3 L152 (üç STM32 ailesi), F407 göz, 2 ESP32 (akış, seviye) MQTT,
-Pi 4 saldırgan, Pi 5 bekçi, Test B için eğitimde görülmemiş MAX485'li ikinci saldırgan cihaz.
+Eski hedef 22 Aralık'tı. **Kapsam (kullanıcı kararı, 21 Aralık):**
+- Referans: hocanın gördüğü `docs/hoca/Hoca_Onay_Bitirme_Projesi_Ozeti.pdf` + `Bitirme_Ilerleme_Raporu.pdf`
+  (16 Aralık; geri bildirim ilerleme raporuna geldi) ve 18 Aralık kısa e-posta. `docs/rapor/` final taslağı
+  HOCAYA GİTMEDİ; 23 Aralık Classroom'a yüklenecek, düzeneğe göre düzenlenebilir.
+- Hoca belgeleri vaat ediyor: S1 G071 + S2 F401 + S3 L152 ("üç farklı işlemci ailesi, elektriksel izleri
+  karşılaştırmayı sağlar"), F407 göz, 2 ESP32 (akış, seviye) MQTT, Pi 4 saldırgan, Pi 5 bekçi.
+- Test B: ikinci saldırgan cihaz GEREKMEZ (sentetikte `model/kanit.py` yeni_cihaz ile simüle); gerçekte tek Pi 4.
+- ESP32: fiziksel sensör yok. Slave'in simüle ettiği süreç ikinci kablolu kanaldan okunup MQTT'ye verilir:
+  akış = pompa slave'i (F401) pompa açıkken bir GPIO'yu 1 yapar, ESP32 dijital okur; seviye = tank slave'i
+  seviyeyi PWM görev oranı verir, ESP32 pulseIn ile ölçer. 3,3 V doğrudan, GND ortak, kondansatör yok.
+  Kodda YOK: `esp_sensor.ino` GPIO34 analog okuyor, STM32 tarafı bir şey çıkarmıyor. Boş pinler pin
+  dizilişinden seçilecek. Raporda "sensör yerine slave'in simüle ettiği süreç ikinci fiziksel kanaldan" yazılır.
+- ÖNCELİK: (1) üç slave'li hat + Pi 5 bekçi + Pi 4 saldırgan + G1–G3 kayıtları, (2) ESP32, (3) F407 (kodu
+  CubeIDE ister, hiç derlenmedi). Yetişmeyen "gelecek çalışma"; yarım düzenekten sonuç yazılmaz.
 Saat ve teslim biçimi (PDF/sunum/demo) bilinmiyor, sor.
 Karar noktası: 20 Aralık akşamı üç kayıt tamam değilse eksik kayıtla sonuç uydurma; sentetik sonuçlar +
 eldeki gerçek hat testi dürüstçe, ayrı verilir. Tek gerçek oturum varsa yalnız test olarak kullanılır
