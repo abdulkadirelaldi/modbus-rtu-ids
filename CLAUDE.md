@@ -146,7 +146,14 @@ Sırada:
    (20/20 ölçüm) → cevabın `t_ns`'i isteğinkiyle aynı, cevap `bosluk_us` = 0 (268/275). İstekler arası boşluk
    (~62 ms) ölçülebiliyor; slave dönüş süresi ÖLÇÜLEMİYOR. Gerçek veriyle eğitim kendi içinde tutarlı olur ama
    sentetik veriyle (cevap boşluğu > 0) dağılım farkı var. Hassas zamanlama F407 gözüyle (ADC) gelir.
-4. Pi 4 saldırgan, tek saldırı denemesi
+4. ~~Pi 4 saldırgan, tek saldırı denemesi~~ ✅ (22 Aralık). Saldırgan = 2. Pi 4 (192.168.1.11, `saldirgan`,
+   kod+venv `requirements-duzenek.txt` kurulu), 2. Waveshare (FTDI) `/dev/ttyUSB0`, B-→j35, A+→j36, GND→ray
+   (bekçinin B/A sütunlarına tap). Saldırgan boşta: S1–S3 200/200. **Uçtan uca denendi:** bekçi kaydederken
+   saldırgan `tek C2` (pompaya sahte FC05/FC06 yazma), master normal trafik. Bekçi 696 çerçeve: 338 FC04
+   okuma + 3 FC05 saldırı + 18 bozuk (saldırgan/master çakışması). Saldırgan log 22 olay, her çerçeve
+   `{tur:C2, ham}` etiketli. Master saldırı anında 109–119/120 (beklenen; saldırı hatta görünüyor).
+   **DİKKAT G1–G3 öncesi:** etiketleme (`saldiri.etiketle`) bekçi (.10) ve saldırgan (.11) zaman
+   damgalarını birleştirir → iki Pi'nin SAATİ senkron olmalı (kalite eşiği 60 ms). NTP'yi doğrula.
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
 6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
    (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
