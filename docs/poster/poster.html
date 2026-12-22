@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bitirme Projesi Posteri — Abdulkadir Elaldı</title>
+<style>
+  @page { size: 700mm 1000mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 700mm; height: 1000mm; overflow: hidden;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 19pt; line-height: 1.27; color: #1F2328; background: #FFFFFF;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sayfa { position: absolute; inset: 0; padding: 25mm 25mm 22mm; display: flex; flex-direction: column; }
+
+  header { background: #235C8D; color: #FFFFFF; border-radius: 6mm; padding: 9mm 14mm 8mm;
+           display: grid; grid-template-columns: 62mm 1fr; column-gap: 14mm; align-items: center; }
+  header img { width: 62mm; display: block; }
+  .kurum { font-size: 22pt; font-weight: 700; letter-spacing: .02em; line-height: 1.25; opacity: .95; }
+  .kurum span { font-weight: 400; }
+  h1 { font-size: 58pt; line-height: 1.08; margin: 5mm 0 5mm; font-weight: 700; letter-spacing: -.005em; }
+  .yazar { font-size: 25pt; font-weight: 700; line-height: 1.3; }
+  .yazar span { font-weight: 400; opacity: .85; margin: 0 5mm; }
+
+  .govde { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; row-gap: 7mm;
+           margin-top: 9mm; align-content: start; }
+  .tam { grid-column: 1 / -1; }
+  h2 { font-size: 34pt; color: #235C8D; margin: 0 0 4mm; padding-bottom: 2.5mm;
+       border-bottom: 1.6mm solid #3385C0; line-height: 1.15; }
+  h3 { font-size: 26pt; margin: 5mm 0 2mm; color: #1F2328; }
+  p { margin: 0 0 4mm; }
+  ul { margin: 0 0 4mm; padding-left: 9mm; }
+  li { margin-bottom: 1.6mm; }
+  b, strong { font-weight: 700; }
+  .sekil { margin: 3mm 0 2mm; }
+  .alt { font-size: 18pt; color: #5B6470; margin: 1mm 0 4mm; line-height: 1.3; }
+  .alt b { color: #1F2328; }
+
+  .etiket { display: inline-block; font-size: 17pt; font-weight: 700; letter-spacing: .06em;
+            padding: 1mm 4mm; border-radius: 2mm; vertical-align: middle; margin-left: 3mm; }
+  .gercek { background: #ECFDF3; color: #067647; border: .5mm solid #067647; }
+  .sentetik { background: #FFF6E5; color: #93370D; border: .5mm solid #B54708; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 19pt; margin: 2mm 0 3mm; }
+  th { text-align: left; color: #5B6470; font-weight: 700; border-bottom: .6mm solid #1F2328; padding: 2mm 2mm; }
+  td { border-bottom: .3mm solid #D0D7DE; padding: 2.2mm 2mm; vertical-align: top; }
+  td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+  .sol td, .sol th { text-align: left !important; white-space: normal !important; }
+
+  .kutu { background: #EAF2F9; border-radius: 4mm; padding: 5mm 7mm; margin: 2mm 0 4mm; }
+  .uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 3mm 0 4mm; }
+  .uc div { background: #EAF2F9; border-radius: 4mm; padding: 4mm 5mm; }
+  .uc b { display: block; color: #235C8D; font-size: 24pt; margin-bottom: 1mm; }
+  .uc span { font-size: 18pt; line-height: 1.3; display: block; }
+  .rakam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 2mm 0 4mm; }
+  .rakam div { border: .6mm solid #067647; border-radius: 4mm; padding: 4mm 5mm; }
+  .rakam b { display: block; font-size: 40pt; color: #067647; line-height: 1.05; }
+  .rakam span { font-size: 18pt; display: block; line-height: 1.25; margin-top: 1.5mm; }
+  .panel img { width: 100%; border-radius: 3mm; border: .4mm solid #D0D7DE; display: block; }
+  .kaynak { font-size: 16pt; line-height: 1.3; padding-left: 8mm; margin: 0; }
+  .kaynak li { margin-bottom: 1.2mm; }
+  .kolon { display: flex; flex-direction: column; gap: 6mm; }
+  .panelsatir { display: grid; grid-template-columns: 60% 1fr; gap: 6mm; align-items: end; }
+  .panelsatir .alt { margin: 0; }
+  .yan { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+<header>
+  <img src="samu_logo_beyaz.png" alt="Samsun Üniversitesi">
+  <div>
+    <div class="kurum">SAMSUN ÜNİVERSİTESİ · MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ<br>
+      <span>Yazılım Mühendisliği Bölümü · Bitirme Projesi Sergisi · 2026–2027 Güz</span></div>
+    <h1>Hibrit SCADA/IIoT Ağları için Uçta Çalışan, Derin Öğrenme Tabanlı Modbus RTU Saldırı Tespit Ağ Geçidi</h1>
+    <div class="yazar">Abdulkadir ELALDI<span>·</span>Danışman: Doç. Dr. Muammer TÜRKOĞLU</div>
+  </div>
+</header>
+
+<div class="govde">
+
+<section>
+  <h2>Özet</h2>
+  <p>Fabrika ve tesislerde yaygın olan Modbus RTU protokolünde kimlik doğrulama yoktur: RS-485 hattına
+  erişen biri sahte komut gönderebilir ya da sensör değerlerini değiştirebilir. Bu projede hattı
+  <b>yalnızca dinleyen</b>, trafiği yerinde bir derin öğrenme modeliyle inceleyen ve saldırıyı trafik
+  ışığıyla bildiren bir <b>saldırı tespit ağ geçidi</b> geliştirildi. Gerçek bir RS-485 test düzeneği kuruldu,
+  14 saldırı ailesi üretildi ve dört kanıt türünün katkısı ablasyonla ölçüldü. Sentetik veride model
+  saldırı var/yok kararında <b>0,990 F1</b> ve <b>0,035 yanlış alarm</b> oranına ulaştı.</p>
+</section>
+
+<section>
+  <h2>Giriş</h2>
+  <p>Modbus 1979'da kapalı ağlar için tasarlandı. Mesajda gönderen kimliği, şifre ya da imza yoktur;
+  CRC yalnızca kazara bozulmayı yakalar. Çalışan bir tesisin protokolünü değiştirmek pratik olmadığından,
+  <b>sisteme dokunmadan hattı dinleyerek</b> saldırıyı yakalamak gerekir.</p>
+  <div class="kutu"><b>Araştırma soruları</b>
+  <ul style="margin:2mm 0 0">
+    <li>Hatta pasif bağlanan küçük bir cihaz saldırıları düşük yanlış alarmla yakalayabilir mi?</li>
+    <li>İçerik, zamanlama, süreç fiziği ve elektriksel iz tespite ne katar?</li>
+    <li>Model saldırıyı mı, yoksa saldırganın cihazını mı öğreniyor?</li>
+  </ul></div>
+</section>
+
+<section class="tam">
+  <h2>Materyal ve Yöntem</h2>
+  <div class="sekil"><svg viewBox="0 0 1600 400" width="100%"><line x1="40" y1="205" x2="1560" y2="205" stroke="#1F2328" stroke-width="10"/><text x="510" y="191" font-size="22" font-weight="700" fill="#1F2328" text-anchor="middle">RS-485 hattı · Modbus RTU · 19200 8E1</text><rect x="60" y="58" width="400" height="110" rx="14" fill="#FFFFFF" stroke="#235C8D" stroke-width="4"/><text x="260.0" y="107.0" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">SCADA master</text><text x="260.0" y="143.0" font-size="23" fill="#1F2328" text-anchor="middle">Laptop + USB-RS485</text><line x1="260" y1="168" x2="260" y2="205" stroke="#235C8D" stroke-width="5"/><rect x="560" y="58" width="400" height="110" rx="14" fill="#FFFFFF" stroke="#B42318" stroke-width="4"/><text x="760.0" y="107.0" font-size="30" font-weight="700" fill="#B42318" text-anchor="middle">Saldırgan</text><text x="760.0" y="143.0" font-size="23" fill="#1F2328" text-anchor="middle">Raspberry Pi 4 + USB-RS485</text><line x1="760" y1="168" x2="760" y2="205" stroke="#B42318" stroke-width="5"/><rect x="1080" y="58" width="460" height="110" rx="14" fill="#ECFDF3" stroke="#067647" stroke-width="4"/><text x="1310.0" y="107.0" font-size="30" font-weight="700" fill="#067647" text-anchor="middle">Bekçi (IDS)</text><text x="1310.0" y="143.0" font-size="23" fill="#1F2328" text-anchor="middle">Raspberry Pi · yalnız dinler</text><line x1="1310" y1="205" x2="1310" y2="172" stroke="#067647" stroke-width="5" marker-end="url(#ok)"/><defs><marker id="ok" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="12" refY="12" orient="auto"><path d="M0,0 L24,12 L0,24 z" fill="#067647"/></marker></defs><text x="1330" y="195" font-size="21" fill="#067647">DE = RE = GND</text><circle cx="1130" cy="27" r="19" fill="#D92D20"/><circle cx="1186" cy="27" r="19" fill="#F79009"/><circle cx="1242" cy="27" r="19" fill="#12B76A"/><text x="1316" y="35" font-size="22" fill="#1F2328">alarm + panel</text><rect x="60" y="250" width="340" height="110" rx="14" fill="#FFFFFF" stroke="#235C8D" stroke-width="4"/><text x="230.0" y="299.0" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">S1 · sıcaklık</text><text x="230.0" y="335.0" font-size="23" fill="#1F2328" text-anchor="middle">NUCLEO-F401RE + MAX485</text><line x1="230" y1="205" x2="230" y2="250" stroke="#235C8D" stroke-width="5"/><rect x="440" y="250" width="340" height="110" rx="14" fill="#FFFFFF" stroke="#235C8D" stroke-width="4"/><text x="610.0" y="299.0" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">S2 · pompa</text><text x="610.0" y="335.0" font-size="23" fill="#1F2328" text-anchor="middle">NUCLEO-F401RE + MAX485</text><line x1="610" y1="205" x2="610" y2="250" stroke="#235C8D" stroke-width="5"/><rect x="820" y="250" width="340" height="110" rx="14" fill="#FFFFFF" stroke="#235C8D" stroke-width="4"/><text x="990.0" y="299.0" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">S3 · tank</text><text x="990.0" y="335.0" font-size="23" fill="#1F2328" text-anchor="middle">NUCLEO-L152RE + MAX485</text><line x1="990" y1="205" x2="990" y2="250" stroke="#235C8D" stroke-width="5"/><rect x="1220" y="250" width="320" height="110" rx="14" fill="#FFFFFF" stroke="#5B6470" stroke-width="4" stroke-dasharray="14 10"/><text x="1380.0" y="299.0" font-size="30" font-weight="700" fill="#5B6470" text-anchor="middle">ESP32 · F407</text><text x="1380.0" y="335.0" font-size="23" fill="#1F2328" text-anchor="middle">MQTT + elektriksel göz</text><text x="1380" y="388" font-size="21" fill="#5B6470" text-anchor="middle">(geliştirme sürüyor)</text></svg></div>
+  <p class="alt"><b>Şekil 1.</b> Kurulan gerçek test düzeneği. Üç STM32 slave'i tesis süreçlerini (sıcaklık, pompa,
+  tank) simüle eder, master onları sorgular. Bekçinin RS-485 sürücüsünde gönderme ucu donanımsal olarak kapalıdır
+  (DE = RE = GND): hatta <b>hiçbir zaman yazamaz</b>. Kesikli kutu: geliştirmesi süren kablosuz ikinci ölçüm yolu
+  (ESP32/MQTT) ve sinyal düzeyindeki elektriksel göz (STM32F407).</p>
+  <div class="sekil"><svg viewBox="0 0 1600 150" width="100%"><defs><marker id="o2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#235C8D"/></marker></defs><rect x="20" y="8" width="280" height="134" rx="14" fill="#EAF2F9"/><text x="160.0" y="66" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">1 · Dinle</text><text x="160.0" y="108" font-size="24" fill="#1F2328" text-anchor="middle">pasif MAX485</text><line x1="306" y1="75" x2="344" y2="75" stroke="#235C8D" stroke-width="6" marker-end="url(#o2)"/><rect x="352" y="8" width="280" height="134" rx="14" fill="#EAF2F9"/><text x="492.0" y="66" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">2 · Çöz</text><text x="492.0" y="108" font-size="24" fill="#1F2328" text-anchor="middle">çerçeve + CRC</text><line x1="638" y1="75" x2="676" y2="75" stroke="#235C8D" stroke-width="6" marker-end="url(#o2)"/><rect x="684" y="8" width="280" height="134" rx="14" fill="#EAF2F9"/><text x="824.0" y="66" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">3 · Öznitelik</text><text x="824.0" y="108" font-size="24" fill="#1F2328" text-anchor="middle">12 × 64 pencere</text><line x1="970" y1="75" x2="1008" y2="75" stroke="#235C8D" stroke-width="6" marker-end="url(#o2)"/><rect x="1016" y="8" width="280" height="134" rx="14" fill="#235C8D"/><text x="1156.0" y="66" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">4 · Model</text><text x="1156.0" y="108" font-size="24" fill="#FFFFFF" text-anchor="middle">CNN–BiGRU–dikkat</text><line x1="1302" y1="75" x2="1340" y2="75" stroke="#235C8D" stroke-width="6" marker-end="url(#o2)"/><rect x="1348" y="8" width="280" height="134" rx="14" fill="#EAF2F9"/><text x="1488.0" y="66" font-size="30" font-weight="700" fill="#235C8D" text-anchor="middle">5 · Karar</text><text x="1488.0" y="108" font-size="24" fill="#1F2328" text-anchor="middle">ışık + panel</text></svg></div>
+  <p class="alt"><b>Şekil 2.</b> Tespit akışı. Her çerçeveden 12 öznitelik çıkarılır; son 64 çerçeve bir pencere
+  olarak yaklaşık 17 bin parametreli CNN–BiGRU–dikkat modeline verilir. Model ONNX ile Raspberry Pi üzerinde,
+  internete bağlanmadan çalışır.</p>
+</section>
+
+<div class="kolon">
+  <section>
+    <h3 style="margin-top:0">14 saldırı ailesi, üç katman</h3>
+    <div class="uc">
+      <div><b>Ağ / protokol</b><span>sel, sahte komut, tekrar oynatma, sahte cevap, keşif, bozuk çerçeve, yayın</span></div>
+      <div><b>Fiziksel / sensör</b><span>yavaş kayma, sıçrama, donma, sapma, salınım</span></div>
+      <div><b>Gizli</b><span>düşük ve yavaş, eşzamanlı çok noktalı</span></div>
+    </div>
+    <p>Saldırgan cihaz zararsız trafik de gönderir; böylece model "bu cihaz konuşuyorsa saldırıdır"
+    kestirmesini öğrenemez. Her çerçeve saldırganın kaydıyla eşleştirilip <b>otomatik etiketlenir</b>.</p>
+    <h3>Dört kanıt ve ablasyon</h3>
+    <p><b>K1 içerik</b> (adres, fonksiyon kodu, CRC) · <b>K2 zamanlama</b> (hat sessizliği, ritim) ·
+    <b>K3 süreç fiziği</b> (değer, değişim) · <b>K4 elektriksel iz</b> (vericinin sinyal biçimi).
+    Her kanıt tek tek çıkarılıp model yeniden eğitildi (5 tekrar). Eğitim ve test <b>farklı kayıt
+    gecelerinden</b> alındı; model test verisini ezberleyemez.</p>
+  </section>
+
+  <section>
+    <h2>Bulgular ve Tartışma</h2>
+    <h3 style="margin-top:0">Gerçek düzenek <span class="etiket gercek">GERÇEK DONANIM</span></h3>
+    <div class="rakam">
+      <div><b>600/600</b><span>doğru cevap: üç slave aynı hatta, her biri 200/200</span></div>
+      <div><b>13,3 ms</b><span>ortalama cevap süresi</span></div>
+      <div><b>550</b><span>bekçinin 40 sn'de yakaladığı çerçeve, tümü CRC geçerli</span></div>
+    </div>
+    <p>Saldırgan Pi 4 hatta sahte pompa komutu gönderdiğinde bu çerçeveler bekçinin kaydında görüldü ve
+    <b>otomatik etiketlendi</b>: zincir gerçek donanımda uçtan uca çalışıyor.</p>
+    <p><b>Donanımdan dersler:</b> 5 V gören RX bacağında dahili pull-up kapatıldı; Raspberry Pi UART'ı baytları
+    tamponda biriktirdiği için slave cevap süresi bekçide ölçülemiyor, hassas zamanlama elektriksel gözün işi.</p>
+    <div class="panelsatir">
+      <div class="panel"><img src="panel_saldiri.png" alt="Canlı panel"></div>
+      <p class="alt"><b>Şekil 3.</b> Canlı panel: saldırı anında kırmızı ışık yanar; sınıf olasılıkları ve son
+      kararlar listelenir (kayıtlı trafikle tekrar oynatma).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teşekkür ve Kaynakça</h2>
+    <p style="font-size:19pt">Yönlendirmeleri ve sağladığı donanım için danışmanım Doç. Dr. Muammer Türkoğlu'na teşekkür ederim.</p>
+    <ol class="kaynak">
+      <li>Modbus Organization, <i>MODBUS Application Protocol Specification</i>, V1.1b3, 2012.</li>
+      <li>Modbus Organization, <i>MODBUS over Serial Line Specification and Implementation Guide</i>, V1.02, 2006.</li>
+      <li>TIA/EIA-485-A, <i>Electrical Characteristics of Generators and Receivers for Use in Balanced Digital Multipoint Systems</i>.</li>
+      <li><i>A Survey on Industrial Control System Testbeds and Datasets for Security Research</i>, arXiv:2102.05631, 2021.</li>
+      <li>T. Morris ve ark., Mississippi State University endüstriyel kontrol sistemi saldırı veri setleri.</li>
+    </ol>
+  </section>
+</div>
+
+<div class="kolon">
+  <section>
+    <h3 style="margin-top:0">Model karşılaştırması <span class="etiket sentetik">SENTETİK VERİ</span></h3>
+    <table>
+      <tr><th>Model (aynı 12 öznitelik)</th><th>Saldırı var/yok F1 ↑</th><th>Yanlış alarm ↓</th></tr>
+      <tr><td><b>CNN–BiGRU (bizim)</b></td><td><b>0,990</b></td><td><b>0,035</b></td></tr><tr><td>XGBoost</td><td>0,927</td><td>0,051</td></tr><tr><td>Random Forest</td><td>0,914</td><td>0,443</td></tr><tr><td>Kural tabanlı</td><td>0,690</td><td>0,051</td></tr>
+    </table>
+    <p>Kural tabanlı dedektör saldırıların önemli kısmını kaçırıyor, Random Forest ise çok yanlış alarm
+    veriyor; 64 çerçevelik pencereyi dizi olarak okuyan model ikisinde de önde.</p>
+
+    <h3>Hangi kanıt ne katıyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
+    <svg viewBox="0 0 1000 338" width="100%"><line x1="360" y1="10" x2="360" y2="294" stroke="#E3E7EB" stroke-width="2"/><text x="360" y="326" font-size="21" fill="#5B6470" text-anchor="middle">0</text><line x1="581" y1="10" x2="581" y2="294" stroke="#E3E7EB" stroke-width="2"/><text x="581" y="326" font-size="21" fill="#5B6470" text-anchor="middle">0,25</text><line x1="802" y1="10" x2="802" y2="294" stroke="#E3E7EB" stroke-width="2"/><text x="802" y="326" font-size="21" fill="#5B6470" text-anchor="middle">0,5</text><text x="344" y="47" font-size="23" font-weight="400" fill="#1F2328" text-anchor="end">Dört kanıt (tam)</text><rect x="360" y="24" width="425.0" height="32" rx="4" fill="#B9C3CC"/><text x="797.0" y="48" font-size="23" font-weight="400" fill="#1F2328">0,481</text><text x="344" y="93" font-size="23" font-weight="700" fill="#1F2328" text-anchor="end">− K1 içerik</text><rect x="360" y="70" width="359.2" height="32" rx="4" fill="#235C8D"/><text x="731.2" y="94" font-size="23" font-weight="700" fill="#1F2328">0,407</text><text x="344" y="139" font-size="23" font-weight="400" fill="#1F2328" text-anchor="end">− K2 zamanlama</text><rect x="360" y="116" width="427.5" height="32" rx="4" fill="#B9C3CC"/><text x="799.5" y="140" font-size="23" font-weight="400" fill="#1F2328">0,484</text><text x="344" y="185" font-size="23" font-weight="400" fill="#1F2328" text-anchor="end">− K3 süreç fiziği</text><rect x="360" y="162" width="446.1" height="32" rx="4" fill="#B9C3CC"/><text x="818.1" y="186" font-size="23" font-weight="400" fill="#1F2328">0,505</text><text x="344" y="231" font-size="23" font-weight="400" fill="#1F2328" text-anchor="end">− K4 elektriksel iz</text><rect x="360" y="208" width="466.9" height="32" rx="4" fill="#B9C3CC"/><text x="838.9" y="232" font-size="23" font-weight="400" fill="#1F2328">0,529</text><text x="344" y="277" font-size="23" font-weight="700" fill="#1F2328" text-anchor="end">Hat öznitelikleri</text><rect x="360" y="254" width="492.1" height="32" rx="4" fill="#235C8D"/><text x="864.1" y="278" font-size="23" font-weight="700" fill="#1F2328">0,557</text><line x1="360" y1="10" x2="360" y2="290" stroke="#5B6470" stroke-width="2"/></svg>
+    <p class="alt"><b>Şekil 4.</b> 15 sınıflı Makro-F1, 5 tekrarın ortalaması. En büyük düşüş mesaj içeriği (K1)
+    çıkarılınca görülüyor. Saldırı türünü, özellikle fiziksel saldırıların alt türlerini ayırmak hâlâ zor.</p>
+
+    <h3>Saldırıyı mı, cihazı mı öğreniyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
+    <table>
+      <tr><th>Elektriksel izin kullanımı (Makro-F1)</th><th>Aynı cihaz</th><th>Görülmemiş cihaz</th></tr>
+      <tr><td>Ham iz, tek cihazla eğitim</td><td>0,528</td><td><b>0,376</b></td></tr><tr><td>İddia tutarlılığı, tek cihaz</td><td>0,539</td><td><b>0,288</b></td></tr><tr><td>İddia tutarlılığı, rastgele iz</td><td>0,481</td><td><b>0,510</b></td></tr>
+    </table>
+    <p>İz modele verilince model saldırganın <b>cihazını ezberliyor</b>; görmediği cihazda başarı düşüyor.
+    Bu yüzden iz, modelin dışında ayrı bir beyaz liste kontrolü olarak öneriliyor. Ham veri paylaşmadan
+    iki tesisle yapılan federe öğrenme (5 tekrar) merkezî eğitime denk çıktı (0,551 ve 0,542).</p>
+  </section>
+
+  <section>
+    <h2>Sonuç ve Öneriler</h2>
+    <ul>
+      <li>Hatta hiç yazamayan, düşük maliyetli bir uç cihazla Modbus RTU saldırılarını yerinde tespit etmek
+      mümkün; tesis verisi dışarı çıkmıyor.</li>
+      <li>En belirleyici kanıt mesaj içeriği. Yüksek doğruluk, modelin kestirme bir ipucuna (ör. cihaz izi)
+      yaslanıp yaslanmadığı sınanmadan güvenilir sayılmamalı.</li>
+      <li><b>Sıradaki adımlar:</b> gerçek kayıt geceleriyle eğitim ve test, ESP32/MQTT ikinci ölçüm yolu,
+      STM32F407 ile elektriksel iz ölçümü, daha çok tesisle federe öğrenme.</li>
+    </ul>
+  </section>
+
+</div>
+
+</div>
+</div>
+</body>
+</html>
