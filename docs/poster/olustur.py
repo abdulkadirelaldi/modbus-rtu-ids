@@ -1,8 +1,10 @@
 """Bitirme sergisi posteri: 70 x 100 cm dikey (bölüm poster kılavuzu).
     .venv/bin/python docs/poster/olustur.py   ->  poster.html, Poster_Abdulkadir_Elaldi.pdf, .png
-Sentetik sayılar deney sonuç dosyalarından okunur; gerçek donanım sayıları CLAUDE.md'deki ölçümlerdir.
+Sentetik sayılar docs/model/sonuclar/*, gerçek veri sayıları docs/model/sonuclar/gercek/sonuc.json'dan okunur;
+hat testi sayıları (600/600, 13,3 ms) CLAUDE.md'deki ölçümlerdir. PDF tek sayfa değilse betik HATA verir.
 """
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -79,7 +81,7 @@ def duzenek_svg():
                             (560, "Saldırgan", "Raspberry Pi 4 + USB-RS485", "#B42318")):
         kutu(x, 58, 400, 110, b1, b2, renk)
         k.append(f'<line x1="{x + 200}" y1="168" x2="{x + 200}" y2="{hat_y}" stroke="{renk}" stroke-width="5"/>')
-    kutu(1080, 58, 460, 110, "Bekçi (IDS)", "Raspberry Pi · yalnız dinler", "#067647", "#ECFDF3")
+    kutu(1080, 58, 460, 110, "Bekçi (IDS)", "Raspberry Pi 4 · yalnız dinler", "#067647", "#ECFDF3")
     k.append(f'<line x1="1310" y1="{hat_y}" x2="1310" y2="172" stroke="#067647" stroke-width="5" '
              f'marker-end="url(#ok)"/>')
     k.append('<defs><marker id="ok" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="12" refY="12" orient="auto">'
@@ -156,13 +158,20 @@ def main():
             h = [f"<b>{x}</b>" for x in h]
         model_satir += "<tr>" + "".join(f"<td>{x}</td>" for x in h) + "</tr>"
 
+    g = json.loads((M / "sonuclar/gercek/sonuc.json").read_text(encoding="utf-8"))["ham"]
+    gt = g["taban"]
+
     sablon = (P / "poster_sablon.html").read_text(encoding="utf-8")
     alanlar = {
         "DUZENEK": duzenek_svg(), "AKIS": akis_svg(),
         "MODEL_SATIR": model_satir,
-        "GRAF_ABL": cubuk(ablasyon, 0.6, {"− K1 içerik", "Hat öznitelikleri"}, sol=360),
+        "GRAF_ABL": cubuk(ablasyon, 0.6, {"− K1 içerik", "Hat öznitelikleri"}, sol=360, satir_y=41),
         "CIHAZ_SATIR": cihaz_satir, "IKILI": v(cnn_ikili), "FPR": v(cnn_fpr),
         "F_MER": v(f_mer), "F_FED": v(f_fed), "N_FED": str(len(fed)),
+        "G_MAKRO": v(g["ana"]["makro_f1"]), "G_YAK": v(g["ana"]["yakalama"]),
+        "G_FPR": v(g["ana"]["yanlis_alarm"]), "G_FPR_YUZDE": f'{100 * g["ana"]["yanlis_alarm"]:.1f}'.replace(".", ","),
+        "G_RF": v(gt["RandomForest"]), "G_XGB": v(gt["XGBoost"]), "G_KURAL": v(gt["Kural tabanlı (ikili)"]),
+        "FPR_YUZDE": f"{100 * cnn_fpr:.1f}".replace(".", ","),
     }
     for a, b in alanlar.items():
         sablon = sablon.replace("{{" + a + "}}", b)
@@ -172,6 +181,8 @@ def main():
     pdf = P / "Poster_Abdulkadir_Elaldi.pdf"
     subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", html.as_uri()], check=True, capture_output=True)
+    sayfa = len(re.findall(rb"/Type\s*/Page[^s]", pdf.read_bytes()))
+    assert sayfa == 1, f"Poster {sayfa} sayfa oldu: kılavuz TEK sayfa ister, metni kısalt"
     png = P / "Poster_Abdulkadir_Elaldi.png"
     # 700 x 1000 mm = 2646 x 3780 CSS px; 2x ölçekle ~190 dpi
     subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",

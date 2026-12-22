@@ -36,6 +36,8 @@ RS-485 hattı, Modbus RTU, 19200 8E1. Bekçi hattı **yalnız dinler**, saldır�
 - `kurulum/VERI_OTURUMU.md`: G1–G3 gerçek kayıt · `docs/model/ABLASYON_OZET.md`: güncel sonuçlar
 - Kod: `ortak/` çerçeve+CRC · `testbed/` master, sahte slave, `hat_testi` · `gateway/` bekçi+panel ·
   `saldiri/` 14 aile + N0 masum trafik, etiketleme, kalite · `model/` · `experiments/` · `docs/rapor/`
+- **`kurulum/HOCA_ISTEKLERI_GOREVLER.md`: teslime kadar yapılacaklar (P0/P1/P2), hocanın isteklerine göre. Önce bunu oku.**
+- `docs/teslim/bolum/`: bölümün resmi rapor şablonu, poster kılavuzu, değerlendirme formları.
 - `docs/hoca/ilerleme.html` ve `ozet.html` ESKİ iddialar içerir (federe > merkezî gibi), kaynak alma.
 
 ## Danışman geri bildirimi (18 Aralık) ve kararlar

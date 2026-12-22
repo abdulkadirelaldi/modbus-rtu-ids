@@ -10,21 +10,21 @@
   body {
     width: 700mm; height: 1000mm; overflow: hidden;
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-    font-size: 19pt; line-height: 1.27; color: #1F2328; background: #FFFFFF;
+    font-size: 18.5pt; line-height: 1.25; color: #1F2328; background: #FFFFFF;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .sayfa { position: absolute; inset: 0; padding: 25mm 25mm 22mm; display: flex; flex-direction: column; }
+  .sayfa { position: absolute; inset: 0; padding: 22mm 25mm 20mm; display: flex; flex-direction: column; }
 
   header { background: #235C8D; color: #FFFFFF; border-radius: 6mm; padding: 9mm 14mm 8mm;
            display: grid; grid-template-columns: 62mm 1fr; column-gap: 14mm; align-items: center; }
   header img { width: 62mm; display: block; }
   .kurum { font-size: 22pt; font-weight: 700; letter-spacing: .02em; line-height: 1.25; opacity: .95; }
   .kurum span { font-weight: 400; }
-  h1 { font-size: 58pt; line-height: 1.08; margin: 5mm 0 5mm; font-weight: 700; letter-spacing: -.005em; }
+  h1 { font-size: 56pt; line-height: 1.08; margin: 5mm 0 5mm; font-weight: 700; letter-spacing: -.005em; }
   .yazar { font-size: 25pt; font-weight: 700; line-height: 1.3; }
   .yazar span { font-weight: 400; opacity: .85; margin: 0 5mm; }
 
-  .govde { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; row-gap: 7mm;
+  .govde { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; row-gap: 6mm;
            margin-top: 9mm; align-content: start; }
   .tam { grid-column: 1 / -1; }
   h2 { font-size: 34pt; color: #235C8D; margin: 0 0 4mm; padding-bottom: 2.5mm;
@@ -58,11 +58,12 @@
   .rakam div { border: .6mm solid #067647; border-radius: 4mm; padding: 4mm 5mm; }
   .rakam b { display: block; font-size: 40pt; color: #067647; line-height: 1.05; }
   .rakam span { font-size: 18pt; display: block; line-height: 1.25; margin-top: 1.5mm; }
+  .rakam span b { display: inline; font-size: inherit; color: #B42318; }
   .panel img { width: 100%; border-radius: 3mm; border: .4mm solid #D0D7DE; display: block; }
   .kaynak { font-size: 16pt; line-height: 1.3; padding-left: 8mm; margin: 0; }
   .kaynak li { margin-bottom: 1.2mm; }
-  .kolon { display: flex; flex-direction: column; gap: 6mm; }
-  .panelsatir { display: grid; grid-template-columns: 60% 1fr; gap: 6mm; align-items: end; }
+  .kolon { display: flex; flex-direction: column; gap: 4mm; }
+  .panelsatir { display: grid; grid-template-columns: 42% 1fr; gap: 6mm; align-items: end; }
   .panelsatir .alt { margin: 0; }
   .yan { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
 </style>
@@ -84,23 +85,21 @@
 
 <section>
   <h2>Özet</h2>
-  <p>Fabrika ve tesislerde yaygın olan Modbus RTU protokolünde kimlik doğrulama yoktur: RS-485 hattına
-  erişen biri sahte komut gönderebilir ya da sensör değerlerini değiştirebilir. Bu projede hattı
-  <b>yalnızca dinleyen</b>, trafiği yerinde bir derin öğrenme modeliyle inceleyen ve saldırıyı trafik
-  ışığıyla bildiren bir <b>saldırı tespit ağ geçidi</b> geliştirildi. Gerçek bir RS-485 test düzeneği kuruldu,
-  14 saldırı ailesi üretildi ve dört kanıt türünün katkısı ablasyonla ölçüldü. Sentetik veride model
-  saldırı var/yok kararında <b>{{IKILI}} F1</b> ve <b>{{FPR}} yanlış alarm</b> oranına ulaştı. Ardından
-  hattan <b>üç gerçek kayıt gecesi</b> alındı; ikisiyle eğitilen model, görülmemiş üçüncü gecede saldırı
-  türünü <b>0,756 Makro-F1</b> ile ayırarak kural tabanı, Random Forest ve XGBoost yöntemlerinin tümünü
-  geçti. Pompa akışını (dijital) ve tank seviyesini (analog/DAC) <b>kablosuz ikinci yoldan (ESP32/MQTT)</b>
-  yayan iki çapraz kontrol kanalı gerçek donanımda çalıştırıldı.</p>
+  <p>Modbus RTU'da kimlik doğrulama yoktur: RS-485 hattına erişen biri sahte komut gönderebilir. Bu projede hattı <b>yalnızca dinleyen</b>, trafiği yerinde bir derin
+  öğrenme modeliyle inceleyen ve saldırıyı trafik ışığıyla bildiren bir <b>saldırı tespit ağ geçidi</b>
+  geliştirildi. Gerçek bir RS-485 düzeneği kuruldu, 14 saldırı ailesi üretildi ve dört kanıtın katkısı
+  ablasyonla ölçüldü. Sentetik veride saldırı var/yok F1 <b>{{IKILI}}</b>, yanlış alarm <b>{{FPR}}</b>.
+  Hattan alınan <b>üç gerçek kayıt gecesinde</b> (iki gece eğitim, bir gece test) model saldırı türünde
+  <b>{{G_MAKRO}} Makro-F1</b> ile klasik yöntemleri geçti ve saldırıların <b>%99'unu</b> yakaladı; ancak
+  gerçek hatta yanlış alarm oranı <b>yüksek ({{G_FPR}})</b>.</p>
 </section>
 
 <section>
   <h2>Giriş</h2>
-  <p>Modbus 1979'da kapalı ağlar için tasarlandı. Mesajda gönderen kimliği, şifre ya da imza yoktur;
-  CRC yalnızca kazara bozulmayı yakalar. Çalışan bir tesisin protokolünü değiştirmek pratik olmadığından,
-  <b>sisteme dokunmadan hattı dinleyerek</b> saldırıyı yakalamak gerekir.</p>
+  <p>Çalışan bir tesisin protokolünü değiştirmek pratik olmadığından saldırıyı <b>sisteme dokunmadan, hattı
+  dinleyerek</b> yakalamak gerekir. RS-485 sinyalinden saldırı tespiti [2], SCADA'da GRU/LSTM tabanlı tespit [3, 4] ve
+  federe öğrenmeli IDS [5] daha önce çalışıldı. <b>Bu projenin katkısı</b> dört kanıtı birlikte sınamak ve
+  her birini çıkarıp başarıdaki düşüşü ölçmektir.</p>
   <div class="kutu"><b>Araştırma soruları</b>
   <ul style="margin:2mm 0 0">
     <li>Hatta pasif bağlanan küçük bir cihaz saldırıları düşük yanlış alarmla yakalayabilir mi?</li>
@@ -112,47 +111,43 @@
 <section class="tam">
   <h2>Materyal ve Yöntem</h2>
   <div class="sekil">{{DUZENEK}}</div>
-  <p class="alt"><b>Şekil 1.</b> Kurulan gerçek test düzeneği. Üç STM32 slave'i tesis süreçlerini (sıcaklık, pompa,
-  tank) simüle eder, master onları sorgular. Bekçinin RS-485 sürücüsünde gönderme ucu donanımsal olarak kapalıdır
-  (DE = RE = GND): hatta <b>hiçbir zaman yazamaz</b>. Yeşil ESP32 kutusu: gerçek donanımda çalışan kablosuz ikinci
-  ölçüm yolu (ESP32/MQTT); pompa durumu ikinci fiziksel kanaldan okunup kablosuz yayılır. Elektriksel göz
-  (STM32F407) gelecek çalışmadır.</p>
+  <p class="alt"><b>Şekil 1.</b> Kurulan gerçek düzenek. Üç STM32 slave'i sıcaklık, pompa ve tank süreçlerini simüle eder. Bekçinin
+  gönderme ucu donanımsal olarak kapalıdır (DE = RE = GND): hatta <b>hiçbir zaman yazamaz</b>. ESP32'ler pompa ve tank
+  sinyalini slave'den ikinci bir kanalla okuyup MQTT ile yayar (bağımsız sensör değil). G071 ve Pi 5 arızalandığı için
+  yerlerine F401RE ve Pi 4 kullanıldı; elektriksel göz (STM32F407) gelecek çalışmadır.</p>
   <div class="sekil">{{AKIS}}</div>
   <p class="alt"><b>Şekil 2.</b> Tespit akışı. Her çerçeveden 12 öznitelik çıkarılır; son 64 çerçeve bir pencere
-  olarak yaklaşık 17 bin parametreli CNN–BiGRU–dikkat modeline verilir. Model ONNX ile Raspberry Pi üzerinde,
-  internete bağlanmadan çalışır.</p>
+  olarak yaklaşık 17 bin parametreli CNN–BiGRU–dikkat modeline verilir. Model ONNX ile Raspberry Pi 4 üzerinde,
+  internete bağlanmadan çalışır: <b>SCADA verisi tesisin dışına çıkmaz (gizlilik)</b>.</p>
 </section>
 
 <div class="kolon">
   <section>
     <h3 style="margin-top:0">14 saldırı ailesi, üç katman</h3>
-    <div class="uc">
-      <div><b>Ağ / protokol</b><span>sel, sahte komut, tekrar oynatma, sahte cevap, keşif, bozuk çerçeve, yayın</span></div>
-      <div><b>Fiziksel / sensör</b><span>yavaş kayma, sıçrama, donma, sapma, salınım</span></div>
-      <div><b>Gizli</b><span>düşük ve yavaş, eşzamanlı çok noktalı</span></div>
-    </div>
+    <p><b>Ağ / protokol (7):</b> sel, sahte komut, tekrar oynatma, sahte cevap, keşif, bozuk çerçeve, yayın ·
+    <b>Fiziksel / sensör (5):</b> yavaş kayma, sıçrama, donma, sapma, salınım · <b>Gizli (2):</b> düşük ve yavaş,
+    eşzamanlı çok noktalı.</p>
     <p>Saldırgan cihaz zararsız trafik de gönderir; böylece model "bu cihaz konuşuyorsa saldırıdır"
     kestirmesini öğrenemez. Her çerçeve saldırganın kaydıyla eşleştirilip <b>otomatik etiketlenir</b>.</p>
     <h3>Dört kanıt ve ablasyon</h3>
     <p><b>K1 içerik</b> (adres, fonksiyon kodu, CRC) · <b>K2 zamanlama</b> (hat sessizliği, ritim) ·
     <b>K3 süreç fiziği</b> (değer, değişim) · <b>K4 elektriksel iz</b> (vericinin sinyal biçimi).
     Her kanıt tek tek çıkarılıp model yeniden eğitildi (5 tekrar). Eğitim ve test <b>farklı kayıt
-    gecelerinden</b> alındı; model test verisini ezberleyemez.</p>
+    gecelerinden</b> alındı; model test gecesini önceden görmez.</p>
   </section>
 
   <section>
     <h2>Bulgular ve Tartışma</h2>
     <h3 style="margin-top:0">Gerçek düzenek <span class="etiket gercek">GERÇEK DONANIM</span></h3>
     <div class="rakam">
-      <div><b>0,756</b><span>görülmemiş kayıt gecesinde (G3) saldırı türü Makro-F1; kural 0,59 · RF 0,67 · XGBoost 0,61 — hepsini geçti</span></div>
-      <div><b>600/600</b><span>doğru Modbus cevabı: üç slave aynı hatta, her biri 200/200 (ort. 13,3 ms)</span></div>
-      <div><b>2 kablosuz kanal</b><span>pompa akışı (0↔15) ve tank seviyesi, 2 ESP32/MQTT ile gerçek donanımda doğrulandı</span></div>
+      <div><b>{{G_MAKRO}}</b><span>görülmemiş gecede (G3) saldırı türü Makro-F1 · RF {{G_RF}} · XGBoost {{G_XGB}} · kural {{G_KURAL}}*</span></div>
+      <div><b>%99</b><span>saldırı yakalama ({{G_YAK}}); ama yanlış alarm <b>{{G_FPR}}</b></span></div>
+      <div><b>600/600</b><span>doğru Modbus cevabı, üç slave aynı hatta (ort. 13,3 ms)</span></div>
     </div>
-    <p>Üç kayıt gecesinde saldırgan Pi 4'ün sahte pompa komutları bekçinin kaydında görülüp <b>otomatik
-    etiketlendi</b>; eğitim (G1+G2) ve test (G3) <b>farklı gecelerden</b> alındı. Zincir gerçek donanımda
-    uçtan uca çalışıyor ve model görülmemiş geceye genelliyor.</p>
-    <p><b>Donanımdan dersler:</b> 5 V gören RX bacağında dahili pull-up kapatıldı; Raspberry Pi UART'ı baytları
-    tamponda biriktirdiği için slave cevap süresi bekçide ölçülemiyor, hassas zamanlama elektriksel gözün işi.</p>
+    <p>Saldırgan Pi 4'ün saldırıları bekçinin kaydında <b>otomatik etiketlendi</b>; zincir gerçek donanımda
+    uçtan uca çalışıyor. Model saldırıları kaçırmıyor ama normal trafiğin yaklaşık üçte birinde de alarm
+    veriyor (sentetikte %{{FPR_YUZDE}}, gerçekte %{{G_FPR_YUZDE}}): sentetik veriden gerçek hatta geçişte
+    yanlış alarm en zayıf nokta. <span style="font-size:18pt;color:#5B6470">*Kural tabanı yalnız var/yok kararı verir.</span></p>
     <div class="panelsatir">
       <div class="panel"><img src="panel_saldiri.png" alt="Canlı panel"></div>
       <p class="alt"><b>Şekil 3.</b> Canlı panel: saldırı anında kırmızı ışık yanar; sınıf olasılıkları ve son
@@ -161,15 +156,15 @@
   </section>
 
   <section>
-    <h2>Teşekkür ve Kaynakça</h2>
-    <p style="font-size:19pt">Yönlendirmeleri ve sağladığı donanım için danışmanım Doç. Dr. Muammer Türkoğlu'na teşekkür ederim.</p>
-    <ol class="kaynak">
-      <li>Modbus Organization, <i>MODBUS Application Protocol Specification</i>, V1.1b3, 2012.</li>
-      <li>Modbus Organization, <i>MODBUS over Serial Line Specification and Implementation Guide</i>, V1.02, 2006.</li>
-      <li>TIA/EIA-485-A, <i>Electrical Characteristics of Generators and Receivers for Use in Balanced Digital Multipoint Systems</i>.</li>
-      <li><i>A Survey on Industrial Control System Testbeds and Datasets for Security Research</i>, arXiv:2102.05631, 2021.</li>
-      <li>T. Morris ve ark., Mississippi State University endüstriyel kontrol sistemi saldırı veri setleri.</li>
-    </ol>
+    <h3 style="margin-top:0">Saldırıyı mı, cihazı mı öğreniyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
+    <table>
+      <tr><th>Elektriksel izin kullanımı (Makro-F1)</th><th>Aynı cihaz</th><th>Görülmemiş cihaz</th></tr>
+      {{CIHAZ_SATIR}}
+    </table>
+    <p>İz modele verilince model saldırganın <b>cihazını ezberliyor</b>; bu yüzden iz modelin dışında, ayrı bir
+    beyaz liste kontrolü olarak öneriliyor. Ham veri paylaşmadan
+    iki tesisle yapılan federe öğrenme {{N_FED}} farklı tohumla tekrarlandı ve merkezî eğitime <b>denk</b> çıktı
+    ({{F_FED}} ve {{F_MER}}); önceki "federe daha iyi" bulgusu tekrarlarda doğrulanmadı.</p>
   </section>
 </div>
 
@@ -180,38 +175,41 @@
       <tr><th>Model (aynı 12 öznitelik)</th><th>Saldırı var/yok F1 ↑</th><th>Yanlış alarm ↓</th></tr>
       {{MODEL_SATIR}}
     </table>
-    <p>Kural tabanlı dedektör saldırıların önemli kısmını kaçırıyor, Random Forest ise çok yanlış alarm
-    veriyor; 64 çerçevelik pencereyi dizi olarak okuyan model ikisinde de önde.</p>
 
     <h3>Hangi kanıt ne katıyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
     {{GRAF_ABL}}
     <p class="alt"><b>Şekil 4.</b> 15 sınıflı Makro-F1, 5 tekrarın ortalaması. En büyük düşüş mesaj içeriği (K1)
-    çıkarılınca görülüyor. Saldırı türünü, özellikle fiziksel saldırıların alt türlerini ayırmak hâlâ zor.</p>
+    çıkarılınca görülüyor. Ana model "hat öznitelikleri"dir (K1 + K2 + register değeri); K4 eklenince başarı düşüyor
+    (nedeni soldaki "cihaz" tablosunda). K3 ve K4 sentetik veride simüle edildi; gerçek elektriksel iz ölçülmedi.</p>
 
-    <h3>Saldırıyı mı, cihazı mı öğreniyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
-    <table>
-      <tr><th>Elektriksel izin kullanımı (Makro-F1)</th><th>Aynı cihaz</th><th>Görülmemiş cihaz</th></tr>
-      {{CIHAZ_SATIR}}
-    </table>
-    <p>İz modele verilince model saldırganın <b>cihazını ezberliyor</b>; görmediği cihazda başarı düşüyor.
-    Bu yüzden iz, modelin dışında ayrı bir beyaz liste kontrolü olarak öneriliyor. Ham veri paylaşmadan
-    iki tesisle yapılan federe öğrenme ({{N_FED}} tekrar) merkezî eğitime denk çıktı ({{F_FED}} ve {{F_MER}}).</p>
   </section>
 
   <section>
     <h2>Sonuç ve Öneriler</h2>
     <ul>
-      <li>Hatta hiç yazamayan, düşük maliyetli bir uç cihazla Modbus RTU saldırılarını yerinde tespit etmek
-      mümkün; tesis verisi dışarı çıkmıyor.</li>
-      <li>En belirleyici kanıt mesaj içeriği. Yüksek doğruluk, modelin kestirme bir ipucuna (ör. cihaz izi)
-      yaslanıp yaslanmadığı sınanmadan güvenilir sayılmamalı.</li>
-      <li><b>Yapıldı:</b> üç gerçek kayıt gecesiyle eğitim/test ve iki kablosuz ESP32/MQTT ölçüm kanalı
-      (pompa akışı + tank seviyesi) gerçek donanımda çalıştırıldı.</li>
-      <li><b>Sıradaki adımlar:</b> STM32F407 ile elektriksel iz ölçümü, kablosuz kanalların kayıtlı
-      veriyle tam entegrasyonu, daha çok tesisle federe öğrenme.</li>
+      <li>Hatta yazamayan, düşük maliyetli bir uç cihaz (Raspberry Pi 4) saldırıları gerçek hatta yerinde
+      yakalıyor; çıkarım yerel olduğu için <b>tesis verisi dışarı çıkmıyor</b>.</li>
+      <li>En belirleyici kanıt mesaj içeriği. Yüksek doğruluk, kestirme bir ipucu (ör. cihaz izi) sınanmadan
+      güvenilir sayılmamalı.</li>
+      <li><b>6G bağlamı:</b> 6G'nin iki temel fikri olan uçta yapay zekâ ve ham veri paylaşmadan federe
+      öğrenme çalışan deneylerle gösterildi; radyo ve ağ dilimi kapsam dışı.</li>
+      <li><b>Sıradaki adımlar:</b> gerçek hatta yanlış alarmı düşürmek, STM32F407 ile elektriksel iz ölçümü,
+      kablosuz kanalı modele katmak; dil modeli eklenirse yerel (ör. Ollama) kullanmak.</li>
     </ul>
   </section>
 
+
+  <section>
+    <h2>Teşekkür ve Kaynakça</h2>
+    <p style="font-size:19pt">Yönlendirmeleri ve sağladığı donanım için danışmanım Doç. Dr. Muammer Türkoğlu'na teşekkür ederim.</p>
+    <ol class="kaynak">
+      <li>Modbus Organization, <i>MODBUS over Serial Line Specification</i>, V1.02, 2006.</li>
+      <li>H. Ochiai ve ark., Modbus/RS-485 attack detection on communication signals with machine learning, <i>IEEE Commun. Mag.</i>, 2023.</li>
+      <li>H. Polat, M. Türkoğlu, O. Polat, A. Şengür, DDoS detection in SDN-based SCADA systems based on deep recurrent neural networks, <i>Expert Syst. Appl.</i> 197, 2022.</li>
+      <li>A. Oyucu, H. Polat, M. Türkoğlu ve ark., Ensemble learning framework for DDoS detection in SDN-based SCADA systems, <i>Sensors</i> 24(1), 2024.</li>
+      <li>J. L. Fernández Belenguer ve ark., A review of federated learning in intrusion detection systems for IoT, arXiv:2204.12443, 2022.</li>
+    </ol>
+  </section>
 </div>
 
 </div>
