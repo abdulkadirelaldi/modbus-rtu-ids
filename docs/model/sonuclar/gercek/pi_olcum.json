@@ -1,0 +1,13 @@
+{
+ "aciklama": "P0-4 Bekci (Pi 4 Model B Rev 1.5) uc olcumleri, gercek test gecesi G3, gercek ONNX modeli. kurulum/p0_4_olcum.py ile olculdu (23 Aralik 2026, throttled=0x0). Normal-logit karar esigi (b=0.75) uygulanmis canli yol.",
+ "donanim": "Raspberry Pi 4 Model B Rev 1.5, 4 cekirdek, CPUExecutionProvider",
+ "onnx_cikarim_ms": {"ort": 0.741, "p50": 0.654, "p95": 0.823, "p99": 3.250, "tekrar": 2000},
+ "canli_islem_ms": {"ort": 1.993, "p50": 1.798, "p95": 4.251, "p99": 4.680, "pencere": 22993,
+                    "not": "oznitelik cikarimi + olcekleme + ONNX + karar (CanliCozumleyici.ekle)"},
+ "hat_hizi": {"medyan_cerceve_araligi_ms": 25.80, "cerceve_sn": 39, "pencere_suresi_sn": 1.65,
+              "not": "G3 gercek t_ns zaman damgalarindan"},
+ "alarm_gecikmesi_ms": {"atak_epizodu": 42, "olculen": 42, "kacirilan": 0,
+                        "ort": 242.5, "medyan": 0.0, "p95": 881.8,
+                        "bir_saniye_alti_yuzde": 95, "yarim_saniye_alti_yuzde": 93,
+                        "not": "atak ilk cercevesinden ilk KIRMIZI (saldiri) karara kadar, gercek t_ns ile"}
+}
