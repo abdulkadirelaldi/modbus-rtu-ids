@@ -69,3 +69,8 @@ int uyg_coil_yaz(uint16_t adr, uint8_t deger)
     (void)adr; (void)deger;
     return -1;
 }
+
+/* İkinci kanal: tank seviyesi 0..1000 (=0..100%). main_kart DAC ile analog
+ * voltaja çevirir; seviye ESP32'si analogRead ile okur. Kablolu (Modbus) ile
+ * kablosuz seviye büyük farkla ayrışırsa saldırı. */
+int uyg_kanal2(void) { return seviye_x10; }

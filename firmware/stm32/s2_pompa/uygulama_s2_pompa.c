@@ -70,3 +70,7 @@ int uyg_coil_yaz(uint16_t adr, uint8_t deger)
     if (adr == 0) { pompa_acik = deger ? 1 : 0; return 0; }
     return -1;
 }
+
+/* İkinci kanal: pompa durumu (dijital). Açıksa 1000, kapalıysa 0.
+ * akış ESP32'si bu pini dijital okur; pompa kapalı görünürken akış varsa saldırı. */
+int uyg_kanal2(void) { return pompa_acik ? 1000 : 0; }

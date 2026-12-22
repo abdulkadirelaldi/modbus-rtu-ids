@@ -30,4 +30,11 @@ uint8_t  uyg_coil(uint16_t adr, int *gecerli);        /* FC01 (0/1) */
 int uyg_holding_yaz(uint16_t adr, uint16_t deger);    /* FC06 / FC16 */
 int uyg_coil_yaz(uint16_t adr, uint8_t deger);        /* FC05 */
 
+/* İkinci fiziksel kanal (kablosuz ESP32'ye): kartın simüle ettiği süreç
+ * değeri, 0..1000 ölçekli; -1 = bu kartta ikinci kanal yok.
+ *   S2 pompa: pompa açıksa 1000, kapalıysa 0 -> dijital GPIO sürülür (akış ESP32).
+ *   S3 tank : seviye 0..1000 (=0..100%) -> DAC ile analog voltaja çevrilir (seviye ESP32).
+ * Sensör yerine slave'in simüle ettiği süreç, ikinci fiziksel kanaldan okunur. */
+int uyg_kanal2(void);
+
 #endif /* UYGULAMA_H */

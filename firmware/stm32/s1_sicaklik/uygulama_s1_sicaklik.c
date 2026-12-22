@@ -72,3 +72,6 @@ int uyg_coil_yaz(uint16_t adr, uint8_t deger)
     (void)adr; (void)deger;
     return -1;                /* coil yok */
 }
+
+/* S1'de ikinci (kablosuz) kanal yok. */
+int uyg_kanal2(void) { return -1; }

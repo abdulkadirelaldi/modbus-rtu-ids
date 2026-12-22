@@ -37,6 +37,18 @@
 #define DE_GONDER()  HAL_GPIO_WritePin(DE_PORT, DE_PIN, GPIO_PIN_SET)
 #define DE_DINLE()   HAL_GPIO_WritePin(DE_PORT, DE_PIN, GPIO_PIN_RESET)
 
+/* ---- İkinci fiziksel kanal (kablosuz ESP32'ye) ----
+ * F401 (pompa): dijital çıkış PA6 (Arduino D12). ESP32 digitalRead.
+ * L152 (tank) : DAC_OUT1 = PA4 analog voltaj. ESP32 analogRead. HAL DAC modülü
+ *               derlemede yok; saf register ile sürülür. */
+#if defined(STM32F401xE)
+  #define KANAL2_DIJITAL 1
+  #define K2_PORT  GPIOA
+  #define K2_PIN   GPIO_PIN_6
+#elif defined(STM32L152xE)
+  #define KANAL2_DAC 1
+#endif
+
 UART_HandleTypeDef huart1;
 
 #define RX_BOY 256
@@ -96,6 +108,42 @@ static void gpio_kur(void)
     g.Pull = GPIO_NOPULL;
     g.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOA, &g);
+}
+
+/* İkinci kanal çıkışını kur (karta göre dijital GPIO ya da DAC). */
+static void kanal2_kur(void)
+{
+#if defined(KANAL2_DIJITAL)
+    GPIO_InitTypeDef g = {0};
+    HAL_GPIO_WritePin(K2_PORT, K2_PIN, GPIO_PIN_RESET);
+    g.Pin = K2_PIN;
+    g.Mode = GPIO_MODE_OUTPUT_PP;
+    g.Pull = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(K2_PORT, &g);
+#elif defined(KANAL2_DAC)
+    GPIO_InitTypeDef g = {0};
+    g.Pin = GPIO_PIN_4;                 /* PA4 = DAC_OUT1, analog */
+    g.Mode = GPIO_MODE_ANALOG;
+    g.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &g);
+    RCC->APB1ENR |= RCC_APB1ENR_DACEN;  /* DAC saati */
+    DAC->CR = DAC_CR_EN1;               /* kanal1 aç, çıkış tamponu açık (BOFF1=0) */
+#endif
+}
+
+/* 0..1000 ölçekli süreç değerini ikinci kanala yaz; -1 = kanal yok. */
+static void kanal2_yaz(int deger)
+{
+    if (deger < 0) return;
+#if defined(KANAL2_DIJITAL)
+    HAL_GPIO_WritePin(K2_PORT, K2_PIN, deger > 0 ? GPIO_PIN_SET : GPIO_PIN_RESET);
+#elif defined(KANAL2_DAC)
+    if (deger > 1000) deger = 1000;
+    DAC->DHR12R1 = (uint32_t)deger * 4095u / 1000u;   /* 12-bit sağa dayalı */
+#else
+    (void)deger;
+#endif
 }
 
 /* HAL_UART_Init bunu çağırır (CubeMX'te stm32xx_hal_msp.c'deki karşılığı). */
@@ -175,6 +223,7 @@ int main(void)
     HAL_Init();
     saat_kur();
     gpio_kur();
+    kanal2_kur();
     usart1_kur();
 
     DE_DINLE();
@@ -207,6 +256,7 @@ int main(void)
         }
         if (simdi - son_fizik >= 100) {
             uyg_guncelle(simdi - son_fizik);
+            kanal2_yaz(uyg_kanal2());      /* süreci ikinci fiziksel kanala yansıt */
             son_fizik = simdi;
         }
     }

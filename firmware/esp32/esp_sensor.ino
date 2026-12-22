@@ -1,18 +1,19 @@
 /*
- * esp_sensor.ino — Kablosuz (IIoT) sensör düğümü: ESP32 + WiFi + MQTT.
+ * esp_sensor.ino — Kablosuz (IIoT) ölçüm düğümü: ESP32 + WiFi + MQTT.
  *
- * İki ESP32 kartı bu firmware ile çalışır; her biri tek sensör yayınlar:
- *   - akış sensörü  -> tesis/akis    (L/dak)
- *   - seviye sensörü -> tesis/seviye (%)
- * Hangi rol olduğunu aşağıdaki SENSOR_TIPI seçer. Mesaj biçimi Python tarafıyla
- * birebir aynıdır (ortak/mqtt_ortak.py):  {"sensor":"akis","deger":12.34,"ts_ns":...}
+ * İki ESP32 kartı bu firmware ile çalışır; her biri tek değer yayınlar. Fiziksel
+ * sensör YOKTUR: değer, STM32 slave'inin simüle ettiği süreçten İKİNCİ BİR FİZİKSEL
+ * KANALDAN okunur (slave Modbus'tan bağımsız olarak bu kanalı da sürer):
+ *   - akış  : pompa slave'i (F401) pompa açıkken bir GPIO'yu HIGH yapar; ESP32 bunu
+ *             DİJİTAL okur. Açık -> akış>0, kapalı -> akış 0.
+ *   - seviye: tank slave'i (L152) seviyeyi DAC ile analog voltaja çevirir; ESP32 bunu
+ *             ADC ile (analogRead) okur ve %'ye çevirir.
+ * Rolü aşağıdaki SENSOR_TIPI seçer. Mesaj biçimi Python tarafıyla birebir aynı
+ * (ortak/mqtt_ortak.py):  {"sensor":"akis","deger":12.34,"ts_ns":...}
  *
  * Gereken kütüphaneler (Arduino IDE / arduino-cli):
  *   - PubSubClient (Nick O'Leary)
  *   - WiFi (ESP32 çekirdeğiyle gelir)
- *
- * Donanımsız test aşamasında testbed/esp_sim.py aynı işi yapar; kart gelince bu
- * firmware yüklenir ve broker adresi WIFI/BROKER sabitlerine yazılır.
  */
 #include <WiFi.h>
 #include <PubSubClient.h>
@@ -22,13 +23,18 @@
 #define SENSOR_SEVIYE  1
 #define SENSOR_TIPI    SENSOR_AKIS      // bu kartın rolü: SENSOR_AKIS veya SENSOR_SEVIYE
 
-const char* WIFI_SSID = "tesis-agi";
-const char* WIFI_PAROLA = "degistir";
-const char* BROKER = "192.168.1.50";    // Raspberry Pi 5'in IP'si (mosquitto broker)
+// WiFi: aşağıdaki iki satırı KENDİ ağının bilgileriyle doldur (ESP32 ile broker aynı ağda olmalı).
+const char* WIFI_SSID   = "WIFI_ADI_BURAYA";
+const char* WIFI_PAROLA = "WIFI_SIFRESI_BURAYA";
+const char* BROKER      = "192.168.1.10";   // bekçi Pi (mosquitto broker)
 const int   BROKER_PORT = 1883;
 
-const int   SENSOR_PIN = 34;            // analog giriş (ADC1_CH6)
+// Girişler (STM32 slave'in ikinci kanalı buraya bağlanır; ortak GND şart):
+const int   AKIS_PIN   = 27;            // dijital giriş: pompa slave PA6 -> bu pin
+const int   SEVIYE_PIN = 34;            // analog giriş (ADC1_CH6): tank slave PA4(DAC) -> bu pin
 const unsigned long YAYIN_MS = 500;     // 2 Hz
+
+const float AKIS_ACIK_LDAK = 15.0f;     // pompa açıkken yayınlanan nominal akış (L/dak)
 
 // ----- durum -----
 WiFiClient wifiIstemci;
@@ -51,22 +57,31 @@ void mqttBaglan() {
   }
 }
 
-// Ham ADC değerini (0..4095) fiziksel birime çevir. Gerçek sensöre göre ayarlanır.
-float olcumuCevir(int ham) {
+// Bu kartın ölçtüğü değeri fiziksel birime çevirir.
+float olcumuOku() {
 #if SENSOR_TIPI == SENSOR_AKIS
-  return ham * (30.0f / 4095.0f);       // 0..30 L/dak varsayımı
+  // Pompa açıksa (pin HIGH) nominal akış, kapalıysa 0.
+  return (digitalRead(AKIS_PIN) == HIGH) ? AKIS_ACIK_LDAK : 0.0f;
 #else
-  return ham * (100.0f / 4095.0f);      // 0..100 %
+  // DAC voltajı 0..~3.3V = seviye 0..100%. 8 örnek ortalaması (gürültü azaltma).
+  long toplam = 0;
+  for (int i = 0; i < 8; i++) { toplam += analogRead(SEVIYE_PIN); delay(1); }
+  float ham = toplam / 8.0f;              // 0..4095
+  float yuzde = ham * (100.0f / 4095.0f);
+  if (yuzde < 0) yuzde = 0; if (yuzde > 100) yuzde = 100;
+  return yuzde;
 #endif
 }
 
 void setup() {
 #if SENSOR_TIPI == SENSOR_AKIS
   konu = "tesis/akis";  sensorAdi = "akis";
+  pinMode(AKIS_PIN, INPUT);
 #else
   konu = "tesis/seviye"; sensorAdi = "seviye";
-#endif
   analogReadResolution(12);
+  analogSetPinAttenuation(SEVIYE_PIN, ADC_11db);   // ~0..3.3V aralığı
+#endif
   wifiBaglan();
   mqtt.setServer(BROKER, BROKER_PORT);
 }
@@ -78,7 +93,7 @@ void loop() {
   unsigned long simdi = millis();
   if (simdi - sonYayin >= YAYIN_MS) {
     sonYayin = simdi;
-    float deger = olcumuCevir(analogRead(SENSOR_PIN));
+    float deger = olcumuOku();
     // ts_ns yerine kartta ms kullanıyoruz; ağ geçidi kendi saatini esas alır.
     char yuk[96];
     snprintf(yuk, sizeof(yuk),
