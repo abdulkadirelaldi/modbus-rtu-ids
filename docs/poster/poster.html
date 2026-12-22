@@ -92,8 +92,8 @@
   saldırı var/yok kararında <b>0,990 F1</b> ve <b>0,035 yanlış alarm</b> oranına ulaştı. Ardından
   hattan <b>üç gerçek kayıt gecesi</b> alındı; ikisiyle eğitilen model, görülmemiş üçüncü gecede saldırı
   türünü <b>0,756 Makro-F1</b> ile ayırarak kural tabanı, Random Forest ve XGBoost yöntemlerinin tümünü
-  geçti. Pompanın gerçek durumunu <b>kablosuz ikinci yoldan (ESP32/MQTT)</b> yayan çapraz kontrol kanalı
-  gerçek donanımda çalıştırıldı.</p>
+  geçti. Pompa akışını (dijital) ve tank seviyesini (analog/DAC) <b>kablosuz ikinci yoldan (ESP32/MQTT)</b>
+  yayan iki çapraz kontrol kanalı gerçek donanımda çalıştırıldı.</p>
 </section>
 
 <section>
@@ -146,7 +146,7 @@
     <div class="rakam">
       <div><b>0,756</b><span>görülmemiş kayıt gecesinde (G3) saldırı türü Makro-F1; kural 0,59 · RF 0,67 · XGBoost 0,61 — hepsini geçti</span></div>
       <div><b>600/600</b><span>doğru Modbus cevabı: üç slave aynı hatta, her biri 200/200 (ort. 13,3 ms)</span></div>
-      <div><b>akış 0↔15</b><span>pompa durumu kablosuz ikinci yoldan (ESP32/MQTT) gerçek donanımda doğrulandı</span></div>
+      <div><b>2 kablosuz kanal</b><span>pompa akışı (0↔15) ve tank seviyesi, 2 ESP32/MQTT ile gerçek donanımda doğrulandı</span></div>
     </div>
     <p>Üç kayıt gecesinde saldırgan Pi 4'ün sahte pompa komutları bekçinin kaydında görülüp <b>otomatik
     etiketlendi</b>; eğitim (G1+G2) ve test (G3) <b>farklı gecelerden</b> alındı. Zincir gerçek donanımda
@@ -205,10 +205,10 @@
       mümkün; tesis verisi dışarı çıkmıyor.</li>
       <li>En belirleyici kanıt mesaj içeriği. Yüksek doğruluk, modelin kestirme bir ipucuna (ör. cihaz izi)
       yaslanıp yaslanmadığı sınanmadan güvenilir sayılmamalı.</li>
-      <li><b>Yapıldı:</b> üç gerçek kayıt gecesiyle eğitim/test ve kablosuz ESP32/MQTT ikinci ölçüm yolu
-      (pompa akışı) gerçek donanımda çalıştırıldı.</li>
-      <li><b>Sıradaki adımlar:</b> tank seviyesi için ikinci ESP32 kanalı, STM32F407 ile elektriksel iz
-      ölçümü, daha çok tesisle federe öğrenme.</li>
+      <li><b>Yapıldı:</b> üç gerçek kayıt gecesiyle eğitim/test ve iki kablosuz ESP32/MQTT ölçüm kanalı
+      (pompa akışı + tank seviyesi) gerçek donanımda çalıştırıldı.</li>
+      <li><b>Sıradaki adımlar:</b> STM32F407 ile elektriksel iz ölçümü, kablosuz kanalların kayıtlı
+      veriyle tam entegrasyonu, daha çok tesisle federe öğrenme.</li>
     </ul>
   </section>
 

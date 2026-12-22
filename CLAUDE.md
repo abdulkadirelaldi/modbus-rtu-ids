@@ -175,12 +175,19 @@ Sırada:
    libleri çok büyük/yavaş indi → 2.0.17). ESP otomatik indirme moduna geçmez → elle BOOT tut+EN+bırak.
    **esp_sensor.ino WiFi ŞİFRESİ: IDE dosyayı `firmware/esp32/esp_sensor/`'a taşıdı, orada şifre VAR,
    .gitignore'da, ASLA commit etme.** Repo'daki `firmware/esp32/esp_sensor.ino` placeholder.
-   STM32 ikinci kanal: F401 dijital PA6 (pompa), L152 DAC PA4 (tank, register ile). S2 `s2_kanal.bin`
-   flashlı. **Seviye/tank kanalı (increment 2) KALDI:** L1 HAL paketi (`stm32l1xx_hal_driver`) laptopta
-   YOK → S3 derlenemiyor; indirilmeli. 2. ESP32 seviye (analog pin34) için.
-   **DİKKAT: bekçi Pi 22 Ara ~22:03 kendiliğinden REBOOT oldu** (güç?) → broker+panel+/tmp gitti; reboot
-   sonrası elle yeniden başlat (broker: scratchpad/broker1884.sh; panel: kurulum/demo_baslat.sh — Pi'de yok,
-   scp'le). Pi deposu git DEĞİL, yeni dosyalar scp ile gider.
+   STM32 ikinci kanal: F401 dijital PA6 (pompa), L152 DAC PA4 (tank, register ile). S2 `s2_kanal.bin`,
+   S3 `s3_kanal.bin` flashlı. **SEVİYE KANALI DA GERÇEK ✅ (22 Ara gece):** L1 paketi indirildi,
+   S3 DAC ile derlendi+flashlandı (OpenOCD `target/stm32l1.cfg`, Cortex-M3), 2. ESP32 `SENSOR_SEVIYE`
+   olarak COM8'e flashlandı (IP .13), tank PA4(A2)→ESP32 GPIO34+GND bağlandı. `tesis/seviye` tankın
+   DAC gerilimini yansıtıp değişiyor (34→16, boşalma). Akış ESP IP .12 COM7, seviye ESP .13 COM8.
+   ESP sensör tipi: `#define SENSOR_TIPI` satır 24 (flashtan önce SEVIYE yap, sonra AKIS'a geri al;
+   dosya gitignore'da, şifre var, grep/sed ile değiştir echo etmeden).
+   **DİKKAT: bekçi Pi 22 Ara gece İKİ KEZ kendiliğinden REBOOT oldu** (~22:03 ve ~23:1x, ikisi de kart
+   takıp çıkarırken) → her seferinde broker+panel+/tmp gitti. `vcgencmd get_throttled`=0x0 (kronik
+   undervoltage YOK) → muhtemelen güç kablosu teması oynuyor; SERGİDE GÜÇ KABLOSUNU SABİTLE. Reboot
+   sonrası elle yeniden başlat (broker: scratchpad/broker1884.sh scp+bash; panel: demo_baslat.sh scp+bash
+   — Pi deposu git DEĞİL). İleride: broker+panel'i @reboot/systemd ile otomatik başlatmak reboot'u
+   kendiliğinden toparlar (yapılmadı).
 
 6. ~~Gerçek veriyle eğitim/tabanlar~~ ✅ (22 Ara). **Üç gece de ✅:** G1 yogun 47281, G2 sakin 23265,
    G3 mudahale 23056 çerçeve; 14 aile eşleşti. Eğitim G1+G2, test G3. **CNN-BiGRU G3 Makro-F1 0.756**

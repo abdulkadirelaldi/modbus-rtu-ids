@@ -108,7 +108,7 @@ code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 
 <p>N0, danışman önerisiyle eklenmiştir: saldırıların tamamı tek cihazdan gelirse model saldırıyı değil o cihazı öğrenebilir; saldırgan cihazın meşru trafik de göndermesi bu kısayolu zorlaştırır. N0 bilinçli olarak master'ın süreç sorgularının (FC04) kopyası değildir; bayt bayt aynı bir okuma içerik olarak tekrar oynatma saldırısından ayırt edilemez.</p>
 
 <h2 class="sayfa">5. Sistem mimarisi</h2>
-<p>Sistem; saldırıların sahnelendiği bir test tesisi ve bu tesisi yalnız dinleyen akıllı ağ geçidinden oluşur. Kablolu tarafta SCADA master üç slave'i RS-485 üzerinden sorgular; kablosuz tarafta ESP32 düğümleri aynı süreci (pompa akışı, tank seviyesi) MQTT ile ikinci bir yoldan ölçer. Bu kablosuz çapraz-kontrol yolu akış kanalında gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12); tank seviyesi kanalı sürmektedir. Ağ geçidi her iki kaynağı dinler, kararı yerinde verir ve panel ile trafik ışığında gösterir.</p>
+<p>Sistem; saldırıların sahnelendiği bir test tesisi ve bu tesisi yalnız dinleyen akıllı ağ geçidinden oluşur. Kablolu tarafta SCADA master üç slave'i RS-485 üzerinden sorgular; kablosuz tarafta ESP32 düğümleri aynı süreci (pompa akışı, tank seviyesi) MQTT ile ikinci bir yoldan ölçer. Bu kablosuz çapraz-kontrol yolu her iki kanalda da — pompa akışı (dijital) ve tank seviyesi (analog/DAC) — gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12). Ağ geçidi her iki kaynağı dinler, kararı yerinde verir ve panel ile trafik ışığında gösterir.</p>
 <figure>MIMARI_SVG<figcaption>Şekil 1 — Hibrit SCADA/IIoT düzeneği ve yalnız dinleyen ağ geçidi.</figcaption></figure>
 <table>
 <tr><th style="width:20%">Adım</th><th>Görev ve uygulama</th></tr>
@@ -129,7 +129,7 @@ code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 
 <tr><td>Saldırgan</td><td>Raspberry Pi 4 + Waveshare USB-RS485</td><td>Saldırı programını uygular, gönderdiği her çerçeveyi kaydeder</td></tr>
 <tr><td>Ağ geçidi (bekçi)</td><td>Raspberry Pi 4 + MAX485 (DE=GND) + trafik ışığı</td><td>Pasif dinleme, tespit, panel</td></tr>
 <tr><td>Elektriksel göz <i>(gelecek çalışma)</i></td><td>STM32F407 Discovery (çift eşzamanlı ADC, ~1,3 Msps/tel)</td><td>Hattın A/B gerilimini örnekleyip verici izini çıkarır; bu çalışmada kurulmadı (Bölüm 14)</td></tr>
-<tr><td>Kablosuz sensörler</td><td>2× ESP32 (MQTT)</td><td>Pompa akışı gerçek donanımda kuruldu ve çalıştırıldı (Bölüm 12); tank seviyesi kanalı sürüyor</td></tr>
+<tr><td>Kablosuz sensörler</td><td>2× ESP32 (MQTT)</td><td>Pompa akışı (dijital) ve tank seviyesi (analog/DAC) kanallarının ikisi de gerçek donanımda kuruldu ve çalıştırıldı (Bölüm 12)</td></tr>
 </table>
 <p>Üç slave'den ikisi (S1, S2) STM32F4, biri (S3) STM32L1 ailesindendir; başlangıçta S1 için planlanan NUCLEO-G071RB kartının USB girişi arızalandığından yerine ikinci bir NUCLEO-F401RE kullanılmıştır. Elektriksel-iz karşılaştırması yine iki ayrı işlemci ailesi üzerinden yapılabilir. Ortak bir Modbus RTU slave motoru (FC01/03/04/05/06/16 ve istisna cevapları) C dilinde yazılmış, 19 birim testiyle Python tarafının CRC'siyle birebir doğrulanmıştır; kartlar yalnız register haritası ve fizik modelinde ayrışır. Firmware, STM32 HAL ile CubeIDE'ye bağımlı olmadan derlenir. HAL kütüphanesi parite/çerçeve hatasında alımı durdurduğundan, hata geri çağırımı alımı yeniden başlatır; aksi hâlde bir slave hattaki ilk çakışmadan sonra cevap vermez hâle gelir.</p>
 <p>Donanımdan bağımsız geliştirme için aynı yazılım bileşenleri (master, slave simülatörü, dinleyici, saldırgan) sözde terminal tabanlı bir <b>sanal RS-485 hattında</b> da çalışır. Sanal hat bayt sürelerini ve çakışmaları modeller; sentetik veri bu hatta gerçek bileşenlerle üretilmiştir.</p>
@@ -185,7 +185,7 @@ TARTISMA
 
 <h2>14. Sınırlılıklar ve gelecek çalışmalar</h2>
 <ul>
-<li><b>Sentetik kanıtlar:</b> K4 (elektriksel iz) sentetik veride simülasyondur ve gerçek ölçümle sınanmalıdır. K3'ün kablosuz çapraz-kontrolü için ESP32/MQTT yolu akış kanalında gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12), ancak G1–G3 kayıtlarına dahil edilmemiştir; tam entegrasyon ve tank seviyesi kanalı sürmektedir.</li>
+<li><b>Sentetik kanıtlar:</b> K4 (elektriksel iz) sentetik veride simülasyondur ve gerçek ölçümle sınanmalıdır. K3'ün kablosuz çapraz-kontrolü için ESP32/MQTT yolu her iki kanalda da (pompa akışı dijital, tank seviyesi analog/DAC) gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12), ancak G1–G3 kayıtlarına dahil edilmemiştir; kayıtlı veriyle tam entegrasyon gelecek iştir.</li>
 <li><b>Veri boyutu:</b> test oturumu yaklaşık 400 penceredir; standart sapmalar bu yüzden ±0,04 civarındadır. Daha uzun gece kayıtları planlanmıştır.</li>
 <li><b>Fiziksel alt türler:</b> yavaş kayma, sıçrama, donma, sapma ve salınım aynı "sahte cevap" vektörüyle gelir; alt türlerin ayrımı zordur ve 15 sınıflı Makro-F1'i düşürür. Saldırı var/yok kararı bundan etkilenmez.</li>
 <li><b>Elektriksel kanal:</b> öğrenilmiş modele girmeyen, kurulumda kaydedilen meşru cihaz izleriyle karşılaştıran bir beyaz liste kanalı olarak gerçek ölçümle değerlendirilecektir.</li>
