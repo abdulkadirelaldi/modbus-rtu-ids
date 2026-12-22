@@ -123,7 +123,22 @@ Sırada:
    S1 = F401RE kalır. Hoca belgelerindeki "üç farklı işlemci ailesi (G071/F401/L152)" artık İKİ aile
    (F4 ×2, L1). Final raporda açıkça yazılacak: G071'in USB girişi arızalandı, yerine F401RE; elektriksel
    iz karşılaştırması iki aile + aynı modelden iki kart üzerinden yapılır.
-3. Pi 5 bekçi dinlemesi, trafik ışığı, panel
+3. Pi 5 bekçi dinlemesi, trafik ışığı, panel. **22 Aralık sabah durumu:** SD kart (Imager 2.1, Trixie 64-bit,
+   hostname `bekci`, kullanıcı `abdulkadir`, Wi-Fi SUPERONLINE_Wi-Fi_54D6) yazıldı. **Pi 5 AÇILMIYOR:** yalnız
+   kırmızı LED; Dramex 5V 3A ile yeşil bir kez yanıp sönüp kırmızıya dönüyor. Envanterde "Pi 5 + 27 W adaptör"
+   yazıyor, resmi adaptör var mı sorulacak. Elde Pi 4 Model B ×3 (Rev 1.5, 8 GB), SD ×2. Aynı kart **Pi 4'te
+   çalışıyor**: IP 192.168.1.10 (`bekci.local` laptoptan çözülmüyor, IP kullan), ilk açılış ~8 dk.
+   Laptop SSH anahtarı (`~/.ssh/id_ed25519`) Pi'ye eklendi → Claude parolasız bağlanır; `sudo` PAROLA
+   İSTER → sudo'lu komutları kullanıcı kendi PowerShell'inde `ssh -t ... "sudo ..."` ile çalıştırır.
+   Uzun komutlar yapıştırınca satıra bölünüp bozuluyor: betiği scp ile gönder, tek kısa satırla çalıştır.
+   PS 5.1 ssh argümanında iç çift tırnakları siler: uzak komutu tek tırnakla ver.
+   Kod `~/modbus-rtu-ids`, `pi5_bekci_kur.sh` çalıştı (hepsi ✅). Pi 4 için `config.txt`'ye `[pi4]
+   dtoverlay=disable-bt [all]` eklendi (mini UART parity desteklemez) → GPIO14/15 = TXD0/RXD0, ttyAMA0 ✓.
+   SIRADAKİ: bekçi MAX485 (4. çip, "şüpheli" diye ayrılan; sorun kablodaydı) 34–37. sütun, çentik 34:
+   köprü b35–b36, c36–c37, a37→GND rayı, j37→GND rayı, hat h25→h35 (B), g26→g36 (A), bölücü
+   680 c34–c40, 680 d40–d43, 680 b43–b46, a46→GND rayı; Pi: 5V pin 2→j34, GND pin 6→ray, GPIO15 pin 10→a40.
+   Pi kapalıyken bağla. Sonra `gateway.dinle --port /dev/ttyAMA0 --goster`. Rapor: bekçi Pi 4'te kalırsa
+   "Pi 5 gecikme ölçümü" sözü düzeltilecek.
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
 6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
