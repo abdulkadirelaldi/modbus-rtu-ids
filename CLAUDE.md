@@ -224,3 +224,14 @@ Saat ve teslim biçimi (PDF/sunum/demo) bilinmiyor, sor.
 Karar noktası: 20 Aralık akşamı üç kayıt tamam değilse eksik kayıtla sonuç uydurma; sentetik sonuçlar +
 eldeki gerçek hat testi dürüstçe, ayrı verilir. Tek gerçek oturum varsa yalnız test olarak kullanılır
 (sentetikle eğitilmiş model) ve böyle yazılır.
+
+## P0 ilerleme (HP ajani, 23 Aralik)
+- **P0-1 YANLIS ALARM — BITTI.** Teshis: G3'te 131/359 normal pencere yanlis alarm; 116'si X1
+  (low-and-slow) sinifina (normale benzer tasarim), %98.5'inde normal 2. en yuksek, saldiriya komsu
+  DEGIL -> marjinal yanlis siniflama. Dogrulamada (G1+G2) yanlis alarm 0.514 (G3'ten yuksek) -> dagilim
+  kaymasi degil, dogrulamada cozulebilir. Care: normal-logit karar onyargisi b, SADECE G1+G2 dogrulama
+  makro-F1'ini maksimize ederek secildi (b=0.75), G3 bir kez olculdu. SONUC (G3): yanlis alarm
+  0.365->0.156, makro-F1 0.756->0.761, yakalama 0.991->0.955, normal recall 0.635->0.844. Kod:
+  docs/rapor/gercek_uret.py (esik_sec + _tahmin), esik models/gercek/esik.json'a yazildi, rapor yeniden
+  uretildi. **POSTER sayilari (ham.ana) degisti (0.756->0.761, YA 0.365->0.156): poster hocaya onaya
+  gidecegi icin kullaniciya SORULDU, henuz regenerate EDILMEDI.**
