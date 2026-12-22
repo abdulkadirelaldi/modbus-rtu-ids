@@ -9,6 +9,7 @@ Hem gerçek hatta (seri) hem tekrar (CSV) kaynağıyla çalışır; panel bunu b
 """
 from __future__ import annotations
 
+import json
 from collections import deque
 from pathlib import Path
 
@@ -33,6 +34,16 @@ class CanliCozumleyici:
         self.ort_ = z["ort"].astype(np.float32)
         self.std = z["std"].astype(np.float32)
         self.siniflar = [str(s) for s in z["siniflar"]]
+        self.normal_idx = self.siniflar.index("normal") if "normal" in self.siniflar else 0
+        # P0-1 karar eşiği: normal sınıfına önyargı (G1+G2 doğrulamasında seçildi).
+        # esik.json yoksa 0 -> davranış değişmez. Yanlış alarmı düşürür.
+        self.normal_onyargi = 0.0
+        esik_yol = Path(model_yol).parent / "esik.json"
+        if esik_yol.exists():
+            try:
+                self.normal_onyargi = float(json.loads(esik_yol.read_text(encoding="utf-8")).get("normal_bias", 0.0))
+            except Exception:
+                self.normal_onyargi = 0.0
         self.tampon: deque[dict] = deque(maxlen=PENCERE)
         self.tesis = {"sicaklik": None, "akim": None, "seviye": None}
 
@@ -61,7 +72,9 @@ class CanliCozumleyici:
 
         X = satir_ozellikleri(list(self.tampon))            # (64,12)
         X = ((X - self.ort_) / self.std).astype(np.float32)[None]  # (1,64,12)
-        puan = self.oturum.run(None, {"pencere": X})[0][0]
+        puan = self.oturum.run(None, {"pencere": X})[0][0].copy()
+        if self.normal_onyargi:
+            puan[self.normal_idx] += self.normal_onyargi   # P0-1 karar eşiği
         olasilik = _softmax(puan)
         idx = int(olasilik.argmax())
         sinif = self.siniflar[idx]

@@ -21,7 +21,7 @@ import serial
 from ortak import harita as H
 from ortak.modbus_rtu import cerceve_olustur, crc_gecerli_mi
 
-KART = {1: "S1 sıcaklık (G071RB)", 2: "S2 pompa (F401RE)", 3: "S3 tank (L152RE)"}
+KART = {1: "S1 sıcaklık (F401RE)", 2: "S2 pompa (F401RE)", 3: "S3 tank (L152RE)"}
 OLCEK = {1: ("sıcaklık", 10, "°C"), 2: ("akım", 100, "A"), 3: ("seviye", 10, "%")}
 
 
