@@ -137,8 +137,15 @@ Sırada:
    SIRADAKİ: bekçi MAX485 (4. çip, "şüpheli" diye ayrılan; sorun kablodaydı) 34–37. sütun, çentik 34:
    köprü b35–b36, c36–c37, a37→GND rayı, j37→GND rayı, hat h25→h35 (B), g26→g36 (A), bölücü
    680 c34–c40, 680 d40–d43, 680 b43–b46, a46→GND rayı; Pi: 5V pin 2→j34, GND pin 6→ray, GPIO15 pin 10→a40.
-   Pi kapalıyken bağla. Sonra `gateway.dinle --port /dev/ttyAMA0 --goster`. Rapor: bekçi Pi 4'te kalırsa
-   "Pi 5 gecikme ölçümü" sözü düzeltilecek.
+   Rapor: bekçi Pi 4'te kalırsa "Pi 5 gecikme ölçümü" sözü düzeltilecek.
+   **BEKÇİ HATTA, ÇALIŞIYOR (22 Aralık 14:34):** yukarıdaki bağlantı kuruldu (4. çip "MAX485CPA 0422" sağlam).
+   Bekçi bağlıyken S1–S3 200/200. `gateway.dinle` 40 sn: 550 çerçeve, 1 bozuk (başlangıçta yarım çerçeve);
+   istek 274, cevap 275, hepsi CRC ok. Python başlangıcı Pi 4'te ~10 sn: kayıttan önce dinleyiciyi erken başlat.
+   **ZAMANLAMA SINIRI (önemli, raporda yazılacak):** PL011 UART baytları FIFO'da tutup ~1,7 ms sessizlikten
+   sonra (ya da FIFO yarı dolunca) teslim ediyor. Bir istek (8 B) + cevap (7 B) = 15 bayt TEK okumada geliyor
+   (20/20 ölçüm) → cevabın `t_ns`'i isteğinkiyle aynı, cevap `bosluk_us` = 0 (268/275). İstekler arası boşluk
+   (~62 ms) ölçülebiliyor; slave dönüş süresi ÖLÇÜLEMİYOR. Gerçek veriyle eğitim kendi içinde tutarlı olur ama
+   sentetik veriyle (cevap boşluğu > 0) dağılım farkı var. Hassas zamanlama F407 gözüyle (ADC) gelir.
 4. Pi 4 saldırgan, tek saldırı denemesi
 5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
 6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
