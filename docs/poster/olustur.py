@@ -1,7 +1,7 @@
 """Bitirme sergisi posteri: 70 x 100 cm dikey (bölüm poster kılavuzu).
     .venv/bin/python docs/poster/olustur.py   ->  poster.html, Poster_Abdulkadir_Elaldi.pdf, .png
 Sentetik sayılar docs/model/sonuclar/*, gerçek veri sayıları docs/model/sonuclar/gercek/sonuc.json'dan okunur;
-hat testi sayıları (600/600, 13,3 ms) CLAUDE.md'deki ölçümlerdir. PDF tek sayfa değilse betik HATA verir.
+Pi 4 ölçümleri sonuclar/gercek/pi_olcum.json'dan; hat testi sayıları (600/600, 13,3 ms) CLAUDE.md'deki ölçümlerdir. PDF tek sayfa değilse betik HATA verir.
 """
 import json
 import re
@@ -160,6 +160,10 @@ def main():
 
     g = json.loads((M / "sonuclar/gercek/sonuc.json").read_text(encoding="utf-8"))["ham"]
     gt = g["taban"]
+    pi = json.loads((M / "sonuclar/gercek/pi_olcum.json").read_text(encoding="utf-8"))
+
+    def yuzde(x):
+        return f"{100 * x:.1f}".replace(".", ",")
 
     sablon = (P / "poster_sablon.html").read_text(encoding="utf-8")
     alanlar = {
@@ -172,6 +176,12 @@ def main():
         "G_FPR": v(g["ana"]["yanlis_alarm"]), "G_FPR_YUZDE": f'{100 * g["ana"]["yanlis_alarm"]:.1f}'.replace(".", ","),
         "G_RF": v(gt["RandomForest"]), "G_XGB": v(gt["XGBoost"]), "G_KURAL": v(gt["Kural tabanlı (ikili)"]),
         "FPR_YUZDE": f"{100 * cnn_fpr:.1f}".replace(".", ","),
+        "G_YAK_YUZDE": yuzde(g["ana"]["yakalama"]), "G_ONCE_FPR_YUZDE": yuzde(g["ana"]["once"]["yanlis_alarm"]),
+        "G_ONCE_YAK_YUZDE": yuzde(g["ana"]["once"]["yakalama"]),
+        "PI_ONNX": f'{pi["onnx_cikarim_ms"]["ort"]:.2f}'.replace(".", ","),
+        "PI_ALARM_ORT": f'{pi["alarm_gecikmesi_ms"]["ort"]:.0f}',
+        "PI_1SN": str(pi["alarm_gecikmesi_ms"]["bir_saniye_alti_yuzde"]),
+        "PI_EPIZOT": str(pi["alarm_gecikmesi_ms"]["atak_epizodu"]),
     }
     for a, b in alanlar.items():
         sablon = sablon.replace("{{" + a + "}}", b)
