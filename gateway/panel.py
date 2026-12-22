@@ -21,12 +21,13 @@ from fastapi.responses import HTMLResponse
 from gateway.canli import CanliCozumleyici, cerceve_dict
 from gateway.trafik import TrafikIsigi
 
-AYAR = {"kaynak": "tekrar", "dosya": "data/labeled/G3.csv", "port": None, "fps": 25.0}
+AYAR = {"kaynak": "tekrar", "dosya": "data/labeled_gercek/G3.csv", "port": None, "fps": 25.0,
+        "model": "models/gercek/model.onnx", "olcek": "models/gercek/olcek.npz"}
 STATIK = Path(__file__).parent / "panel_statik" / "index.html"
 
 app = FastAPI()
 _baglantilar: set[WebSocket] = set()
-_coz = CanliCozumleyici()
+_coz: CanliCozumleyici | None = None
 _isik = TrafikIsigi()
 
 
@@ -79,6 +80,8 @@ async def _besle_seri() -> None:
 
 @app.on_event("startup")
 async def basla():
+    global _coz
+    _coz = CanliCozumleyici(AYAR["model"], AYAR["olcek"])
     besleyici = _besle_seri if AYAR["kaynak"] == "seri" else _besle_tekrar
     asyncio.create_task(besleyici())
 
@@ -102,13 +105,16 @@ async def ws(soket: WebSocket):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--kaynak", choices=["tekrar", "seri"], default="tekrar")
-    a.add_argument("--dosya", default="data/labeled/G3.csv", help="tekrar için CSV")
+    a.add_argument("--dosya", default="data/labeled_gercek/G3.csv", help="tekrar için CSV")
     a.add_argument("--port", help="seri için port (ör. /dev/ttyAMA0)")
     a.add_argument("--fps", type=float, default=25.0, help="tekrar hızı")
+    a.add_argument("--model", default="models/gercek/model.onnx", help="ONNX model")
+    a.add_argument("--olcek", default="models/gercek/olcek.npz", help="ölçekleyici")
     a.add_argument("--host", default="0.0.0.0")
     a.add_argument("--http", type=int, default=8000)
     p = a.parse_args()
-    AYAR.update(kaynak=p.kaynak, dosya=p.dosya, port=p.port, fps=p.fps)
+    AYAR.update(kaynak=p.kaynak, dosya=p.dosya, port=p.port, fps=p.fps,
+                model=p.model, olcek=p.olcek)
     if p.kaynak == "seri" and not p.port:
         a.error("--kaynak seri için --port gerekli")
 

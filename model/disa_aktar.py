@@ -18,7 +18,11 @@ from model.ozellik import OZELLIK_SAYISI, PENCERE
 
 
 def main():
-    kok = Path("models")
+    import argparse
+    a = argparse.ArgumentParser()
+    a.add_argument("--kok", type=Path, default=Path("models"),
+                   help="model.pt/olcek.npz klasörü (gerçek için models/gercek)")
+    kok = a.parse_args().kok
     model = SaldiriTespit()
     model.load_state_dict(torch.load(kok / "model.pt", map_location="cpu"))
     model.eval()
