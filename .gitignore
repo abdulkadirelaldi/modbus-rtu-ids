@@ -8,3 +8,4 @@ data/labeled/*
 !data/labeled/G?.csv
 *.onnx
 !models/model.onnx
+!models/gercek/model.onnx
