@@ -1,0 +1,9 @@
+# Bekçi (Pi) üzerindeki tesis MQTT broker'ı — ESP32 kablosuz kanalları buraya yayınlar.
+# mosquitto (1883) root'a ait ve yalnız localhost; bu yüzden amqtt'yi 1884'te açıyoruz.
+# systemd servisi (tesis-broker.service) bu dosyayı kullanır.
+listeners:
+  default:
+    type: tcp
+    bind: 0.0.0.0:1884
+auth:
+  allow-anonymous: true

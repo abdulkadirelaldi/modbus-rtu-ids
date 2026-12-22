@@ -1,0 +1,16 @@
+[Unit]
+Description=Bekci paneli (gateway.panel) - G3 tekrar, http://<pi-ip>:8000
+After=network-online.target tesis-broker.service
+Wants=network-online.target
+# tesis-broker ister ama ZORUNLU degil: broker dusse de panel (ana demo) calisir.
+
+[Service]
+Type=simple
+User=abdulkadir
+WorkingDirectory=/home/abdulkadir/modbus-rtu-ids
+ExecStart=/home/abdulkadir/modbus-rtu-ids/.venv/bin/python -m gateway.panel --kaynak tekrar --dosya data/labeled_gercek/G3.csv --fps 30
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

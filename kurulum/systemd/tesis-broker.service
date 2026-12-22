@@ -1,0 +1,15 @@
+[Unit]
+Description=Tesis MQTT broker (amqtt, 0.0.0.0:1884) - ESP32 kablosuz kanallari
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=abdulkadir
+WorkingDirectory=/home/abdulkadir/modbus-rtu-ids
+ExecStart=/home/abdulkadir/modbus-rtu-ids/.venv/bin/amqtt -c /home/abdulkadir/modbus-rtu-ids/kurulum/amqtt.yaml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
