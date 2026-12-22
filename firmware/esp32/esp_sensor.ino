@@ -26,8 +26,8 @@
 // WiFi: aşağıdaki iki satırı KENDİ ağının bilgileriyle doldur (ESP32 ile broker aynı ağda olmalı).
 const char* WIFI_SSID   = "WIFI_ADI_BURAYA";
 const char* WIFI_PAROLA = "WIFI_SIFRESI_BURAYA";
-const char* BROKER      = "192.168.1.10";   // bekçi Pi (mosquitto broker)
-const int   BROKER_PORT = 1883;
+const char* BROKER      = "192.168.1.10";   // bekçi Pi (MQTT broker)
+const int   BROKER_PORT = 1884;             // amqtt (1883'te mosquitto localhost; biz 1884 kullanıyoruz)
 
 // Girişler (STM32 slave'in ikinci kanalı buraya bağlanır; ortak GND şart):
 const int   AKIS_PIN   = 27;            // dijital giriş: pompa slave PA6 -> bu pin
