@@ -154,7 +154,14 @@ Sırada:
    `{tur:C2, ham}` etiketli. Master saldırı anında 109–119/120 (beklenen; saldırı hatta görünüyor).
    **DİKKAT G1–G3 öncesi:** etiketleme (`saldiri.etiketle`) bekçi (.10) ve saldırgan (.11) zaman
    damgalarını birleştirir → iki Pi'nin SAATİ senkron olmalı (kalite eşiği 60 ms). NTP'yi doğrula.
-5. G1, G2, G3 kayıtları → `python -m kurulum.topla G1 --kullanici ...`
+5. G1, G2, G3 kayıtları. **Teslim = sunum + CANLI DEMO (kullanıcı 22 Ara teyit etti)** → trafik ışığı + panel
+   KAPSAM İÇİ. Kayıt orkestrasyonu: `scratchpad/kayit_al.ps1 -G G1 -Senaryo yogun -Tohum 11 -H1 1 -H2 3`
+   (bekçi RAM'e `/dev/shm` yazar → SD takılması yok; master Start-Job COM4; saldırgan bloklar ~23 dk).
+   Toplama: `kurulum.topla G1 --kullanici abdulkadir --bekci 192.168.1.10 --saldirgan 192.168.1.11`.
+   **Öğrenilenler:** (a) bekçi SD'ye yazarsa 5–13 s takılır → RAM şart. (b) laptop RAM dolunca Claude bg-shell
+   reaper kaydı öldürür → Spotify/WhatsApp/tarayıcı kapat (>3 GB boş). (c) packagekit maskelendi (iki Pi).
+   **G1 ✅ (22 Ara 17:20):** yogun, 47281 çerçeve, 14 aile eşleşti, bozuk %0,5, en uzun sessizlik 0,2 s.
+   G2 (sakin/23/h2,1), G3 (mudahale/37/h3,2) sırada. labeled_gercek/G*.csv üretiliyor.
 6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
    (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
    `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
