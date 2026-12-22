@@ -153,7 +153,7 @@ def gercek(v):
                 "Gerçek RS-485 hattında üç oturum (G1, G2 eğitim; G3 test) aynı sıkıştırılmış saldırı "
                 "programıyla alınacak, aynı etiketleme ve kalite denetiminden geçecek ve sonuçlar bu "
                 "bölümde sentetik tablolardan <b>ayrı</b> verilecektir: model karşılaştırması, kanıt "
-                "ablasyonu (gerçek ölçümün bulunduğu kanıtlarla), Pi 5 üzerinde çıkarım süresi ve "
+                "ablasyonu (gerçek ölçümün bulunduğu kanıtlarla), Pi 4 üzerinde çıkarım süresi ve "
                 "elektriksel gözün ilk ölçümleri.</div>")
     return "".join(json.loads(p.read_text()).get("html", "") for p in g)
 
