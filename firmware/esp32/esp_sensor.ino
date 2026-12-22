@@ -46,13 +46,17 @@ unsigned long sonYayin = 0;
 void wifiBaglan() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PAROLA);
-  while (WiFi.status() != WL_CONNECTED) { delay(300); }
+  Serial.print("WiFi baglaniyor");
+  while (WiFi.status() != WL_CONNECTED) { delay(300); Serial.print("."); }
+  Serial.print(" baglandi, IP: "); Serial.println(WiFi.localIP());
 }
 
 void mqttBaglan() {
   while (!mqtt.connected()) {
     String kimlik = "esp-" + String(sensorAdi) + "-" + String((uint32_t)ESP.getEfuseMac(), HEX);
-    if (mqtt.connect(kimlik.c_str())) break;
+    Serial.print("MQTT baglaniyor "); Serial.print(BROKER); Serial.print(":"); Serial.print(BROKER_PORT);
+    if (mqtt.connect(kimlik.c_str())) { Serial.println(" -> OK"); break; }
+    Serial.print(" -> HATA rc="); Serial.println(mqtt.state());
     delay(500);
   }
 }
@@ -74,13 +78,17 @@ float olcumuOku() {
 }
 
 void setup() {
+  Serial.begin(115200);
+  delay(300);
 #if SENSOR_TIPI == SENSOR_AKIS
   konu = "tesis/akis";  sensorAdi = "akis";
-  pinMode(AKIS_PIN, INPUT);
+  pinMode(AKIS_PIN, INPUT_PULLDOWN);   // kablo yoksa/koparsa LOW=pompa kapalı okunur
+  Serial.println("\n== ESP32 AKIS dugumu (pompa dijital) ==");
 #else
   konu = "tesis/seviye"; sensorAdi = "seviye";
   analogReadResolution(12);
   analogSetPinAttenuation(SEVIYE_PIN, ADC_11db);   // ~0..3.3V aralığı
+  Serial.println("\n== ESP32 SEVIYE dugumu (tank analog/DAC) ==");
 #endif
   wifiBaglan();
   mqtt.setServer(BROKER, BROKER_PORT);
@@ -99,6 +107,8 @@ void loop() {
     snprintf(yuk, sizeof(yuk),
              "{\"sensor\":\"%s\",\"deger\":%.2f,\"ts_ns\":%llu}",
              sensorAdi, deger, (unsigned long long)simdi * 1000000ULL);
-    mqtt.publish(konu, yuk);
+    bool ok = mqtt.publish(konu, yuk);
+    Serial.print(konu); Serial.print(" = "); Serial.print(deger);
+    Serial.println(ok ? "  (yayinlandi)" : "  (YAYIN HATASI)");
   }
 }
