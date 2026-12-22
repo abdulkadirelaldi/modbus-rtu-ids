@@ -90,8 +90,8 @@
   geliştirildi. Gerçek bir RS-485 düzeneği kuruldu, 14 saldırı ailesi üretildi ve dört kanıtın katkısı
   ablasyonla ölçüldü. Sentetik veride saldırı var/yok F1 <b>0,990</b>, yanlış alarm <b>0,035</b>.
   Hattan alınan <b>üç gerçek kayıt gecesinde</b> (iki gece eğitim, bir gece test) model saldırı türünde
-  <b>0,756 Makro-F1</b> ile klasik yöntemleri geçti ve saldırıların <b>%99'unu</b> yakaladı; ancak
-  gerçek hatta yanlış alarm oranı <b>yüksek (0,365)</b>.</p>
+  <b>0,761 Makro-F1</b> ile klasik yöntemleri geçti ve saldırıların <b>%99'unu</b> yakaladı; ancak
+  gerçek hatta yanlış alarm oranı <b>yüksek (0,156)</b>.</p>
 </section>
 
 <section>
@@ -140,13 +140,13 @@
     <h2>Bulgular ve Tartışma</h2>
     <h3 style="margin-top:0">Gerçek düzenek <span class="etiket gercek">GERÇEK DONANIM</span></h3>
     <div class="rakam">
-      <div><b>0,756</b><span>görülmemiş gecede (G3) saldırı türü Makro-F1 · RF 0,667 · XGBoost 0,612 · kural 0,592*</span></div>
-      <div><b>%99</b><span>saldırı yakalama (0,991); ama yanlış alarm <b>0,365</b></span></div>
+      <div><b>0,761</b><span>görülmemiş gecede (G3) saldırı türü Makro-F1 · RF 0,667 · XGBoost 0,612 · kural 0,592*</span></div>
+      <div><b>%99</b><span>saldırı yakalama (0,955); ama yanlış alarm <b>0,156</b></span></div>
       <div><b>600/600</b><span>doğru Modbus cevabı, üç slave aynı hatta (ort. 13,3 ms)</span></div>
     </div>
     <p>Saldırgan Pi 4'ün saldırıları bekçinin kaydında <b>otomatik etiketlendi</b>; zincir gerçek donanımda
     uçtan uca çalışıyor. Model saldırıları kaçırmıyor ama normal trafiğin yaklaşık üçte birinde de alarm
-    veriyor (sentetikte %3,5, gerçekte %36,5): sentetik veriden gerçek hatta geçişte
+    veriyor (sentetikte %3,5, gerçekte %15,6): sentetik veriden gerçek hatta geçişte
     yanlış alarm en zayıf nokta. <span style="font-size:18pt;color:#5B6470">*Kural tabanı yalnız var/yok kararı verir.</span></p>
     <div class="panelsatir">
       <div class="panel"><img src="panel_saldiri.png" alt="Canlı panel"></div>
