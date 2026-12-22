@@ -188,13 +188,13 @@ Sırada:
    `docs/rapor/gercek_uret.py` → `docs/model/sonuclar/gercek/sonuc.json` (Bölüm 12 html). `model.tabanlar`
    VARSAYILAN `--json` sentetik dosyanın üstüne yazıyor: gerçek için ASLA varsayılanla çalıştırma (geri
    yüklendi). Gerçek veri repoda: `data/labeled_gercek`, `data/raw_gercek`, `models/gercek/model.pt`.
-   **RAPOR DÜRÜSTLÜK AÇIKLARI (kullanıcı kararı bekliyor, savunma iddiaları):** özet/mimari hâlâ "Pi 5",
-   "üç farklı STM32 ailesi", "ESP32/MQTT ikinci yol yapılmış" diyor; gerçekte bekçi Pi 4, iki aile
-   (F4×2+L1), ESP32/F407 henüz yok. Bölüm 12 notu bunları doğru yazıyor ama özet düzeltilmeli. olustur.py
-   raporu Chrome headless ile üretir; henüz YENİDEN ÜRETİLMEDİ (özet düzeltilmeden tutarsız olur).
-   (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
-   `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
-7. Raporda 6 sarı kaynak alanı
+   **RAPOR DÜRÜSTLÜK AÇIKLARI — ÇÖZÜLDÜ ✅ (22 Ara gece):** özet/mimari/sonuc + mimari.svg.html hepsi
+   düzeltildi: Pi 5→Pi 4 (Pi 5 açılmadığı için bekçi Pi 4'te kaldı), "üç aile"→iki aile (F4×2+L1,
+   G071 arızası açıklandı), ESP32 akış "gerçek donanımda çalışıyor"/seviye+F407 "gelecek çalışma".
+   Bölüm 12 gerçek sonuç (0,756). Rapor yeniden üretildi, 0 doldurulmamış yer tutucu.
+7. **Raporda 6 kaynak — DOLDURULDU ✅ (gerçek referanslar):** Ochiai RS-485 (IEEE Comm Mag 2023,
+   doi 10.1109/MCOM.002.2200553 — yazar aggregator'dan, kullanıcı son kontrol etsin), Polat/Türkoğlu
+   ESWA 2022 (GRU/LSTM SDN-SCADA), Belenguer federe IDS (arXiv:2204.12443), Türkoğlu grubu Sensors 2024.
 
 ## TESLİM: Çarşamba 23 Aralık 2026, en geç Cuma 25 Aralık (kullanıcı 21 Aralık'ta değiştirdi)
 Eski hedef 22 Aralık'tı. **Kapsam (kullanıcı kararı, 21 Aralık):**
