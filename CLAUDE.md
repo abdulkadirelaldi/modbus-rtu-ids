@@ -162,7 +162,16 @@ Sırada:
    reaper kaydı öldürür → Spotify/WhatsApp/tarayıcı kapat (>3 GB boş). (c) packagekit maskelendi (iki Pi).
    **G1 ✅ (22 Ara 17:20):** yogun, 47281 çerçeve, 14 aile eşleşti, bozuk %0,5, en uzun sessizlik 0,2 s.
    G2 (sakin/23/h2,1), G3 (mudahale/37/h3,2) sırada. labeled_gercek/G*.csv üretiliyor.
-6. Gerçek veriyle eğitim/tabanlar, Pi 5 gecikme ölçümü, rapor Bölüm 12
+6. ~~Gerçek veriyle eğitim/tabanlar~~ ✅ (22 Ara). **Üç gece de ✅:** G1 yogun 47281, G2 sakin 23265,
+   G3 mudahale 23056 çerçeve; 14 aile eşleşti. Eğitim G1+G2, test G3. **CNN-BiGRU G3 Makro-F1 0.756**
+   (doğrulama 0.833); tabanlar RF 0.667, XGB 0.612, kural 0.592/yakalama 0.478. Reproducible üretici
+   `docs/rapor/gercek_uret.py` → `docs/model/sonuclar/gercek/sonuc.json` (Bölüm 12 html). `model.tabanlar`
+   VARSAYILAN `--json` sentetik dosyanın üstüne yazıyor: gerçek için ASLA varsayılanla çalıştırma (geri
+   yüklendi). Gerçek veri repoda: `data/labeled_gercek`, `data/raw_gercek`, `models/gercek/model.pt`.
+   **RAPOR DÜRÜSTLÜK AÇIKLARI (kullanıcı kararı bekliyor, savunma iddiaları):** özet/mimari hâlâ "Pi 5",
+   "üç farklı STM32 ailesi", "ESP32/MQTT ikinci yol yapılmış" diyor; gerçekte bekçi Pi 4, iki aile
+   (F4×2+L1), ESP32/F407 henüz yok. Bölüm 12 notu bunları doğru yazıyor ama özet düzeltilmeli. olustur.py
+   raporu Chrome headless ile üretir; henüz YENİDEN ÜRETİLMEDİ (özet düzeltilmeden tutarsız olur).
    (OTOMATİK DOLMAZ: `docs/rapor/olustur.py` → `gercek()` `docs/model/sonuclar/gercek/*.json` içinde
    `html` alanı bekler ama bunu üreten kod henüz yok; yazılacak)
 7. Raporda 6 sarı kaynak alanı
