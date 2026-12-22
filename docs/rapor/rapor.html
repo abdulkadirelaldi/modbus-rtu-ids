@@ -82,7 +82,7 @@ code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 
 
 <h2>3. İlgili çalışmalar ve katkı</h2>
 <p>Endüstriyel kontrol sistemi güvenliği için yayımlanan test düzeneklerinin ve veri setlerinin büyük bölümü Ethernet tabanlı protokoller üzerine kuruludur; saldırı sınıflarının sınırlı olması genelleme sorununa yol açar ve test metodolojisi standart değildir [4]. Seri hat tarafında en bilinen örnekler, Mississippi State Üniversitesi'nde Morris ve arkadaşlarının gaz boru hattı ve su tankı düzeneklerinden üretilen veri setleridir; komut enjeksiyonu, cevap enjeksiyonu, keşif ve hizmet engelleme sınıflandırması bu çalışmaların mirasıdır ve bu projenin saldırı kataloğu da bu çizgiyi izler [5].</p>
-<p>RS-485 haberleşme sinyalleri üzerinden makine öğrenmesiyle saldırı tespiti daha önce çalışılmıştır [8]; CNN–GRU türü hibrit derin modeller ve federe öğrenme de saldırı tespitinde kullanılmaktadır <span class="ph">⟨CNN-GRU ve federe IDS kaynakları eklenecek⟩</span>. Danışmanın SDN tabanlı SCADA ve 5G ağlarında DDoS tespiti üzerine çalışmaları bu projenin yöntemsel çıkış noktasıdır <span class="ph">⟨danışman yayınları eklenecek⟩</span>.</p>
+<p>RS-485 haberleşme sinyalleri üzerinden makine öğrenmesiyle saldırı tespiti daha önce çalışılmıştır [8]; GRU/LSTM türü hibrit derin modeller ve federe öğrenme de saldırı tespitinde kullanılmaktadır [9, 10]. Danışmanın SDN tabanlı SCADA ve 5G ağlarında DDoS tespiti üzerine çalışmaları bu projenin yöntemsel çıkış noktasıdır [9, 11].</p>
 <p>Bu çalışmanın farkı tek tek bileşenlerde değil, bunların bir arada ve sınanmış biçimde kullanılmasındadır: (i) protokol, zamanlama, süreç fiziği (kablolu–kablosuz çapraz tutarlılık) ve elektriksel izin tek bir uç cihazda birleştirilmesi, (ii) her kanıtın katkısının ablasyonla nicelenmesi, (iii) saldırgan cihaz değiştiğinde başarının korunup korunmadığını ölçen cihaz-bağımsızlık testi ve (iv) çıkarımın tamamen yerelde yapılması.</p>
 
 <h2>4. Tehdit modeli ve saldırı kataloğu</h2>
@@ -247,10 +247,10 @@ code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 
 <li>T. Morris ve ark., Mississippi State University, endüstriyel kontrol sistemi siber saldırı veri setleri (gaz boru hattı ve su tankı test düzenekleri).</li>
 <li>ONNX Runtime belgeleri: uç cihazlarda çıkarım ve niceleme.</li>
 <li>pymodbus ve pyserial proje belgeleri.</li>
-<li><i>Modbus/RS-485 Attack Detection on Communication Signals with Machine Learning</i>, ResearchGate 370452132 <span class="ph">⟨yazar, yıl, yayın yeri tam metinden doğrulanacak⟩</span>.</li>
-<li><span class="ph">⟨CNN-GRU tabanlı IDS kaynağı⟩</span></li>
-<li><span class="ph">⟨Federe öğrenme tabanlı IDS kaynağı⟩</span></li>
-<li><span class="ph">⟨Danışmanın SCADA/SDN/5G DDoS tespiti yayınları⟩</span></li>
+<li>H. Ochiai ve ark., <i>Modbus/RS-485 Attack Detection on Communication Signals with Machine Learning</i>, IEEE Communications Magazine, 2023, doi:10.1109/MCOM.002.2200553.</li>
+<li>H. Polat, M. Türkoğlu, O. Polat, A. Şengür, <i>A novel approach for accurate detection of the DDoS attacks in SDN-based SCADA systems based on deep recurrent neural networks (LSTM/GRU)</i>, Expert Systems with Applications, c. 197, 2022.</li>
+<li>J. L. Fernández Belenguer, J. Navaridas, J. A. Pascual, <i>A review of Federated Learning in Intrusion Detection Systems for IoT</i>, arXiv:2204.12443, 2022.</li>
+<li>A. Oyucu, H. Polat, M. Türkoğlu, O. Polat, E. Aksöz, M. T. Ağdaş, <i>Ensemble Learning Framework for DDoS Detection in SDN-Based SCADA Systems</i>, Sensors (MDPI), c. 24, s. 1, 155, 2024; ayrıca aynı grubun 1B-CNN + karar ağacı çok aşamalı çerçevesi, Sensors, c. 24, 2024.</li>
 </ol>
 
 <h2>Ek A — Register haritası</h2>
