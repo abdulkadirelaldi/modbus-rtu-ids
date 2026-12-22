@@ -161,7 +161,12 @@ Sırada:
    **Öğrenilenler:** (a) bekçi SD'ye yazarsa 5–13 s takılır → RAM şart. (b) laptop RAM dolunca Claude bg-shell
    reaper kaydı öldürür → Spotify/WhatsApp/tarayıcı kapat (>3 GB boş). (c) packagekit maskelendi (iki Pi).
    **G1 ✅ (22 Ara 17:20):** yogun, 47281 çerçeve, 14 aile eşleşti, bozuk %0,5, en uzun sessizlik 0,2 s.
-   G2 (sakin/23/h2,1), G3 (mudahale/37/h3,2) sırada. labeled_gercek/G*.csv üretiliyor.
+   **CANLI DEMO ÇALIŞIYOR ✅ (22 Ara):** bekçide `gateway.panel` (tekrar modu, G3'ü gerçek modelle
+   oynatır) → web paneli `http://192.168.1.10:8000` + fiziksel trafik ışığı MODÜLÜ (dahili dirençli,
+   4 pin GND/R/Y/G → bekçi fiziksel pin 9/11/13/15 = GPIO -/17/27/22). Ekran+LED senkron: saldırı kırmızı,
+   normal yeşil, kararsız sarı. Başlatma: `bash kurulum/demo_baslat.sh` (Pi'de). Pi'nin venv'i
+   --system-site-packages ve onnxruntime/fastapi/uvicorn/RPi.GPIO/lgpio HEPSİ kurulu. Pi deposu git
+   DEĞİL (scp kopyası); güncel dosyalar tek tar ile scp'lendi. trafik.py GPIO gerçek modda açıldı.
 6. ~~Gerçek veriyle eğitim/tabanlar~~ ✅ (22 Ara). **Üç gece de ✅:** G1 yogun 47281, G2 sakin 23265,
    G3 mudahale 23056 çerçeve; 14 aile eşleşti. Eğitim G1+G2, test G3. **CNN-BiGRU G3 Makro-F1 0.756**
    (doğrulama 0.833); tabanlar RF 0.667, XGB 0.612, kural 0.592/yakalama 0.478. Reproducible üretici
