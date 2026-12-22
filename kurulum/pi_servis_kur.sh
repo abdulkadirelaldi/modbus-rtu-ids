@@ -18,6 +18,12 @@ if [ "$1" = "--kaldir" ]; then
   exit 0
 fi
 
+# Elle baslatilmis broker/panel'i durdur (systemd servisi ayni portu alsin, cakisma olmasin;
+# ayrica panel yeni canli.py + esik.json ile yeniden kalkar).
+pkill -f 'gateway.panel' 2>/dev/null || true
+pkill -f 'amqtt -c' 2>/dev/null || true
+sleep 1
+
 # Unit dosyalarindaki yol/kullaniciyi bu Pi'ye uyarla (varsayilan: abdulkadir, ~/modbus-rtu-ids)
 KULLANICI="$(whoami)"
 for s in tesis-broker tesis-panel; do
