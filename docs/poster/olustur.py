@@ -95,9 +95,9 @@ def duzenek_svg():
         x = 60 + i * 380
         kutu(x, 250, 340, 110, b1, b2 + " + MAX485")
         k.append(f'<line x1="{x + 170}" y1="{hat_y}" x2="{x + 170}" y2="250" stroke="{MAVI}" stroke-width="5"/>')
-    kutu(1220, 250, 320, 110, "ESP32 · F407", "MQTT + elektriksel göz", IKINCIL, kesik=True)
-    k.append(f'<text x="1380" y="388" font-size="21" fill="{IKINCIL}" text-anchor="middle">'
-             f'(geliştirme sürüyor)</text>')
+    kutu(1220, 250, 320, 110, "ESP32 · MQTT", "kablosuz 2. ölçüm yolu", "#067647", "#ECFDF3")
+    k.append(f'<text x="1380" y="388" font-size="21" fill="#067647" text-anchor="middle">'
+             f'çalışıyor · F407 gözü: gelecek</text>')
     return f'<svg viewBox="0 0 {W} {H}" width="100%">{"".join(k)}</svg>'
 
 

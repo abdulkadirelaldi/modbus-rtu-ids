@@ -89,7 +89,11 @@
   <b>yalnızca dinleyen</b>, trafiği yerinde bir derin öğrenme modeliyle inceleyen ve saldırıyı trafik
   ışığıyla bildiren bir <b>saldırı tespit ağ geçidi</b> geliştirildi. Gerçek bir RS-485 test düzeneği kuruldu,
   14 saldırı ailesi üretildi ve dört kanıt türünün katkısı ablasyonla ölçüldü. Sentetik veride model
-  saldırı var/yok kararında <b>{{IKILI}} F1</b> ve <b>{{FPR}} yanlış alarm</b> oranına ulaştı.</p>
+  saldırı var/yok kararında <b>{{IKILI}} F1</b> ve <b>{{FPR}} yanlış alarm</b> oranına ulaştı. Ardından
+  hattan <b>üç gerçek kayıt gecesi</b> alındı; ikisiyle eğitilen model, görülmemiş üçüncü gecede saldırı
+  türünü <b>0,756 Makro-F1</b> ile ayırarak kural tabanı, Random Forest ve XGBoost yöntemlerinin tümünü
+  geçti. Pompanın gerçek durumunu <b>kablosuz ikinci yoldan (ESP32/MQTT)</b> yayan çapraz kontrol kanalı
+  gerçek donanımda çalıştırıldı.</p>
 </section>
 
 <section>
@@ -110,8 +114,9 @@
   <div class="sekil">{{DUZENEK}}</div>
   <p class="alt"><b>Şekil 1.</b> Kurulan gerçek test düzeneği. Üç STM32 slave'i tesis süreçlerini (sıcaklık, pompa,
   tank) simüle eder, master onları sorgular. Bekçinin RS-485 sürücüsünde gönderme ucu donanımsal olarak kapalıdır
-  (DE = RE = GND): hatta <b>hiçbir zaman yazamaz</b>. Kesikli kutu: geliştirmesi süren kablosuz ikinci ölçüm yolu
-  (ESP32/MQTT) ve sinyal düzeyindeki elektriksel göz (STM32F407).</p>
+  (DE = RE = GND): hatta <b>hiçbir zaman yazamaz</b>. Yeşil ESP32 kutusu: gerçek donanımda çalışan kablosuz ikinci
+  ölçüm yolu (ESP32/MQTT); pompa durumu ikinci fiziksel kanaldan okunup kablosuz yayılır. Elektriksel göz
+  (STM32F407) gelecek çalışmadır.</p>
   <div class="sekil">{{AKIS}}</div>
   <p class="alt"><b>Şekil 2.</b> Tespit akışı. Her çerçeveden 12 öznitelik çıkarılır; son 64 çerçeve bir pencere
   olarak yaklaşık 17 bin parametreli CNN–BiGRU–dikkat modeline verilir. Model ONNX ile Raspberry Pi üzerinde,
@@ -139,12 +144,13 @@
     <h2>Bulgular ve Tartışma</h2>
     <h3 style="margin-top:0">Gerçek düzenek <span class="etiket gercek">GERÇEK DONANIM</span></h3>
     <div class="rakam">
-      <div><b>600/600</b><span>doğru cevap: üç slave aynı hatta, her biri 200/200</span></div>
-      <div><b>13,3 ms</b><span>ortalama cevap süresi</span></div>
-      <div><b>550</b><span>bekçinin 40 sn'de yakaladığı çerçeve, tümü CRC geçerli</span></div>
+      <div><b>0,756</b><span>görülmemiş kayıt gecesinde (G3) saldırı türü Makro-F1; kural 0,59 · RF 0,67 · XGBoost 0,61 — hepsini geçti</span></div>
+      <div><b>600/600</b><span>doğru Modbus cevabı: üç slave aynı hatta, her biri 200/200 (ort. 13,3 ms)</span></div>
+      <div><b>akış 0↔15</b><span>pompa durumu kablosuz ikinci yoldan (ESP32/MQTT) gerçek donanımda doğrulandı</span></div>
     </div>
-    <p>Saldırgan Pi 4 hatta sahte pompa komutu gönderdiğinde bu çerçeveler bekçinin kaydında görüldü ve
-    <b>otomatik etiketlendi</b>: zincir gerçek donanımda uçtan uca çalışıyor.</p>
+    <p>Üç kayıt gecesinde saldırgan Pi 4'ün sahte pompa komutları bekçinin kaydında görülüp <b>otomatik
+    etiketlendi</b>; eğitim (G1+G2) ve test (G3) <b>farklı gecelerden</b> alındı. Zincir gerçek donanımda
+    uçtan uca çalışıyor ve model görülmemiş geceye genelliyor.</p>
     <p><b>Donanımdan dersler:</b> 5 V gören RX bacağında dahili pull-up kapatıldı; Raspberry Pi UART'ı baytları
     tamponda biriktirdiği için slave cevap süresi bekçide ölçülemiyor, hassas zamanlama elektriksel gözün işi.</p>
     <div class="panelsatir">
@@ -199,8 +205,10 @@
       mümkün; tesis verisi dışarı çıkmıyor.</li>
       <li>En belirleyici kanıt mesaj içeriği. Yüksek doğruluk, modelin kestirme bir ipucuna (ör. cihaz izi)
       yaslanıp yaslanmadığı sınanmadan güvenilir sayılmamalı.</li>
-      <li><b>Sıradaki adımlar:</b> gerçek kayıt geceleriyle eğitim ve test, ESP32/MQTT ikinci ölçüm yolu,
-      STM32F407 ile elektriksel iz ölçümü, daha çok tesisle federe öğrenme.</li>
+      <li><b>Yapıldı:</b> üç gerçek kayıt gecesiyle eğitim/test ve kablosuz ESP32/MQTT ikinci ölçüm yolu
+      (pompa akışı) gerçek donanımda çalıştırıldı.</li>
+      <li><b>Sıradaki adımlar:</b> tank seviyesi için ikinci ESP32 kanalı, STM32F407 ile elektriksel iz
+      ölçümü, daha çok tesisle federe öğrenme.</li>
     </ul>
   </section>
 
