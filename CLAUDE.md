@@ -167,6 +167,21 @@ Sırada:
    normal yeşil, kararsız sarı. Başlatma: `bash kurulum/demo_baslat.sh` (Pi'de). Pi'nin venv'i
    --system-site-packages ve onnxruntime/fastapi/uvicorn/RPi.GPIO/lgpio HEPSİ kurulu. Pi deposu git
    DEĞİL (scp kopyası); güncel dosyalar tek tar ile scp'lendi. trafik.py GPIO gerçek modda açıldı.
+7. **ESP32 KABLOSUZ (akış) GERÇEK DONANIMDA ✅ (22 Ara gece):** ESP32 akış düğümü WiFi+MQTT ile
+   çalışıyor. Zincir: Modbus FC05 pompa ON (`testbed/pompa.py COM4 on`) → S2 firmware PA6=HIGH →
+   ESP32 GPIO27 dijital okur → `tesis/akis=15` MQTT'ye; OFF → akış 0. Broker = **amqtt** bekçide
+   **0.0.0.0:1884** (mosquitto 1883'te localhost kaldığından 1884). ESP IP 192.168.1.12. Flash: Arduino
+   IDE'nin gömülü arduino-cli'si (`...Arduino IDE/.../arduino-cli.exe`), **esp32:esp32@2.0.17** (3.x çip
+   libleri çok büyük/yavaş indi → 2.0.17). ESP otomatik indirme moduna geçmez → elle BOOT tut+EN+bırak.
+   **esp_sensor.ino WiFi ŞİFRESİ: IDE dosyayı `firmware/esp32/esp_sensor/`'a taşıdı, orada şifre VAR,
+   .gitignore'da, ASLA commit etme.** Repo'daki `firmware/esp32/esp_sensor.ino` placeholder.
+   STM32 ikinci kanal: F401 dijital PA6 (pompa), L152 DAC PA4 (tank, register ile). S2 `s2_kanal.bin`
+   flashlı. **Seviye/tank kanalı (increment 2) KALDI:** L1 HAL paketi (`stm32l1xx_hal_driver`) laptopta
+   YOK → S3 derlenemiyor; indirilmeli. 2. ESP32 seviye (analog pin34) için.
+   **DİKKAT: bekçi Pi 22 Ara ~22:03 kendiliğinden REBOOT oldu** (güç?) → broker+panel+/tmp gitti; reboot
+   sonrası elle yeniden başlat (broker: scratchpad/broker1884.sh; panel: kurulum/demo_baslat.sh — Pi'de yok,
+   scp'le). Pi deposu git DEĞİL, yeni dosyalar scp ile gider.
+
 6. ~~Gerçek veriyle eğitim/tabanlar~~ ✅ (22 Ara). **Üç gece de ✅:** G1 yogun 47281, G2 sakin 23265,
    G3 mudahale 23056 çerçeve; 14 aile eşleşti. Eğitim G1+G2, test G3. **CNN-BiGRU G3 Makro-F1 0.756**
    (doğrulama 0.833); tabanlar RF 0.667, XGB 0.612, kural 0.592/yakalama 0.478. Reproducible üretici

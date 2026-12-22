@@ -9,3 +9,6 @@ data/labeled/*
 *.onnx
 !models/model.onnx
 !models/gercek/model.onnx
+
+# Arduino IDE sketch kopyasi (WiFi sifresi icerir, ASLA commit etme)
+firmware/esp32/esp_sensor/
