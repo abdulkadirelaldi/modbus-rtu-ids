@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Posteri İnceleyenler İçin Soru-Cevap (Alana Göre) — Modbus RTU Saldırı Tespit Ağ Geçidi</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38;
+         color: #1F2328; margin: 0; counter-reset: soru; }
+  h1 { font-size: 20pt; color: #235C8D; margin: 0 0 1.5mm; line-height: 1.15; }
+  h2 { font-size: 14.5pt; color: #235C8D; margin: 8mm 0 1.5mm; padding-bottom: 1.2mm; border-bottom: .6mm solid #3385C0;
+       break-after: avoid; }
+  h3 { font-size: 11pt; margin: 3.5mm 0 1.5mm; break-after: avoid; page-break-after: avoid; display: block; width: fit-content; padding: .6mm 2.4mm;
+       border-radius: 1.2mm; }
+  h3.ogr { background: #EAF2F9; color: #235C8D; }
+  h3.hoca { background: #235C8D; color: #fff; }
+  p { margin: 0 0 2.2mm; }
+  ul { margin: 0 0 2.2mm; padding-left: 5.5mm; }
+  li { margin-bottom: .8mm; }
+  .yeni { break-before: page; }
+  .alt { color: #5B6470; font-size: 9.8pt; }
+  .goster { color: #5B6470; font-size: 9.8pt; margin: 0 0 2mm; break-after: avoid; page-break-after: avoid; }
+  .goster b { color: #235C8D; }
+  .not { background: #FFF6E5; border-left: 1.2mm solid #B54708; padding: 2.2mm 3.2mm; margin: 2mm 0 3mm; font-size: 10.2pt; }
+  .kutu { background: #EAF2F9; border-radius: 2mm; padding: 2.6mm 3.6mm; margin: 2mm 0 3mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.8pt; }
+  th { text-align: left; background: #EAF2F9; padding: 1.5mm 2mm; border-bottom: .5mm solid #235C8D; }
+  td { padding: 1.5mm 2mm; border-bottom: .25mm solid #D0D7DE; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .g { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .04em; padding: .2mm 1.4mm;
+       border-radius: 1mm; vertical-align: middle; }
+  .gercek { background: #ECFDF3; color: #067647; border: .3mm solid #067647; }
+  .sentetik { background: #FFF6E5; color: #93370D; border: .3mm solid #B54708; }
+  .plan { background: #F2F4F7; color: #475467; border: .3mm solid #98A2B3; }
+  .sc { margin: 0 0 2.4mm; break-inside: avoid; }
+  .sc .s { font-weight: 700; color: #1F2328; }
+  .sc .s::before { counter-increment: soru; content: counter(soru) ". "; color: #235C8D; }
+  .sc .c { margin-top: .5mm; }
+  .kapak { border-bottom: .8mm solid #235C8D; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+  .icindekiler { columns: 2; column-gap: 8mm; font-size: 10.2pt; margin: 1mm 0 2mm; }
+  .icindekiler div { break-inside: avoid; margin-bottom: .8mm; }
+</style>
+</head>
+<body>
+
+<div class="kapak">
+  <div class="alt">Samsun Üniversitesi · Yazılım Mühendisliği · Bitirme Projesi Sergisi (23 Aralık) · Jüri (25 Aralık 13:30)</div>
+  <h1>Posteri İnceleyenler İçin Soru-Cevap: Alana Göre</h1>
+  <div>Hibrit SCADA/IIoT Ağları için Uçta Çalışan, Derin Öğrenme Tabanlı Modbus RTU Saldırı Tespit Ağ Geçidi</div>
+  <div class="alt">Abdulkadir Elaldı · Danışman: Doç. Dr. Muammer Türkoğlu</div>
+</div>
+
+<div class="kutu">
+  <b>Nasıl kullanılır:</b> Gelen kişiye önce "Hangi bölümdensiniz?" diye sor, o bölümün sayfasına bak. Her bölümde
+  önce <b>öğrencilerin</b> (merak, temel kavram), sonra <b>hocaların</b> (yöntem, sınırlılık, eleştiri) soracağı sorular var.
+  Cevaplar sesli söylenecek uzunlukta; karşı taraf isterse ayrıntıya in. Ayrıntılı açıklamalar için
+  <i>Soru_Cevap_Kilavuzu.pdf</i>'e bak.
+</div>
+
+<div class="not">
+  <b>Üç altın kural.</b> (1) Her sayıyı söylerken hangisi olduğunu belirt:
+  <span class="g gercek">GERÇEK</span> = gerçek RS-485 hattından kaydedilen veri,
+  <span class="g sentetik">SENTETİK</span> = sanal hatta üretilen veri,
+  <span class="g plan">PLAN</span> = henüz yapılmadı. (2) Bilmiyorsan sayı uydurma: "Bunu ölçmedim, gelecek çalışmada var."
+  (3) "İlk" deme: benzer çalışmalar var; farkın, dört kanıtı aynı gerçek düzenekte birlikte sınamak.
+</div>
+
+<div class="icindekiler">
+  <div>0. Herkesin sorduğu ilk sorular</div>
+  <div>1. Yazılım / Bilgisayar Mühendisliği</div>
+  <div>2. Yapay Zekâ, Veri Bilimi, İstatistik</div>
+  <div>3. Siber Güvenlik</div>
+  <div>4. Elektrik-Elektronik Mühendisliği</div>
+  <div>5. Kontrol, Mekatronik, Otomasyon</div>
+  <div>6. Makine Mühendisliği (süreç tarafı)</div>
+  <div>7. Endüstri Mühendisliği, İşletme</div>
+  <div>8. Haberleşme ve Bilgisayar Ağları</div>
+  <div>9. Alan dışından gelenler (lise, aile, diğer fakülteler)</div>
+  <div>10. Sayı kartı (cebindeki kopya)</div>
+</div>
+
+<!-- ================================================================ -->
+<h2>0. Herkesin sorduğu ilk sorular</h2>
+<p class="goster">Posterde göster: <b>Özet</b> ve <b>Şekil 1</b> (düzenek + akış).</p>
+
+<div class="sc"><div class="s">Bu proje ne yapıyor?</div><div class="c">Fabrikalardaki makineler Modbus denen eski bir dille
+konuşuyor ve bu dilde "kim konuşuyor" kontrolü yok. Ben bu kabloyu yalnızca dinleyen küçük bir cihaz yaptım. İçindeki yapay zekâ
+modeli saldırıyı görünce kırmızı ışık yakıyor. Cihaz hatta tek bir bayt bile yazamıyor, yani tesisi hiç etkilemiyor.</div></div>
+
+<div class="sc"><div class="s">Gerçek mi, simülasyon mu?</div><div class="c">Hat gerçek: üç STM32 kartı, iki Raspberry Pi 4,
+gerçek RS-485 kablosu. Üç gece kayıt aldım. Kartların içindeki tank, pompa ve sıcaklık ise küçük bir tesisin fiziğini taklit eden
+denklemler; gerçek bir tank yok. Bazı ek deneyler (ablasyon, federe öğrenme) sanal hatta yapıldı, onları ayrıca belirtiyorum.</div></div>
+
+<div class="sc"><div class="s">Ne kadar başarılı?</div><div class="c"><span class="g gercek">GERÇEK</span> Modelin hiç görmediği
+gecede saldırıların %95,5'ini yakaladı. 15 sınıfta (14 saldırı + normal) Makro-F1 0,761; Random Forest, XGBoost ve kural tabanını geçti.
+Alarmların %95'i bir saniyenin altında. Zayıf yanım: normal trafiğin %15,6'sı hâlâ yanlışlıkla alarm veriyor.</div></div>
+
+<div class="sc"><div class="s">Trafik ışığındaki renkler ne demek?</div><div class="c">Yeşil normal, sarı kararsız, kırmızı saldırı.
+Aynı karar web panelinde de görünüyor; panel hangi saldırı türünü tahmin ettiğini de yazıyor.</div></div>
+
+<div class="sc"><div class="s">Neden önemli?</div><div class="c">Su arıtma, enerji ve üretim tesislerinde Modbus RTU hâlâ çok yaygın.
+Sahadaki binlerce cihazın yazılımını değiştirmek pahalı ve üretimi durdurur. Dinleyen bir cihazı ise mevcut sisteme dokunmadan eklemek mümkün.</div></div>
+
+<!-- ================================================================ -->
+<h2>1. Yazılım / Bilgisayar Mühendisliği</h2>
+<p class="goster">Bakacakları yer: mimari, kod yapısı, gerçek zamanlılık, test. Posterde göster: <b>Şekil 1 alttaki 4 adım</b>.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Hangi dilleri ve araçları kullandın?</div><div class="c">Bekçi, model, saldırı aracı ve panel Python;
+STM32 kartlarının yazılımı C. Model PyTorch'ta eğitildi, ONNX'e aktarılıp Pi'de ONNX Runtime ile çalışıyor. Panel FastAPI ve WebSocket.</div></div>
+<div class="sc"><div class="s">Bekçinin içindeki program adım adım ne yapıyor?</div><div class="c">Hattan baytları okur, uzunluk ve CRC
+ile çerçevelere böler, her çerçeveden 12 sayı (öznitelik) çıkarır, son 64 çerçeveyi bir pencere yapar, modele verir, karara göre ışığı yakar
+ve paneli günceller.</div></div>
+<div class="sc"><div class="s">Panel sayfayı yenilemeden nasıl güncelleniyor?</div><div class="c">WebSocket ile. Sunucu her yeni kararı
+tarayıcıya kendisi gönderiyor; tarayıcı sürekli "yeni bir şey var mı" diye sormuyor.</div></div>
+<div class="sc"><div class="s">Test yazdın mı?</div><div class="c">Evet, pytest ile 32 otomatik test var ve hepsi geçiyor: CRC, çerçeve
+çözücü, etiketleme gibi parçalar. Ayrıca donanım kabul testi yaptım: üç kartın her birine 200 sorgu, 600'ünün de cevabı doğru.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Sistem gerçek zamanlı mı? Hangi sürelerle?</div><div class="c"><span class="g gercek">GERÇEK</span>
+Pi 4'te bir pencerenin tüm işlemi (öznitelik + ölçekleme + model + karar) ortalama 1,99 ms, p95 4,25 ms. Hatta iki çerçeve arası medyan
+25,8 ms. Yani işlem, hattın hızının yaklaşık 10 katı hızlı. Sert gerçek zaman garantisi vermiyorum; Linux üzerinde çalışıyor.</div></div>
+<div class="sc"><div class="s">Modbus'ta çerçeve sınırı 3,5 karakterlik sessizlikle belirlenir. Sen nasıl bölüyorsun?</div><div class="c">İşletim
+sistemi tamponu zamanlamayı bozduğu için sessizliğe güvenemedim. Çerçeveyi fonksiyon koduna göre beklenen uzunluk ve CRC doğrulamasıyla
+bölüyorum; 20 ms'lik bir kalıntı eşiği var. Bozuk çerçeveleri atmıyorum, onlar da kanıt.</div></div>
+<div class="sc"><div class="s">Kod nasıl modüllere ayrıldı?</div><div class="c">Ortak çerçeve ve CRC kodu (<i>ortak/</i>), test düzeneği
+(<i>testbed/</i>, master ve hat testi), bekçi ve panel (<i>gateway/</i>), saldırı aracı ve etiketleme (<i>saldiri/</i>), model
+(<i>model/</i>). Bekçi ile saldırgan aynı çerçeve kodunu kullanıyor; böylece iki tarafın aynı çerçeveyi farklı yorumlaması önleniyor.</div></div>
+<div class="sc"><div class="s">Sonuçlar tekrar üretilebilir mi?</div><div class="c">Evet. Gerçek sonuçları üreten betik ve Pi ölçüm
+betiği depoda; sentetik deneyler sabit tohumlarla çalışıyor. Posterdeki tablo ve grafikler de elle değil, sonuç dosyasından otomatik
+üretildi.</div></div>
+<div class="sc"><div class="s">Bu kadar iş tek başına nasıl yetişti? Yapay zekâ kullandın mı?</div><div class="c">Kendi durumuna göre
+söyle. Örnek: "Donanımı kendim kurdum ve arızaları kendim buldum; tasarım kararlarını ve deneyleri ben yaptım. Kod ve metinde yapay zekâ
+asistanını araç olarak kullandım. Her sonucu kendim çalıştırıp doğruladım."</div></div>
+
+<!-- ================================================================ -->
+<h2>2. Yapay Zekâ, Veri Bilimi, İstatistik</h2>
+<p class="goster">Bakacakları yer: veri bölme, ölçüt, eşik, tabanlar. Posterde göster: <b>Tablo 1</b> ve <b>Şekil 2</b>.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Model ne, basitçe?</div><div class="c">CNN–BiGRU–dikkat. CNN kısa örüntüleri yakalar, örneğin aniden
+artan mesaj trafiği. Çift yönlü GRU sırayı okur, örneğin eski bir mesajın tekrar oynatılması. Dikkat katmanı, penceredeki hangi çerçevenin
+karar için önemli olduğunu puanlar. Toplam 18.128 parametre, yani çok küçük bir model.</div></div>
+<div class="sc"><div class="s">Ne kadar veri topladın?</div><div class="c"><span class="g gercek">GERÇEK</span> Üç gece: G1 47.281,
+G2 23.265, G3 23.056 çerçeve. Pencere sayısı: eğitimde 7.043, doğrulamada 1.761, testte 1.438.</div></div>
+<div class="sc"><div class="s">Makro-F1 nedir, neden doğruluk (accuracy) kullanmadın?</div><div class="c">Normal pencere çok olduğu için
+her şeye "normal" diyen bir model bile yüksek doğruluk alır. Makro-F1 her sınıfın F1'ini ayrı hesaplayıp ortalamasını alır, böylece az
+görülen saldırılar da eşit ağırlıkta sayılır.</div></div>
+<div class="sc"><div class="s">Etiketleri elle mi koydun?</div><div class="c">Hayır. Saldırgan Pi gönderdiği her çerçeveyi zaman damgasıyla
+kaydediyor. Bekçinin gördüğü çerçeveyi bayt içeriği ve ±60 ms toleransla bu kayda eşliyorum. Her gece sonunda bir kalite raporu, 14 ailenin
+hepsinin hatta gerçekten göründüğünü denetliyor.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Veri sızıntısını nasıl önledin?</div><div class="c">Geceye göre böldüm: G1 ve G2 eğitim, G3 test. Ardışık
+pencereler neredeyse aynı olduğu için rastgele bölseydim test penceresinin komşusu eğitimde olurdu ve başarı şişerdi. Model G3'ü hiç görmedi.</div></div>
+<div class="sc"><div class="s">Karar eşiğini (b = 0,75) test verisine bakarak mı seçtin?</div><div class="c">Hayır. Eşiği yalnız G1+G2
+doğrulama verisinde Makro-F1'i en yükseğe çıkaracak şekilde seçtim (doğrulamada 0,845). G3'ü bu eşikle bir kez ölçtüm.
+<span class="g gercek">GERÇEK</span> Yanlış alarm 0,365'ten 0,156'ya indi, yakalama %99,1'den %95,5'e düştü; bu bilinçli bir takas.</div></div>
+<div class="sc"><div class="s">Yanlış alarmın nedenini buldun mu?</div><div class="c">Evet. Yanlış alarmların çoğu X1 (düşük-yavaş) sınıfına
+gidiyordu. Bu saldırı zaten normale benzemek için tasarlandı ve bu hataların %98,5'inde ikinci en olası sınıf "normal"di; yani kıl payı
+kararlardı. Bu yüzden normal sınıfına küçük bir önyargı ekleyen eşik işe yaradı.</div></div>
+<div class="sc"><div class="s">Gerçek sonuç tek koşu mu? İstatistiksel güven?</div><div class="c">Evet, gerçek veride ana sonuç tek eğitim
+koşusu; bunu açıkça yazıyorum. Sentetik sonuçlar 5 tohum ortalaması ± standart sapma. Gerçek veride çok tohumlu tekrar ve ablasyon için
+betik hazır; henüz sonucu yok.</div></div>
+<div class="sc"><div class="s">Sentetikte Makro-F1 0,557, gerçekte 0,761. Nasıl gerçek daha iyi?</div><div class="c">İkisi farklı veri ve
+farklı deney, doğrudan karşılaştırılmaz. Gerçek kayıtlar daha uzun, dağılımları farklı; ayrıca gerçek sonuç tek koşu, sentetik 5 tohum
+ortalaması. Bu yüzden ikisini her zaman ayrı veriyorum.</div></div>
+<div class="sc"><div class="s">Hangi sınıflarda zayıfsın?</div><div class="c"><span class="g gercek">GERÇEK</span> Sınıf bazında
+yakalama oranı (recall) en düşük olanlar: S6 sabit sapma 0,21, C4 sahte cevap 0,46, S4 ani sıçrama 0,47, X1 düşük-yavaş 0,62. Bunlar
+normal trafiğe ya da birbirine benzeyen saldırılar; protokol olarak aynı görünüyorlar, fark yalnız değerin biçiminde. C1 sel ve C6 biçimsiz
+çerçeve 1,00.</div></div>
+<div class="sc"><div class="s">Sınıf dengesizliğini nasıl ele aldın?</div><div class="c">Sınıf ağırlıklı çapraz entropiyle. Zaman serisinde
+SMOTE gibi yapay pencere üretmeyi riskli buldum; gerçekte olmayan örüntüler üretebilir.</div></div>
+<div class="sc"><div class="s">Aşırı öğrenmeye karşı ne yaptın?</div><div class="c">Küçük model, Dropout 0,3, weight decay 10⁻⁴, BatchNorm.
+Ayrıca doğrulama Makro-F1'ine göre en iyi devri seçtim ve test gecesini hiç göstermedim.</div></div>
+<div class="sc"><div class="s">Neden Transformer ya da LSTM değil?</div><div class="c">Veri az ve model Pi'de çalışmalı. Transformer bu veri
+miktarında ve bu donanımda ağır kalır. GRU, LSTM'den hafif; kazanç farkı küçük olduğu için GRU'yu seçtim.</div></div>
+<div class="sc"><div class="s">"p95 882 ms" ne demek, 42 örnek yeterli mi?</div><div class="c">Ölçülen alarm gecikmelerinin %95'i bu değerin
+altında demek. 42 saldırı epizodu küçük bir örnek; bunu sınırlılık olarak kabul ediyorum. Ölçüm, kayıtlı G3 trafiği Pi 4'te gerçek zaman
+damgalarıyla oynatılarak yapıldı, canlı hatta değil.</div></div>
+
+<!-- ================================================================ -->
+<h2>3. Siber Güvenlik</h2>
+<p class="goster">Bakacakları yer: tehdit modeli, saldırı aileleri, IDS/IPS tercihi. Posterde göster: <b>Materyal ve Yöntem</b>, <b>Şekil 3 panel</b>.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Saldırgan hatta nasıl giriyor?</div><div class="c">Fiziksel erişim varsayıyorum: panoya ya da kabloya bir cihaz
+takan biri. Düzenekte bu, hatta bağlı ikinci bir Raspberry Pi 4. Saldırıları yalnız kendi izole test hattımda çalıştırdım.</div></div>
+<div class="sc"><div class="s">Hangi saldırıları denedin?</div><div class="c">14 aile, üç katman. Ağ: sel, sahte komut, tekrar oynatma, sahte
+cevap, keşif, biçimsiz çerçeve, yayın. Fiziksel: yavaş kayma, sıçrama, donma, sabit sapma, salınım. Gizli: düşük-yavaş ve koordineli saldırı.</div></div>
+<div class="sc"><div class="s">Saldırıyı neden engellemiyor?</div><div class="c">Bilinçli tercih. Hatta yazabilen bir cihazın kendisi saldırı
+yüzeyi olur; yanlış bir alarmda üretimi de durdurabilir. Bu bir IDS (tespit), IPS (engelleme) değil. Tepkiyi operatöre bırakıyorum.</div></div>
+<div class="sc"><div class="s">CRC varken sahte mesaj nasıl geçiyor?</div><div class="c">CRC güvenlik değil, kazara bozulmayı yakalayan bir
+kontrol toplamı. Saldırgan da CRC'yi hesaplayıp geçerli bir çerçeve gönderebiliyor.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Tehdit modelin ne?</div><div class="c">Hatta fiziksel erişimi olan, geçerli Modbus çerçevesi üretebilen bir
+saldırgan. Bekçi cihazı güvenilir kabul ediliyor; ona yönelik saldırılar kapsam dışı. Bekçi ele geçirilse bile donanım olarak hatta yazamaz.
+Modeli kandırmaya çalışan (adversarial) saldırgan da kapsam dışı ve gelecek çalışma.</div></div>
+<div class="sc"><div class="s">Model hiç görmediği yeni bir saldırı türünü yakalar mı?</div><div class="c">Bunu ölçmedim. Model denetimli
+öğreniyor, yani 14 bilinen aileyi tanıyor. Görülmemiş bir tür için garanti veremem. Gelecekte normal trafiği öğrenen bir anomali katmanı
+eklemek bu açığı kapatabilir.</div></div>
+<div class="sc"><div class="s">Tekrar oynatmayı (replay) içerik aynıyken nasıl ayırt ediyorsun?</div><div class="c">İçerik aynı olduğu için
+ipucu zamanlamada (ritim bozulması) ve değerin süreçle uyumsuzluğunda. <span class="g gercek">GERÇEK</span> Tekrar oynatmanın yakalama oranı
+0,74; mükemmel değil.</div></div>
+<div class="sc"><div class="s">Kimlik doğrulama yokken saldırganın cihazını nasıl ayırırsın?</div><div class="c">Elektriksel iz (K4) fikri:
+her vericinin sinyal biçimi biraz farklı. <span class="g sentetik">SENTETİK</span> Bu izi modele verince model saldırıyı değil saldırganın
+cihazını ezberledi: görülmemiş cihazda başarı 0,539'dan 0,288'e düştü. Bu yüzden izi modele değil, ayrı bir beyaz liste kontrolüne öneriyorum.
+<span class="g plan">PLAN</span> Gerçek ölçüm STM32F407 ile gelecek çalışma.</div></div>
+<div class="sc"><div class="s">Saldırganın normal trafik de göndermesi neden önemli?</div><div class="c">Danışmanımın önerisi. Saldırgan cihaz
+yalnız saldırı gönderseydi model saldırıyı değil o cihazı öğrenebilirdi. Bu yüzden saldırgan zararsız ayar okumaları da gönderiyor ve bunlar
+"normal" etiketli. Bu trafik bilerek master sorgularının kopyası değil; kopya olsaydı tekrar oynatmadan ayırt edilemezdi.</div></div>
+<div class="sc"><div class="s">Yayın adresi (0) saldırısı neden tehlikeli?</div><div class="c">Adres 0'a gelen yazma komutunu tüm slave'ler
+cevap vermeden uygular. Tek mesajla bütün tesis etkilenir ve master bunu fark etmez.</div></div>
+
+<!-- ================================================================ -->
+<h2>4. Elektrik-Elektronik Mühendisliği</h2>
+<p class="goster">Bakacakları yer: RS-485 fiziksel katman, MAX485 bağlantısı, seviye uyumu. Posterde göster: <b>Şekil 1 üstteki düzenek</b>.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">RS-485 nedir, neden iki tel?</div><div class="c">Bilgi iki telin (A ve B) gerilim farkında taşınıyor
+(diferansiyel). Gürültü iki tele birlikte bindiği için fark değişmiyor; bu yüzden uzun ve gürültülü ortamlarda güvenilir. Aynı hatta çok
+cihaz bağlanabiliyor.</div></div>
+<div class="sc"><div class="s">MAX485 ne işe yarıyor?</div><div class="c">Mikrodenetleyicinin UART sinyalini RS-485'in diferansiyel sinyaline
+çeviren alıcı-verici çip. Her kartta bir tane var.</div></div>
+<div class="sc"><div class="s">Raspberry Pi 3,3 V, MAX485 5 V. Pin yanmıyor mu?</div><div class="c">Arada gerilim bölücü var: üç adet
+680 Ω. Üstte 680, altta 1360 Ω. Çıkış = 5 × 1360 / 2040 ≈ 3,33 V.</div></div>
+<div class="sc"><div class="s">İki cihaz aynı anda konuşursa?</div><div class="c">RS-485 half-duplex; çakışma olur, çerçeve bozulur, CRC
+tutmaz. Saldırganın konuşması bu yüzden iz bırakıyor; bozuk çerçeveler de kaydediliyor ve "CRC geçerli mi" bir öznitelik.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Bekçinin hatta yazamadığını nasıl garanti ediyorsun?</div><div class="c">MAX485'in DE (sürücü etkin) ucu
+toprağa bağlı, sürücü fiziksel olarak kapalı. RE de toprakta, alıcı hep açık. Garanti yazılımda değil kablolamada; yazılım hata yapsa bile
+hatta sinyal çıkamaz.</div></div>
+<div class="sc"><div class="s">Sonlandırma ve bias direnci yok. Neden çalıştı?</div><div class="c">Hat breadboard üzerinde çok kısa ve
+19200 baud düşük bir hız, yansıma önemsiz kalıyor. Master'ın USB-RS485 adaptörü takılı değilken hat boşta yüzüyordu ve çöp bayt görülüyordu;
+adaptör takılınca kayboldu. Gerçek ve uzun bir hatta 120 Ω sonlandırma ve bias şart.</div></div>
+<div class="sc"><div class="s">STM32'nin RX ucunda neden harici pull-up var?</div><div class="c">MAX485'in RO çıkışı 5 V veriyor, STM32'nin
+dahili pull-up'ı ise 3,3 V'a çekiyordu. Dahili pull-up'ı kapattım ve RO'dan 5 V'a 10 kΩ koydum; pin 5 V toleranslı.</div></div>
+<div class="sc"><div class="s">Slave'in cevap verme süresini ölçebiliyor musun?</div><div class="c">Hayır, bu dürüst bir sınırlılık. Pi'nin
+PL011 UART'ı baytları FIFO'da biriktirip yaklaşık 1,7 ms sessizlikten sonra teslim ediyor; istek ve cevap tek okumada geliyor. İstekler
+arası boşluk ölçülebiliyor, slave'in dönüş süresi ölçülemiyor. Hassas zamanlama için ADC ile doğrudan hattı örneklemek gerekir.</div></div>
+<div class="sc"><div class="s">Neden mini UART değil PL011?</div><div class="c">Pi 4'ün mini UART'ı parite desteklemiyor; Modbus 8E1 çift
+parite istiyor. Bluetooth'u kapatıp (disable-bt) PL011'i GPIO14/15'e aldım.</div></div>
+<div class="sc"><div class="s">Elektriksel izi nasıl ölçmeyi planlıyorsun?</div><div class="c"><span class="g plan">PLAN</span> STM32F407'nin
+eşzamanlı çalışabilen iki ADC'siyle A ve B tellerini aynı anda örneklemek; her vericinin genlik ve kenar biçimini çıkarmak. Kod yazıldı ama
+derlenip denenmedi; gelecek çalışma.</div></div>
+<div class="sc"><div class="s">Kartlar farklı işlemci ailesinden mi?</div><div class="c">İki aile: iki NUCLEO-F401RE (Cortex-M4) ve bir
+NUCLEO-L152RE (Cortex-M3). Planda G071RB de vardı; USB girişi arızalanınca yerine ikinci bir F401RE koydum. Aynı modelden iki kart,
+elektriksel iz için aslında daha zor ve gerçekçi bir test.</div></div>
+<div class="sc"><div class="s">En zor arıza neydi?</div><div class="c">Bir kart bütün gün cevap vermedi. OpenOCD ile çalışan kartın GPIO
+giriş yazmacını okudum ve kablo ucunu bilinen 5 V ile GND'ye götürdüm: bit hiç değişmiyordu. Sorun bozuk bir jumper kablosuydu.</div></div>
+
+<!-- ================================================================ -->
+<h2>5. Kontrol, Mekatronik, Otomasyon</h2>
+<p class="goster">Bakacakları yer: SCADA döngüsü, süreç, sahte sensör etkisi. Posterde göster: <b>Şekil 1</b>, <b>Şekil 3 ablasyon</b>.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">SCADA nedir? Sizde PLC var mı?</div><div class="c">SCADA, tesisi izleyip kontrol eden merkezi sistem. Bizde
+master rolünü bir dizüstü bilgisayar üstleniyor; sahada bu genelde bir PLC ya da SCADA sunucusu olur. Slave'ler sahadaki sensör ve sürücüler
+gibi davranıyor.</div></div>
+<div class="sc"><div class="s">Kartlar neyi kontrol ediyor?</div><div class="c">Küçük bir tesisi taklit ediyorlar: S1 sıcaklık ve nem,
+S2 pompa (açık/kapalı, hız, akım), S3 tank seviyesi. Değerler kartın içindeki denklemlerle hesaplanıyor; gerçek bir tank ya da pompa yok.</div></div>
+<div class="sc"><div class="s">Sahte bir sensör değeri ne zarar verir?</div><div class="c">Kontrolcü yanlış karar verir. Örneğin tank
+seviyesi olduğundan düşük gösterilirse master pompayı açar ve tank taşabilir. Fiziksel saldırı aileleri (kayma, sıçrama, donma, sapma,
+salınım) tam olarak bunu yapıyor.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Kontrol döngüsü nasıl?</div><div class="c">Master üç slave'i sırayla sorguluyor ve aç-kapa (histerezisli)
+kontrol yapıyor: seviye %35'in altına inince pompayı açıyor, %70'in üstüne çıkınca kapatıyor. Okunan akımla pompanın durumunu da
+çapraz kontrol ediyor.</div></div>
+<div class="sc"><div class="s">Süreç fiziği (K3) tespite katkı verdi mi?</div><div class="c"><span class="g sentetik">SENTETİK</span>
+Simüle süreç fiziği kanıtı ek kazanç vermedi; en belirleyici kanıt mesaj içeriği (K1) çıktı. Gerçek veride bu ölçüm henüz yapılmadı.
+Fikir hâlâ değerli: değerlerin süreç denklemleriyle tutarsızlığı, geçerli çerçeveyle yapılan saldırıyı ele verebilir.</div></div>
+<div class="sc"><div class="s">Alarm gecikmesi kontrol için yeterli mi?</div><div class="c"><span class="g gercek">GERÇEK</span> Ortalama
+242 ms, p95 882 ms. Tank gibi saniyeler-dakikalar ölçeğindeki süreçler için yeterli. Motor sürücü gibi milisaniye ölçeğindeki süreçlerde
+yetmez; zaten bekçi döngüye müdahale etmiyor, yalnız uyarıyor.</div></div>
+<div class="sc"><div class="s">Kablosuz kanal ne işe yarıyor?</div><div class="c">İki ESP32 ikinci, bağımsız bir ölçüm yolu: pompa kartı
+pompa açıkken bir pini 1 yapıyor, ESP32 bunu akış olarak MQTT'ye yayıyor; tank kartı seviyeyi DAC ile gerilime çeviriyor, ESP32 analog okuyor.
+İkisi de gerçek donanımda çalışıyor. Fikir: kablolu hatta "pompa kapalı" görünürken kablosuz "akış var" diyorsa biri yalan söylüyor.
+<span class="g plan">PLAN</span> Bu çapraz kontrol kayıtlara ve modele henüz girmedi.</div></div>
+<div class="sc"><div class="s">Farklı bir tesise taşınabilir mi?</div><div class="c">Bağlantı aynı kalır, ancak register haritası ve süreç
+farklı olacağı için model o tesisin normal trafiğiyle yeniden eğitilmeli ya da ince ayar yapılmalı.</div></div>
+
+<!-- ================================================================ -->
+<h2>6. Makine Mühendisliği (süreç tarafı)</h2>
+<p class="goster">Bakacakları yer: tank-pompa modeli, saldırının fiziksel sonucu.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Bir saldırgan makineye gerçekte ne yapabilir?</div><div class="c">Pompaya sahte "dur" ya da "çalış" komutu
+gönderebilir (sahte komut saldırısı). Tank taşar ya da boşalır; pompa kuru çalışabilir. Ya da sensör değerini değiştirip kontrolcüyü yanıltır.</div></div>
+<div class="sc"><div class="s">Tank ve pompa gerçek mi?</div><div class="c">Hayır, kartın içinde denklemlerle hesaplanıyor. Projenin konusu
+haberleşme güvenliği olduğu için gerçek bir hidrolik düzenek kurmadım.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Süreç modeli nasıl?</div><div class="c">Tanka giren debi pompa hızıyla orantılı; çıkan debi seviyenin
+kareköküyle orantılı (Torricelli benzeri boşalma). Sıcaklık pompa çalışırken ısınıyor, ortam sıcaklığına doğru soğuyor (Newton soğuma
+benzeri). Ölçümlere küçük gürültü ekleniyor.</div></div>
+<div class="sc"><div class="s">Parametreler gerçek bir tesisten mi?</div><div class="c">Hayır, gösterim amaçlı seçildi; gerçek bir tesisten
+kalibre edilmedi. Gerçek bir tesiste model o tesisin trafiğiyle yeniden eğitilmeli.</div></div>
+<div class="sc"><div class="s">Yavaş kayma saldırısı neden tehlikeli?</div><div class="c">Değer her seferinde çok az değiştiği için operatör
+fark etmez; süreç yavaşça güvenli aralığın dışına itilir. <span class="g gercek">GERÇEK</span> Yavaş kaymanın (S2) yakalama oranı 0,86.</div></div>
+
+<!-- ================================================================ -->
+<h2>7. Endüstri Mühendisliği, İşletme</h2>
+<p class="goster">Bakacakları yer: maliyet, uygulanabilirlik, yanlış alarmın operasyonel bedeli.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Bunu kim kullanır?</div><div class="c">RS-485 üzerinden Modbus RTU kullanan her tesis: su arıtma, enerji dağıtımı,
+üretim hatları, bina otomasyonu.</div></div>
+<div class="sc"><div class="s">Maliyeti ne?</div><div class="c">Düşük: bir Raspberry Pi 4, bir MAX485 modülü, birkaç direnç ve bir trafik
+ışığı modülü. Kesin tutar sorulursa tahmin verme; "faturalara bakıp söyleyebilirim" de.</div></div>
+<div class="sc"><div class="s">Kurulum üretimi durdurur mu?</div><div class="c">Cihaz mevcut hattın A/B uçlarına paralel bağlanıyor; hiçbir
+cihazın ayarı değişmiyor ve bekçi hatta yazamıyor. Bu yüzden çalışan sisteme risk eklemiyor.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">%15,6 yanlış alarm operatörü yormaz mı?</div><div class="c">Yorar, en zayıf ölçütüm bu. Not: bu oran
+pencere bazında; "saatte kaç alarm" olarak ölçmedim. Çözüm yolları: alarmı birkaç ardışık pencere doğrulayınca vermek, eşiği tesisin kendi
+normal trafiğiyle kalibre etmek, daha uzun normal kayıt.</div></div>
+<div class="sc"><div class="s">Kaçırılan saldırı mı daha pahalı, yanlış alarm mı?</div><div class="c">Tesise göre değişir; eşik bu dengeyi
+ayarlamak için var. Ben eşiği doğrulamada Makro-F1'e göre seçtim. Bir tesis kaçırılan saldırıyı daha pahalı bulursa eşik yakalamayı artıracak
+şekilde kaydırılabilir; eşiksiz modelde yakalama %99,1 idi.</div></div>
+<div class="sc"><div class="s">Ölçeklenir mi?</div><div class="c">Her RS-485 hattına bir bekçi. Pi 4'te işlem pencere başına yaklaşık
+2 ms, hattın çerçeve aralığı yaklaşık 26 ms; yani hızlı ya da kalabalık bir hatta da pay var. Birden fazla tesis için federe öğrenmeyi
+<span class="g sentetik">SENTETİK</span> olarak denedim: ham veri paylaşmadan merkezî eğitime denk sonuç (0,551 ≈ 0,542).</div></div>
+<div class="sc"><div class="s">Veri buluta gidiyor mu? KVKK, gizlilik?</div><div class="c">Hayır. Çıkarım tesisin içindeki Pi'de yapılıyor,
+SCADA verisi dışarı çıkmıyor; internete kapalı tesislerde de çalışır.</div></div>
+
+<!-- ================================================================ -->
+<h2>8. Haberleşme ve Bilgisayar Ağları</h2>
+<p class="goster">Bakacakları yer: protokol, MQTT, kablosuz kanal, 6G iddiası.</p>
+
+<h3 class="ogr">Öğrenciler sorabilir</h3>
+<div class="sc"><div class="s">Bir Modbus RTU mesajı neye benziyor?</div><div class="c">Adres (1 bayt), fonksiyon kodu (1 bayt), veri,
+CRC-16 (2 bayt). Örneğin bir register okuma isteği 8 bayt, tek register'lık cevap 7 bayt. Hat 19200 baud, 8E1.</div></div>
+<div class="sc"><div class="s">MQTT nedir?</div><div class="c">Hafif bir yayınla-abone ol mesajlaşması. ESP32 değeri bir konuya yayınlıyor
+(örneğin akış), aracı sunucu (broker) bunu abonelere dağıtıyor. Broker bekçi Pi'de çalışıyor.</div></div>
+<div class="sc"><div class="s">Neden Modbus TCP değil?</div><div class="c">Ethernet tarafında IDS çalışması çok. Seri hat (RTU) sahada hâlâ
+çok yaygın ve daha az çalışılmış.</div></div>
+
+<h3 class="hoca">Hocalar sorabilir</h3>
+<div class="sc"><div class="s">Başlıkta "IIoT" var, 6G'yi nerede kullandın?</div><div class="c">"6G kullandım" demiyorum; 6G henüz ticari
+değil. 6G'nin iki temel fikrini çalışan deneylerle gösterdim: uçta yapay zekâ (<span class="g gercek">GERÇEK</span> Pi 4'te ölçüm) ve ham
+veri paylaşmadan federe öğrenme (<span class="g sentetik">SENTETİK</span>). Ağ dilimi gelecek çalışma.</div></div>
+<div class="sc"><div class="s">Kablosuz kanalın kendisi saldırıya açık değil mi?</div><div class="c">Açık. Sahte MQTT mesajı saldırısı
+planlıydı. <span class="g plan">PLAN</span> Gerçek denemesi yapılmadı. Fikir, iki bağımsız yolu (kablolu ve kablosuz) karşılaştırmak; tek
+yolu taklit etmek ikisini birden taklit etmekten kolay.</div></div>
+<div class="sc"><div class="s">Federe öğrenmede ne paylaşılıyor?</div><div class="c">Yalnız model ağırlıkları (FedAvg); ham trafik tesisten
+çıkmıyor. <span class="g sentetik">SENTETİK</span> Asıl fayda zayıf tesiste: tek başına 0,465 olan tesis federasyonla ortalama +0,086 kazandı.</div></div>
+<div class="sc"><div class="s">Neden HTTP değil MQTT?</div><div class="c">Her ölçüm için bağlantı kurmak ağır; MQTT sürekli açık tek bağlantı
+üzerinden küçük mesajlar taşıyor, küçük cihazlar için uygun.</div></div>
+
+<!-- ================================================================ -->
+<h2>9. Alan dışından gelenler (lise, aile, diğer fakülteler)</h2>
+<p class="goster">Teknik terim kullanma; ışığı ve paneli göster.</p>
+
+<div class="sc"><div class="s">Yani hacker fabrikaya girebilir mi?</div><div class="c">Kabloya erişebilen biri, evet, mesaj gönderebilir;
+çünkü bu eski dilde "sen kimsin" diye sorulmuyor. Benim cihazım bu kabloyu dinleyip tuhaf bir şey olunca kırmızı ışık yakıyor.</div></div>
+<div class="sc"><div class="s">Yapay zekâ burada ne öğrendi?</div><div class="c">Normal konuşmanın nasıl göründüğünü ve 14 farklı saldırının
+nasıl göründüğünü. Üç gece boyunca kayıt aldım; ikisiyle öğrettim, üçüncüsünde sınav yaptım. Sınav gecesini hiç görmemişti.</div></div>
+<div class="sc"><div class="s">Evde, günlük hayatta işe yarar mı?</div><div class="c">Doğrudan değil; bu fabrika ve tesis kabloları için.
+Ama içtiğimiz suyu arıtan, elektriği dağıtan tesislerde bu tür kablolar var.</div></div>
+<div class="sc"><div class="s">Kırmızı yanınca ne oluyor, sistem duruyor mu?</div><div class="c">Hayır, sadece haber veriyor. Kararı
+operatör veriyor; cihaz kendi başına hiçbir şeyi kapatmıyor.</div></div>
+<div class="sc"><div class="s">Bu cihaz ne kadar büyük?</div><div class="c">Kredi kartı boyutunda bir Raspberry Pi ve parmak ucu kadar bir
+çip. Masadaki Raspberry Pi bu.</div></div>
+
+<!-- ================================================================ -->
+<h2>10. Sayı kartı (cebindeki kopya)</h2>
+<table>
+  <tr><th style="width:42%">Ne</th><th>Değer</th><th style="width:16%">Tür</th></tr>
+  <tr><td>Makro-F1, 15 sınıf, G3 testi (eşikli)</td><td>0,761 (eşiksiz 0,756)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Tabanlar, Makro-F1</td><td>RF 0,667 · XGBoost 0,612 · Kural 0,592 (yalnız var/yok)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Yanlış alarm (normal pencere oranı)</td><td>0,156 (eşiksiz 0,365)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Saldırı yakalama</td><td>%95,5 (eşiksiz %99,1)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Normal trafiği doğru tanıma</td><td>0,844 (eşiksiz 0,635)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Karar eşiği</td><td>b = 0,75, yalnız G1+G2 doğrulamasıyla seçildi (doğrulama Makro-F1 0,845)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Veri</td><td>G1 47.281 · G2 23.265 · G3 23.056 çerçeve; pencere 7.043 / 1.761 / 1.438</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Pi 4 ONNX çıkarımı, pencere başına</td><td>ort. 0,74 ms (p95 0,82)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Pi 4 tüm canlı işlem</td><td>ort. 1,99 ms (p95 4,25)</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Alarm gecikmesi (42 epizot, 0 kaçırılan)</td><td>ort. 242 ms, p95 882 ms, %95'i 1 sn altında</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Hat</td><td>19200 8E1; ~39 çerçeve/sn, medyan aralık 25,8 ms; hat testi 600/600, ort. cevap 13,3 ms</td><td><span class="g gercek">GERÇEK</span></td></tr>
+  <tr><td>Model boyutu</td><td>18.128 parametre; girdi 64 çerçeve × 12 öznitelik</td><td>—</td></tr>
+  <tr><td>Otomatik testler</td><td>pytest 32/32 geçiyor</td><td>—</td></tr>
+  <tr><td>Ablasyon, Makro-F1 (5 tohum)</td><td>tam 0,481 · −K1 0,407 · −K2 0,484 · −K3 0,505 · −K4 0,529 · hat öznitelikleri 0,557</td><td><span class="g sentetik">SENTETİK</span></td></tr>
+  <tr><td>Elektriksel iz modele girince</td><td>görülmemiş cihazda 0,539 → 0,288 (cihaz ezberi)</td><td><span class="g sentetik">SENTETİK</span></td></tr>
+  <tr><td>Federe / merkezî</td><td>0,551 ≈ 0,542; zayıf tesis +0,086</td><td><span class="g sentetik">SENTETİK</span></td></tr>
+  <tr><td>Yapılmadı</td><td>Gerçek veride ablasyon ve çok tohum, F407 elektriksel iz, kablosuz kanalın modele girmesi, sahte MQTT denemesi</td><td><span class="g plan">PLAN</span></td></tr>
+</table>
+
+<div class="kutu"><b>Bilmediğin bir soru gelirse:</b> "Güzel soru; bunu ölçmedim. Elimdeki veriyle şunu söyleyebilirim: …"
+de ve en yakın gerçek sayıya bağla. Asla tahmini sayı söyleme.</div>
+
+</body>
+</html>
