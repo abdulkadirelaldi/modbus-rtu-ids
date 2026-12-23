@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import wave
 
@@ -27,7 +28,12 @@ def eleven(metin: str, cikti: str) -> None:
         data=json.dumps({"text": metin, "model_id": "eleven_multilingual_v2",
                          "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}}).encode(),
         headers={"xi-api-key": ANAHTAR, "Content-Type": "application/json"})
-    pcm = urllib.request.urlopen(istek, timeout=120).read()
+    try:
+        pcm = urllib.request.urlopen(istek, timeout=120).read()
+    except urllib.error.HTTPError as e:
+        neden = {401: "anahtar geçersiz (komuttaki ANAHTAR yerine kendi anahtarını yaz)",
+                 402: "ElevenLabs kredisi/planı yetmiyor", 429: "çok fazla istek, biraz bekleyip tekrar dene"}
+        sys.exit(f"ElevenLabs hatası {e.code}: {neden.get(e.code, e.reason)}")
     with wave.open(cikti, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm)
 
