@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Düzenek ve Model — Tek Sayfa</title>
+<style>
+@page{size:A4;margin:7mm 8mm}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:8.6pt;line-height:1.28;color:#1b2430;margin:0}
+h1{font-size:14pt;margin:0 0 1mm;color:#0b3d6e}
+.alt{color:#5a6573;font-size:8pt;margin-bottom:2.5mm}
+h2{font-size:9.8pt;margin:2mm 0 1mm;color:#0b3d6e;border-bottom:1.4px solid #0b3d6e;padding-bottom:.6mm}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #d3d9e0;padding:.7mm 1.4mm;vertical-align:top;text-align:left}
+th{background:#eef3f8;font-size:8pt}
+td:first-child{font-weight:600;white-space:nowrap;width:24%}
+td:nth-child(2){width:38%}
+.kut{background:#f5f8fb;border:1px solid #d3d9e0;border-radius:2mm;padding:1.6mm 2.2mm;margin-top:1.2mm}
+.akis{font-family:Menlo,monospace;font-size:8pt;background:#0b3d6e;color:#fff;border-radius:1.5mm;padding:1.4mm 2mm;margin:1mm 0}
+.iki{display:flex;gap:3mm}.iki>div{flex:1}
+.sayi{display:flex;gap:2mm;margin-top:1mm}
+.sayi div{flex:1;border:1px solid #d3d9e0;border-radius:1.5mm;text-align:center;padding:1mm}
+.sayi b{display:block;font-size:11pt;color:#0b3d6e}
+.not{color:#8a4b00}
+.ozet{background:#fff7e6;border-left:3px solid #e69500;padding:1.3mm 2.2mm;margin-top:1.6mm;font-style:italic}
+ul{margin:.5mm 0 0 4mm;padding:0}li{margin:.3mm 0}
+</style></head><body>
+
+<h1>Modbus RTU Saldırı Tespit Bekçisi — düzenek ve model</h1>
+<div class="alt">Abdulkadir Elaldı · Samsun Üniversitesi Yazılım Müh. · Danışman: Doç. Dr. Muammer Türkoğlu · Sergide anlatım için özet. Tüm sonuçlar GERÇEK veri (G3 gecesi).</div>
+
+<div class="akis">Master (HP + Waveshare) ── RS-485 hattı ── S1 · S2 · S3 (STM32 + MAX485) ── Saldırgan Pi 4 ── Bekçi Pi 4 (yalnız dinler) → model → ışık + panel</div>
+
+<h2>1 · Düzenek: ne, neden?</h2>
+<table>
+<tr><th>Parça</th><th>Ne yapıyor</th><th>Neden</th></tr>
+<tr><td>RS-485 + Modbus RTU<br><span style="font-weight:400">19200, 8E1</span></td><td>Tüm cihazlar aynı iki telde (A/B), Modbus dilinde konuşuyor.</td><td>Sahada en yaygın hat; gürültüye dayanıklı. Modbus'ta <b>kimlik, şifre, imza yok</b> → projenin çıkış noktası.</td></tr>
+<tr><td>Master: HP + Waveshare</td><td>Üç slave'i sorgular; seviye %35 altı → pompa aç, %70 üstü → kapat (histerezis).</td><td>Gerçek tesiste master bir PC'dir. Waveshare USB→RS-485 çevirir, çıkışı yalıtılmış (GND ortak bağlanmalı).</td></tr>
+<tr><td>3 slave: STM32 Nucleo<br><span style="font-weight:400">S1 F401 sıcaklık · S2 F401 pompa · S3 L152 tank</span></td><td>Modbus slave yazılımı <b>C ile kendim yazdım</b>; süreç fiziği kartta her 100 ms hesaplanıyor.</td><td>Gerçek kartın zamanlaması ve elektriği gerçek; PC simülasyonu fazla kusursuz olurdu. İki aile (F4, L1) → ileride elektriksel iz. <span class="not">G071 arızalandı → F401.</span></td></tr>
+<tr><td>MAX485 ×4 + 10 kΩ</td><td>UART (0/1 volt) ↔ RS-485 (A−B farkı) çevirisi. D7 konuş/dinle anahtarı.</td><td>10 kΩ RO→5 V: dahili direnç kapalı olmalı (ST şartı); kart konuşurken RX'i "1"de tutar.</td></tr>
+<tr><td>Bekçi: Pi 4 + MAX485</td><td>DE=RE=GND → <b>donanım olarak yazamaz, yalnız dinler.</b> 680+1360 Ω bölücü 5 V→3,33 V.</td><td>Güvenlik cihazı hattı bozmamalı; ele geçse bile yazamaz. Bölücü yoksa Pi bacağı yanar. <span class="not">Pi 5 açılmadı → Pi 4.</span></td></tr>
+<tr><td>Trafik ışığı + web paneli</td><td>Yeşil normal · sarı kararsız · kırmızı saldırı (GPIO 22/27/17). Panel :8000.</td><td>Operatör ekrana bakmasa da görür; sergide herkes anında anlar.</td></tr>
+<tr><td>Saldırgan: 2. Pi 4 + Waveshare</td><td>14 saldırı ailesi + araya masum trafik (N0). Yalnız izole test hattında.</td><td>Gerçekte saldırgan ayrı cihazdır. Masum trafik olmasa model saldırıyı değil <b>cihazı</b> ezberlerdi.</td></tr>
+<tr><td>Otomatik etiket (NTP)</td><td>Saldırgan kaydı ↔ bekçi kaydı: aynı bayt + |Δt| ≤ 60 ms → eşleşme.</td><td><b>Veri setini kendim ürettim</b>, elle etiket yok. 3 gece ≈ 94 bin mesaj; her gecede 14/14 aile.</td></tr>
+<tr><td>2× ESP32 (MQTT)</td><td>Pompa açık → S2 PA6=1 → akış; S3 DAC → seviye. Wi-Fi ile bekçideki brokera.</td><td>Hibrit SCADA/IIoT: Modbus'tan <b>bağımsız tanık</b>. Gerçek donanımda çalışıyor; <span class="not">modele henüz girmedi (öneri).</span></td></tr>
+<tr><td>Breadboard, kablo, güç</td><td>Sonlandırma/bias yok; 5 V'lar ayrı, GND ortak.</td><td>Kısa hat + düşük hız → gerek yok: 200/200 ×3, ort. 13,3 ms. Arıza = kopuk jumper (OpenOCD ile buldum).</td></tr>
+</table>
+
+<h2>2 · Model: CNN – BiGRU – dikkat (18.128 parametre)</h2>
+<div class="iki">
+<div>
+<div class="akis">64 mesaj × 12 öznitelik (≈1,65 s) → CNN → BiGRU → Dikkat → 15 sınıf</div>
+<ul>
+<li><b>Girdi:</b> her mesajdan 12 sayı (istek/cevap, adres, fonksiyon, uzunluk, CRC, register değeri, sessizlik, değer/sessizlik değişimi). Tek mesaj değil pencere: replay, sel gibi saldırılar sırada görünür.</li>
+<li><b>CNN</b> (2 katman, 32 filtre): art arda 5 mesajlık kısa desenler — ani sıklaşma, boşluk.</li>
+<li><b>BiGRU</b> (32+32): pencereyi baştan ve sondan okur → yavaş kayma gibi uzun hikâye. LSTM'den hafif; Transformer az veri + Pi için ağır.</li>
+<li><b>Dikkat:</b> 64 mesajdan önemlilere ağırlık verir; "alarmı hangi mesaj tetikledi" çıkarılabilir.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>Eğitim:</b> G1+G2 gecesi (7.043 pencere), test <b>hiç görülmemiş G3</b> (1.438). Sınıf ağırlıklı kayıp, Adam, en iyi doğrulama turu saklanır.</li>
+<li><b>Eşik b = 0,75</b> yalnız doğrulamada seçildi → yanlış alarm %36,5 → <b>%15,6</b>.</li>
+</ul>
+<div class="sayi">
+<div><b>0,761</b>Makro-F1</div>
+<div><b>%95,5</b>yakalama</div>
+<div><b>0,74 ms</b>Pi 4'te</div>
+</div>
+<div class="sayi">
+<div><b>0,667</b>RandomForest</div>
+<div><b>0,612</b>XGBoost</div>
+<div><b>42/42</b>alarm, %95'i &lt;1 s</div>
+</div>
+<div class="kut"><b>Zayıf yan (dürüst):</b> sahte cevap türleri karışıyor — S6 %21, C4 %46, S4 %47. Saldırıyı görüyor, türünü karıştırıyor.</div>
+</div>
+</div>
+
+<div class="ozet">"Gerçek bir fabrika hattının küçük modelini kurdum: master, C ile yazdığım üç slave, ayrı bir saldırgan Pi ve kabloyla yazamayan bekçi Pi. Veri setini üç gece saldırı yaparak kendim ürettim, etiketleri otomatik eşleştirdim. 18 bin parametrelik model hiç görmediği gecede saldırıların %95,5'ini yakaladı ve Pi'de 1 ms'nin altında çalışıyor."</div>
+
+</body></html>
