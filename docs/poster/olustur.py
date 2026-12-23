@@ -127,14 +127,7 @@ def akis_svg():
 
 
 def main():
-    t = json.loads((M / "sonuclar/tabanlar.json").read_text())
     cnn_ikili, cnn_fpr = deger("hat12", "ikili_f1"), deger("hat12", "yanlis_alarm")
-    modeller_ikili = [("CNN–BiGRU (bizim)", cnn_ikili), ("XGBoost", t["XGBoost"]["ikili_f1"]),
-                      ("Random Forest", t["RandomForest"]["ikili_f1"]),
-                      ("Kural tabanlı", t["Kural tabanlı"]["ikili_f1"])]
-    modeller_fpr = [("CNN–BiGRU (bizim)", cnn_fpr), ("XGBoost", t["XGBoost"]["yanlis_alarm"]),
-                    ("Kural tabanlı", t["Kural tabanlı"]["yanlis_alarm"]),
-                    ("Random Forest", t["RandomForest"]["yanlis_alarm"])]
     ablasyon = [("Dört kanıt (tam)", deger("tam", "makro_f1")),
                 ("− K1 içerik", deger("eksi_k1", "makro_f1")),
                 ("− K2 zamanlama", deger("eksi_k2", "makro_f1")),
@@ -150,16 +143,15 @@ def main():
     f_mer = np.mean([d["merkezi"] for d in fed])
     f_fed = np.mean([d["federe"] for d in fed])
 
-    fpr = dict(modeller_fpr)
-    model_satir = ""
-    for i, (ad, ikili) in enumerate(modeller_ikili):
-        h = [ad, v(ikili), v(fpr[ad])]
-        if i == 0:
-            h = [f"<b>{x}</b>" for x in h]
-        model_satir += "<tr>" + "".join(f"<td>{x}</td>" for x in h) + "</tr>"
-
     g = json.loads((M / "sonuclar/gercek/sonuc.json").read_text(encoding="utf-8"))["ham"]
     gt = g["taban"]
+    # Model karşılaştırması GERÇEK veriden (G3 testi); tabanlar için sonuc.json yalnız Makro-F1 tutar.
+    model_satir = (
+        f'<tr><td><b>CNN–BiGRU (bizim)</b></td><td><b>{v(g["ana"]["makro_f1"])}</b></td>'
+        f'<td>yanlış alarm {v(g["ana"]["yanlis_alarm"])}</td></tr>'
+        f'<tr><td>Random Forest</td><td>{v(gt["RandomForest"])}</td><td>pencere düzleştirilerek</td></tr>'
+        f'<tr><td>XGBoost</td><td>{v(gt["XGBoost"])}</td><td>pencere düzleştirilerek</td></tr>'
+        f'<tr><td>Kural tabanlı</td><td>{v(gt["Kural tabanlı (ikili)"])}*</td><td>CRC/adres/sel kuralları</td></tr>')
     pi = json.loads((M / "sonuclar/gercek/pi_olcum.json").read_text(encoding="utf-8"))
 
     def yuzde(x):
@@ -172,6 +164,7 @@ def main():
         "GRAF_ABL": cubuk(ablasyon, 0.6, {"− K1 içerik", "Hat öznitelikleri"}, sol=360, satir_y=41),
         "CIHAZ_SATIR": cihaz_satir, "IKILI": v(cnn_ikili), "FPR": v(cnn_fpr),
         "F_MER": v(f_mer), "F_FED": v(f_fed), "N_FED": str(len(fed)),
+        "G_TR": f'{g["boyut"]["tr"]:,}'.replace(",", "."), "G_TE": f'{g["boyut"]["te"]:,}'.replace(",", "."),
         "G_MAKRO": v(g["ana"]["makro_f1"]), "G_YAK": v(g["ana"]["yakalama"]),
         "G_FPR": v(g["ana"]["yanlis_alarm"]), "G_FPR_YUZDE": f'{100 * g["ana"]["yanlis_alarm"]:.1f}'.replace(".", ","),
         "G_RF": v(gt["RandomForest"]), "G_XGB": v(gt["XGBoost"]), "G_KURAL": v(gt["Kural tabanlı (ikili)"]),

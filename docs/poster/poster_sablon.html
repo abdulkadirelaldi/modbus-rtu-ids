@@ -87,11 +87,11 @@
   <h2>Özet</h2>
   <p>Modbus RTU'da kimlik doğrulama yoktur: RS-485 hattına erişen biri sahte komut gönderebilir. Bu projede hattı <b>yalnızca dinleyen</b>, trafiği yerinde bir derin
   öğrenme modeliyle inceleyen ve saldırıyı trafik ışığıyla bildiren bir <b>saldırı tespit ağ geçidi</b>
-  geliştirildi. Gerçek bir RS-485 düzeneği kuruldu, 14 saldırı ailesi üretildi ve dört kanıtın katkısı
-  ablasyonla ölçüldü. Sentetik veride saldırı var/yok F1 <b>{{IKILI}}</b>, yanlış alarm <b>{{FPR}}</b>.
+  geliştirildi. Gerçek bir RS-485 düzeneği kuruldu ve 14 saldırı ailesi üretildi.
   Hattan alınan <b>üç gerçek kayıt gecesinde</b> (iki gece eğitim, bir gece test) model saldırı türünde
   <b>{{G_MAKRO}} Makro-F1</b> ile klasik yöntemleri geçti; saldırı yakalama oranı <b>%{{G_YAK_YUZDE}}</b>, yanlış alarm
-  <b>{{G_FPR}}</b>. Model Raspberry Pi 4'te çalışıyor; 1 saniye içinde alarm oranı <b>%{{PI_1SN}}</b>.</p>
+  <b>{{G_FPR}}</b>. Model Raspberry Pi 4'te çalışıyor; 1 saniye içinde alarm oranı <b>%{{PI_1SN}}</b>.
+  Dört kanıtın katkısı sentetik veride ablasyonla ölçüldü.</p>
 </section>
 
 <section>
@@ -140,7 +140,7 @@
     <h2>Bulgular ve Tartışma</h2>
     <h3 style="margin-top:0">Gerçek düzenek <span class="etiket gercek">GERÇEK DONANIM</span></h3>
     <div class="rakam">
-      <div><b>{{G_MAKRO}}</b><span>görülmemiş gecede (G3) saldırı türü Makro-F1 · RF {{G_RF}} · XGBoost {{G_XGB}} · kural {{G_KURAL}}*</span></div>
+      <div><b>{{G_MAKRO}}</b><span>görülmemiş gecede (G3) saldırı türü Makro-F1 (15 sınıf); tabanlarla karşılaştırma sağda</span></div>
       <div><b>%{{G_YAK_YUZDE}}</b><span>saldırı yakalama; yanlış alarm <b>{{G_FPR}}</b> (eşik öncesi %{{G_ONCE_FPR_YUZDE}})</span></div>
       <div><b>&lt; 1 sn</b><span>Pi 4'te 1 sn içinde alarm: %{{PI_1SN}} (ort. {{PI_ALARM_ORT}} ms); model çıkarımı {{PI_ONNX}} ms</span></div>
     </div>
@@ -148,7 +148,7 @@
     benzemek için tasarlanan yavaş-sinsi saldırı (X1) sınıfına gidiyordu. Yalnız G1+G2 doğrulama verisiyle
     seçilen karar eşiğiyle yanlış alarm %{{G_FPR_YUZDE}} oldu (yakalama %{{G_ONCE_YAK_YUZDE}} → %{{G_YAK_YUZDE}});
     G3 bu ayarda hiç kullanılmadı. Üç slave aynı hatta 600/600 doğru cevap verdi.
-    <span style="font-size:18pt;color:#5B6470">*Kural tabanı yalnız var/yok kararı verir. Pi 4 ölçümü: kayıtlı G3
+    <span style="font-size:18pt;color:#5B6470">Pi 4 ölçümü: kayıtlı G3
     trafiği gerçek zaman damgalarıyla, {{PI_EPIZOT}} saldırı.</span></p>
     <div class="panelsatir">
       <div class="panel"><img src="panel_saldiri.png" alt="Canlı panel"></div>
@@ -172,11 +172,12 @@
 
 <div class="kolon">
   <section>
-    <h3 style="margin-top:0">Model karşılaştırması <span class="etiket sentetik">SENTETİK VERİ</span></h3>
+    <h3 style="margin-top:0">Model karşılaştırması <span class="etiket gercek">GERÇEK VERİ</span></h3>
     <table>
-      <tr><th>Model (aynı 12 öznitelik)</th><th>Saldırı var/yok F1 ↑</th><th>Yanlış alarm ↓</th></tr>
+      <tr><th>Model (G3, görülmemiş gece)</th><th>Makro-F1 ↑</th><th>Not</th></tr>
       {{MODEL_SATIR}}
     </table>
+    <p class="alt" style="margin-top:2mm">Test: G3, {{G_TE}} pencere. *Kural tabanı yalnız var/yok kararı verir.</p>
 
     <h3>Hangi kanıt ne katıyor? <span class="etiket sentetik">SENTETİK VERİ</span></h3>
     {{GRAF_ABL}}
