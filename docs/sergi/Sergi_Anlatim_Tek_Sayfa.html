@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sergi Anlatımı — Tek Sayfa</title>
+<style>
+@page{size:A4;margin:7mm 8mm}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:8.4pt;line-height:1.27;color:#1b2430;margin:0}
+h1{font-size:13.5pt;margin:0;color:#0b3d6e}
+.alt{color:#5a6573;font-size:7.8pt;margin:.6mm 0 1.8mm}
+.acilis{background:#0b3d6e;color:#fff;border-radius:1.8mm;padding:1.8mm 2.6mm;font-size:8.8pt}
+.acilis b{color:#ffd27a}
+.adim{display:flex;gap:2.2mm;margin-top:1.7mm;border:1px solid #d3d9e0;border-radius:1.8mm;padding:1.4mm 2mm;break-inside:avoid}
+.no{flex:0 0 6.5mm;height:6.5mm;border-radius:50%;background:#0b3d6e;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9pt}
+.ic{flex:1}
+.bas{font-weight:700;color:#0b3d6e;font-size:9pt}
+.soyle{margin:.4mm 0}
+.s{color:#8a4b00;font-weight:600}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:.4mm 3mm;margin-top:.6mm}
+.qa div{padding-left:2mm;border-left:2px solid #e2b04a}
+.qa i{color:#5a6573;font-style:normal;font-weight:600}
+.sayi{display:flex;gap:1.6mm;margin-top:1.8mm}
+.sayi div{flex:1;border:1px solid #d3d9e0;border-radius:1.5mm;text-align:center;padding:.8mm .5mm;font-size:7.6pt}
+.sayi b{display:block;font-size:10.5pt;color:#0b3d6e}
+.alt2{display:flex;gap:2.5mm;margin-top:1.8mm}
+.alt2>div{flex:1;border-radius:1.8mm;padding:1.4mm 2.2mm}
+.durust{background:#fff4f0;border:1px solid #f0c9bb}
+.sent{background:#f3f0fa;border:1px solid #d6cdee}
+.etk{font-size:6.8pt;font-weight:700;border-radius:1mm;padding:.2mm 1mm;color:#fff}
+.g{background:#1d8a4e}.y{background:#6a4fb3}
+ul{margin:.3mm 0 0 3.5mm;padding:0}li{margin:.2mm 0}
+</style></head><body>
+
+<h1>Sergi anlatımı — soru gelmeden cevaplayan akış</h1>
+<div class="alt">Abdulkadir Elaldı · Danışman: Doç. Dr. Muammer Türkoğlu · Sırayla anlat; turuncu çizgili kısımlar insanların aklına gelecek sorular — sormadan söyle. Sayılar <span class="etk g">GERÇEK</span> veriden (G3 gecesi), aksi yazılıysa <span class="etk y">SENTETİK</span>.</div>
+
+<div class="acilis"><b>Açılış (10 sn):</b> "Fabrikalardaki Modbus hattında kimlik, şifre ya da imza yok — hatta bağlanan tek bir cihaz pompayı durdurabilir. Ben bu hattı <b>yalnızca dinleyen</b> ve saldırıyı görünce <b>kırmızı ışık</b> yakan bir yapay zekâ bekçisi yaptım."</div>
+
+<div class="adim"><div class="no">1</div><div class="ic">
+<div class="bas">Sorun: neden gerekli?</div>
+<div class="soyle">Modbus RTU 1979'dan beri kullanılıyor; su arıtma, enerji, fabrika hatlarında hâlâ yaygın. Mesaj kimden gelirse gelsin kabul ediliyor.</div>
+<div class="qa">
+<div><i>"Şifreleme eklesek?"</i> Sahadaki eski cihazlar güncellenemiyor, değiştirmek pahalı. Bekçi hatta dokunmadan <b>sonradan eklenir</b>.</div>
+<div><i>"Güvenlik duvarı yetmez mi?"</i> O Ethernet tarafını korur; RS-485 seri hattın içinde olanı görmez.</div>
+</div></div></div>
+
+<div class="adim"><div class="no">2</div><div class="ic">
+<div class="bas">Düzenek: gerçek kartlarla kurdum</div>
+<div class="soyle">Master = laptop · üç slave = STM32 kartları (sıcaklık, pompa, tank; <b>yazılımını C ile kendim yazdım</b>, süreç fiziği kartta) · ayrı bir <b>saldırgan</b> Raspberry Pi · ayrı bir <b>bekçi</b> Raspberry Pi. Hepsi aynı RS-485 hattında.</div>
+<div class="qa">
+<div><i>"Bekçi hattı bozamaz mı?"</i> MAX485 çipinin gönderme bacakları toprağa bağlı: <b>kablo düzeyinde yazamaz</b>, ele geçse bile.</div>
+<div><i>"Neden simülasyon değil?"</i> Gerçek kartın zamanlaması gerçek; simülasyon fazla kusursuz olur, model sahada şaşırır.</div>
+<div><i>"Neden iki Pi?"</i> Gerçekte saldırgan ayrı cihazdır; bekçi kendi saldırısını görmemeli.</div>
+<div><i>"Kablosuz kısım?"</i> 2 ESP32 pompa akışını ve tank seviyesini MQTT ile ayrı kanaldan bildiriyor (hibrit SCADA/IIoT) — bağımsız tanık.</div>
+</div></div></div>
+
+<div class="adim"><div class="no">3</div><div class="ic">
+<div class="bas">Veri seti: hazır yoktu, kendim ürettim</div>
+<div class="soyle">Üç gece boyunca kendi izole hattımda saldırı yaptım: <b>G1 47.281 · G2 23.265 · G3 23.056 → ≈ 94 bin gerçek mesaj</b>, her gecede 14 ailenin hepsi.</div>
+<div class="qa">
+<div><i>"Etiketleri elle mi koydun?"</i> Hayır. Saldırgan "şunu gönderdim" diye kaydediyor; bekçinin gördüğüyle <b>aynı bayt + en fazla 60 ms fark</b> ise eşleşiyor. Otomatik.</div>
+<div><i>"Model saldırganı ezberlemez mi?"</i> Saldırgan araya <b>masum trafik</b> de gönderiyor; böylece cihazı değil saldırıyı öğreniyor.</div>
+</div></div></div>
+
+<div class="adim"><div class="no">4</div><div class="ic">
+<div class="bas">14 saldırı ailesi, 3 katman</div>
+<div class="soyle"><b>Ağ (7):</b> sel, sahte komut, tekrar oynatma, sahte cevap, keşif, bozuk çerçeve, yayın · <b>Fiziksel (5):</b> yavaş kayma, ani sıçrama, donma, sabit sapma, salınım · <b>Gizli (2):</b> düşük-yavaş, koordineli.</div>
+<div class="qa">
+<div><i>"En tehlikelisi?"</i> Fiziksel ve gizli olanlar: mesaj kusursuz görünür, yalnız <b>değer yalan</b> söyler (ör. tank dolu derken boş).</div>
+<div><i>"Gerçek tesise saldırdın mı?"</i> Hayır, hepsi yalnız kendi izole test hattımda.</div>
+</div></div></div>
+
+<div class="adim"><div class="no">5</div><div class="ic">
+<div class="bas">Model: CNN – BiGRU – dikkat, 18.128 parametre</div>
+<div class="soyle">Son 64 mesaja (≈1,6 sn) bakıyor: <b>CNN</b> kısa desenleri, <b>çift yönlü GRU</b> pencerenin hikâyesini baştan ve sondan, <b>dikkat</b> hangi mesajın şüpheli olduğunu tartıyor → normal mi, 14 saldırıdan hangisi?</div>
+<div class="qa">
+<div><i>"Neden bu kadar küçük?"</i> Raspberry Pi'de çalışsın diye: pencere başına <b>0,74 ms</b>. Veri tesisten dışarı çıkmıyor (gizlilik).</div>
+<div><i>"Nasıl test ettin?"</i> İki geceyle eğittim; <b>üçüncü geceyi model hiç görmedi</b>, sınav o. Rastgele bölme sonucu şişirirdi.</div>
+<div><i>"ChatGPT gibi bir şey mi?"</i> Hayır; dil modeli değil, sayısal trafik dizisinden sınıf çıkaran küçük bir derin ağ.</div>
+<div><i>"Klasik yöntemlerden iyi mi?"</i> Evet: Makro-F1 0,761; RandomForest 0,667, XGBoost 0,612.</div>
+</div></div></div>
+
+<div class="adim"><div class="no">6</div><div class="ic">
+<div class="bas">Sonuç ve demo</div>
+<div class="soyle">Hiç görmediği gecede saldırıların <b>%95,5'ini</b> yakaladı. Demoda kayıtlı G3 gecesi gerçek zaman damgalarıyla Pi'deki gerçek modelden geçiyor: <b>42 saldırının 42'sinde alarm</b>, %95'i 1 saniyenin altında (ort. 0,24 s). Yeşil normal · sarı kararsız · kırmızı saldırı.</div>
+<div class="qa">
+<div><i>"Saldırıyı durduruyor mu?"</i> Hayır, bilerek yalnız <b>alarm</b> veriyor. Yanlış alarmda üretimi durdurmak saldırıdan pahalı olabilir; karar operatörde.</div>
+<div><i>"Yanlış alarm?"</i> Pencerelerin %15,6'sı (ilk hâli %36,5). Eşik yalnız eğitim gecelerinde ayarlandı, test gecesine bakılmadı.</div>
+</div></div></div>
+
+<div class="sayi">
+<div><b>≈94 bin</b>gerçek mesaj</div><div><b>14</b>saldırı ailesi</div><div><b>%95,5</b>yakalama</div><div><b>0,761</b>Makro-F1</div><div><b>%15,6</b>yanlış alarm</div><div><b>0,74 ms</b>Pi'de çıkarım</div><div><b>42/42</b>demoda alarm</div>
+</div>
+
+<div class="alt2">
+<div class="durust"><b>Dürüst sınırlar (sorulursa ya da sonunda):</b>
+<ul>
+<li>Saldırı var/yok iyi; <b>türü</b> karıştırıyor: sahte cevap türleri zayıf (S6 %21, C4 %46, S4 %47).</li>
+<li>Yanlış alarm hâlâ düşürülmeli. Bekçi Pi 5 yerine Pi 4'te (Pi 5 açılmadı); S1 kartı arızalandı, F401 ile değişti.</li>
+<li>Literatürde RS-485 tespiti ve CNN-GRU var: "ilk" değil. Katkı: gerçek düzenek, kendi verisi, uçta çalışma, kanıtları ayrı ayrı sınamak.</li>
+</ul></div>
+<div class="sent"><b>Ayrıca denendi <span class="etk y">SENTETİK</span>:</b>
+<ul>
+<li>Kanıt çıkarma: en belirleyici kanıt mesaj <b>içeriği</b>.</li>
+<li>Kart izi modele girince cihazı ezberliyor (0,539 → 0,288) → ayrı kontrol olmalı.</li>
+<li>Federe öğrenme ≈ merkezî (0,551 / 0,542): tesisler veri paylaşmadan ortak model.</li>
+</ul>
+<b>Sırada:</b> gerçek veride kanıt ablasyonu · STM32F407 ile elektriksel iz · kablosuz kanalın modele girmesi.</div>
+</div>
+
+</body></html>
