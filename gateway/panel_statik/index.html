@@ -4,147 +4,287 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modbus RTU Bekçi — Canlı Tespit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
 <style>
   :root{
-    --bg:#0b1220; --kart:#121c31; --cizgi:#223049; --yazi:#e6edf7; --soluk:#8da2c0;
-    --yesil:#22c55e; --sari:#eab308; --kirmizi:#ef4444; --mavi:#3b82f6;
+    --ink:#0f1f3d; --ink2:#44567b; --ink3:#8495b4; --line:#e5ecf6; --line2:#eef3fa;
+    --card:#ffffff; --navy:#13306b; --blue:#2563eb;
+    --grad:linear-gradient(135deg,#13306b,#2f6bed);
+    --yesil:#16a34a; --sari:#d97706; --kirmizi:#dc2626;
+    --golge:0 6px 22px rgba(19,48,107,.07); --golge2:0 2px 10px rgba(19,48,107,.05);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--yazi);
-       font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  header{padding:14px 22px;border-bottom:1px solid var(--cizgi);display:flex;
-         justify-content:space-between;align-items:center}
-  header h1{font-size:17px;margin:0;font-weight:650}
-  #bagli{font-size:12px;color:var(--soluk)}
-  .sar{display:grid;grid-template-columns:260px 1fr 320px;gap:16px;padding:16px;
-       max-width:1200px;margin:0 auto}
-  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px}
-  .baslik{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soluk);margin:0 0 12px}
+  html,body{height:100%}
+  body{margin:0;color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden;
+       font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+       background:
+         radial-gradient(1000px 540px at 86% -12%, rgba(47,107,237,.11), transparent 60%),
+         radial-gradient(740px 500px at -6% 112%, rgba(19,48,107,.08), transparent 58%),
+         linear-gradient(180deg,#f7faff,#e9f0fb);}
 
-  /* trafik ışığı */
-  .isik{display:flex;flex-direction:column;align-items:center;gap:14px;
-        background:#0a1020;border-radius:16px;padding:18px 0}
-  .lamba{width:68px;height:68px;border-radius:50%;background:#1b2740;transition:.2s;
-         border:2px solid #0a1020}
-  .lamba.k{background:var(--kirmizi);box-shadow:0 0 28px var(--kirmizi)}
-  .lamba.s{background:var(--sari);box-shadow:0 0 28px var(--sari)}
-  .lamba.y{background:var(--yesil);box-shadow:0 0 28px var(--yesil)}
+  header{flex:none;display:flex;justify-content:space-between;align-items:center;
+         padding:13px 26px;border-bottom:1px solid var(--line)}
+  .marka{display:flex;align-items:center;gap:13px}
+  .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+        background:var(--grad);box-shadow:0 8px 18px rgba(37,99,235,.28)}
+  .logo svg{width:22px;height:22px}
+  .marka h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.02em;
+            background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .marka .alt{font-size:10.5px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;font-weight:600}
+  .ust-sag{display:flex;align-items:center;gap:14px}
+  .saat{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink2);font-weight:500}
+  #bagli{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);font-weight:600;
+         padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--golge2)}
+  #bagli .nb{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
+  #bagli.on .nb{background:var(--yesil);box-shadow:0 0 0 4px rgba(22,163,74,.14);animation:nefes 2.4s infinite}
 
-  #durum{font-size:30px;font-weight:800;margin:14px 0 4px;text-align:center}
-  #altbilgi{text-align:center;color:var(--soluk);font-size:14px}
+  .sar{flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr 350px;gap:16px;
+       padding:16px 20px;max-width:1500px;width:100%;margin:0 auto}
+  @media(max-width:1120px){body{overflow:auto}.sar{grid-template-columns:1fr;min-height:auto}}
+  .sut{display:flex;flex-direction:column;gap:16px;min-height:0}
+  .kart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--golge)}
+  .baslik{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);
+          margin:0 0 12px;display:flex;align-items:center;gap:9px;font-weight:700}
+  .baslik::before{content:"";width:4px;height:12px;border-radius:3px;background:var(--grad)}
 
-  .gosterge{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--cizgi)}
-  .gosterge:last-child{border-bottom:none}
-  .gosterge b{font-size:18px}
+  .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+        transition:box-shadow .35s, border-color .35s}
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+  .hero.saldiri{border-color:rgba(220,38,38,.35);box-shadow:0 10px 32px rgba(220,38,38,.13)}
+  .hero.saldiri::before{background:linear-gradient(135deg,#f97316,#dc2626)}
+  .hero.supheli::before{background:linear-gradient(135deg,#f59e0b,#d97706)}
+  .hero.normal::before{background:linear-gradient(135deg,#22c55e,#16a34a)}
 
-  .cubuk{height:10px;background:#0a1020;border-radius:6px;overflow:hidden;margin-top:4px}
-  .cubuk>span{display:block;height:100%;background:var(--mavi)}
-  .pr{margin-bottom:9px}
-  .pr .ad{display:flex;justify-content:space-between;font-size:12px;color:var(--soluk)}
+  .isik{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:4px;
+        padding:15px 22px;border-radius:20px;background:linear-gradient(180deg,#1c2b4d,#0f1f3d);
+        box-shadow:inset 0 2px 8px rgba(0,0,0,.4),0 10px 22px rgba(15,31,61,.2)}
+  .lamba{width:52px;height:52px;border-radius:50%;background:#2b3b5e;transition:.25s;box-shadow:inset 0 3px 6px rgba(0,0,0,.5)}
+  .lamba.k{background:radial-gradient(circle at 38% 32%,#ffb4b4,#dc2626 62%);box-shadow:0 0 28px rgba(220,38,38,.8),inset 0 2px 4px rgba(255,255,255,.3);animation:nabiz 1.1s infinite}
+  .lamba.s{background:radial-gradient(circle at 38% 32%,#ffe0a3,#d97706 62%);box-shadow:0 0 28px rgba(217,119,6,.75),inset 0 2px 4px rgba(255,255,255,.3)}
+  .lamba.y{background:radial-gradient(circle at 38% 32%,#a8f0c4,#16a34a 62%);box-shadow:0 0 26px rgba(22,163,74,.7),inset 0 2px 4px rgba(255,255,255,.3)}
+  #durum{font-size:34px;font-weight:800;margin:14px 0 2px;text-align:center;line-height:1.04;letter-spacing:-.025em;color:var(--ink)}
+  #altbilgi{text-align:center;color:var(--ink2);font-size:13px;min-height:18px;font-weight:500}
 
-  table{width:100%;border-collapse:collapse;font-size:12px}
-  td,th{padding:5px 6px;text-align:left;border-bottom:1px solid var(--cizgi)}
-  th{color:var(--soluk);font-weight:600}
-  .nokta{display:inline-block;width:9px;height:9px;border-radius:50%}
-  .n-normal{background:var(--yesil)} .n-supheli{background:var(--sari)} .n-saldiri{background:var(--kirmizi)}
+  .guvenkap{width:100%;margin-top:14px}
+  .guvenkap .et{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+  .guvenbar{height:8px;border-radius:5px;background:var(--line2);overflow:hidden}
+  .guvenbar>span{display:block;height:100%;width:0;border-radius:5px;transition:width .35s, background .35s;background:var(--grad)}
+
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;width:100%}
+  .kpi .h{background:linear-gradient(180deg,#fbfdff,#f3f7fe);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .kpi .s{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);letter-spacing:-.03em}
+  .kpi .l{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;font-weight:600}
+  .kpi .s.vurgu{color:var(--kirmizi)}
+
+  .serit{display:flex;gap:2px;height:32px;align-items:flex-end;overflow:hidden;background:var(--line2);border-radius:9px;padding:6px 8px}
+  .serit i{flex:0 0 4px;height:55%;border-radius:2px;background:#cbd6e8;transition:.2s}
+  .serit i.normal{background:var(--yesil);height:42%}
+  .serit i.supheli{background:var(--sari);height:72%}
+  .serit i.saldiri{background:var(--kirmizi);height:100%}
+
+  .olcer{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line2)}
+  .olcer:last-child{border-bottom:none}
+  .olcer .ikon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none;
+               background:linear-gradient(180deg,#f1f6ff,#e7effc);border:1px solid var(--line)}
+  .olcer .orta{flex:1;min-width:0}
+  .olcer .ad{font-size:12px;color:var(--ink2);font-weight:500}
+  .olcer .deg{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.02em}
+  .olcer .deg small{font-size:11.5px;color:var(--ink3);font-weight:500;margin-left:3px}
+  .spark{width:92px;height:34px;flex:none}
+
+  .karto{display:flex;flex-direction:column;min-height:0;flex:1}
+  .pr{margin-bottom:10px}
+  .pr:last-child{margin-bottom:0}
+  .pr .ad{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .pr .ad .et{color:var(--ink2);font-weight:500} .pr .ad .yz{color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:600}
+  .pr.top .ad .et{font-weight:750;color:var(--ink)}
+  .cubuk{height:8px;background:var(--line2);border-radius:5px;overflow:hidden}
+  .cubuk>span{display:block;height:100%;width:0;border-radius:5px;transition:width .4s ease;background:var(--grad)}
+  .pr.saldiri .cubuk>span{background:linear-gradient(90deg,#f59e0b,#dc2626)}
+  .pr.normalc .cubuk>span{background:linear-gradient(90deg,#22c55e,#16a34a)}
+  #puanlar{overflow-y:auto;flex:1;min-height:0}
+
+  .akis{display:flex;flex-direction:column;gap:7px;overflow-y:auto;flex:1;min-height:0}
+  .olay{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;flex:none;
+        background:linear-gradient(180deg,#fbfdff,#f5f8fe);border:1px solid var(--line);animation:gir .25s ease}
+  .olay .nokta{width:9px;height:9px;border-radius:50%;flex:none}
+  .olay.normal .nokta{background:var(--yesil)}
+  .olay.supheli .nokta{background:var(--sari)}
+  .olay.saldiri .nokta{background:var(--kirmizi);box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+  .olay.saldiri{border-color:rgba(220,38,38,.22);background:linear-gradient(180deg,#fffafa,#fdf0f0)}
+  .olay .karar{font-weight:700;font-size:13px;min-width:62px;color:var(--ink)}
+  .olay .cerceve{font-size:11px;color:var(--ink2);font-family:ui-monospace,"Cascadia Code",Consolas,monospace;flex:1;min-width:0;
+                 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .olay .gv{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:600}
+  .uyari{color:var(--kirmizi);font-weight:700}
+
+  footer{flex:none;text-align:center;color:var(--ink3);font-size:11px;padding:9px;border-top:1px solid var(--line);font-weight:500}
+  ::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#d4ddec;border-radius:4px}
+
+  @keyframes nabiz{0%,100%{box-shadow:0 0 22px rgba(220,38,38,.65),inset 0 2px 4px rgba(255,255,255,.3)}50%{box-shadow:0 0 38px rgba(220,38,38,.95),inset 0 2px 4px rgba(255,255,255,.3)}}
+  @keyframes nefes{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes gir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🛡️ Modbus RTU Bekçi — Uçta Saldırı Tespiti</h1>
-  <span id="bagli">bağlanıyor…</span>
+  <div class="marka">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+    <div><h1>Modbus RTU Bekçi</h1><div class="alt">Uçta Gerçek-Zamanlı Saldırı Tespiti</div></div>
+  </div>
+  <div class="ust-sag">
+    <span class="saat" id="saat">--:--:--</span>
+    <span id="bagli"><span class="nb"></span><span id="baglimetin">bağlanıyor…</span></span>
+  </div>
 </header>
 
 <div class="sar">
-  <!-- Sol: trafik ışığı + durum -->
-  <div class="kart" style="display:flex;flex-direction:column">
-    <div class="isik">
-      <div class="lamba" id="l-k"></div>
-      <div class="lamba" id="l-s"></div>
-      <div class="lamba" id="l-y"></div>
+  <div class="sut">
+    <div class="kart hero normal" id="hero">
+      <div class="isik">
+        <div class="lamba" id="l-k"></div><div class="lamba" id="l-s"></div><div class="lamba" id="l-y"></div>
+      </div>
+      <div id="durum">—</div>
+      <div id="altbilgi">hat bekleniyor</div>
+      <div class="guvenkap">
+        <div class="et"><span>Model güveni</span><span id="gv-yuzde">—</span></div>
+        <div class="guvenbar"><span id="gv-bar"></span></div>
+      </div>
+      <div class="kpi">
+        <div class="h"><div class="s" id="k-islenen">0</div><div class="l">İşlenen pencere</div></div>
+        <div class="h"><div class="s vurgu" id="k-saldiri">0</div><div class="l">Saldırı penceresi</div></div>
+      </div>
     </div>
-    <div id="durum">—</div>
-    <div id="altbilgi">bekleniyor</div>
+    <div class="kart">
+      <p class="baslik">Son durum akışı</p>
+      <div class="serit" id="serit"></div>
+    </div>
   </div>
 
-  <!-- Orta: tesis + sınıf olasılıkları -->
-  <div style="display:flex;flex-direction:column;gap:16px">
+  <div class="sut">
     <div class="kart">
       <p class="baslik">Tesis durumu (canlı)</p>
-      <div class="gosterge"><span>🌡️ Sıcaklık</span><b id="g-sic">—</b></div>
-      <div class="gosterge"><span>⚡ Pompa akımı</span><b id="g-akim">—</b></div>
-      <div class="gosterge"><span>🛢️ Tank seviyesi</span><b id="g-sev">—</b></div>
+      <div class="olcer"><div class="ikon">🌡️</div>
+        <div class="orta"><div class="ad">S1 · Sıcaklık</div><div class="deg" id="g-sic">—</div></div>
+        <svg class="spark" id="sp-sic" viewBox="0 0 92 34" preserveAspectRatio="none"></svg></div>
+      <div class="olcer"><div class="ikon">⚡</div>
+        <div class="orta"><div class="ad">S2 · Pompa akımı</div><div class="deg" id="g-akim">—</div></div>
+        <svg class="spark" id="sp-akim" viewBox="0 0 92 34" preserveAspectRatio="none"></svg></div>
+      <div class="olcer"><div class="ikon">🛢️</div>
+        <div class="orta"><div class="ad">S3 · Tank seviyesi</div><div class="deg" id="g-sev">—</div></div>
+        <svg class="spark" id="sp-sev" viewBox="0 0 92 34" preserveAspectRatio="none"></svg></div>
     </div>
-    <div class="kart">
-      <p class="baslik">Model olasılıkları</p>
+    <div class="kart karto">
+      <p class="baslik">Model sınıf olasılıkları</p>
       <div id="puanlar"></div>
     </div>
   </div>
 
-  <!-- Sağ: son kararlar -->
-  <div class="kart">
-    <p class="baslik">Son kararlar</p>
-    <table>
-      <thead><tr><th></th><th>Karar</th><th>Çerçeve</th><th>Güven</th></tr></thead>
-      <tbody id="kayit"></tbody>
-    </table>
+  <div class="sut">
+    <div class="kart karto">
+      <p class="baslik">Canlı olay akışı</p>
+      <div class="akis" id="kayit"></div>
+    </div>
   </div>
 </div>
 
+<footer>Bitirme Projesi · Samsun Üniversitesi · CNN–BiGRU–Dikkat uç modeli · ONNX çıkarımı</footer>
+
 <script>
 const ETIKET = {normal:"NORMAL", supheli:"ŞÜPHE", saldiri:"SALDIRI"};
-const RENK = {normal:"var(--yesil)", supheli:"var(--sari)", saldiri:"var(--kirmizi)"};
+const RENK   = {normal:"#15803d", supheli:"#b45309", saldiri:"#dc2626"};
+const BARR   = {normal:"linear-gradient(90deg,#22c55e,#16a34a)", supheli:"linear-gradient(90deg,#f59e0b,#d97706)", saldiri:"linear-gradient(90deg,#f59e0b,#dc2626)"};
+let islenen=0, saldiriSay=0;
+const gec = {sic:[], akim:[], sev:[]};
+
+function saatGuncelle(){ document.getElementById("saat").textContent=new Date().toLocaleTimeString("tr-TR"); }
+setInterval(saatGuncelle,1000); saatGuncelle();
 
 function isikAyarla(d){
-  document.getElementById("l-k").className = "lamba" + (d==="saldiri"?" k":"");
-  document.getElementById("l-s").className = "lamba" + (d==="supheli"?" s":"");
-  document.getElementById("l-y").className = "lamba" + (d==="normal"?" y":"");
+  document.getElementById("l-k").className="lamba"+(d==="saldiri"?" k":"");
+  document.getElementById("l-s").className="lamba"+(d==="supheli"?" s":"");
+  document.getElementById("l-y").className="lamba"+(d==="normal"?" y":"");
 }
 
+function sparkCiz(id, dizi){
+  const el=document.getElementById(id); if(!dizi.length){el.innerHTML="";return;}
+  const n=dizi.length, mn=Math.min(...dizi), mx=Math.max(...dizi), a=(mx-mn)||1;
+  const pts=dizi.map((v,i)=>{const x=n>1?(i/(n-1))*92:0, y=31-((v-mn)/a)*26-3; return x.toFixed(1)+","+y.toFixed(1);}).join(" ");
+  const sonY=31-((dizi[n-1]-mn)/a)*26-3, sonX=n>1?92:0;
+  el.innerHTML=`<polyline points="${pts}" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${sonX.toFixed(1)}" cy="${sonY.toFixed(1)}" r="2.3" fill="#13306b"/>`;
+}
+function itGec(arr, v){ arr.push(v); if(arr.length>40) arr.shift(); }
+
 function puanlariCiz(p){
-  const kap = document.getElementById("puanlar");
-  kap.innerHTML = "";
-  Object.entries(p).sort((a,b)=>b[1]-a[1]).forEach(([ad,v])=>{
-    const d = document.createElement("div"); d.className="pr";
-    d.innerHTML = `<div class="ad"><span>${ad}</span><span>${(v*100).toFixed(0)}%</span></div>
-      <div class="cubuk"><span style="width:${(v*100).toFixed(0)}%"></span></div>`;
+  const kap=document.getElementById("puanlar"); kap.innerHTML="";
+  Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,7).forEach(([ad,v],i)=>{
+    const yuz=(v*100), d=document.createElement("div");
+    const tip = ad==="normal" ? "normalc" : (ad==="supheli"?"":"saldiri");
+    d.className="pr "+(i===0?"top ":"")+tip;
+    d.innerHTML=`<div class="ad"><span class="et">${ad}</span><span class="yz">${yuz.toFixed(1)}%</span></div>
+      <div class="cubuk"><span style="width:${yuz.toFixed(1)}%"></span></div>`;
     kap.appendChild(d);
   });
 }
 
+function seritEkle(d){
+  const s=document.getElementById("serit");
+  const i=document.createElement("i"); i.className=d; s.appendChild(i);
+  while(s.children.length>150) s.removeChild(s.firstChild);
+}
+
 function kayitEkle(k){
-  const tb = document.getElementById("kayit");
-  const tr = document.createElement("tr");
-  const c = k.son;
-  tr.innerHTML = `<td><span class="nokta n-${k.durum}"></span></td>
-    <td>${k.durum==="saldiri"?k.sinif:ETIKET[k.durum]}</td>
-    <td>${c.yon} a${c.adres} fc${c.fc}${c.crc_ok?"":" ⚠"}</td>
-    <td>${(k.guven*100).toFixed(0)}%</td>`;
-  tb.prepend(tr);
-  while(tb.children.length>15) tb.removeChild(tb.lastChild);
+  const tb=document.getElementById("kayit"), c=k.son||{}, row=document.createElement("div");
+  row.className="olay "+k.durum;
+  const etik = k.durum==="saldiri" ? (k.sinif||"SALDIRI") : ETIKET[k.durum];
+  const crc = c.crc_ok===false ? ' <span class="uyari">CRC✗</span>' : "";
+  const cer = c.yon!=null ? `${c.yon} · a${c.adres} · fc${c.fc}${crc}` : "—";
+  row.innerHTML=`<span class="nokta"></span><span class="karar">${etik}</span>
+    <span class="cerceve">${cer}</span><span class="gv">${(k.guven*100).toFixed(0)}%</span>`;
+  tb.prepend(row);
+  while(tb.children.length>26) tb.removeChild(tb.lastChild);
 }
 
 function uygula(k){
+  islenen++; if(k.durum==="saldiri") saldiriSay++;
+  document.getElementById("k-islenen").textContent=islenen.toLocaleString("tr-TR");
+  document.getElementById("k-saldiri").textContent=saldiriSay.toLocaleString("tr-TR");
   isikAyarla(k.durum);
-  document.getElementById("durum").textContent = k.durum==="saldiri" ? k.sinif : ETIKET[k.durum];
+  document.getElementById("hero").className="kart hero "+k.durum;
+  document.getElementById("durum").textContent = k.durum==="saldiri" ? (k.sinif||"SALDIRI") : ETIKET[k.durum];
   document.getElementById("durum").style.color = RENK[k.durum];
   document.getElementById("altbilgi").textContent =
-    k.durum==="saldiri" ? `saldırı tespit edildi · güven %${(k.guven*100).toFixed(0)}`
-    : k.durum==="supheli" ? "model emin değil" : "hat normal";
-  const t = k.tesis;
-  document.getElementById("g-sic").textContent = t.sicaklik!=null ? t.sicaklik+" °C" : "—";
-  document.getElementById("g-akim").textContent = t.akim!=null ? t.akim+" A" : "—";
-  document.getElementById("g-sev").textContent = t.seviye!=null ? t.seviye+" %" : "—";
-  puanlariCiz(k.puanlar);
-  kayitEkle(k);
+    k.durum==="saldiri" ? "⚠ saldırı tespit edildi" :
+    k.durum==="supheli" ? "model kararsız — izleniyor" : "hat normal akışta";
+  const gv=Math.round((k.guven||0)*100);
+  document.getElementById("gv-yuzde").textContent=gv+"%";
+  const gb=document.getElementById("gv-bar"); gb.style.width=gv+"%"; gb.style.background=BARR[k.durum];
+  const t=k.tesis||{}, fmt=(v,u)=> v!=null ? `${v}<small>${u}</small>` : "—";
+  document.getElementById("g-sic").innerHTML=fmt(t.sicaklik,"°C");
+  document.getElementById("g-akim").innerHTML=fmt(t.akim,"A");
+  document.getElementById("g-sev").innerHTML=fmt(t.seviye,"%");
+  if(t.sicaklik!=null){itGec(gec.sic,t.sicaklik); sparkCiz("sp-sic",gec.sic);}
+  if(t.akim!=null){itGec(gec.akim,t.akim); sparkCiz("sp-akim",gec.akim);}
+  if(t.seviye!=null){itGec(gec.sev,t.seviye); sparkCiz("sp-sev",gec.sev);}
+  if(k.puanlar) puanlariCiz(k.puanlar);
+  seritEkle(k.durum); kayitEkle(k);
+  document.title=(k.durum==="saldiri"?"🔴 ":k.durum==="supheli"?"🟡 ":"🟢 ")+"Modbus RTU Bekçi";
 }
 
 function baglan(){
-  const ws = new WebSocket(`ws://${location.host}/ws`);
-  const b = document.getElementById("bagli");
-  ws.onopen = ()=> b.textContent = "● canlı";
-  ws.onclose = ()=>{ b.textContent = "bağlantı koptu, yeniden…"; setTimeout(baglan,1500); };
-  ws.onmessage = e => uygula(JSON.parse(e.data));
+  const proto = location.protocol==="https:" ? "wss" : "ws";
+  const ws=new WebSocket(`${proto}://${location.host}/ws`);
+  const b=document.getElementById("bagli"), m=document.getElementById("baglimetin");
+  ws.onopen =()=>{ b.classList.add("on"); m.textContent="canlı"; };
+  ws.onclose=()=>{ b.classList.remove("on"); m.textContent="yeniden bağlanıyor…"; setTimeout(baglan,1500); };
+  ws.onmessage=e=>{ try{ uygula(JSON.parse(e.data)); }catch(_){} };
 }
 baglan();
 </script>
