@@ -1,0 +1,45 @@
+{
+ "receteler_val": {
+  "A: mevcut reçete": {
+   "val_macroF1": 0.844,
+   "val_ikiliF1": 0.889,
+   "val_ya": 0.513
+  },
+  "B: + cosine LR": {
+   "val_macroF1": 0.845,
+   "val_ikiliF1": 0.881,
+   "val_ya": 0.561
+  },
+  "C: + focal loss": {
+   "val_macroF1": 0.855,
+   "val_ikiliF1": 0.897,
+   "val_ya": 0.478
+  },
+  "D: + label smoothing": {
+   "val_macroF1": 0.836,
+   "val_ikiliF1": 0.888,
+   "val_ya": 0.523
+  },
+  "E: focal + etkin ağırlık (kazanan)": {
+   "val_macroF1": 0.861,
+   "val_ikiliF1": 0.925,
+   "val_ya": 0.113
+  }
+ },
+ "g3_tek_seferlik": {
+  "mevcut model": {
+   "makroF1": 0.761,
+   "ikiliF1": 0.952,
+   "dogruluk": 0.796,
+   "ya": 0.156
+  },
+  "E (val kazananı)": {
+   "makroF1": 0.75,
+   "ikiliF1": 0.945,
+   "dogruluk": 0.768,
+   "ya": 0.276
+  }
+ },
+ "karar": "mevcut model korundu; val kazanani G3'e genellemedi",
+ "html": "<p><b>Doğruluğu artırma denemesi (dürüst rigor).</b> Jürinin geri bildirimi üzerine model başarımını artırmak için beş eğitim reçetesi denendi. Sızıntısızlık kuralı gereği reçeteler <b>yalnızca G1+G2 doğrulamasında</b> karşılaştırıldı; en iyisi doğrulama makro-F1'ine göre seçildi. G3 (görülmemiş gece) bu arama boyunca <b>hiç</b> kullanılmadı.</p><table><tr><th>Reçete</th><th>val makro-F1</th><th>val ikili-F1</th><th>val yanlış alarm</th></tr><tr><td>A: mevcut reçete</td><td>0.844</td><td>0.889</td><td>0.513</td></tr><tr><td>B: + cosine LR</td><td>0.845</td><td>0.881</td><td>0.561</td></tr><tr><td>C: + focal loss</td><td>0.855</td><td>0.897</td><td>0.478</td></tr><tr><td>D: + label smoothing</td><td>0.836</td><td>0.888</td><td>0.523</td></tr><tr><td>E: focal + etkin ağırlık (kazanan)</td><td>0.861</td><td>0.925</td><td>0.113</td></tr></table><p>Kazanan reçete <b>E</b> (focal loss + etkin-örnek sayısı ağırlığı + cosine LR) doğrulamada her ölçütte öndeydi (makro-F1 0,861; yanlış alarm 0,113). Ardından görülmemiş gece G3, doğrulamada seçilen eşikle <b>bir kez</b> ölçüldü:</p><table><tr><th>Model</th><th>makro-F1</th><th>ikili-F1</th><th>doğruluk</th><th>yanlış alarm</th></tr><tr><td>mevcut model</td><td>0.761</td><td>0.952</td><td>0.796</td><td>0.156</td></tr><tr><td>E (val kazananı)</td><td>0.750</td><td>0.945</td><td>0.768</td><td>0.276</td></tr></table><p><b>Sonuç.</b> Doğrulamada en iyi görünen aday, görülmemiş gecede mevcut modeli <b>geçemedi</b> (makro-F1 0,750 &lt; 0,761; yanlış alarm 0,276 &gt; 0,156). İyileşme dağılım-içinde gerçek fakat farklı bir güne <b>genellemedi</b>. Bu nedenle mevcut model korundu. Bu bulgu, katı <b>gece-bazlı hold-out</b> protokolünün değerini gösterir: protokol, yanıltıcı bir doğrulama kazanımını test setine sızmadan ayıkladı. G3 yalnızca bir kez ölçüldü; sonuca göre yeniden ayar yapılmadı.</p>"
+}
