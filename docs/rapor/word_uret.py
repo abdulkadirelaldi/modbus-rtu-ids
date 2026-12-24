@@ -528,6 +528,26 @@ def _hucre_yaz(cell, el):
     r.font.name = FONT; r.font.size = PT10; r.bold = kalin
 
 
+def _tablo_onbaslik(el):
+    """Tablonun hemen oncesindeki paragrafin BASINDAKI kalin ara-basligi dondurur.
+    Sadece paragraf basindaki (lead-in) kalini kabul eder; cumle ici vurguyu dislar."""
+    prev = el.find_previous_sibling()
+    if prev is None or getattr(prev, "name", None) != "p":
+        return None
+    b = prev.find(["b", "strong"])
+    if b is None:
+        return None
+    kalin = b.get_text(" ", strip=True).strip()
+    tam = prev.get_text(" ", strip=True).strip()
+    # kalin, paragrafin basinda mi? (lead-in etiketi) yoksa cumle ici vurgu mu?
+    if not tam.startswith(kalin):
+        return None
+    t = kalin.strip().rstrip(".:—– ").strip()
+    if 3 <= len(t) <= 95:
+        return t
+    return None
+
+
 def emit_tablo(doc, el, ctx):
     trs = el.find_all("tr")
     if not trs:
@@ -537,7 +557,12 @@ def emit_tablo(doc, el, ctx):
     ncols = max(sum(int(c.get("colspan", 1)) for c in huc(tr)) for tr in trs)
     if ncols == 0:
         return
-    seq_caption(doc, "Tablo", ctx)
+    baslik = ctx
+    if baslik and "gerçek donanım" in baslik:  # sec 12: cok tablo ayni basligi tasiyor
+        onek = _tablo_onbaslik(el)
+        if onek:
+            baslik = onek
+    seq_caption(doc, "Tablo", baslik)
     satir_sayisi = len(trs)
     tbl = doc.add_table(rows=satir_sayisi, cols=ncols)
     tbl.style = "Table Grid"
