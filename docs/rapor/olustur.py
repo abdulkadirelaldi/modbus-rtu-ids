@@ -155,7 +155,15 @@ def gercek(v):
                 "bölümde sentetik tablolardan <b>ayrı</b> verilecektir: model karşılaştırması, kanıt "
                 "ablasyonu (gerçek ölçümün bulunduğu kanıtlarla), Pi 4 üzerinde çıkarım süresi ve "
                 "elektriksel gözün ilk ölçümleri.</div>")
-    return "".join(json.loads(p.read_text()).get("html", "") for p in g)
+    return "".join(json.loads(p.read_text(encoding="utf-8")).get("html", "") for p in g)
+
+
+def _bolum(yol):
+    """Bir üreteç JSON'unun 'html' alanını döndüren doldurucu (yoksa boş metin)."""
+    def f(v):
+        p = M / yol
+        return json.loads(p.read_text(encoding="utf-8")).get("html", "") if p.exists() else ""
+    return f
 
 
 def main():
@@ -164,7 +172,10 @@ def main():
     svg = (R / "mimari.svg.html").read_text(encoding="utf-8")
     html = html.replace("MIMARI_SVG", svg)
     for anahtar, f in (("TABLO_E1", e1), ("TABLO_E2", e2), ("TABLO_E3", e3), ("TABLO_E4", e4),
-                       ("TABLO_GERCEK", gercek)):
+                       ("TABLO_GERCEK", gercek),
+                       ("TABLO_6G", _bolum("sonuclar/ag_dilimi.json")),
+                       ("TABLO_ELEKTRIKSEL", _bolum("sonuclar/elektriksel_kunye.json")),
+                       ("TABLO_PLAN", _bolum("sonuclar/plan_feedback.json"))):
         html = html.replace(anahtar, f(v))
     say = {}
     for g in ("G1", "G2", "G3"):

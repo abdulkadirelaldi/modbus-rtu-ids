@@ -56,10 +56,11 @@ code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 
 <tr><td>2</td><td>Arka plan</td><td>10</td><td>Deney tasarımı</td></tr>
 <tr><td>3</td><td>İlgili çalışmalar ve katkı</td><td>11</td><td>Sonuçlar — sentetik veri</td></tr>
 <tr><td>4</td><td>Tehdit modeli ve saldırı kataloğu</td><td>12</td><td>Sonuçlar — gerçek donanım</td></tr>
-<tr><td>5</td><td>Sistem mimarisi</td><td>13</td><td>Tartışma</td></tr>
-<tr><td>6</td><td>Test düzeneği</td><td>14</td><td>Sınırlılıklar ve gelecek çalışmalar</td></tr>
-<tr><td>7</td><td>Veri üretimi ve etiketleme</td><td>15</td><td>Sonuç</td></tr>
-<tr><td>8</td><td>Kanıtlar, öznitelikler ve model</td><td></td><td>Kaynaklar · Ekler</td></tr>
+<tr><td>5</td><td>Sistem mimarisi</td><td>13</td><td>6G bağlamı</td></tr>
+<tr><td>6</td><td>Test düzeneği</td><td>14</td><td>Tartışma</td></tr>
+<tr><td>7</td><td>Veri üretimi ve etiketleme</td><td>15</td><td>Sınırlılıklar ve gelecek çalışmalar</td></tr>
+<tr><td>8</td><td>Kanıtlar, öznitelikler ve model</td><td>16</td><td>Sonuç</td></tr>
+<tr><td></td><td></td><td></td><td>Kaynaklar · Ekler</td></tr>
 </table>
 
 <h2>1. Giriş</h2>
@@ -180,10 +181,16 @@ TABLO_E4
 <h2 class="sayfa">12. Sonuçlar — gerçek donanım</h2>
 TABLO_GERCEK
 
-<h2>13. Tartışma</h2>
+<h3>Elektriksel iz (K4) — yöntem ve durum</h3>
+TABLO_ELEKTRIKSEL
+
+<h2 class="sayfa">13. 6G bağlamı: uçta YZ, federe öğrenme ve ağ dilimi</h2>
+TABLO_6G
+
+<h2>14. Tartışma</h2>
 TARTISMA
 
-<h2>14. Sınırlılıklar ve gelecek çalışmalar</h2>
+<h2>15. Sınırlılıklar ve gelecek çalışmalar</h2>
 <ul>
 <li><b>Sentetik kanıtlar:</b> K4 (elektriksel iz) sentetik veride simülasyondur ve gerçek ölçümle sınanmalıdır. K3'ün kablosuz çapraz-kontrolü için ESP32/MQTT yolu her iki kanalda da (pompa akışı dijital, tank seviyesi analog/DAC) gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12), ancak G1–G3 kayıtlarına dahil edilmemiştir; kayıtlı veriyle tam entegrasyon gelecek iştir.</li>
 <li><b>Veri boyutu:</b> test oturumu yaklaşık 400 penceredir; standart sapmalar bu yüzden ±0,04 civarındadır. Daha uzun gece kayıtları planlanmıştır.</li>
@@ -193,7 +200,7 @@ TARTISMA
 <li><b>Gelecek:</b> LoRa ile uzak sensörler, çapraz alan saldırıları, yazılımsal 5G çekirdeği (Open5GS + UERANSIM) üzerinden alarm taşıma ve gerçek çok tesisli federe öğrenme. Operatöre alarmı doğal dille açıklayan bir dil modeli eklenirse, gizlilik ilkesi gereği bulut yerine yerelde çalışan bir model (ör. Ollama) kullanılacaktır.</li>
 </ul>
 
-<h2>15. Sonuç</h2>
+<h2>16. Sonuç</h2>
 SONUC
 
 <h2 class="sayfa">Kaynaklar</h2>
@@ -232,4 +239,7 @@ SONUC
 <tr><td><code>experiments/</code></td><td>füzyon ablasyonu, federe öğrenme, gecikme</td></tr>
 </table>
 <p>Tüm sentetik sonuçlar <code>bash model/veri_uret.sh</code> ve <code>experiments/fuzyon_ablasyon.py</code> ile sabit tohumlarla yeniden üretilebilir; Python testleri (<code>pytest</code>) ve STM32 motor testleri depodadır.</p>
+
+<h2 class="sayfa">Ek C — Plan, gerçekleşen ve geri bildirimler</h2>
+TABLO_PLAN
 </body></html>
