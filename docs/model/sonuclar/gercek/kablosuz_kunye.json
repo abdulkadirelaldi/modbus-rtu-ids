@@ -1,0 +1,19 @@
+{
+ "normal": {
+  "ornek": 2000,
+  "yanlis_alarm": 0.0
+ },
+ "akis_sabit": {
+  "ornek": 2000,
+  "tespit": 1.0
+ },
+ "seviye_dondur": {
+  "ornek": 2000,
+  "tespit": 1.0
+ },
+ "seviye_kaydir": {
+  "ornek": 2000,
+  "tespit": 1.0
+ },
+ "html": "<p><b>Kablosuz (IIoT / MQTT) katmanı ve fizik çapraz-kontrolü.</b> Tesis büyüklükleri (pompa akışı ve tank seviyesi) iki ESP32 düğümüyle, Modbus hattından bağımsız ikinci bir kanaldan MQTT üzerinden de ölçülür. MQTT'de kimlik doğrulama bulunmadığından, saldırgan herhangi bir konuya sahte sensör değeri yayınlayabilir. Ağ geçidi iki kaynağı fiziksel tutarlılık açısından çaprazlar: saldırgan bir kaynağı taklit etse bile diğeri fiziğe aykırı düşer.</p><p><b>Çapraz-kontrol kuralları</b> (<code>gateway/kablosuz.py</code>): (1) <i>Akış–pompa:</i> pompa kapalıyken akış ~0 olmalı; kapalı görünürken akış eşiği (5 L/dak) aşarsa saldırı. (2) <i>Seviye uyumu:</i> kablolu (Modbus S3) ve kablosuz seviye farkı toleransı (8 puan) aşmamalı.</p><p><b>Denenen kablosuz saldırı türleri</b> (<code>saldiri/kablosuz.py</code>):</p><table><tr><th>Tür</th><th>Açıklama</th><th>Hangi kural yakalar</th></tr><tr><td><b>akis_sabit</b></td><td>Pompa kapalıyken sahte yüksek akış yayını (fizik tutarsızlığı)</td><td>Akış–pompa</td></tr><tr><td><b>seviye_dondur</b></td><td>Kablosuz seviyeyi sabit bir değerde dondurma (gerçek değişimi gizler)</td><td>Seviye uyumu</td></tr><tr><td><b>seviye_kaydir</b></td><td>Kablosuz seviyeyi gerçek değerden uzağa kaydırma</td><td>Seviye uyumu</td></tr></table><p><b>Sayısal sonuç</b> (her satır 2000 tohumlu rastgele senaryo). Çapraz-kontrol deterministik bir fizik denetimidir; sonuçlar yöntemin fizik ihlalini güvenilir biçimde yakaladığını gösterir:</p><table><tr><th>Senaryo</th><th>Örnek</th><th>Tespit / Yanlış alarm</th></tr><tr><td>Normal fizik</td><td>2000</td><td>yanlış alarm %0.0</td></tr><tr><td>Saldırı: akis_sabit</td><td>2000</td><td>tespit %100.0</td></tr><tr><td>Saldırı: seviye_dondur</td><td>2000</td><td>tespit %100.0</td></tr><tr><td>Saldırı: seviye_kaydir</td><td>2000</td><td>tespit %100.0</td></tr></table><p>Uçtan uca demo (<code>gateway/kablosuz_demo.py</code>) gerçek bir in-process MQTT broker (amqtt) ile çalışır: normal akışta tüm kararlar 🟢; <code>akis_sabit</code> ve <code>seviye_kaydir</code> saldırıları anında 🔴 ve gerekçesiyle (ör. \"pompa kapalı ama akış 25,0 L/dak\", \"seviye tutarsız: Modbus %50 / kablosuz %10\") işaretlenir.</p><div class=\"not\"><b>Kapsam.</b> Bu katman kural tabanlı bir fizik çapraz-kontrolüdür ve hattaki derin öğrenme modelinden (12 öznitelik) ayrıdır; gerçek gece kayıtlarındaki model sonuçlarına dahil değildir. Değerlendirme yazılım düzeyinde (in-process broker, tohumlu senaryolar) yapılmıştır; gerçek ESP32 kartlarıyla kablosuz saha denemesi ve bu kanalın modele kanıt olarak eklenmesi gelecek çalışmadır.</div>"
+}
