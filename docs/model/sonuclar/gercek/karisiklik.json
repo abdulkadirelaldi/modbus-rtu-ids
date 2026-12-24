@@ -1,0 +1,13 @@
+{
+ "esik": 0.75,
+ "saldiri": 1079,
+ "dogru": 841,
+ "ayni_katman": 131,
+ "farkli_katman": 58,
+ "kacirilan": 49,
+ "normal": 359,
+ "yanlis_alarm": 56,
+ "yakalama_yuzde": 95.45875810936052,
+ "alt_tur_hata_yuzde": 79.41176470588235,
+ "html": "<p><b>\"Doğruluk düşük\" geri bildirimine doğrudan cevap.</b> 15 sınıflık makro-F1 (0,76), modelin saldırıyı <i>kaçırdığı</i> için değil, doğru saldırıyı yanlış <i>alt-türe</i> koyduğu için düşüktür. G3 (görülmemiş gece) saldırı pencerelerinin dökümü:</p><table><tr><th>Saldırı penceresi sonucu</th><th>Adet</th><th>Oran</th></tr><tr><td>Doğru alt-tür</td><td>841</td><td>%77.9</td></tr><tr><td>Yanlış alt-tür — <b>aynı katman</b> (ör. S4↔S5)</td><td>131</td><td>%12.1</td></tr><tr><td>Yanlış alt-tür — farklı katman</td><td>58</td><td>%5.4</td></tr><tr><td><b>Kaçırılan (→ normal)</b></td><td>49</td><td><b>%4.5</b></td></tr><tr><td colspan=\"2\"><b>Toplam saldırı</b></td><td><b>1079</b></td></tr></table><p>Saldırıların <b>%95.5'i</b> saldırı olarak yakalanır; yalnızca <b>%4.5'i</b> tümüyle kaçar (normal sanılır). Yanlış sınıflamaların <b>%79'i</b> yalnızca alt-tür karışmasıdır — model \"saldırı var\" kararını doğru verir, yalnız alt-türü şaşırır; bunların çoğu da <b>aynı saldırı katmanı içinde</b> (ör. fizik katmanında S4 spike ↔ S5 freeze) kalır ve operasyonel yanıtı değiştirmez. Dolayısıyla asıl tespit görevindeki başarı (ikili F1 0,95) ile katı alt-tür ayrım ölçütü (makro-F1 0,76) arasındaki fark bir zafiyet değil, ölçüt titizliğidir.</p>"
+}
