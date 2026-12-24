@@ -538,22 +538,39 @@ def emit_tablo(doc, el, ctx):
     if ncols == 0:
         return
     seq_caption(doc, "Tablo", ctx)
-    tbl = doc.add_table(rows=0, cols=ncols)
+    satir_sayisi = len(trs)
+    tbl = doc.add_table(rows=satir_sayisi, cols=ncols)
     tbl.style = "Table Grid"
     tbl.alignment = 1  # center
     tbl.autofit = False
-    for tr in trs:
-        hucreler = huc(tr)
-        row = tbl.add_row()
-        ci = 0
-        for c in hucreler:
-            span = int(c.get("colspan", 1))
-            if ci >= ncols:
+    # Grid tabanli yerlesim: rowspan + colspan dogru hizalanir
+    dolu = [[False] * ncols for _ in range(satir_sayisi)]
+    birlesmeler = []  # (r1, c1, r2, c2)
+    for r, tr in enumerate(trs):
+        ccur = 0
+        for c in huc(tr):
+            while ccur < ncols and dolu[r][ccur]:
+                ccur += 1
+            if ccur >= ncols:
                 break
-            _hucre_yaz(row.cells[ci], c)
-            if span > 1 and ci + span - 1 < ncols:
-                row.cells[ci].merge(row.cells[ci + span - 1])
-            ci += span
+            cspan = min(int(c.get("colspan", 1)), ncols - ccur)
+            rspan = min(int(c.get("rowspan", 1)), satir_sayisi - r)
+            _hucre_yaz(tbl.cell(r, ccur), c)
+            for rr in range(r, r + rspan):
+                for cc in range(ccur, ccur + cspan):
+                    dolu[rr][cc] = True
+            if rspan > 1 or cspan > 1:
+                birlesmeler.append((r, ccur, r + rspan - 1, ccur + cspan - 1))
+            ccur += cspan
+    for (r1, c1, r2, c2) in birlesmeler:
+        try:
+            ana = tbl.cell(r1, c1)
+            ana.merge(tbl.cell(r2, c2))
+            for p in ana.paragraphs[1:]:  # dikey birlesmeden kalan bos paragraflar
+                if not p.text.strip():
+                    p._element.getparent().remove(p._element)
+        except Exception:
+            pass
     # ilk satir tamamen basliksa sayfalar arasinda tekrarlat
     ilk = huc(trs[0])
     if ilk and all(c.name == "th" for c in ilk):
