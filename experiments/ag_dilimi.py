@@ -24,7 +24,8 @@ CIKTI = KOK / "docs/model/sonuclar/ag_dilimi.json"
 PI_OLCUM = KOK / "docs/model/sonuclar/gercek/pi_olcum.json"
 
 N = 200_000
-DEADLINE_MS = 1000.0     # 1 saniye OT güvenlik hedefi
+DEADLINE_MS = 1000.0     # 1 saniye OT güvenlik hedefi (alarm/ihbar)
+SIKI_MS = 10.0           # katı sınıf: hızlı kontrol döngüsü / koruma rölesi hedefi
 
 # Dilim parametreleri (ms) — literatürdeki 5G URLLC / 6G hedef gecikme değerlerine dayalı
 # VARSAYIMLAR (ölçüm değil). taban: taban gecikme; jitter/kuyruk: üssel dağılım ortalaması;
@@ -63,6 +64,7 @@ def ozetle(uc_ms, teslim) -> dict:
         "p99": float(np.percentile(uctan_uca, 99)),
         "enkotu": float(uctan_uca.max()),
         "deadline_altinda_yuzde": float(100 * (uctan_uca <= DEADLINE_MS).mean()),
+        "siki_altinda_yuzde": float(100 * (uctan_uca <= SIKI_MS).mean()),
     }
 
 
@@ -79,18 +81,23 @@ def html_uret(uc_ms, dilim_ozet, bulut) -> str:
              f'({uc_ms:.2f} ms, gerçek Pi 4 ölçümü) + ağ teslimi. Hedef: 1 saniye.</p>'
              .replace(",", "."))
     h.append('<table><tr><th>Ağ dilimi</th><th>Uçtan uca ort.</th><th>p99</th>'
-             '<th>1 sn altında</th></tr>')
+             '<th>1 sn altında</th><th>10 ms altında*</th></tr>')
     for ad, o in dilim_ozet.items():
         h.append(f'<tr><td>{ad}</td><td>{o["ort"]:.1f} ms</td><td>{o["p99"]:.1f} ms</td>'
-                 f'<td>%{o["deadline_altinda_yuzde"]:.2f}</td></tr>')
+                 f'<td>%{o["deadline_altinda_yuzde"]:.2f}</td><td>%{o["siki_altinda_yuzde"]:.1f}</td></tr>')
     h.append(f'<tr><td>Bulutta işleme (dilimsiz, uçta YZ yok)</td><td>{bulut["ort"]:.0f} ms</td>'
-             f'<td>{bulut["p99"]:.0f} ms</td><td>%{bulut["deadline_altinda_yuzde"]:.2f}</td></tr>')
+             f'<td>{bulut["p99"]:.0f} ms</td><td>%{bulut["deadline_altinda_yuzde"]:.2f}</td>'
+             f'<td>%{bulut["siki_altinda_yuzde"]:.1f}</td></tr>')
     h.append('</table>')
     h.append('<p>Uçta karar + öncelikli (URLLC) dilim birleşimi, alarmı birkaç milisaniyede ve 1 saniye '
-             'hedefinin çok altında teslim eder; eMBB dilimi de hedefi rahatça karşılar. Kararın buluta '
-             'taşındığı, dilimlenmemiş paylaşımlı bağlantıda ise kuyruk ve kayıp nedeniyle kuyruk '
-             'gecikmesi büyür. Bu, OT güvenliğinde <b>uçta YZ + öncelikli ağ dilimi</b> birleşiminin '
-             'değerini gösterir.</p>')
+             'hedefinin çok altında teslim eder; eMBB dilimi de 1 sn hedefini rahatça karşılar. Kararın '
+             'buluta taşındığı, dilimlenmemiş paylaşımlı bağlantıda ise kuyruk ve kayıp nedeniyle gecikme '
+             'büyür. <b>Ağ diliminin değeri katı sınıfta netleşir:</b> hızlı kontrol döngüsü / koruma '
+             'rölesi gibi <b>10 ms</b> bütçeli görevleri pratikte yalnız URLLC dilimi karşılar; eMBB ve '
+             'paylaşımlı yol bu bütçeyi tutturamaz. Bu, OT güvenliğinde <b>uçta YZ + öncelikli ağ '
+             'dilimi</b> birleşiminin değerini gösterir.</p>')
+    h.append('<p style="font-size:0.9em"><i>* 10 ms, 1 saniyelik alarm hedefinden daha katı bir referans '
+             'görevi (hızlı kapatma/koruma) için eklenmiştir; dilimler arası farkı görünür kılar.</i></p>')
     h.append('<div class="not"><b>Kapsam (dürüst).</b> Bu bir yazılım simülasyonudur; gerçek 5G/6G '
              'çekirdeği (Open5GS/UERANSIM) veya radyo donanımı kullanılmamıştır. Dilim gecikme '
              'değerleri literatürdeki 5G URLLC / 6G hedef gecikmelerine dayalı varsayımlardır. Gerçek '
