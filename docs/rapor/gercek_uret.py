@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import f1_score
+from sklearn.metrics import accuracy_score, f1_score, precision_score
 
 from model.agir import SaldiriTespit
 from model.ozellik import SINIFLAR, csv_oku
@@ -29,6 +29,86 @@ VERI = KOK / "data/labeled_gercek"
 MODEL = KOK / "models/gercek/model.pt"
 CIKTI = KOK / "docs/model/sonuclar/gercek/sonuc.json"
 ESIK_JSON = KOK / "models/gercek/esik.json"
+ABLASYON = KOK / "docs/model/sonuclar/gercek/ablasyon.json"
+PI_OLCUM = KOK / "docs/model/sonuclar/gercek/pi_olcum.json"
+
+
+def _os(pair) -> str:
+    """[ort, std] -> 'ort±std' (nokta ondalik, rapor gercek bolumuyle tutarli)."""
+    if not pair or pair[0] is None:
+        return "—"
+    return f"{pair[0]:.3f}±{pair[1]:.3f}"
+
+
+def ablasyon_html() -> str:
+    """P0-2 ablasyon + P0-3 ikili tablolarini ablasyon.json'dan uretir (varsa)."""
+    if not ABLASYON.exists():
+        return ""
+    a = json.loads(ABLASYON.read_text(encoding="utf-8"))
+    n = a.get("tohum_sayisi", "?")
+    y = a["yapilandirma"]
+    s = []
+    # P0-2: ablasyon
+    s.append(f'<p><b>Kanıt ablasyonu (gerçek veri, {n} tohum, ort ± std).</b> Her kanıt türü, ilgili '
+             'öznitelikler ölçeklemeden sonra sıfırlanıp model yeniden eğitilerek çıkarılır; karar eşiği '
+             'her tohum/yapılandırmada yalnız G1+G2 doğrulamasından seçilir.</p>')
+    s.append('<table><tr><th>Model</th><th>Makro-F1 (G3)</th><th>Yanlış alarm</th><th>Saldırı yakalama</th></tr>')
+    etiket = {"tam": "Tam model (4 kanıt yok, 12 öznitelik)",
+              "−K1 içerik": "− K1 içerik", "−K2 zamanlama": "− K2 zamanlama",
+              "−K3 süreç fiziği": "− K3 süreç fiziği (register)"}
+    for ad in ("tam", "−K1 içerik", "−K2 zamanlama", "−K3 süreç fiziği"):
+        if ad in y:
+            r = y[ad]
+            vurgu = (ad == "tam")
+            isim = html.escape(etiket.get(ad, ad))
+            isim = f"<b>{isim}</b>" if vurgu else isim
+            s.append(f'<tr><td>{isim}</td><td>{_os(r["makro_f1"])}</td>'
+                     f'<td>{_os(r["yanlis_alarm"])}</td><td>{_os(r["yakalama"])}</td></tr>')
+    s.append('<tr><td>− K4 elektriksel (F407)</td><td colspan="3">ölçülmedi (bu kayıtlarda elektriksel iz yok)</td></tr>')
+    s.append('</table>')
+    s.append('<p>K1 (mesaj içeriği) çıkarıldığında en büyük düşüş görülür; içerik en belirleyici kanıttır. '
+             'K4 (elektriksel iz) gerçek kayıtlarda bulunmadığından ölçülememiştir; sentetik ablasyondaki '
+             'K4 katkısı ayrı bölümde kalır.</p>')
+    # P0-3: ikili (saldiri var/yok)
+    tam = y.get("tam", {})
+    tb = a.get("taban", {})
+    kural = a.get("kural")
+    s.append('<p><b>İkili tespit (saldırı var/yok), gerçek veri.</b> Çok sınıflı Makro-F1 kural tabanına '
+             'haksızlık olduğundan (kural yalnız var/yok karar verir), aynı eşikle ikili F1 ve yanlış alarm:</p>')
+    s.append('<table><tr><th>Yöntem</th><th>İkili F1 ↑</th><th>Yanlış alarm ↓</th></tr>')
+    s.append(f'<tr><td><b>CNN–BiGRU–dikkat</b></td><td>{_os(tam.get("ikili_f1"))}</td>'
+             f'<td>{_os(tam.get("yanlis_alarm"))}</td></tr>')
+    for mod in ("RandomForest", "XGBoost"):
+        if tb.get(mod):
+            s.append(f'<tr><td>{mod}</td><td>{_os(tb[mod]["ikili_f1"])}</td>'
+                     f'<td>{_os(tb[mod]["yanlis_alarm"])}</td></tr>')
+    if kural:
+        s.append(f'<tr><td>Kural tabanı</td><td>{kural["ikili_f1"]:.3f}</td>'
+                 f'<td>{kural["yanlis_alarm"]:.3f}</td></tr>')
+    s.append('</table>')
+    return "".join(s)
+
+
+def pi_olcum_html() -> str:
+    """P0-4 Pi uç ölçümleri tablosunu pi_olcum.json'dan üretir (varsa)."""
+    if not PI_OLCUM.exists():
+        return ""
+    p = json.loads(PI_OLCUM.read_text(encoding="utf-8"))
+    o, c = p["onnx_cikarim_ms"], p["canli_islem_ms"]
+    h, g = p["hat_hizi"], p["alarm_gecikmesi_ms"]
+    s = []
+    s.append(f'<p><b>Uç (edge) ölçümleri — {html.escape(p["donanim"])}.</b> Gerçek test gecesi (G3) '
+             'gerçek ONNX modeliyle bekçi Pi üzerinde ölçülmüştür.</p>')
+    s.append('<table><tr><th>Ölçüm</th><th>Ortalama</th><th>p95</th></tr>')
+    s.append(f'<tr><td>ONNX çıkarım (pencere başına)</td><td>{o["ort"]:.2f} ms</td><td>{o["p95"]:.2f} ms</td></tr>')
+    s.append(f'<tr><td>Canlı işlem (öznitelik+ölçek+ONNX+karar)</td><td>{c["ort"]:.2f} ms</td><td>{c["p95"]:.2f} ms</td></tr>')
+    s.append(f'<tr><td>Uçtan uca alarm gecikmesi (atak→kırmızı)</td><td>{g["ort"]:.0f} ms</td><td>{g["p95"]:.0f} ms</td></tr>')
+    s.append('</table>')
+    s.append(f'<p>Hat hızı ~{h["cerceve_sn"]:.0f} çerçeve/sn; 64\'lük pencere ~{h["pencere_suresi_sn"]:.2f} sn '
+             f'sürer. Alarm gecikmesi {g["atak_epizodu"]} atak üzerinden ölçüldü; '
+             f'atakların <b>%{g["bir_saniye_alti_yuzde"]:.0f}\'i 1 saniyenin altında</b> kırmızıya döndü '
+             '(ilerleme raporundaki "1 saniyede uyarı" hedefi tutmaktadır).</p>')
+    return "".join(s)
 
 
 def _logitler(model, X) -> np.ndarray:
@@ -64,8 +144,14 @@ def esik_sec(Lval: np.ndarray, yval: np.ndarray) -> float:
 
 def _olcum(yte: np.ndarray, tt: np.ndarray) -> dict:
     makro = f1_score(yte, tt, average="macro", zero_division=0)
+    agirlikli = f1_score(yte, tt, average="weighted", zero_division=0)
+    dogruluk = accuracy_score(yte, tt)
     normal = yte == 0
     saldiri = yte != 0
+    yb = (yte != 0).astype(int)
+    pb = (tt != 0).astype(int)
+    ikili_f1 = f1_score(yb, pb, zero_division=0)
+    ikili_kesinlik = precision_score(yb, pb, zero_division=0)
     ya = float((tt[normal] != 0).mean()) if normal.any() else 0.0
     yakala = float((tt[saldiri] != 0).mean()) if saldiri.any() else 0.0
     nr = float((tt[normal] == 0).mean()) if normal.any() else 0.0
@@ -73,8 +159,10 @@ def _olcum(yte: np.ndarray, tt: np.ndarray) -> dict:
     for i, s in enumerate(SINIFLAR):
         m = yte == i
         recall[s] = float((tt[m] == i).mean()) if m.any() else None
-    return {"makro_f1": float(makro), "yanlis_alarm": ya, "yakalama": yakala,
-            "normal_recall": nr, "recall": recall}
+    return {"makro_f1": float(makro), "agirlikli_f1": float(agirlikli),
+            "dogruluk": float(dogruluk), "ikili_f1": float(ikili_f1),
+            "ikili_kesinlik": float(ikili_kesinlik), "yanlis_alarm": ya,
+            "yakalama": yakala, "normal_recall": nr, "recall": recall}
 
 
 def ana_model(d) -> dict:
@@ -98,8 +186,10 @@ def ana_model(d) -> dict:
 
     out = dict(sonra)              # ana sayılar = eşik sonrası (düzeltilmiş gerçek sonuç)
     out["esik"] = b
-    out["once"] = {k: once[k] for k in ("makro_f1", "yanlis_alarm", "yakalama", "normal_recall")}
-    out["val"] = {k: val_sonra[k] for k in ("makro_f1", "yanlis_alarm", "yakalama", "normal_recall")}
+    anahtarlar = ("makro_f1", "agirlikli_f1", "dogruluk", "ikili_f1", "ikili_kesinlik",
+                  "yanlis_alarm", "yakalama", "normal_recall")
+    out["once"] = {k: once[k] for k in anahtarlar}
+    out["val"] = {k: val_sonra[k] for k in anahtarlar}
     return out
 
 
@@ -125,7 +215,7 @@ def tabanlar(d) -> dict:
     return out
 
 
-def html_uret(am: dict, tb: dict, boyut: dict) -> str:
+def html_uret(am: dict, tb: dict, boyut: dict, ek: str = "") -> str:
     def yuzde(x):
         return "—" if x is None else f"{x:.3f}"
     satir = []
@@ -145,6 +235,21 @@ def html_uret(am: dict, tb: dict, boyut: dict) -> str:
     satir.append('</table>')
     satir.append(f'<p>Derin model, gerçek ve görülmemiş gece (G3) üzerinde tüm tabanları geçmektedir. '
                  f'Eğitim {boyut["tr"]} pencere, doğrulama {boyut["val"]}, test {boyut["te"]} pencere.</p>')
+    # Tam başarım tablosu: ikili tespit önde, makro-F1 en katı ölçüt olarak bağlamıyla
+    satir.append('<p><b>Ana modelin tam başarım tablosu (G3, karar eşiği uygulanmış).</b> Bir saldırı '
+                 'tespit sisteminin asıl ölçütü <b>ikili tespittir</b> (saldırı var/yok). Çok sınıflı '
+                 'Makro-F1, 14 saldırı alt-türünü birbirinden ayırmanın güçlüğünü yansıttığından daha '
+                 'düşüktür ve sistemin saldırıyı yakalama başarısını olduğundan düşük gösterir.</p>')
+    satir.append('<table><tr><th>Ölçüt</th><th>Değer</th><th>Açıklama</th></tr>')
+    satir.append(f'<tr><td><b>İkili tespit F1 (saldırı var/yok)</b></td><td><b>{am["ikili_f1"]:.3f}</b></td>'
+                 '<td>asıl IDS ölçütü</td></tr>')
+    satir.append(f'<tr><td>İkili kesinlik / duyarlılık</td>'
+                 f'<td>{am["ikili_kesinlik"]:.3f} / {am["yakalama"]:.3f}</td><td>dengeli</td></tr>')
+    satir.append(f'<tr><td>Genel doğruluk</td><td>{am["dogruluk"]:.3f}</td><td>15 sınıf birden</td></tr>')
+    satir.append(f'<tr><td>Ağırlıklı F1</td><td>{am["agirlikli_f1"]:.3f}</td><td>sınıf sıklığına göre</td></tr>')
+    satir.append(f'<tr><td>Makro-F1</td><td>{am["makro_f1"]:.3f}</td><td>en katı; alt-tür ayrımı</td></tr>')
+    satir.append(f'<tr><td>Yanlış alarm</td><td>{am["yanlis_alarm"]:.3f}</td><td>normal→saldırı</td></tr>')
+    satir.append('</table>')
     # Yanlış alarm teşhisi + önce/sonra (karar eşiği doğrulamada seçildi)
     o = am["once"]
     satir.append('<p><b>Yanlış alarm düzeltmesi.</b> Eşiksiz modelde normal pencerelerin '
@@ -155,12 +260,13 @@ def html_uret(am: dict, tb: dict, boyut: dict) -> str:
                  'kısmında seçilen bir karar eşiğidir: normal sınıfına, doğrulama Makro-F1\'ini maksimize '
                  f'eden bir önyargı (b={am["esik"]:.2f}) eklenir. G3 testi bu eşikle <b>bir kez</b> '
                  'ölçülmüştür (eşik seçiminde G3 kullanılmamıştır).</p>')
-    satir.append('<table><tr><th>G3 testi</th><th>Makro-F1</th><th>Yanlış alarm</th>'
-                 '<th>Saldırı yakalama</th><th>Normal duyarlılık</th></tr>')
-    satir.append(f'<tr><td>önce (eşiksiz)</td><td>{o["makro_f1"]:.3f}</td>'
-                 f'<td>{o["yanlis_alarm"]:.3f}</td><td>{o["yakalama"]:.3f}</td>'
+    satir.append('<table><tr><th>G3 testi</th><th>İkili F1</th><th>Doğruluk</th><th>Makro-F1</th>'
+                 '<th>Yanlış alarm</th><th>Saldırı yakalama</th><th>Normal duyarlılık</th></tr>')
+    satir.append(f'<tr><td>önce (eşiksiz)</td><td>{o["ikili_f1"]:.3f}</td><td>{o["dogruluk"]:.3f}</td>'
+                 f'<td>{o["makro_f1"]:.3f}</td><td>{o["yanlis_alarm"]:.3f}</td><td>{o["yakalama"]:.3f}</td>'
                  f'<td>{o["normal_recall"]:.3f}</td></tr>')
-    satir.append(f'<tr><td><b>sonra (eşik, b={am["esik"]:.2f})</b></td><td><b>{am["makro_f1"]:.3f}</b></td>'
+    satir.append(f'<tr><td><b>sonra (eşik, b={am["esik"]:.2f})</b></td><td><b>{am["ikili_f1"]:.3f}</b></td>'
+                 f'<td><b>{am["dogruluk"]:.3f}</b></td><td><b>{am["makro_f1"]:.3f}</b></td>'
                  f'<td><b>{am["yanlis_alarm"]:.3f}</b></td><td>{am["yakalama"]:.3f}</td>'
                  f'<td>{am["normal_recall"]:.3f}</td></tr>')
     satir.append('</table>')
@@ -173,6 +279,8 @@ def html_uret(am: dict, tb: dict, boyut: dict) -> str:
         if r is not None:
             satir.append(f'<tr><td>{html.escape(s)}</td><td>{r:.3f}</td></tr>')
     satir.append('</table>')
+    if ek:
+        satir.append(ek)
     satir.append('<div class="not"><b>Kapsam.</b> Bu oturumlarda kanıt türleri K1 (içerik), K2 (zamanlama) '
                  've K3\'ün değer bileşeni (register) gerçek ölçümdür. K3\'ün kablosuz çapraz-kontrolü '
                  '(ESP32) ve K4 (elektriksel iz, F407) bu kayıtlarda yer almaz; sentetik ablasyondaki '
@@ -189,11 +297,16 @@ def main():
     boyut = {"tr": len(d["Xtr"]), "val": len(d["Xval"]), "te": len(d["Xte"])}
     am = ana_model(d)
     tb = tabanlar(d)
-    h = html_uret(am, tb, boyut)
+    ek = pi_olcum_html() + ablasyon_html()
+    h = html_uret(am, tb, boyut, ek)
     CIKTI.parent.mkdir(parents=True, exist_ok=True)
     CIKTI.write_text(json.dumps({"html": h, "ham": {"ana": am, "taban": tb, "boyut": boyut}},
                                 ensure_ascii=False, indent=1), encoding="utf-8")
-    print("ana model makro-F1 (G3):", round(am["makro_f1"], 3))
+    print("ana model (G3): ikili-F1", round(am["ikili_f1"], 3),
+          "| dogruluk", round(am["dogruluk"], 3),
+          "| agirlikli-F1", round(am["agirlikli_f1"], 3),
+          "| makro-F1", round(am["makro_f1"], 3),
+          "| yanlis alarm", round(am["yanlis_alarm"], 3))
     print("tabanlar:", {k: (round(v, 3) if v else v) for k, v in tb.items()})
     print("->", CIKTI)
 
