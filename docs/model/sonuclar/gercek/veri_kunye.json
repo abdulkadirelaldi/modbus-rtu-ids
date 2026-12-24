@@ -1,0 +1,103 @@
+{
+ "geceler": {
+  "G1": {
+   "cerceve": 47281,
+   "sure_dk": 23.5921889046,
+   "istek": 22953,
+   "cevap": 23281,
+   "crc_yuzde": 97.78557983122184,
+   "etkilenmis": 25055,
+   "normal": 18915,
+   "aile": {
+    "C1": 3281,
+    "C2": 1210,
+    "C3": 1474,
+    "C4": 968,
+    "C5": 1081,
+    "C6": 1097,
+    "C7": 1021,
+    "S2": 2892,
+    "S4": 2503,
+    "S5": 2567,
+    "S6": 2532,
+    "S7": 2606,
+    "X1": 3651,
+    "X2": 1483
+   }
+  },
+  "G2": {
+   "cerceve": 23265,
+   "sure_dk": 23.557818617116666,
+   "istek": 10826,
+   "cevap": 11626,
+   "crc_yuzde": 96.50548033526756,
+   "etkilenmis": 11597,
+   "normal": 7854,
+   "aile": {
+    "C1": 4132,
+    "C2": 536,
+    "C3": 666,
+    "C4": 424,
+    "C5": 602,
+    "C6": 552,
+    "C7": 439,
+    "S2": 1280,
+    "S4": 1110,
+    "S5": 1142,
+    "S6": 1126,
+    "S7": 1183,
+    "X1": 1482,
+    "X2": 737
+   }
+  },
+  "G3": {
+   "cerceve": 23056,
+   "sure_dk": 23.658508648599998,
+   "istek": 10836,
+   "cevap": 11437,
+   "crc_yuzde": 96.60392088827203,
+   "etkilenmis": 11334,
+   "normal": 7955,
+   "aile": {
+    "C1": 3765,
+    "C2": 565,
+    "C3": 661,
+    "C4": 423,
+    "C5": 596,
+    "C6": 545,
+    "C7": 425,
+    "S2": 1280,
+    "S4": 1116,
+    "S5": 1140,
+    "S6": 1135,
+    "S7": 1208,
+    "X1": 1494,
+    "X2": 748
+   }
+  }
+ },
+ "toplam_aile": {
+  "C1": 11178,
+  "C2": 2311,
+  "C3": 2801,
+  "C4": 1815,
+  "C5": 2279,
+  "C6": 2194,
+  "C7": 1885,
+  "S2": 5452,
+  "S4": 4729,
+  "S5": 4849,
+  "S6": 4793,
+  "S7": 4997,
+  "X1": 6627,
+  "X2": 2968
+ },
+ "toplam_cerceve": 93602,
+ "aile_sayisi": 14,
+ "pencere_bolme": {
+  "egitim": 7043,
+  "dogrulama": 1761,
+  "test_G3": 1438
+ },
+ "html": "<p><b>Veri kümesinin oluşturulması (özgün veri).</b> Bu kapsamda, üç kanıt katmanını (ağ, fizik, gizli) birlikte barındıran gerçek bir RS-485 / Modbus RTU saldırı kümesi hazır olarak bulunmadığından, veri kümesi tümüyle kurduğumuz gerçek donanım düzeneğinde üretilmiştir. Üretim hattının her adımı depoda yürütülebilir kod olarak mevcuttur ve tekrar üretilebilir (sabit tohum):</p><ol><li><b>Normal trafik:</b> bir ana birim (master) RS-485 hattındaki üç STM32 köleyi (S1 sıcaklık, S2 pompa, S3 tank) sürekli sorgular (<code>testbed/master.py</code> + slave firmware).</li><li><b>Saldırı üretimi:</b> ikinci bir cihaz 14 saldırı ailesini hatta enjekte eder ve gönderdiği her çerçeveyi, her olayın başlangıç/bitişini zaman damgasıyla loglar (<code>saldiri/kablolu.py</code>; ayrıca kablosuz MQTT katmanı için <code>saldiri/kablosuz.py</code>). Saldırgan cihaz, modelin cihazı ezberlememesi için masum (N0) okumalar da yapar.</li><li><b>Kayıt:</b> pasif bir dinleyici hattaki tüm çerçeveleri zaman damgasıyla kaydeder, hiçbir şey yazmaz (<code>gateway/dinle.py</code>).</li><li><b>Etiketleme:</b> kayıt ile saldırı logu zaman damgasından eşleştirilerek her çerçeveye etiket atanır; saldırı penceresindeki meşru çerçeveler <i>_etkilenmiş</i> olarak işaretlenir (<code>saldiri/etiketle.py</code>).</li><li><b>Kalite denetimi:</b> her ailenin hatta eşleştiği, bozuk çerçeve &lt; %1 ve en uzun sessizlik &lt; 1 s koşulları doğrulanır (<code>saldiri/kalite.py</code>).</li><li><b>Öznitelik + pencere:</b> her çerçeveden 12 öznitelik çıkarılır, 64 çerçevelik kayan pencereler oluşturulur (<code>model/ozellik.py</code>).</li></ol><p>Gerçek hatta <b>üç ayrı oturum</b> kaydedilmiştir (toplam <b>93.602 çerçeve</b>); her oturumda 14 ailenin tümü bulunur. G1+G2 eğitim. G3 hiç görülmeden testtir.</p><table><tr><th>Oturum</th><th>Çerçeve</th><th>Süre</th><th>İstek/Cevap</th><th>CRC geçerli</th><th>Normal</th><th>Rol</th></tr><tr><td><b>G1</b></td><td>47.281</td><td>~24 dk</td><td>22.953/23.281</td><td>%97.8</td><td>18.915</td><td>eğitim (yoğun)</td></tr><tr><td><b>G2</b></td><td>23.265</td><td>~24 dk</td><td>10.826/11.626</td><td>%96.5</td><td>7.854</td><td>eğitim (sakin)</td></tr><tr><td><b>G3</b></td><td>23.056</td><td>~24 dk</td><td>10.836/11.437</td><td>%96.6</td><td>7.955</td><td>test (müdahale)</td></tr></table><p><b>Saldırı kataloğu: 3 katman, 14 aile</b> (üç gece toplamı, çerçeve sayısı). Fiziksel saldırıların hedefi (S1/S2/S3) turdan tura döndürülerek her slave hem eğitimde hem testte görülür.</p><table><tr><th>Katman</th><th>Aile</th><th>Tür</th><th>Çerçeve (3 gece)</th></tr><tr><td rowspan=\"7\">Ağ / protokol</td><td><b>C1</b></td><td>sel (flood)</td><td>11.178</td></tr><tr><td><b>C2</b></td><td>sahte komut</td><td>2.311</td></tr><tr><td><b>C3</b></td><td>replay</td><td>2.801</td></tr><tr><td><b>C4</b></td><td>sahte cevap</td><td>1.815</td></tr><tr><td><b>C5</b></td><td>keşif/tarama</td><td>2.279</td></tr><tr><td><b>C6</b></td><td>biçimsiz çerçeve</td><td>2.194</td></tr><tr><td><b>C7</b></td><td>yayın istismarı</td><td>1.885</td></tr><tr><td rowspan=\"5\">Fiziksel / sensör</td><td><b>S2</b></td><td>yavaş kayma (drift)</td><td>5.452</td></tr><tr><td><b>S4</b></td><td>ani sıçrama (spike)</td><td>4.729</td></tr><tr><td><b>S5</b></td><td>donuk/takılı</td><td>4.849</td></tr><tr><td><b>S6</b></td><td>sabit sapma (bias)</td><td>4.793</td></tr><tr><td><b>S7</b></td><td>salınım</td><td>4.997</td></tr><tr><td rowspan=\"2\">Gizli / birleşik</td><td><b>X1</b></td><td>düşük-hızlı gizli (low-and-slow)</td><td>6.627</td></tr><tr><td><b>X2</b></td><td>eşzamanlı koordineli</td><td>2.968</td></tr></table><p>Modelleme için 64 çerçevelik pencereler: <b>7.043</b> eğitim. <b>1.761</b> doğrulama (G1+G2'den ayrılan). <b>1.438</b> test (G3. görülmemiş). Tüm bölme ve karıştırma sabit tohumla tekrar üretilebilir.</p>"
+}
