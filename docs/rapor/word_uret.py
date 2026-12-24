@@ -178,13 +178,16 @@ def sayfa_no_gizle(section):
 
 # ============================ YARDIMCI PARAGRAF ============================
 
-def orta(doc, metin, boyut=12, kalin=False, bosluk_once=0, bosluk_sonra=0, buyuk_harf=False):
+def orta(doc, metin, boyut=12, kalin=False, bosluk_once=0, bosluk_sonra=0, buyuk_harf=False,
+         sayfa_basi=False):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.first_line_indent = Cm(0)
     p.paragraph_format.space_before = Pt(bosluk_once)
     p.paragraph_format.space_after = Pt(bosluk_sonra)
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    if sayfa_basi:
+        p.paragraph_format.page_break_before = True
     r = p.add_run(tr_buyuk(metin) if buyuk_harf else metin)
     r.font.name = FONT
     r.font.size = Pt(boyut)
@@ -342,7 +345,7 @@ def onsoz(doc):
 
 
 def icindekiler_toc(doc):
-    orta(doc, "İÇİNDEKİLER", 12, True, bosluk_sonra=12)
+    orta(doc, "İÇİNDEKİLER", 12, True, bosluk_sonra=12, sayfa_basi=True)
     p = doc.add_paragraph()
     p.paragraph_format.first_line_indent = Cm(0)
     run = p.add_run()
@@ -359,7 +362,7 @@ def icindekiler_toc(doc):
 
 
 def ozet_sayfasi(doc, baslik, ozet, anahtar):
-    orta(doc, "ÖZET", 12, True, bosluk_sonra=6)
+    orta(doc, "ÖZET", 12, True, bosluk_sonra=6, sayfa_basi=True)
     orta(doc, tr_buyuk(baslik), 12, True, bosluk_sonra=6)
     orta(doc, OGRENCI, 12)
     orta(doc, f"{BOLUM} Bölümü", 12)
@@ -375,7 +378,7 @@ def ozet_sayfasi(doc, baslik, ozet, anahtar):
 
 
 def abstract_sayfasi(doc, baslik, abs_metin, keyw):
-    orta(doc, "ABSTRACT", 12, True, bosluk_sonra=6)
+    orta(doc, "ABSTRACT", 12, True, bosluk_sonra=6, sayfa_basi=True)
     orta(doc, BASLIK_EN, 12, True, bosluk_sonra=6)
     orta(doc, OGRENCI, 12)
     orta(doc, "Department of Software Engineering", 12)
@@ -394,7 +397,7 @@ def abstract_sayfasi(doc, baslik, abs_metin, keyw):
 
 def liste_toc(doc, baslik, etiket):
     """Tablolar/Sekiller listesi: resim yazisi TOC alani."""
-    orta(doc, baslik, 12, True, bosluk_sonra=12)
+    orta(doc, baslik, 12, True, bosluk_sonra=12, sayfa_basi=True)
     p = doc.add_paragraph(); p.paragraph_format.first_line_indent = Cm(0)
     run = p.add_run()
     b = OxmlElement("w:fldChar"); b.set(qn("w:fldCharType"), "begin")
@@ -551,6 +554,12 @@ def emit_tablo(doc, el, ctx):
             if span > 1 and ci + span - 1 < ncols:
                 row.cells[ci].merge(row.cells[ci + span - 1])
             ci += span
+    # ilk satir tamamen basliksa sayfalar arasinda tekrarlat
+    ilk = huc(trs[0])
+    if ilk and all(c.name == "th" for c in ilk):
+        trPr = tbl.rows[0]._tr.get_or_add_trPr()
+        th = OxmlElement("w:tblHeader"); th.set(qn("w:val"), "true")
+        trPr.append(th)
     w = Cm(ICERIK_CM / ncols)
     for row in tbl.rows:
         for cell in row.cells:
@@ -808,15 +817,10 @@ def main():
     sayfa_no_formati(secC, "upperRoman", 4)
     sayfa_no_goster(secC)
     onsoz(doc)
-    sayfa_sonu(doc)
     icindekiler_toc(doc)
-    sayfa_sonu(doc)
     ozet_sayfasi(doc, baslik, ozet, anahtar)
-    sayfa_sonu(doc)
     abstract_sayfasi(doc, baslik, abs_metin, keyw)
-    sayfa_sonu(doc)
     liste_toc(doc, "TABLOLAR LİSTESİ", "Tablo")
-    sayfa_sonu(doc)
     liste_toc(doc, "ŞEKİLLER LİSTESİ", "Şekil")
 
     # --- BOLUM D: Govde (Arap 1+, ilk sayfa gizli) ---
