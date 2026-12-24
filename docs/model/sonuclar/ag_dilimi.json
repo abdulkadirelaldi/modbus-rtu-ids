@@ -1,0 +1,57 @@
+{
+ "uc_ms": 1.993,
+ "ornek": 200000,
+ "deadline_ms": 1000.0,
+ "dilimler": {
+  "URLLC dilimi (6G hedefi)": {
+   "ort": 3.4934512737992556,
+   "p95": 4.193016382067021,
+   "p99": 4.704735687156207,
+   "enkotu": 104.1512187539838,
+   "deadline_altinda_yuzde": 100.0
+  },
+  "eMBB dilimi": {
+   "ort": 21.09527256720792,
+   "p95": 30.749242882959535,
+   "p99": 38.03066438340007,
+   "enkotu": 142.835471449738,
+   "deadline_altinda_yuzde": 100.0
+  },
+  "Paylaşımlı en-iyi-çaba (dilimsiz)": {
+   "ort": 93.90953584832765,
+   "p95": 182.67189345919294,
+   "p99": 246.68865766442056,
+   "enkotu": 563.8356329714517,
+   "deadline_altinda_yuzde": 100.0
+  }
+ },
+ "bulut": {
+  "ort": 188.98073546223662,
+  "p95": 309.56749782440886,
+  "p99": 390.53920303725016,
+  "enkotu": 677.055897866457,
+  "deadline_altinda_yuzde": 100.0
+ },
+ "parametreler": {
+  "URLLC dilimi (6G hedefi)": {
+   "taban": 1.0,
+   "jitter": 0.3,
+   "kuyruk": 0.2,
+   "kayip": 1e-05
+  },
+  "eMBB dilimi": {
+   "taban": 12.0,
+   "jitter": 4.0,
+   "kuyruk": 3.0,
+   "kayip": 0.001
+  },
+  "Paylaşımlı en-iyi-çaba (dilimsiz)": {
+   "taban": 35.0,
+   "jitter": 15.0,
+   "kuyruk": 40.0,
+   "kayip": 0.02
+  }
+ },
+ "not": "SIMULASYON; gecikme degerleri literatur varsayimi",
+ "html": "<p><b>6G bağlamı.</b> 6G henüz ticari olarak bulunmadığından \"6G kullandık\" denmez. Bunun yerine 6G çağı endüstriyel güvenliğinin üç direği ele alınır: (1) <b>uçta yapay zekâ</b> — karar tesiste verilir, veri dışarı çıkmaz (gerçek Pi 4 ölçümleri, P0-4); (2) <b>federe öğrenme</b> — tesisler ham veri paylaşmadan ortak model eğitir (sentetik, 5 tohum); (3) <b>ağ dilimi</b> — aşağıdaki <u>simülasyon</u>.</p><p><b>Ağ dilimi simülasyonu (alarm teslimi).</b> Uçta verilen kararın alarmı (küçük bir mesaj) bir kontrol merkezine farklı ağ dilimlerinden iletilir. 200.000 alarm Monte Carlo ile benzetilir; uçtan uca süre = uçta karar (1.99 ms. gerçek Pi 4 ölçümü) + ağ teslimi. Hedef: 1 saniye.</p><table><tr><th>Ağ dilimi</th><th>Uçtan uca ort.</th><th>p99</th><th>1 sn altında</th></tr><tr><td>URLLC dilimi (6G hedefi)</td><td>3.5 ms</td><td>4.7 ms</td><td>%100.00</td></tr><tr><td>eMBB dilimi</td><td>21.1 ms</td><td>38.0 ms</td><td>%100.00</td></tr><tr><td>Paylaşımlı en-iyi-çaba (dilimsiz)</td><td>93.9 ms</td><td>246.7 ms</td><td>%100.00</td></tr><tr><td>Bulutta işleme (dilimsiz, uçta YZ yok)</td><td>189 ms</td><td>391 ms</td><td>%100.00</td></tr></table><p>Uçta karar + öncelikli (URLLC) dilim birleşimi, alarmı birkaç milisaniyede ve 1 saniye hedefinin çok altında teslim eder; eMBB dilimi de hedefi rahatça karşılar. Kararın buluta taşındığı, dilimlenmemiş paylaşımlı bağlantıda ise kuyruk ve kayıp nedeniyle kuyruk gecikmesi büyür. Bu, OT güvenliğinde <b>uçta YZ + öncelikli ağ dilimi</b> birleşiminin değerini gösterir.</p><div class=\"not\"><b>Kapsam (dürüst).</b> Bu bir yazılım simülasyonudur; gerçek 5G/6G çekirdeği (Open5GS/UERANSIM) veya radyo donanımı kullanılmamıştır. Dilim gecikme değerleri literatürdeki 5G URLLC / 6G hedef gecikmelerine dayalı varsayımlardır. Gerçek çekirdek üzerinde ölçüm gelecek çalışmadır. Uçta YZ ölçümleri (P0-4) ve federe öğrenme (sentetik) ise bu simülasyondan ayrı, kendi bölümlerindeki gerçek/deneysel sonuçlardır.</div>"
+}
