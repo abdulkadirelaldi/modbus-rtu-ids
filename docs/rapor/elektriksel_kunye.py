@@ -32,6 +32,17 @@ def html_uret() -> str:
              'genişliği korunur) ve USB CDC ile bekçi Pi\'ye akıtılır. Pi tarafı (<code>gateway/goz.py</code>) '
              'kayıpsız akışı ayrıştırır; <code>model/goz_analiz.py</code> yakalamaları zaman damgasından '
              'çerçevelerle eşler ve verici başına ayrışmaya bakar.</p>')
+    h.append('<p><b>Çıkarılacak parmak-izi öznitelikleri:</b> yükselme/düşme süresi, aşım (overshoot) ve '
+             'çınlama, bit-süresi sapması, A/B diferansiyel dengesizliği ve boştan-sürüşe geçiş kenarının '
+             'şekli. Bu analog ayrıntılar verici sürücü/transceiver\'ına özgüdür ve protokol katmanında '
+             '(CRC/adres/zamanlama) görünmez; böylece protokolü kusursuz taklit eden bir cihaz bile '
+             'fiziksel imzasıyla ayırt edilebilir.</p>')
+    h.append('<p><b>Tasarım notu — gerilim bölücü (deneysel bulgu).</b> Dokunuş hattı yüklememek için '
+             '<b>yüksek empedanslı (kΩ)</b> olmalıdır: RS-485 sonlandırması 120 Ω, bias dirençleri ~kΩ '
+             'düzeyindedir, bu yüzden düşük değerli (yüzlerce Ω) bir bölücü hattı aşırı yükleyip <b>canlı '
+             'Modbus haberleşmesini bozabilir</b>. 24 Aralık denemesinde elde yalnız 270/680 Ω bulunduğundan '
+             '(hem aşırı yük hem yetersiz 0,72 bölme oranı) canlı bench riske atılmamış, ölçüm uygun kΩ '
+             'çiftine (ör. 10k/15k, 5 V hattı için ~0,6 oran) ertelenmiştir.</p>')
     h.append('<p><b>Durum (dürüst).</b></p>')
     h.append('<table><tr><th>Bileşen</th><th>Durum</th></tr>'
              '<tr><td>F407 firmware (ADC/DMA/USB köprü kodu)</td><td>Tasarlandı ve <b>derlendi</b> '
