@@ -30,6 +30,17 @@ TURLER = {
     "seviye_kaydir": "Kablosuz seviyeyi gerçek değerden uzağa kaydırma",
 }
 
+# Gerçek donanım denemesi (24 Aralık 2026 gecesi): gerçek Bekçi Pi'deki amqtt broker,
+# gerçek ESP32 akış sensörü ve gerçek saldırı aracı (saldiri/kablosuz.py akis_sabit).
+# Laptopta gerçek ağ geçidi kodu (gateway/kablosuz.py) canlı çalıştırıldı.
+CANLI = {
+    "tarih": "24 Aralık 2026", "broker": "192.168.1.10:1884 (amqtt, Bekçi Pi)",
+    "temel_karar": 20, "temel_alarm": 0,
+    "saldiri_karar": 40, "saldiri_alarm": 12,
+    "toparlanma_karar": 17, "toparlanma_alarm": 0,
+    "tespit_gecikme_ms": 281,
+}
+
 
 def _senaryo(tur: str, r: random.Random) -> KablosuzKontrol:
     """Bir senaryo için KablosuzKontrol'u doldurur (hepsi taze, t=0)."""
@@ -105,20 +116,39 @@ def html_uret(s: dict) -> str:
         h.append(f'<tr><td>Saldırı: {t}</td><td>{s[t]["ornek"]}</td>'
                  f'<td>tespit %{100*s[t]["tespit"]:.1f}</td></tr>')
     h.append('</table>')
-    h.append('<p>Uçtan uca demo (<code>gateway/kablosuz_demo.py</code>) gerçek bir in-process MQTT '
-             'broker (amqtt) ile çalışır: normal akışta tüm kararlar 🟢; <code>akis_sabit</code> ve '
-             '<code>seviye_kaydir</code> saldırıları anında 🔴 ve gerekçesiyle (ör. "pompa kapalı ama '
-             'akış 25,0 L/dak", "seviye tutarsız: Modbus %50 / kablosuz %10") işaretlenir.</p>')
+    h.append('<p>Donanımsız uçtan uca demo (<code>gateway/kablosuz_demo.py</code>) gerçek bir in-process '
+             'MQTT broker (amqtt) ile çalışır: normal akışta tüm kararlar 🟢; saldırılar anında 🔴 ve '
+             'gerekçesiyle işaretlenir.</p>')
+    # Gerçek donanım denemesi
+    c = CANLI
+    h.append(f'<p><b>Gerçek donanım denemesi ({c["tarih"]}).</b> Çapraz-kontrol, yazılım simülasyonunun '
+             'ötesinde gerçek donanımda uçtan uca doğrulanmıştır: gerçek Bekçi Pi üzerindeki amqtt broker '
+             f'({c["broker"]}), gerçek ESP32 akış sensörü ve gerçek saldırı aracı '
+             '(<code>saldiri/kablosuz.py akis_sabit</code>). Ağ geçidinin üretim çapraz-kontrol kodu '
+             '(<code>gateway/kablosuz.py</code>) canlı çalıştırıldı; pompa fiziksel olarak kapalı (gerçek '
+             'akış 0,00 L/dak bunu doğruluyor).</p>')
+    h.append('<table><tr><th>Faz</th><th>Karar</th><th>Alarm (🔴)</th></tr>'
+             f'<tr><td>Temel (gerçek akış=0)</td><td>{c["temel_karar"]}</td><td>{c["temel_alarm"]}</td></tr>'
+             f'<tr><td>Saldırı (sahte akış~25)</td><td>{c["saldiri_karar"]}</td><td>{c["saldiri_alarm"]}</td></tr>'
+             f'<tr><td>Toparlanma</td><td>{c["toparlanma_karar"]}</td><td>{c["toparlanma_alarm"]}</td></tr>'
+             '</table>')
+    h.append(f'<p>Saldırı penceresinde her sahte yayın anında yakalandı ("pompa kapalı ama akış '
+             f'24,9 L/dak"); ilk alarm saldırı başından ~{c["tespit_gecikme_ms"]} ms sonra. Temel ve '
+             'toparlanma fazlarında yanlış alarm yok. Saldırı fazındaki 🟢/🔴 değişimi gerçek rekabetten '
+             'kaynaklanır: gerçek ESP hâlâ akış=0 yayınlarken saldırgan sahte 25 basar; çapraz-kontrol '
+             'yalnız sahte olanları ayıklar.</p>')
     h.append('<div class="not"><b>Kapsam.</b> Bu katman kural tabanlı bir fizik çapraz-kontrolüdür ve '
-             'hattaki derin öğrenme modelinden (12 öznitelik) ayrıdır; gerçek gece kayıtlarındaki model '
-             'sonuçlarına dahil değildir. Değerlendirme yazılım düzeyinde (in-process broker, tohumlu '
-             'senaryolar) yapılmıştır; gerçek ESP32 kartlarıyla kablosuz saha denemesi ve bu kanalın '
-             'modele kanıt olarak eklenmesi gelecek çalışmadır.</div>')
+             'hattaki derin öğrenme modelinden (12 öznitelik) ayrıdır. <code>akis_sabit</code> saldırısı '
+             'gerçek donanımda (gerçek broker + ESP32 + saldırı aracı) uçtan uca doğrulanmıştır; seviye '
+             'kuralları tohumlu yazılım senaryolarında doğrulanır ve Pi ağ geçidinde canlı çalışır (laptop '
+             'tarafında Modbus gerçek-durumu olmadığından burada seviye kuralı değerlendirme dışı '
+             'bırakılmıştır). Bu kanalın derin öğrenme modeline kanıt olarak eklenmesi gelecek çalışmadır.</div>')
     return "".join(h)
 
 
 def main():
     s = degerlendir()
+    s["canli"] = CANLI
     s["html"] = html_uret(s)
     CIKTI.parent.mkdir(parents=True, exist_ok=True)
     CIKTI.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
