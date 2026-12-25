@@ -37,7 +37,7 @@ CIKTI = KOK / "docs/rapor/Bitirme_Projesi_Raporu.docx"
 OGRENCI = "Abdulkadir ELALDI"
 DANISMAN = "Doç. Dr. Muammer TÜRKOĞLU"
 UNIVERSITE = "SAMSUN ÜNİVERSİTESİ"
-FAKULTE = "MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ"
+FAKULTE = "BİLGİSAYAR VE BİLİŞİM BİLİMLERİ FAKÜLTESİ"
 BOLUM = "Yazılım Mühendisliği"
 AY_YIL = "Aralık 2026"
 AY_YIL_EN = "December 2026"
@@ -333,7 +333,7 @@ def onay_sayfasi(doc, baslik):
     bos(doc, 2)
     orta(doc, "BİTİRME PROJESİ ONAYI", 12, True, bosluk_sonra=12)
     govde(doc, f"{OGRENCI}’nın “{baslik}” başlıklı bitirme projesi 25/12/2026 tarihinde "
-               "aşağıdaki jüri tarafından değerlendirilerek Samsun Üniversitesi Mühendislik ve Doğa Bilimleri Fakültesi "
+               "aşağıdaki jüri tarafından değerlendirilerek Samsun Üniversitesi Bilgisayar ve Bilişim Bilimleri Fakültesi "
                "Eğitim-Öğretim ve Sınav Yönetmeliği’nin ilgili maddeleri uyarınca, "
                f"{BOLUM} Bölümünde Bitirme Projesi olarak kabul edilmiştir.")
     bos(doc, 1)
@@ -438,7 +438,7 @@ def ozet_sayfasi(doc, baslik, ozet, anahtar):
     orta(doc, tr_buyuk(baslik), 12, True, bosluk_sonra=6)
     orta(doc, OGRENCI, 12)
     orta(doc, f"{BOLUM} Bölümü", 12)
-    orta(doc, f"Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, {AY_YIL}", 12)
+    orta(doc, f"Samsun Üniversitesi, Bilgisayar ve Bilişim Bilimleri Fakültesi, {AY_YIL}", 12)
     orta(doc, f"Danışman: {DANISMAN}", 12, bosluk_sonra=12)
     govde(doc, ozet, tek_satir=True)
     bos(doc, 1)
@@ -454,7 +454,7 @@ def abstract_sayfasi(doc, baslik, abs_metin, keyw):
     orta(doc, BASLIK_EN, 12, True, bosluk_sonra=6)
     orta(doc, OGRENCI, 12)
     orta(doc, "Department of Software Engineering", 12)
-    orta(doc, f"Samsun University, Faculty of Engineering and Natural Sciences, {AY_YIL_EN}", 12)
+    orta(doc, f"Samsun University, Faculty of Computer and Information Sciences, {AY_YIL_EN}", 12)
     orta(doc, "Supervisor: Assoc. Prof. Dr. Muammer TÜRKOĞLU", 12, bosluk_sonra=12)
     govde(doc, abs_metin, tek_satir=True)
     bos(doc, 1)
@@ -1105,7 +1105,7 @@ def ozgecmis(doc):
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
     r = p.add_run("Eğitim ve Mesleki Geçmişi:"); r.bold = True; r.font.name = FONT; r.font.size = PT12
     for t in ["2022–2023, Atatürk Üniversitesi, Hukuk Fakültesi (lisans; yatay geçişle ayrıldı)",
-              "2023–2028 (beklenen), Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, "
+              "2023–2028 (beklenen), Samsun Üniversitesi, Bilgisayar ve Bilişim Bilimleri Fakültesi, "
               "Yazılım Mühendisliği Bölümü (lisans)",
               "2023–devam, Spectraloop Teknoloji Takımı (TEKNOFEST Hyperloop), Yazılım Mimarı ve Ekip Lideri",
               "2026, Adapha Yapay Zeka Ar-Ge ve Yazılım A.Ş. (Samsun Teknopark), Stajyer"]:
@@ -1114,7 +1114,7 @@ def ozgecmis(doc):
         pp.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
         rr = pp.add_run("- " + t); rr.font.name = FONT; rr.font.size = PT12
     bos(doc, 1)
-    govde(doc, "Abdulkadir Elaldı, lisans öğrenimini Samsun Üniversitesi Mühendislik ve Doğa "
+    govde(doc, "Abdulkadir Elaldı, lisans öğrenimini Samsun Üniversitesi Bilgisayar ve Bilişim "
                "Bilimleri Fakültesi Yazılım Mühendisliği Bölümü’nde sürdürmektedir. Bitirme "
                "projesinde endüstriyel kontrol sistemleri güvenliği, Modbus RTU protokolü, derin "
                "öğrenme ve uçta yapay zekâ konuları üzerine çalışmıştır. Bu proje, 23 Aralık 2026 "

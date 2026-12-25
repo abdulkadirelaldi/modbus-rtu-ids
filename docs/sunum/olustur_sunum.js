@@ -134,7 +134,7 @@ function hbars(s, o) {
   s.addImage({ path: IMG.logo, x: W / 2 - 0.85, y: 0.55, w: 1.7, h: 1.7, sizing: { type: "contain", w: 1.7, h: 1.7 } });
   s.addText("SAMSUN ÜNİVERSİTESİ", { x: 1, y: 2.42, w: W - 2, h: 0.35, align: "center",
     fontFace: BODY, fontSize: 15, bold: true, color: P.white, charSpacing: 2, isTextBox: true });
-  s.addText("Mühendislik ve Doğa Bilimleri Fakültesi  ·  Yazılım Mühendisliği Bölümü",
+  s.addText("Bilgisayar ve Bilişim Bilimleri Fakültesi  ·  Yazılım Mühendisliği Bölümü",
     { x: 1, y: 2.78, w: W - 2, h: 0.32, align: "center", fontFace: BODY, fontSize: 14, color: P.tealLt, isTextBox: true });
   s.addText("Hibrit SCADA/IIoT Ağları için Uçta Çalışan,\nDerin Öğrenme Tabanlı Modbus RTU Saldırı Tespit Ağ Geçidi",
     { x: 1.0, y: 3.35, w: W - 2.0, h: 1.5, align: "center", valign: "middle",
