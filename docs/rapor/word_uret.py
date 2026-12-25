@@ -1105,7 +1105,7 @@ def ozgecmis(doc):
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
     r = p.add_run("Eğitim ve Mesleki Geçmişi:"); r.bold = True; r.font.name = FONT; r.font.size = PT12
     for t in ["2022–2023, Atatürk Üniversitesi, Hukuk Fakültesi (lisans; yatay geçişle ayrıldı)",
-              "2023–2027, Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, "
+              "2023–2028 (beklenen), Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, "
               "Yazılım Mühendisliği Bölümü (lisans)",
               "2023–devam, Spectraloop Teknoloji Takımı (TEKNOFEST Hyperloop), Yazılım Mimarı ve Ekip Lideri",
               "2026, Adapha Yapay Zeka Ar-Ge ve Yazılım A.Ş. (Samsun Teknopark), Stajyer"]:
