@@ -438,6 +438,9 @@ def on_baslik(doc, metin, buyuk=True, sayfa_basi=True):
     r = h.add_run(metin); r.font.name = FONT; r.font.size = PT12; r.bold = True
     if buyuk:
         r.font.all_caps = True
+    # Türkçe büyük harf dönüşümü (i -> İ) için dil etiketi
+    lang = OxmlElement("w:lang"); lang.set(qn("w:val"), "tr-TR"); lang.set(qn("w:eastAsia"), "tr-TR")
+    r._r.get_or_add_rPr().append(lang)
     return h
 
 
@@ -873,8 +876,29 @@ def emit_tablo(doc, el, ctx):
             if int(c.get("colspan", 1)) == 1 and cc < ncols:
                 uz[cc] = max(uz[cc], min(45, len(c.get_text(" ", strip=True))))
             cc += int(c.get("colspan", 1))
+    # en uzun bölünmez kelime sütuna sığmalı (yoksa "Makr|o-F1" gibi kelime ortasından kırılır)
+    enaz = [0.0] * ncols
+    for tr in trs:
+        cc = 0
+        for c in huc(tr):
+            if int(c.get("colspan", 1)) == 1 and cc < ncols:
+                kel = max((len(w) for w in c.get_text(" ", strip=True).split()), default=0)
+                enaz[cc] = max(enaz[cc], 0.2 * kel + 0.4)
+            cc += int(c.get("colspan", 1))
     top = sum(uz)
-    gen = [Cm(ICERIK_CM * u / top) for u in uz]
+    cm_ = [ICERIK_CM * u / top for u in uz]
+    for _ in range(5):
+        dar = [i for i in range(ncols) if cm_[i] < enaz[i]]
+        if not dar:
+            break
+        ek = sum(enaz[i] - cm_[i] for i in dar)
+        for i in dar:
+            cm_[i] = enaz[i]
+        genis = [i for i in range(ncols) if i not in dar]
+        gtop = sum(cm_[i] for i in genis) or 1
+        for i in genis:
+            cm_[i] -= ek * cm_[i] / gtop
+    gen = [Cm(x) for x in cm_]
     tblPr = tbl._tbl.tblPr
     lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
     for i, gc in enumerate(tbl._tbl.tblGrid.findall(qn("w:gridCol"))):
@@ -1132,6 +1156,50 @@ def ozgecmis(doc):
                "kategorilerinde Türkiye üçüncülüğü kazanmıştır.",
           tek_satir=True)
 
+# --- Tablo/Şekil/Bölüm numarasından sonra gelen bulunma/ayrılma ekini sayının okunuşuna uydurur ---
+_OKUNUS = {0: "", 1: "bir", 2: "iki", 3: "üç", 4: "dört", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz",
+           9: "dokuz", 10: "on", 20: "yirmi", 30: "otuz", 40: "kırk", 50: "elli", 60: "altmış",
+           70: "yetmiş", 80: "seksen", 90: "doksan"}
+_EK_RE = re.compile(r"((?:Tablo|Şekil|Bölüm) (?:\d+\.)*(\d+))(['’])([dt][ae])(ki|n)?(?![a-zçğıöşü])")
+
+
+def _son_kelime(n: int) -> str:
+    if n == 0:
+        return "sıfır"
+    if n % 10:
+        return _OKUNUS[n % 10]
+    if n % 100:
+        return _OKUNUS[n % 100]
+    return "yüz" if n % 1000 else "bin"
+
+
+def _bulunma(n: int) -> str:
+    k = _son_kelime(n)
+    unlu = [c for c in k if c in "aeıioöuü"][-1]
+    a = "a" if unlu in "aıou" else "e"
+    d = "t" if k[-1] in "çfhkpsşt" else "d"
+    return d + a
+
+
+def ek_duzelt(doc) -> int:
+    def paragraflar():
+        yield from doc.paragraphs
+        for tb in doc.tables:
+            for r in tb.rows:
+                for c in r.cells:
+                    yield from c.paragraphs
+    say = 0
+    for p in paragraflar():
+        for r in p.runs:
+            if "alt-tür" in r.text:
+                r.text = r.text.replace("alt-tür", "alt tür")
+            yeni = _EK_RE.sub(lambda m: m.group(1) + m.group(3) + _bulunma(int(m.group(2))) + (m.group(5) or ""), r.text)
+            if yeni != r.text:
+                say += sum(1 for a, b in zip(_EK_RE.findall(r.text), _EK_RE.findall(yeni)) if a != b)
+                r.text = yeni
+    return say
+
+
 def main():
     s, baslik, ozet, anahtar, abs_metin, keyw = oku_html()
     numaralari_hazirla(s)
@@ -1185,6 +1253,15 @@ def main():
     atifsiz = set(REF_NO) - REF_KULLANILAN
     if atifsiz:
         print("UYARI: metinde atif yapilmayan tablo/sekil:", sorted(atifsiz))
+    print('ek duzeltildi:', ek_duzelt(doc))
+    for tb in doc.tables:
+        if any("Duyarlılık" == c.text.strip() for c in tb.rows[0].cells):
+            for r in tb.rows:
+                for c in r.cells:
+                    for pr in c.paragraphs:
+                        for rn in pr.runs:
+                            if rn.text.strip() == "1.000":
+                                rn.text = rn.text.replace("1.000", "1,000")
     doc.save(str(CIKTI))
     print(f"Word uretildi -> {CIKTI}")
     print(f"Baslik: {baslik}")
