@@ -55,7 +55,9 @@ Bunlar düzenekteki gerçek kartlar. Plana göre iki değişiklik oldu: S1 için
 girişi arızalandı, yerine ikinci bir F401RE koydum; Pi 5 açılmadı, bekçi Pi 4 üzerinde çalışıyor. Hat
 testinde üç slave'de de iki yüzde iki yüz doğru cevap aldım.
 
-**[7 · Veri seti]**
+**[7 · Düzenek çalışırken]** (~20 sn) Bu da kurduğum düzeneğin çalışırken çekilmiş videosu. Normal trafikte bekçinin ışığı yeşil; saldırı aracı hatta saldırı gönderdiğinde ışık kırmızıya dönüyor.
+
+**[8 · Veri seti]**
 Hazır bir RS-485 saldırı veri seti olmadığı için veriyi kendim ürettim. Saldırgan Pi on dört saldırı
 ailesini çalışan hatta gönderiyor ve gönderdiği her çerçeveyi kaydediyor. Bekçinin gördüğü çerçeve aynı
 baytlarla ve en fazla altmış milisaniye farkla eşleşirse otomatik etiketleniyor; elle etiket yok.
@@ -64,12 +66,12 @@ Saldırgan arada masum trafik de gönderiyor, böylece model "bu cihaz konuşuyo
 Pencereler örtüşüyor; rastgele bölseydim aynı anın komşu pencereleri hem eğitime hem teste düşer, sonuç
 şişerdi.
 
-**[8 · Tehdit modeli]**
+**[9 · Tehdit modeli]**
 Saldırgan panoya küçük bir cihaz takmış ve protokolü biliyor. On dört aile üç katmanda: ağ saldırıları —
 sel, sahte komut, tekrar oynatma gibi —; fiziksel saldırılar — mesaj kusursuz ama değer yalan: yavaş
 kayma, sıçrama, donma, sapma, salınım —; ve gizli saldırılar. En zorları fiziksel ve gizli olanlar.
 
-**[9 · Model]**
+**[10 · Model]**
 Model son altmış dört çerçeveye, yani yaklaşık 1,6 saniyeye bakıyor; her çerçeveden on iki sayı. CNN
 kısa desenleri yakalıyor: sel, ani boşluk. Çift yönlü GRU pencereyi baştan ve sondan okuyor: tekrar
 oynatma, yavaş kayma. Dikkat katmanı hangi çerçevenin önemli olduğunu tartıyor; alarmın gerekçesi buradan
@@ -77,47 +79,47 @@ oynatma, yavaş kayma. Dikkat katmanı hangi çerçevenin önemli olduğunu tart
 bu veri ve bu cihaz için ağır. Gerçek modelde üç kanıt var: içerik, zamanlama ve register değeri.
 Elektriksel iz tasarlandı ama ölçülmedi.
 
-**[10 · Sonuçlar]**
+**[11 · Sonuçlar]**
 Bütün sayılar modelin hiç görmediği G3 gecesinden. Saldırı pencerelerinin yüzde 95,5'i yakalanıyor.
 On beş sınıfı birbirinden ayırma ölçütü Makro-F1 0,761. Yanlış alarm 0,156. Demo ölçümünde kırk iki
 atağın hepsinde alarm verdi, yüzde doksan beşi bir saniyenin altında. Makro-F1'de RandomForest ve
 XGBoost'u geçiyor. Dürüst olmak gerekirse ikili tespitte RandomForest ile başa başız ve XGBoost daha az
 yanlış alarm veriyor; derin modelin farkı alt türleri ayırmada.
 
-**[11 · Panel]**
+**[12 · Panel]**
 Bu, G3 gecesinin kaydının Pi 4 üzerinde gerçek modelle, gerçek zaman damgalarıyla oynatılması. Saldırı
 anında ışık kırmızı olur, fiziksel trafik ışığı da aynı anda yanar; operatör ekrana bakmasa bile görür.
 
-**[12 · Tespit başarısı]**
+**[13 · Tespit başarısı]**
 Kaçırılan saldırı yalnızca yüzde 4,5. Hataların yüzde yetmiş dokuzu sadece alt tür karışması: model
 "saldırı var" diyor ama türünü şaşırıyor. Eşiksiz modelde yanlış alarm yüzde 36,5'ti; yalnızca doğrulama
 verisiyle seçtiğim bir karar eşiğiyle yüzde 15,6'ya indi. Bedeli, yakalamanın 0,991'den 0,955'e
 düşmesi. Eşiği G3'e bakarak seçmedim; G3'ü yalnızca bir kez ölçtüm.
 
-**[13 · Ablasyon]**
+**[14 · Ablasyon]**
 Her kanıtı çıkarıp modeli sıfırdan, üç tohumla yeniden eğittim. Makro-F1'de en büyük düşüş zamanlama
 çıkarılınca oluyor. Yanlış alarmı en çok içerik ve register değeri bastırıyor; çıkarılınca 0,217'den
 0,35'e doğru yükseliyor. Farklar küçük ve kısmen tohum gürültüsü içinde.
 
-**[14 · Ek kanallar]**
+**[15 · Ek kanallar]**
 Kablosuz kanalda 24 Aralık'ta gerçek donanımda sahte akış yayını denedim: on iki sahte yayının hepsi
 yakalandı, yanlış alarm yok. Elektriksel iz için F407 yazılımı derlendi ama ölçüm yapılmadı; sentetik
 veride ham iz verilince model saldırganın cihazını ezberledi, bu yüzden izi ayrı bir beyaz liste olarak
 öneriyorum. 6G için "6G kullandım" demiyorum: uçta yapay zekâ gerçek ölçüm, federe öğrenme sentetik
 veride, ağ dilimi yalnızca simülasyon.
 
-**[15 · Sınırlılıklar]**
+**[16 · Sınırlılıklar]**
 Sınırları da söyleyeyim: laboratuvar ölçeğinde tek hat ve üç gece; yanlış alarm hâlâ yüksek; sahte
 cevap alt türleri zor; Pi'nin seri portu yüzünden slave dönüş süresini ölçemedim; elektriksel iz
 ölçülmedi.
 
-**[16 · Sonuç]**
+**[17 · Sonuç]**
 Özetle: hatta yazamayan, düşük maliyetli bir uç cihaz, gerçek hatta ve hiç görmediği bir gecede
 saldırıların yüzde 95,5'ini yakaladı; alarmların yüzde doksan beşi bir saniyenin altında ve veri
 tesisten çıkmıyor. Sırada F407 ile elektriksel iz ölçümü, yanlış alarmı ardışık pencere oylamasıyla
 düşürmek ve kablosuz kanalı modele katmak var.
 
-**[18 · Teşekkür]**
+**[19 · Teşekkür]**
 Teşekkür ederim, sorularınızı alabilirim.
 
 ---
@@ -134,18 +136,18 @@ değiştiremediğimiz için hattı dinleyerek saldırıyı yakalamayı hedefledi
 ve modeli Raspberry Pi 4'te çalıştırdım. RS-485 tespiti ve GRU modelleri literatürde var; "ilk"
 demiyorum. Farkım gerçek veri, yazamayan uç cihaz ve hiç görülmemiş gecede test.
 
-**[5–7]** Bekçinin gönderme uçları toprağa bağlı; hatta fiziksel olarak yazamaz. Ayrı bir saldırgan Pi
+**[5–8]** Bekçinin gönderme uçları toprağa bağlı; hatta fiziksel olarak yazamaz. Ayrı bir saldırgan Pi
 on dört saldırı ailesini gönderip kaydediyor; kayıtlar eşleştirilerek otomatik etiketleniyor. Üç gece,
 yaklaşık doksan dört bin çerçeve: iki gece eğitim, üçüncü gece hiç görülmeden test.
 
-**[9]** Model CNN, çift yönlü GRU ve dikkat katmanından oluşuyor; 18.128 parametre, Pi'de pencere başına
+**[10]** Model CNN, çift yönlü GRU ve dikkat katmanından oluşuyor; 18.128 parametre, Pi'de pencere başına
 0,74 milisaniye.
 
-**[10–12]** Hiç görülmemiş gecede saldırıların yüzde 95,5'i yakalandı; Makro-F1 0,761 ile klasik
+**[11–13]** Hiç görülmemiş gecede saldırıların yüzde 95,5'i yakalandı; Makro-F1 0,761 ile klasik
 yöntemleri geçiyor. Yanlış alarm, doğrulamada seçilen bir eşikle yüzde 36,5'ten 15,6'ya indi. Kırk iki
 atağın hepsinde alarm verdi, yüzde doksan beşi bir saniyenin altında.
 
-**[15–16]** Sınır: yanlış alarm hâlâ yüksek ve bazı sahte cevap türleri zor; elektriksel iz ölçülmedi.
+**[16–17]** Sınır: yanlış alarm hâlâ yüksek ve bazı sahte cevap türleri zor; elektriksel iz ölçülmedi.
 Sırada elektriksel iz ölçümü ve yanlış alarmı düşürmek var. Teşekkür ederim.
 
 ---

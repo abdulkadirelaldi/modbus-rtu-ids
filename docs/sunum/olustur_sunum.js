@@ -325,6 +325,31 @@ function hbars(s, o) {
 })();
 
 // ===================================================================
+// S5b — DUZENEK CALISIRKEN (video + iki kare)
+// ===================================================================
+(function () {
+  const s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Yöntem" });
+  header(s, "GERÇEK DÜZENEK", "Kurulan düzenek çalışırken");
+  const vx = MX, vy = 1.65, vw = 7.75, vh = vw * 352 / 624;
+  s.addShape(pres.ShapeType.roundRect, { x: vx - 0.06, y: vy - 0.06, w: vw + 0.12, h: vh + 0.12, rectRadius: 0.06, fill: { color: P.navy }, line: { type: "none" } });
+  const fs = require("fs");
+  const kapak = "image/png;base64," + fs.readFileSync(path.join(__dirname, "duzenek_normal.png")).toString("base64");
+  s.addMedia({ type: "video", path: path.join(__dirname, "duzenek_calisirken.mp4"), x: vx, y: vy, w: vw, h: vh, cover: kapak });
+  s.addText("Video (24 sn): normal trafik → saldırı başlar → bekçinin ışığı yeşilden kırmızıya döner. Tıklayınca oynar.",
+    { x: vx, y: vy + vh + 0.12, w: vw, h: 0.62, fontFace: BODY, fontSize: 14, color: P.muted, valign: "top", isTextBox: true, margin: 0 });
+  const rcx = MX + vw + 0.35, rcw = CW - vw - 0.35, rh = 2.12, rw = rh * 624 / 352, rx = rcx + (rcw - rw) / 2;
+  [[path.join(__dirname, "duzenek_normal.png"), "Normal trafik: yeşil", P.teal],
+   [path.join(__dirname, "duzenek_saldiri.png"), "Saldırı anında: kırmızı", P.red]].forEach((t, i) => {
+    const yy = 1.65 + i * (rh + 0.5);
+    s.addImage({ path: t[0], x: rx, y: yy, w: rw, h: rh });
+    s.addText(t[1], { x: rcx, y: yy + rh + 0.04, w: rcw, h: 0.38, fontFace: BODY, fontSize: 15, bold: true, color: t[2], align: "center", isTextBox: true, margin: 0 });
+  });
+  s.addNotes("Duzenek calisirken (~30 sn): Bu, kurdugum duzenegin calisirken cekilmis gercek goruntusu. Ortada breadboard " +
+    "uzerinde dort MAX485 ve RS-485 hatti, sagda NUCLEO slave kartlari, solda bekci Pi ve trafik isigi. Normal trafikte isik " +
+    "yesil; saldiri araci hatta saldiri gonderdiginde bekci bunu yakalayip kirmiziya donuyor.");
+})();
+
+// ===================================================================
 // S6 — VERI SETI
 // ===================================================================
 (function () {
