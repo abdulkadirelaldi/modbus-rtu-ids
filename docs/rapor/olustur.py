@@ -1,6 +1,6 @@
 """Final raporu sonuç dosyalarından üretir: tablolar elle kopyalanmaz, hep güncel kalır.
 
-    .venv/bin/python docs/rapor/olustur.py          # rapor.html + Bitirme_Projesi_Raporu.pdf
+    .venv/bin/python docs/rapor/olustur.py          # rapor.html (sonra word_uret.py -> docx/pdf)
 
 Girdiler (hepsi depoda):
   docs/model/ablasyon/<kip>/<yapi>.json     füzyon ablasyonu (5 tohum)
@@ -12,6 +12,7 @@ Girdiler (hepsi depoda):
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -49,11 +50,12 @@ def deger(kip, ad, test, met):
     return np.array([r[test][met] for r in d["sonuc"]]) if d else np.array([np.nan])
 
 
-def tablo(basliklar, satirlar, genislik=None):
+def tablo(basliklar, satirlar, genislik=None, kimlik="", baslik=""):
     g = list(genislik or []) + [None] * (len(basliklar) - len(genislik or []))
     th = "".join(f'<th{f" style=width:{w}" if w else ""}>{b}</th>' for b, w in zip(basliklar, g))
     tr = "".join("<tr>" + "".join(f"<td>{h}</td>" for h in s) + "</tr>" for s in satirlar)
-    return f"<table><tr>{th}</tr>{tr}</table>"
+    oz = f' data-id="{kimlik}" data-baslik="{baslik}"' if kimlik else ""
+    return f"<table{oz}><tr>{th}</tr>{tr}</table>"
 
 
 def e1(v):
@@ -74,8 +76,10 @@ def e1(v):
     v["e1_cnn_ikili"] = sayi(c["ikili_f1"].mean())
     return ("<p>Bu karşılaştırmada tüm modeller aynı 12 hat özniteliğini (kablosuz ve elektriksel kanıt "
             "olmadan) görür; panelde çalışan model budur. Klasik modeller pencereyi düzleştirilmiş "
-            "vektör olarak alır; kural tabanı yalnız saldırı var/yok kararı verir.</p>"
-            + tablo(["Model", "İkili F1", "Makro-F1 (15 sınıf)", "Yanlış alarm"], satir, ["44%"]))
+            "vektör olarak alır; kural tabanı yalnız saldırı var/yok kararı verir. Sonuçlar "
+            "Tablo [[t:s_e1]]'de verilmiştir.</p>"
+            + tablo(["Model", "İkili F1", "Makro-F1 (15 sınıf)", "Yanlış alarm"], satir, ["44%"],
+                    "s_e1", "Sentetik Veride Model Karşılaştırması (5 Tohum)"))
 
 
 ABL_SATIR = [("tam", "<b>Tam füzyon (K1+K2+K3+K4)</b>"), ("eksi_k1", "− K1 içerik"),
@@ -102,13 +106,14 @@ def e2(v):
     v["MAKRO"] = sayi(h["makro_f1"].mean())
     return ("<p>Her satırda tam füzyon modelinden bir kanıt çıkarılır ve model sıfırdan eğitilir. "
             "Elektriksel kanıt iddia-tutarlılığı biçiminde ve eğitimde rastgele saldırgan iziyle "
-            "kullanılır (cihaz ezberini en aza indiren sürüm, Bölüm 11.3). Test: G3, 5 tohum. "
-            "Son sütun, eğitimde görülmemiş saldırgan cihazla (Test B) Makro-F1'dir.</p>"
+            "kullanılır (cihaz ezberini en aza indiren sürüm, Bölüm 10.3). Test: G3, 5 tohum. "
+            "Son sütun, eğitimde görülmemiş saldırgan cihazla (Test B) Makro-F1'dir. Sonuçlar "
+            "Tablo [[t:s_e2]]'de, görsel özeti Şekil [[s:ablasyon]]'da verilmiştir.</p>"
             + tablo(["Yapı", "İkili F1", "Makro-F1", "Yanlış alarm", "Δ Makro-F1", "Makro-F1, Test B"],
-                    satir, ["29%"])
-            + f'<figure><img src="../model/ablasyon/{KIP_ANA}/ablasyon.png" style="width:100%">'
-              "<figcaption>Şekil 3 — Ablasyon: Makro-F1 ve yanlış alarm oranı, aynı ve görülmemiş "
-              "saldırgan cihazda (ortalama ± std).</figcaption></figure>")
+                    satir, ["29%"], "s_e2", "Sentetik Veride Kanıt Ablasyonu (5 Tohum)")
+            + f'<figure data-id="ablasyon"><img src="../model/ablasyon/{KIP_ANA}/ablasyon.png" style="width:100%">'
+              "<figcaption>Sentetik ablasyon: Makro-F1 ve yanlış alarm oranı, aynı ve görülmemiş "
+              "saldırgan cihazda (ortalama ± standart sapma).</figcaption></figure>")
 
 
 def e3(v):
@@ -125,9 +130,11 @@ def e3(v):
     satir.append(["<i>Karşılaştırma: elektriksel kanıt yok (K1+K2+K3)</i>", ms(o), ms(o), sayi(0), "—"])
     return ("<p>Tam füzyon modeli (dört kanıt) iki testte ölçülür: Test A'da saldırgan eğitimdeki "
             "cihazdır (Pi 4), Test B'de eğitimde hiç görülmemiş, slave'lere benzer MAX485 sürücülü bir "
-            "cihazdır. Saldırgan cihaz her iki durumda da masum trafik (N0) gönderir.</p>"
+            "cihazdır. Saldırgan cihaz her iki durumda da masum trafik (N0) gönderir. Sonuçlar "
+            "Tablo [[t:s_e3]]'te verilmiştir.</p>"
             + tablo(["Elektriksel kanıtın kullanımı", "Makro-F1, Test A", "Makro-F1, Test B", "B − A",
-                     "Yanlış alarm, Test B"], satir, ["36%"]))
+                     "Yanlış alarm, Test B"], satir, ["36%"], "s_e3",
+                    "Sentetik Veride Cihaz-Bağımsızlık Testi (Test A ve Test B)"))
 
 
 def e4(v):
@@ -142,8 +149,10 @@ def e4(v):
     v["f_fark"] = sayi(np.mean(fark))
     v["f_kazanc_a"] = sayi(np.mean([r["federe"] - r["yerel-A"] for r in d]))
     v["f_n"] = str(len(d))
-    return ("<p>Tesis A'nın verisi G1, Tesis B'ninki G2; test G3 (iki tesis de görmez). Ölçüt Makro-F1.</p>"
-            + tablo(["Senaryo", f"Tohum 0–{len(d) - 1}", "Ortalama ± std"], satir, ["36%"]))
+    return ("<p>Tesis A'nın verisi G1, Tesis B'ninki G2; test G3 (iki tesis de görmez). Ölçüt "
+            "Makro-F1'dir. Sonuçlar Tablo [[t:s_e4]]'te verilmiştir.</p>"
+            + tablo(["Senaryo", f"Tohum 0–{len(d) - 1}", "Ortalama ± std"], satir, ["36%"], "s_e4",
+                    "Sentetik Veride Federe ve Merkezî Öğrenme Karşılaştırması (Makro-F1)"))
 
 
 def gercek(v):
@@ -166,6 +175,71 @@ def _bolum(yol):
     return f
 
 
+PARCA_DUZELT = {
+    "Tam model (4 kanıt yok, 12 öznitelik)": "Tam model (K1+K2+K3, 12 öznitelik)",
+    "Alarm (🔴)": "Alarm",
+    "(dürüst non-transfer, model korundu)": "(iyileşme görülmemiş geceye genellemedi; mevcut model korundu)",
+    "Dürüst çerçeve: '6G kullandık' denmez.": "'6G kullanıldı' denmez.",
+    "Yöntem + dürüst durum:": "Yöntem ve güncel durum:",
+    "Dürüstçe düzeltildi:": "Düzeltildi:",
+    "Rapor iki ayrı bölüm (11: sentetik, 12: gerçek donanım).": "Rapor iki ayrı bölüm (10: sentetik, 11: gerçek donanım).",
+    "Pi alıcısı + ayrıştırıcı": "Pi alıcısı ve ayrıştırıcı",
+    "Belgelendi (firmware/stm32/goz/OKU_GOZ.md)": "Kurulum belgesinde tanımlandı",
+    " (tests/test_goz.py)": "",
+    " (gateway/goz.py)": "",
+    "Yanlış alt-tür — aynı katman (ör. S4↔S5)": "Yanlış alt tür, aynı katman (ör. S4 ile S5)",
+    "Yanlış alt-tür — farklı katman": "Yanlış alt tür, farklı katman",
+    "Doğru alt-tür": "Doğru alt tür",
+    "Kaçırılan (→ normal)": "Kaçırılan (normal sanılan)",
+    "atak→kırmızı": "saldırıdan kırmızı ışığa",
+    "normal→saldırı": "normalin saldırı sanılması",
+    "en katı; alt-tür ayrımı": "en katı; alt tür ayrımı",
+    "val ": "doğrulama ",
+}
+_EMOJI = re.compile("[\u2600-\u27BF\U0001F300-\U0001FAFF\uFE0F]")
+
+
+def _ondalik(metin: str) -> str:
+    """Tablo hücresindeki ondalık noktayı virgüle çevirir; binlik ayırıcıya (47.281) dokunmaz."""
+    metin = re.sub(r"(?<![\d.])0\.(\d)", r"0,\1", metin)
+    metin = re.sub(r"%(\d+)\.(\d)", r"%\1,\2", metin)
+    metin = re.sub(r"(\d+)\.(\d+)(\s*ms)", r"\1,\2\3", metin)
+    metin = re.sub(r"±0\.(\d)", r"±0,\1", metin)
+    return metin
+
+
+def parca_tablolari():
+    """gercek/*.json ve sonuclar/*.json içindeki html parçalarının tablolarını döndürür."""
+    from bs4 import BeautifulSoup
+    d = {}
+    for p in list((M / "sonuclar/gercek").glob("*.json")) + list((M / "sonuclar").glob("*.json")):
+        h = json.loads(p.read_text(encoding="utf-8")).get("html", "")
+        if h:
+            d[p.stem] = BeautifulSoup(h, "html.parser").find_all("table")
+    return d
+
+
+def parca_yerlestir(html: str) -> str:
+    tabs = parca_tablolari()
+
+    def rep(m):
+        ad, i, kimlik, baslik = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+        t = tabs[ad][i]
+        for tr in t.find_all("tr"):
+            ilk = tr.find(["td", "th"])
+            if ad == "sonuc" and i == 0 and ilk and ilk.get_text().startswith("Kural tabanı"):
+                tr.decompose()
+        for c in t.find_all("code"):
+            c.unwrap()
+        t["data-id"], t["data-baslik"] = kimlik, baslik
+        m2 = str(t)
+        for a, b in PARCA_DUZELT.items():
+            m2 = m2.replace(a, b)
+        m2 = _EMOJI.sub("", m2).replace("✅ ", "").replace("✅", "")
+        return _ondalik(m2)
+    return re.sub(r"⟦(\w+):(\d+)\|([\w-]+)\|([^⟧]+)⟧", rep, html)
+
+
 def main():
     v: dict[str, str] = {}
     html = (R / "rapor_sablon.html").read_text(encoding="utf-8")
@@ -177,6 +251,7 @@ def main():
                        ("TABLO_ELEKTRIKSEL", _bolum("sonuclar/elektriksel_kunye.json")),
                        ("TABLO_PLAN", _bolum("sonuclar/plan_feedback.json"))):
         html = html.replace(anahtar, f(v))
+    html = parca_yerlestir(html)
     say = {}
     for g in ("G1", "G2", "G3"):
         p = KOK / "data/labeled" / f"{g}.csv"
@@ -189,12 +264,9 @@ def main():
     for k in ("IKILI", "FPR", "MAKRO"):
         html = html.replace(f'<span class="ph">⟨{k}⟩</span>', v[k])
     (R / "rapor.html").write_text(html, encoding="utf-8")
-    pdf = KOK / "docs/rapor/Bitirme_Projesi_Raporu.pdf"
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", (R / "rapor.html").as_uri()],
-                   check=True, capture_output=True)
-    kalan = html.count('class="ph"')
-    print(f"-> {pdf}  (doldurulmamış yer tutucu: {kalan})")
+    # Teslim PDF'i artık Word belgesinden üretilir (word_uret.py + LibreOffice); burada yalnız HTML.
+    kalan = html.count('class="ph"') + html.count("⟦")
+    print(f"-> {R / 'rapor.html'}  (doldurulmamış yer tutucu: {kalan})")
     print(json.dumps(v, ensure_ascii=False, indent=0))
 
 

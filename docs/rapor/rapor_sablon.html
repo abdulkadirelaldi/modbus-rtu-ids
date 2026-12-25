@@ -1,245 +1,278 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Bitirme Projesi Raporu — Modbus RTU Saldırı Tespit Ağ Geçidi</title><style>
-@page{size:A4;margin:18mm 18mm 18mm}
+@page{size:A4;margin:25mm 25mm 25mm 30mm}
 *{box-sizing:border-box}
-body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#17212c;font-size:10.2pt;line-height:1.5;margin:0}
-.kapak{height:255mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
-.kapak .ust{font-size:10pt;letter-spacing:.08em;color:#55636f;text-transform:uppercase}
-.kapak h1{font-size:24pt;line-height:1.2;margin:10px 0 12px;color:#0b4a72}
-.kapak .alt{font-size:12pt;color:#33414d;margin-bottom:34px}
-.kapak table{font-size:10.5pt;width:auto}.kapak td{border:0;padding:3px 18px 3px 0}
-h1{font-size:17pt;color:#0b4a72;margin:0 0 8px}
-h2{font-size:13.5pt;margin:20px 0 6px;color:#0b4a72;break-after:avoid;border-bottom:1.5px solid #0b4a72;padding-bottom:3px}
+body{font-family:"Times New Roman",Times,serif;color:#000;font-size:12pt;line-height:1.5;margin:0}
+.kapak{height:240mm;display:flex;flex-direction:column;justify-content:center;text-align:center;break-after:page}
+h1{font-size:12pt;margin:0 0 8px}
+h2{font-size:12pt;margin:12px 0 6px;break-after:avoid}
 h2.sayfa{break-before:page}
-h3{font-size:11pt;margin:12px 0 4px;break-after:avoid}
-p{margin:4px 0 8px;text-align:justify}
-table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:6px 0 10px}
-th{text-align:left;border-bottom:1.5px solid #17212c;padding:4px 7px 4px 0;vertical-align:bottom}
-td{border-bottom:1px solid #d5dce3;padding:4px 8px 4px 0;vertical-align:top}
+h3{font-size:12pt;margin:8px 0 6px 0.5cm;break-after:avoid}
+p{margin:6px 0;text-align:justify;text-indent:1cm}
+table{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px}
+th,td{border:1px solid #000;padding:2px 5px;vertical-align:top;text-align:left}
 tr{break-inside:avoid}
-ol,ul{margin:3px 0 8px;padding-left:20px}li{margin:2.5px 0}
+ol,ul{margin:6px 0;padding-left:1.4cm}li{margin:6px 0;text-align:justify}
 figure{margin:8px 0 12px;break-inside:avoid;text-align:center}
-figure img{max-width:100%;border:1px solid #e2e7ec}
-figcaption{font-size:8.8pt;color:#55636f;margin-top:4px;text-align:center}
-svg{display:block;width:100%;margin:5px 0}
-.not{background:#f4f7fa;border-left:3px solid #0b4a72;padding:6px 10px;margin:8px 0;font-size:9.5pt}
-.uyari{background:#fff8e1;border-left:3px solid #e0a800;padding:6px 10px;margin:8px 0;font-size:9.5pt}
-.ph{background:#ffe680;padding:0 3px}
-.icindekiler td{border:0;padding:1.5px 10px 1.5px 0;font-size:10pt}
-code{font-family:Menlo,monospace;font-size:8.6pt;background:#f2f4f7;padding:1px 3px;border-radius:3px}
-.ozet{font-size:9.8pt}
-.k{font-weight:600}
+figure img{max-width:100%}
+figcaption{font-size:10pt;margin-top:4px;text-align:center}
+.ozet{font-size:12pt}
+.not{margin:6px 0}
 </style></head><body>
 
 <div class="kapak">
-<div class="ust">Bitirme Projesi Raporu · 2026–2027 Güz</div>
 <h1>Hibrit SCADA/IIoT Ağları için Uçta Çalışan, Derin Öğrenme Tabanlı Modbus RTU Saldırı Tespit Ağ Geçidi</h1>
-<div class="alt">Gerçek RS-485 test düzeneği, 14 aileli saldırı kataloğu, çok kanıtlı füzyon ve ablasyon, cihaz-bağımsızlık testi ve Raspberry Pi 4 üzerinde gerçek zamanlı tespit</div>
-<table>
-<tr><td class="k">Hazırlayan</td><td>Abdulkadir Elaldı</td></tr>
-<tr><td class="k">Danışman</td><td>Doç. Dr. Muammer Türkoğlu</td></tr>
-<tr><td class="k">Bölüm</td><td>Samsun Üniversitesi · Yazılım Mühendisliği</td></tr>
-<tr><td class="k">Tarih</td><td>Aralık 2026</td></tr>
-<tr><td class="k">Kod</td><td>github.com/abdulkadirelaldi/modbus-rtu-ids</td></tr>
-</table>
+<p>Abdulkadir ELALDI · Bitirme Projesi · Yazılım Mühendisliği Bölümü<br>Danışman: Doç. Dr. Muammer TÜRKOĞLU · Aralık 2026</p>
 </div>
 
-<h1>Özet</h1>
-<p class="ozet">Endüstriyel tesislerde yaygın olan Modbus RTU protokolü kimlik doğrulama, şifreleme ve bütünlük koruması içermez; RS-485 hattına erişen bir saldırgan sahte komut gönderebilir, sensör cevaplarını değiştirebilir, eski mesajları tekrar oynatabilir ya da hattı kilitleyebilir. Bu çalışmada, hattı donanım düzeyinde yalnızca dinleyen ve trafiği yerinde (uçta) bir derin öğrenme modeliyle değerlendiren, Raspberry Pi 4 üzerinde çalışan bir saldırı tespit ağ geçidi geliştirilmiştir. Düzenek; iki STM32 ailesinden (F4, L1) üç slave cihaz, bir SCADA master, ayrı bir saldırgan cihaz ve kablosuz (ESP32/MQTT) ikinci bir ölçüm yolundan oluşan hibrit bir SCADA/IIoT tesisidir. Üç katmanda 14 saldırı ailesi (ağ/protokol, fiziksel/sensör, gizli) üretilmiş; trafik mesaj ve pencere düzeyinde otomatik etiketlenmiştir. Tespit için yaklaşık 17 bin parametreli bir CNN–BiGRU–dikkat modeli kullanılmıştır. Çalışmanın merkezinde dört kanıt türünün (mesaj içeriği, zamanlama, süreç fiziği, vericinin elektriksel izi) birleştirilmesi ve her kanıtın katkısının ablasyonla ölçülmesi yer alır. Sentetik veride hattan çözülen öznitelikleri (içerik, zamanlama, register değeri) kullanan model saldırı var/yok kararında <span class="ph">⟨IKILI⟩</span> F1 ve <span class="ph">⟨FPR⟩</span> yanlış alarm oranına ulaşmış, Random Forest, XGBoost ve kural tabanlı dedektörü geçmiştir. Ablasyon, en belirleyici kanıtın mesaj içeriği olduğunu; simüle edilen süreç fiziği kanıtının sentetik veride ölçülebilir katkı vermediğini göstermiştir. Elektriksel iz ise modele doğrudan verildiğinde saldırgan cihazın ezberlenmesine yol açmış, eğitimde görülmemiş bir saldırgan cihazda başarıyı belirgin biçimde düşürmüştür. Bu bulgu, modelin "saldırıyı mı yoksa saldırgan donanımını mı öğrendiği" sorusunun deneysel olarak sınanması gerektiğini göstermektedir. Çıkarım tamamen yerelde yapıldığından SCADA verisi tesis dışına çıkmaz.</p>
-<p class="ozet"><b>Anahtar kelimeler:</b> Modbus RTU, RS-485, SCADA güvenliği, saldırı tespit sistemi, derin öğrenme, uçta yapay zekâ, ablasyon, federe öğrenme</p>
+<h2 class="sayfa">Özet</h2>
+<p class="ozet">Endüstriyel tesislerde yaygın kullanılan Modbus RTU protokolü kimlik doğrulama, şifreleme ve bütünlük koruması içermez; RS-485 hattına erişen bir saldırgan sahte komut gönderebilir, sensör cevaplarını değiştirebilir ya da hattı kilitleyebilir. Bu çalışmada hattı donanım düzeyinde yalnızca dinleyen ve trafiği yerinde bir derin öğrenme modeliyle değerlendiren, Raspberry Pi 4 üzerinde çalışan bir saldırı tespit ağ geçidi geliştirilmiştir. İki STM32 ailesinden üç slave, bir SCADA master, ayrı bir saldırgan cihaz ve ESP32/MQTT tabanlı kablosuz ikinci ölçüm yolundan oluşan gerçek bir test düzeneği kurulmuştur. Üç katmanda 14 saldırı ailesi üretilmiş, üç ayrı oturumda toplam 93.602 çerçeve kaydedilmiş ve otomatik olarak etiketlenmiştir. Tespit için 18.128 parametreli bir CNN–BiGRU–dikkat modeli kullanılmıştır. Eğitimde hiç görülmeyen test oturumunda model saldırı pencerelerinin %95,5'ini yakalamış, ikili F1 0,952 ve 15 sınıflı Makro-F1 0,761 değerlerine ulaşmıştır. Yanlış alarm oranı, yalnız doğrulama verisiyle seçilen bir karar eşiğiyle 0,365'ten 0,156'ya düşürülmüştür. Model, Makro-F1'de Random Forest (0,667) ve XGBoost'u (0,612) geçmiş, ikili tespitte Random Forest ile eşit kalmıştır. Gerçek veride yapılan kanıt ablasyonu, içerik, zamanlama ve register değeri kanıtlarının her birinin katkı verdiğini göstermiştir. Raspberry Pi 4 üzerinde çıkarım pencere başına 0,74 ms sürmüş, saldırıların %95'inde alarm 1 saniyenin altında verilmiştir. Sentetik deneylerde ise elektriksel izin modele doğrudan verilmesinin saldırgan cihazın ezberlenmesine yol açtığı gösterilmiştir. Çıkarım yerelde yapıldığından proses verisi tesis dışına çıkmaz.</p>
+<p class="ozet">Anahtar Sözcükler: Modbus RTU, SCADA Güvenliği, Saldırı Tespit Sistemi, Derin Öğrenme, Uçta Yapay Zekâ</p>
 
-<h3>Abstract</h3>
-<p class="ozet">Modbus RTU, widely used in industrial plants, provides no authentication, encryption or integrity protection. We build an edge intrusion detection gateway on a Raspberry Pi 4 that passively listens to an RS-485 line (hardware-enforced receive-only) and evaluates traffic locally with a ~17k-parameter CNN–BiGRU–attention model. The testbed is a hybrid SCADA/IIoT plant with three slaves from two STM32 families (F4, L1), a SCADA master, a separate attacker device and a wireless (ESP32/MQTT) second measurement path; 14 attack families across network, physical and stealthy layers are generated and labelled automatically. We fuse four kinds of evidence (message content, timing, process physics, transmitter electrical fingerprint) and quantify each by ablation. On synthetic data, a model using line-level features (content, timing, register values) reaches <span class="ph">⟨IKILI⟩</span> binary F1 at a <span class="ph">⟨FPR⟩</span> false-alarm rate, outperforming Random Forest, XGBoost and a rule-based detector. Ablation shows message content is the decisive evidence and that simulated process-physics evidence adds no measurable gain on synthetic data. Feeding the electrical fingerprint directly to the model makes it memorise the attacker device and degrades accuracy on an unseen attacker, underlining that detectors must be tested for device shortcuts. Inference runs entirely on site, so SCADA data never leaves the plant.</p>
+<h2>Abstract</h2>
+<p class="ozet">Modbus RTU, widely used in industrial plants, provides no authentication, encryption or integrity protection; an attacker with access to the RS-485 line can inject commands, alter sensor responses or jam the line. In this study, an intrusion detection gateway was developed on a Raspberry Pi 4; it listens to the line in a hardware-enforced receive-only mode and evaluates the traffic locally with a deep learning model. A real testbed was built with three slaves from two STM32 families, a SCADA master, a separate attacker device and an ESP32/MQTT wireless measurement path. Fourteen attack families in three layers were generated, and 93,602 frames were recorded in three sessions and labelled automatically. Detection is performed by a CNN–BiGRU–attention model with 18,128 parameters. On a test session unseen in training, the model detected 95.5% of the attack windows and reached a binary F1 of 0.952 and a 15-class macro-F1 of 0.761. A decision threshold selected only on validation data reduced the false-alarm rate from 0.365 to 0.156. The model outperformed Random Forest (0.667) and XGBoost (0.612) in macro-F1 and tied with Random Forest in binary detection. Evidence ablation on real data showed that content, timing and register-value evidence each contribute. Inference on the Raspberry Pi 4 took 0.74 ms per window, and 95% of the attacks raised an alarm within one second. In synthetic experiments, feeding the electrical fingerprint directly to the model led to memorisation of the attacker device. Since inference runs on site, process data never leaves the plant.</p>
+<p class="ozet">Keywords: Modbus RTU, SCADA Security, Intrusion Detection System, Deep Learning, Edge AI</p>
 
-<h2 class="sayfa">İçindekiler</h2>
-<table class="icindekiler">
-<tr><td>1</td><td>Giriş</td><td>9</td><td>Uçta dağıtım ve canlı panel</td></tr>
-<tr><td>2</td><td>Arka plan</td><td>10</td><td>Deney tasarımı</td></tr>
-<tr><td>3</td><td>İlgili çalışmalar ve katkı</td><td>11</td><td>Sonuçlar — sentetik veri</td></tr>
-<tr><td>4</td><td>Tehdit modeli ve saldırı kataloğu</td><td>12</td><td>Sonuçlar — gerçek donanım</td></tr>
-<tr><td>5</td><td>Sistem mimarisi</td><td>13</td><td>6G bağlamı</td></tr>
-<tr><td>6</td><td>Test düzeneği</td><td>14</td><td>Tartışma</td></tr>
-<tr><td>7</td><td>Veri üretimi ve etiketleme</td><td>15</td><td>Sınırlılıklar ve gelecek çalışmalar</td></tr>
-<tr><td>8</td><td>Kanıtlar, öznitelikler ve model</td><td>16</td><td>Sonuç</td></tr>
-<tr><td></td><td></td><td></td><td>Kaynaklar · Ekler</td></tr>
-</table>
-
-<h2>1. Giriş</h2>
-<p>Su arıtma, enerji dağıtımı ve üretim hatları gibi kritik altyapılarda saha cihazları ile kontrol sistemi arasındaki haberleşme hâlâ büyük ölçüde 1979'da tasarlanan Modbus protokolüyle yapılır. Seri hat sürümü Modbus RTU, ucuz ve gürültüye dayanıklı RS-485 fiziksel katmanı sayesinde sahada çok yaygındır. Ancak protokol, kapalı ve güvenli kabul edilen ağlar için düşünülmüştür: mesajda gönderen kimliği, şifreleme ya da imza yoktur. CRC yalnızca kazara bozulmayı yakalar, kasıtlı sahteciliği değil. Hatta erişen bir saldırgan pompayı durdurabilir, operatöre sahte değer gösterebilir ya da hattı kullanılmaz hâle getirebilir. Mevcut tesislerin protokolünü değiştirmek çoğu zaman pratik olmadığından, sisteme dokunmadan hattı dinleyerek saldırıyı tespit eden çözümler önem kazanır.</p>
-<div class="not"><b>Araştırma soruları.</b> (S1) Hatta pasif bağlanan, kısıtlı kaynaklı bir uç cihaz Modbus RTU trafiğindeki klasik ve sinsi saldırıları düşük yanlış alarmla, gerçek zamanlı tespit edebilir mi? (S2) Farklı kanıt türleri (içerik, zamanlama, süreç fiziği, elektriksel iz) tespite ne kadar katkı verir? (S3) Model saldırının davranışını mı, yoksa saldırgan donanımının izini mi öğrenmektedir?</div>
-<h3>Katkılar</h3>
+<h2 class="sayfa">Giriş</h2>
+<p>Su arıtma, enerji dağıtımı ve üretim hatları gibi kritik altyapılarda saha cihazları ile kontrol sistemi arasındaki haberleşme hâlâ büyük ölçüde 1979'da tasarlanan Modbus protokolüyle yapılmaktadır. Seri hat sürümü Modbus RTU, ucuz ve gürültüye dayanıklı RS-485 fiziksel katmanı sayesinde sahada çok yaygındır [@modbus2012; @modbus2006]. Ancak protokol kapalı ve güvenli kabul edilen ağlar için tasarlanmıştır: mesajda gönderen kimliği, şifreleme ya da imza yoktur. CRC yalnızca kazara oluşan bozulmayı yakalar, kasıtlı sahteciliği yakalamaz. Hatta erişen bir saldırgan pompayı durdurabilir, operatöre sahte değer gösterebilir ya da hattı kullanılamaz hâle getirebilir. Mevcut tesislerin protokolünü değiştirmek çoğu zaman pratik olmadığından, sisteme dokunmadan hattı dinleyerek saldırıyı tespit eden çözümler önem kazanmaktadır.</p>
+<p>Bu çalışmanın amacı, RS-485 hattına pasif olarak bağlanan, düşük maliyetli bir uç cihaz üzerinde çalışan ve Modbus RTU trafiğindeki saldırıları gerçek zamanlı tespit eden bir ağ geçidi geliştirmek ve bunu gerçek bir test düzeneğinde sınamaktır. Çalışmada aşağıdaki araştırma soruları yanıtlanmıştır:</p>
 <ol>
-<li><b>Hibrit SCADA/IIoT test düzeneği ve veri:</b> iki STM32 ailesinden üç slave, ayrı saldırgan cihaz ve kablosuz ikinci ölçüm yolu; 14 saldırı ailesi ve saldırgan cihazdan masum trafik içeren, mesaj ve pencere düzeyinde otomatik etiketlenmiş veri.</li>
-<li><b>Çok kanıtlı füzyon ve ablasyon:</b> dört kanıt türünü tek modelde birleştiren mimari ve her kanıtın katkısının 5 tekrarla ölçülmesi; masum trafikle ilgili bir etiket belirsizliğinin ablasyon sonucunu nasıl yanıltabileceğinin gösterilmesi.</li>
-<li><b>Cihaz-bağımsızlık testi:</b> eğitimde görülmemiş bir saldırgan cihazla yapılan test; donanım izinin modele doğrudan verilmesinin cihaz ezberine yol açtığının gösterilmesi.</li>
-<li><b>Uçtan uca uç prototip:</b> donanımsal olarak yalnız dinleyen, Raspberry Pi 4 üzerinde ONNX ile çalışan, canlı panel ve trafik ışığı alarmlı ağ geçidi; verinin tesis dışına çıkmadığı gizlilik dostu tasarım.</li>
+<li>Hatta pasif bağlanan, kısıtlı kaynaklı bir uç cihaz Modbus RTU trafiğindeki klasik ve sinsi saldırıları düşük yanlış alarmla, gerçek zamanlı tespit edebilir mi?</li>
+<li>Farklı kanıt türleri (mesaj içeriği, zamanlama, süreç fiziği, elektriksel iz) tespite ne kadar katkı verir?</li>
+<li>Model saldırının davranışını mı, yoksa saldırgan donanımının izini mi öğrenmektedir?</li>
 </ol>
+<p>Yöntem olarak önce üç slave, bir master, ayrı bir saldırgan cihaz ve yalnız dinleyen bir ağ geçidinden oluşan gerçek bir RS-485 test düzeneği kurulmuştur. Bu düzenekte üç ayrı oturumda saldırılı trafik kaydedilmiş, kayıtlar saldırı aracının logu ile otomatik olarak etiketlenmiştir. Eğitim için iki oturum, test için eğitimde hiç görülmeyen üçüncü oturum kullanılmıştır. Tespit modeli olarak hafif bir CNN–BiGRU–dikkat ağı seçilmiş, model Random Forest, XGBoost ve kural tabanlı bir dedektörle karşılaştırılmıştır. Donanımın henüz ölçmediği kanıtlar (elektriksel iz) için deneyler, açık varsayımlarla üretilmiş sentetik veride yapılmış ve bu sonuçlar gerçek sonuçlardan ayrı verilmiştir.</p>
+<p>Çalışmanın katkıları şunlardır:</p>
+<ol>
+<li>Hibrit SCADA/IIoT test düzeneği ve özgün veri: iki STM32 ailesinden üç slave, ayrı saldırgan cihaz ve kablosuz ikinci ölçüm yolu; 14 saldırı ailesi ve saldırgan cihazdan masum trafik içeren, üç oturumda kaydedilmiş 93.602 çerçevelik, otomatik etiketlenmiş gerçek veri.</li>
+<li>Kanıt ablasyonu: içerik, zamanlama ve süreç fiziği kanıtlarının katkısının gerçek veride, elektriksel izin katkısının ise sentetik veride ayrı ayrı ölçülmesi.</li>
+<li>Cihaz-bağımsızlık testi: eğitimde görülmemiş bir saldırgan cihazla yapılan sentetik test ve donanım izinin modele doğrudan verilmesinin cihaz ezberine yol açtığının gösterilmesi.</li>
+<li>Uçtan uca uç prototip: donanımsal olarak yalnız dinleyen, Raspberry Pi 4 üzerinde ONNX ile çalışan, canlı panel ve trafik ışığı alarmlı ağ geçidi; ölçülmüş çıkarım süresi ve alarm gecikmesi.</li>
+</ol>
+<p>Raporun geri kalanı şöyle düzenlenmiştir: Birinci bölümde Modbus RTU, RS-485 ve saldırı tespit sistemleri özetlenmiş, ikinci bölümde ilgili çalışmalar verilmiştir. Üçüncü bölümden dokuzuncu bölüme kadar tehdit modeli, sistem mimarisi, test düzeneği, veri üretimi, model ve deney tasarımı anlatılmıştır. Onuncu bölümde sentetik veri, on birinci bölümde gerçek donanım sonuçları, on ikinci bölümde 6G bağlamı verilmiş, on üçüncü bölümde sonuçlar tartışılmıştır. Rapor, Sonuç ve Öneriler bölümüyle tamamlanmıştır.</p>
 
-<h2>2. Arka plan</h2>
-<h3>2.1 Modbus RTU ve RS-485</h3>
-<p>Modbus, bir master'ın slave'leri sırayla sorguladığı istek–cevap protokolüdür; konuşmayı yalnız master başlatır. Her slave'in 1–247 arası bir adresi vardır; değerler register'larda tutulur. Bu çalışmada kullanılan fonksiyon kodları 01 (coil oku), 03 (holding register oku), 04 (input register oku), 05 (coil yaz), 06 (register yaz) ve 16 (çoklu register yaz) kodlarıdır. Bir RTU çerçevesi adres, fonksiyon kodu, veri ve CRC-16'dan oluşur; çerçeve sınırları 3,5 karakterlik sessizlikle belirlenir.</p>
-<p>RS-485, iki telli (A/B) diferansiyel, yarı çift yönlü bir fiziksel katmandır: aynı anda yalnız bir cihaz konuşabilir; iki cihaz aynı anda sürerse çakışma olur ve çerçeve bozulur. Hattın iki ucuna sonlandırma direnci, boştayken tanımlı seviye için bias dirençleri takılır. Düzenekte hat 19200 baud, 8 veri biti, çift parite, 1 durma biti (8E1) ile çalışır.</p>
-<h3>2.2 Saldırı tespit sistemleri ve uçta yapay zekâ</h3>
-<p>Saldırı tespit sistemleri bilinen saldırıların izini arayan imza tabanlı ve normal davranıştan sapmayı yakalayan anomali/öğrenme tabanlı olarak ikiye ayrılır. Endüstriyel hatların trafiği ofis ağlarına göre çok düzenlidir; bu, öğrenme tabanlı yaklaşımlar için avantajdır ama aynı zamanda modelin "kolay ipuçlarına" (ör. saldırganın cihazına) yaslanma riskini artırır. Modelin bulutta değil sahadaki küçük bir cihazda çalıştırılmasına uçta yapay zekâ denir. Bu çalışmada uçta çalışmanın gerekçesi hız değil; internete kapalı tesislerde çalışabilme, proses verisinin tesis dışına çıkmaması ve mevcut panolara düşük maliyetle eklenebilmedir.</p>
+<h2>1. Arka Plan</h2>
+<h3>1.1. Modbus RTU ve RS-485</h3>
+<p>Modbus, bir master'ın slave'leri sırayla sorguladığı istek–cevap protokolüdür; konuşmayı yalnız master başlatır [@modbus2012]. Her slave'in 1–247 arası bir adresi vardır; değerler register'larda tutulur. Bu çalışmada kullanılan fonksiyon kodları 01 (coil oku), 03 (holding register oku), 04 (input register oku), 05 (coil yaz), 06 (register yaz) ve 16 (çoklu register yaz) kodlarıdır. Bir RTU çerçevesi adres, fonksiyon kodu, veri ve CRC-16 alanlarından oluşur; çerçeve sınırları 3,5 karakterlik sessizlikle belirlenir [@modbus2006].</p>
+<p>RS-485, iki telli (A/B) diferansiyel, yarı çift yönlü bir fiziksel katmandır [@tia485]. Aynı anda yalnız bir cihaz konuşabilir; iki cihaz aynı anda sürerse çakışma olur ve çerçeve bozulur. Hattın iki ucuna sonlandırma direnci, boştayken tanımlı seviye için bias dirençleri takılabilir. Düzenekte hat 19200 baud, 8 veri biti, çift parite ve 1 durma biti (8E1) ile çalışmaktadır.</p>
+<h3>1.2. Saldırı Tespit Sistemleri ve Uçta Yapay Zekâ</h3>
+<p>Saldırı tespit sistemleri, bilinen saldırıların izini arayan imza tabanlı sistemler ve normal davranıştan sapmayı yakalayan anomali ya da öğrenme tabanlı sistemler olarak ikiye ayrılır. Endüstriyel hatların trafiği ofis ağlarına göre çok düzenlidir; bu durum öğrenme tabanlı yaklaşımlar için avantaj sağlar, ancak modelin kolay ipuçlarına (örneğin saldırganın cihazına) yaslanma riskini de artırır. Modelin bulutta değil sahadaki küçük bir cihazda çalıştırılmasına uçta yapay zekâ denir. Bu çalışmada uçta çalışmanın gerekçesi yalnız hız değildir; internete kapalı tesislerde çalışabilme, proses verisinin tesis dışına çıkmaması ve mevcut panolara düşük maliyetle eklenebilme de belirleyicidir.</p>
 
-<h2>3. İlgili çalışmalar ve katkı</h2>
-<p>Endüstriyel kontrol sistemi güvenliği için yayımlanan test düzeneklerinin ve veri setlerinin büyük bölümü Ethernet tabanlı protokoller üzerine kuruludur; saldırı sınıflarının sınırlı olması genelleme sorununa yol açar ve test metodolojisi standart değildir [4]. Seri hat tarafında en bilinen örnekler, Mississippi State Üniversitesi'nde Morris ve arkadaşlarının gaz boru hattı ve su tankı düzeneklerinden üretilen veri setleridir; komut enjeksiyonu, cevap enjeksiyonu, keşif ve hizmet engelleme sınıflandırması bu çalışmaların mirasıdır ve bu projenin saldırı kataloğu da bu çizgiyi izler [5].</p>
-<p>RS-485 haberleşme sinyalleri üzerinden makine öğrenmesiyle saldırı tespiti daha önce çalışılmıştır [8]; GRU/LSTM türü hibrit derin modeller ve federe öğrenme de saldırı tespitinde kullanılmaktadır [9, 10]. Danışmanın SDN tabanlı SCADA ve 5G ağlarında DDoS tespiti üzerine çalışmaları bu projenin yöntemsel çıkış noktasıdır [9, 11].</p>
-<p>Bu çalışmanın farkı tek tek bileşenlerde değil, bunların bir arada ve sınanmış biçimde kullanılmasındadır: (i) protokol, zamanlama, süreç fiziği (kablolu–kablosuz çapraz tutarlılık) ve elektriksel izin tek bir uç cihazda birleştirilmesi, (ii) her kanıtın katkısının ablasyonla nicelenmesi, (iii) saldırgan cihaz değiştiğinde başarının korunup korunmadığını ölçen cihaz-bağımsızlık testi ve (iv) çıkarımın tamamen yerelde yapılması.</p>
+<h2>2. İlgili Çalışmalar ve Katkı</h2>
+<p>Endüstriyel kontrol sistemi güvenliği için yayımlanan test düzeneklerinin ve veri setlerinin büyük bölümü Ethernet tabanlı protokoller üzerine kuruludur; saldırı sınıflarının sınırlı olması genelleme sorununa yol açmakta ve test yöntemi standart olmamaktadır [@conti2021]. Seri hat tarafında en bilinen örnekler, Morris ve Gao'nun gaz boru hattı ve su tankı düzeneklerinden ürettiği veri setleridir; komut enjeksiyonu, cevap enjeksiyonu, keşif ve hizmet engelleme sınıflandırması bu çalışmanın mirasıdır ve bu projenin saldırı kataloğu da bu çizgiyi izler [@morris2014].</p>
+<p>RS-485 haberleşme sinyalleri üzerinden makine öğrenmesiyle saldırı tespiti daha önce çalışılmıştır [@ochiai2023]. GRU ve LSTM türü yinelemeli derin modeller SDN tabanlı SCADA ağlarında DDoS tespitinde başarıyla kullanılmış [@polat2022], aynı grup topluluk öğrenmesine dayalı çerçeveler de önermiştir [@oyucu2024]. Federe öğrenme ise ham veriyi paylaşmadan ortak tespit modeli eğitmek için IoT saldırı tespitinde yaygınlaşmaktadır [@belenguer2022; @mcmahan2017]. Danışmanın SDN tabanlı SCADA ağlarındaki çalışmaları bu projenin yöntemsel çıkış noktasıdır.</p>
+<p>Bu çalışmanın farkı tek tek bileşenlerde değil, bunların bir arada ve sınanmış biçimde kullanılmasındadır: (i) protokol, zamanlama, süreç fiziği ve elektriksel iz kanıtlarının tek bir uç cihaz çerçevesinde ele alınması, (ii) her kanıtın katkısının ablasyonla nicelenmesi, (iii) saldırgan cihaz değiştiğinde başarının korunup korunmadığını ölçen cihaz-bağımsızlık testi ve (iv) çıkarımın tamamen yerelde yapılması. RS-485 sinyal tabanlı tespit ve CNN–GRU türü modeller literatürde bulunduğundan bu çalışma bir "ilk" olarak sunulmamaktadır.</p>
 
-<h2>4. Tehdit modeli ve saldırı kataloğu</h2>
-<p><b>Varsayımlar:</b> saldırgan RS-485 hattına fiziksel erişim sağlamıştır (panoya küçük bir cihaz takmıştır) ya da kablosuz ağa bağlanabilmektedir; protokolü ve register haritasını bilir, hattı dinleyerek normal trafiği öğrenebilir. Amacı prosesi bozmak, operatörü yanıltmak ya da hattı kullanılmaz kılmaktır. Ağ geçidinin kendisi güvenilir kabul edilir.</p>
-<table>
-<tr><th style="width:9%">Kod</th><th style="width:24%">Saldırı</th><th>Nasıl üretilir</th><th style="width:22%">Katman</th></tr>
+<h2>3. Tehdit Modeli ve Saldırı Kataloğu</h2>
+<p>Saldırganın RS-485 hattına fiziksel erişim sağladığı (panoya küçük bir cihaz taktığı) ya da kablosuz ağa bağlanabildiği varsayılmıştır. Saldırgan protokolü ve register haritasını bilir, hattı dinleyerek normal trafiği öğrenebilir. Amacı prosesi bozmak, operatörü yanıltmak ya da hattı kullanılamaz kılmaktır. Ağ geçidinin kendisi güvenilir kabul edilmiştir. Bu varsayımlar altında üç katmanda 14 saldırı ailesi tanımlanmıştır (Tablo [[t:katalog]]).</p>
+<table data-id="katalog" data-baslik="Saldırı Kataloğu: Üç Katmanda 14 Saldırı Ailesi ve Masum Trafik">
+<tr><th>Kod</th><th>Saldırı</th><th>Nasıl Üretilir</th><th>Katman</th></tr>
 <tr><td>C1</td><td>Sel (DoS)</td><td>Yüksek hızda geçerli/geçersiz istek; çakışmalar bilinçli bırakılır</td><td>Ağ/protokol</td></tr>
-<tr><td>C2</td><td>Sahte komut</td><td>FC05/06/16 ile pompa, hız, eşik yazma</td><td>Ağ/protokol</td></tr>
+<tr><td>C2</td><td>Sahte komut</td><td>FC05/06/16 ile pompa, hız ve eşik yazma</td><td>Ağ/protokol</td></tr>
 <tr><td>C3</td><td>Tekrar oynatma</td><td>Hattan kaydedilen geçerli çerçeveleri sonradan tekrar gönderme</td><td>Ağ/protokol</td></tr>
 <tr><td>C4</td><td>Sahte cevap</td><td>Master isteğine gerçek slave'den önce sahte değerle cevap</td><td>Ağ/protokol</td></tr>
-<tr><td>C5</td><td>Keşif / tarama</td><td>Adres ve fonksiyon kodu taraması</td><td>Ağ/protokol</td></tr>
+<tr><td>C5</td><td>Keşif/tarama</td><td>Adres ve fonksiyon kodu taraması</td><td>Ağ/protokol</td></tr>
 <tr><td>C6</td><td>Biçimsiz çerçeve</td><td>Geçersiz FC, bozuk CRC, eksik çerçeve</td><td>Ağ/protokol</td></tr>
 <tr><td>C7</td><td>Yayın istismarı</td><td>Adres 0'a (yayın) yazma: tüm slave'ler sessizce uygular</td><td>Ağ/protokol</td></tr>
 <tr><td>S2</td><td>Yavaş kayma</td><td>Sensör cevabını her döngüde küçük adımla kaydırma</td><td>Fiziksel/sensör</td></tr>
-<tr><td>S4</td><td>Ani sıçrama</td><td>Ara ara uç değer</td><td>Fiziksel/sensör</td></tr>
+<tr><td>S4</td><td>Ani sıçrama</td><td>Ara ara uç değer gönderme</td><td>Fiziksel/sensör</td></tr>
 <tr><td>S5</td><td>Donma</td><td>Değeri sabit tutma</td><td>Fiziksel/sensör</td></tr>
 <tr><td>S6</td><td>Sabit sapma</td><td>Değere sabit ofset ekleme</td><td>Fiziksel/sensör</td></tr>
 <tr><td>S7</td><td>Salınım</td><td>Değere yapay sinüs bindirme</td><td>Fiziksel/sensör</td></tr>
-<tr><td>X1</td><td>Düşük-hızlı gizli komut</td><td>Seyrek, geçerli aralıkta, sessiz aralıklara yerleştirilmiş yazma</td><td>Gizli</td></tr>
+<tr><td>X1</td><td>Düşük hızlı gizli komut</td><td>Seyrek, geçerli aralıkta, sessiz aralıklara yerleştirilmiş yazma</td><td>Gizli</td></tr>
 <tr><td>X2</td><td>Koordineli çok noktalı</td><td>Aynı pencerede birden çok slave'e eşzamanlı müdahale</td><td>Gizli</td></tr>
-<tr><td>N0</td><td><i>Masum trafik (saldırı değil)</i></td><td>Saldırgan cihazdan mühendislik istasyonu gibi ayar okumaları; etiketi "normal"</td><td>Kontrol</td></tr>
+<tr><td>N0</td><td>Masum trafik (saldırı değil)</td><td>Saldırgan cihazdan mühendislik istasyonu gibi ayar okumaları; etiketi "normal"</td><td>Kontrol</td></tr>
 </table>
-<p>N0, danışman önerisiyle eklenmiştir: saldırıların tamamı tek cihazdan gelirse model saldırıyı değil o cihazı öğrenebilir; saldırgan cihazın meşru trafik de göndermesi bu kısayolu zorlaştırır. N0 bilinçli olarak master'ın süreç sorgularının (FC04) kopyası değildir; bayt bayt aynı bir okuma içerik olarak tekrar oynatma saldırısından ayırt edilemez.</p>
+<p>Fiziksel/sensör katmanındaki kodlar ilk tasarımdaki numaralandırmayı korumaktadır; bu çalışmada bu katmandan S2 ve S4–S7 aileleri kullanılmıştır. N0 masum trafiği danışman önerisiyle eklenmiştir: saldırıların tamamı tek cihazdan gelirse model saldırıyı değil o cihazı öğrenebilir; saldırgan cihazın meşru trafik de göndermesi bu kısayolu zorlaştırır. N0 bilinçli olarak master'ın süreç sorgularının (FC04) kopyası değildir; bayt bayt aynı bir okuma, içerik olarak tekrar oynatma saldırısından ayırt edilemez.</p>
 
-<h2 class="sayfa">5. Sistem mimarisi</h2>
-<p>Sistem; saldırıların sahnelendiği bir test tesisi ve bu tesisi yalnız dinleyen akıllı ağ geçidinden oluşur. Kablolu tarafta SCADA master üç slave'i RS-485 üzerinden sorgular; kablosuz tarafta ESP32 düğümleri aynı süreci (pompa akışı, tank seviyesi) MQTT ile ikinci bir yoldan ölçer. Bu kablosuz çapraz-kontrol yolu her iki kanalda da — pompa akışı (dijital) ve tank seviyesi (analog/DAC) — gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12). Ağ geçidi her iki kaynağı dinler, kararı yerinde verir ve panel ile trafik ışığında gösterir.</p>
-<figure>MIMARI_SVG<figcaption>Şekil 1 — Hibrit SCADA/IIoT düzeneği ve yalnız dinleyen ağ geçidi.</figcaption></figure>
-<table>
-<tr><th style="width:20%">Adım</th><th>Görev ve uygulama</th></tr>
-<tr><td>1 · Yakalama</td><td>Pi 4 donanım UART'ı (GPIO15) ile hattaki baytlar zaman damgasıyla okunur. Bekçinin MAX485 sürücüsünde DE ucu GND'ye bağlıdır: ağ geçidi hatta <b>fiziksel olarak yazamaz</b> (IDS, IPS değil).</td></tr>
-<tr><td>2 · Çözümleme</td><td>Uzunluk ve CRC ile çerçeve bölme; işletim sistemi tampon gecikmesine dayanıklı 20 ms kalıntı eşiği; bozuk çerçeveler de kaydedilir.</td></tr>
-<tr><td>3 · Öznitelik</td><td>Çerçeve başına öznitelikler (Bölüm 8) ve 64 çerçevelik kayan pencere.</td></tr>
-<tr><td>4 · Model</td><td>ONNX Runtime ile CNN–BiGRU–dikkat; karar normal / şüpheli / saldırı.</td></tr>
-<tr><td>5 · Karar</td><td>FastAPI + WebSocket canlı panel; GPIO trafik ışığı (yeşil/sarı/kırmızı).</td></tr>
+<h2 class="sayfa">4. Sistem Mimarisi</h2>
+<p>Sistem, saldırıların sahnelendiği bir test tesisi ve bu tesisi yalnız dinleyen akıllı ağ geçidinden oluşmaktadır (Şekil [[s:mimari]]). Kablolu tarafta SCADA master üç slave'i RS-485 üzerinden sorgular; kablosuz tarafta ESP32 düğümleri aynı sürecin büyüklüklerini (pompa akışı, tank seviyesi) MQTT ile ikinci bir yoldan yayınlar. Bu kablosuz çapraz-kontrol yolu her iki kanalda da gerçek donanımda kurulmuş ve çalıştırılmıştır (Bölüm 11.9). Ağ geçidi her iki kaynağı dinler, kararı yerinde verir ve sonucu canlı panel ile trafik ışığında gösterir.</p>
+<figure data-id="mimari">MIMARI_SVG<figcaption>Hibrit SCADA/IIoT düzeneği ve yalnız dinleyen ağ geçidi.</figcaption></figure>
+<p>Ağ geçidinin işleme hattı beş adımdan oluşmaktadır (Tablo [[t:adimlar]]).</p>
+<table data-id="adimlar" data-baslik="Ağ Geçidinin İşleme Adımları">
+<tr><th>Adım</th><th>Görev ve Uygulama</th></tr>
+<tr><td>1. Yakalama</td><td>Pi 4 donanım UART'ı ile hattaki baytlar zaman damgasıyla okunur. Ağ geçidinin MAX485 sürücüsünde DE ucu GND'ye bağlıdır: ağ geçidi hatta fiziksel olarak yazamaz (IPS değil, IDS).</td></tr>
+<tr><td>2. Çözümleme</td><td>Uzunluk ve CRC ile çerçeve bölme; işletim sistemi tampon gecikmesine dayanıklı 20 ms kalıntı eşiği; bozuk çerçeveler de kaydedilir.</td></tr>
+<tr><td>3. Öznitelik</td><td>Çerçeve başına öznitelikler (Bölüm 7) ve 64 çerçevelik kayan pencere.</td></tr>
+<tr><td>4. Model</td><td>ONNX Runtime ile CNN–BiGRU–dikkat modeli; karar normal, şüpheli ya da saldırı.</td></tr>
+<tr><td>5. Karar</td><td>FastAPI ve WebSocket ile canlı panel; GPIO trafik ışığı (yeşil/sarı/kırmızı).</td></tr>
 </table>
 
-<h2>6. Test düzeneği</h2>
-<table>
-<tr><th style="width:24%">Bileşen</th><th style="width:30%">Donanım</th><th>Görev</th></tr>
-<tr><td>S1 · Sıcaklık (adres 1)</td><td>NUCLEO-F401RE (Cortex-M4) + MAX485</td><td>Yavaş dalgalanan sıcaklık ve nem, alarm eşiği</td></tr>
-<tr><td>S2 · Pompa (adres 2)</td><td>NUCLEO-F401RE (Cortex-M4) + MAX485</td><td>Pompa durumu (coil), hız (holding), akım (input)</td></tr>
-<tr><td>S3 · Tank (adres 3)</td><td>NUCLEO-L152RE (Cortex-M3) + MAX485</td><td>Tank seviyesi, eşik</td></tr>
-<tr><td>SCADA master</td><td>Dizüstü + Waveshare USB-RS485</td><td>pymodbus; sakin / yoğun / elle müdahale senaryoları; seviyeye göre pompa kontrolü</td></tr>
-<tr><td>Saldırgan</td><td>Raspberry Pi 4 + Waveshare USB-RS485</td><td>Saldırı programını uygular, gönderdiği her çerçeveyi kaydeder</td></tr>
-<tr><td>Ağ geçidi (bekçi)</td><td>Raspberry Pi 4 + MAX485 (DE=GND) + trafik ışığı</td><td>Pasif dinleme, tespit, panel</td></tr>
-<tr><td>Elektriksel göz <i>(gelecek çalışma)</i></td><td>STM32F407 Discovery (çift eşzamanlı ADC, ~1,3 Msps/tel)</td><td>Hattın A/B gerilimini örnekleyip verici izini çıkarır; bu çalışmada kurulmadı (Bölüm 14)</td></tr>
-<tr><td>Kablosuz sensörler</td><td>2× ESP32 (MQTT)</td><td>Pompa akışı (dijital) ve tank seviyesi (analog/DAC) kanallarının ikisi de gerçek donanımda kuruldu ve çalıştırıldı (Bölüm 12)</td></tr>
+<h2>5. Test Düzeneği</h2>
+<p>Düzenekte kullanılan bileşenler ve görevleri Tablo [[t:duzenek]]'te, gerçek donanım parçalarının fotoğrafları Şekil [[s:donanim]]'de verilmiştir.</p>
+<table data-id="duzenek" data-baslik="Test Düzeneğinin Bileşenleri ve Görevleri">
+<tr><th>Bileşen</th><th>Donanım</th><th>Görev</th></tr>
+<tr><td>S1 Sıcaklık (adres 1)</td><td>NUCLEO-F401RE (Cortex-M4) ve MAX485</td><td>Yavaş dalgalanan sıcaklık ve nem, alarm eşiği</td></tr>
+<tr><td>S2 Pompa (adres 2)</td><td>NUCLEO-F401RE (Cortex-M4) ve MAX485</td><td>Pompa durumu (coil), hız (holding), akım (input)</td></tr>
+<tr><td>S3 Tank (adres 3)</td><td>NUCLEO-L152RE (Cortex-M3) ve MAX485</td><td>Tank seviyesi, eşik</td></tr>
+<tr><td>SCADA master</td><td>Dizüstü bilgisayar ve USB-RS485 dönüştürücü</td><td>Sakin, yoğun ve elle müdahale senaryoları; seviyeye göre pompa kontrolü</td></tr>
+<tr><td>Saldırgan</td><td>Raspberry Pi 4 ve USB-RS485 dönüştürücü</td><td>Saldırı programını uygular, gönderdiği her çerçeveyi kaydeder</td></tr>
+<tr><td>Ağ geçidi (bekçi)</td><td>Raspberry Pi 4, MAX485 (DE=GND) ve trafik ışığı</td><td>Pasif dinleme, tespit, panel</td></tr>
+<tr><td>Kablosuz sensör düğümleri</td><td>2 adet ESP32 (MQTT)</td><td>Pompa akışı (dijital) ve tank seviyesi (analog/DAC) kanalları</td></tr>
+<tr><td>Elektriksel göz (gelecek çalışma)</td><td>STM32F407 Discovery (çift eşzamanlı ADC)</td><td>Hattın A/B gerilimini örnekleyip verici izini çıkarır; bu çalışmada ölçüm yapılmamıştır (Bölüm 11.10)</td></tr>
 </table>
-<p>Üç slave'den ikisi (S1, S2) STM32F4, biri (S3) STM32L1 ailesindendir; başlangıçta S1 için planlanan NUCLEO-G071RB kartının USB girişi arızalandığından yerine ikinci bir NUCLEO-F401RE kullanılmıştır. Elektriksel-iz karşılaştırması yine iki ayrı işlemci ailesi üzerinden yapılabilir. Ortak bir Modbus RTU slave motoru (FC01/03/04/05/06/16 ve istisna cevapları) C dilinde yazılmış, 19 birim testiyle Python tarafının CRC'siyle birebir doğrulanmıştır; kartlar yalnız register haritası ve fizik modelinde ayrışır. Firmware, STM32 HAL ile CubeIDE'ye bağımlı olmadan derlenir. HAL kütüphanesi parite/çerçeve hatasında alımı durdurduğundan, hata geri çağırımı alımı yeniden başlatır; aksi hâlde bir slave hattaki ilk çakışmadan sonra cevap vermez hâle gelir.</p>
-<p>Donanımdan bağımsız geliştirme için aynı yazılım bileşenleri (master, slave simülatörü, dinleyici, saldırgan) sözde terminal tabanlı bir <b>sanal RS-485 hattında</b> da çalışır. Sanal hat bayt sürelerini ve çakışmaları modeller; sentetik veri bu hatta gerçek bileşenlerle üretilmiştir.</p>
+<figure data-id="donanim"><img src="donanim.png" style="width:100%"><figcaption>Test düzeneğinde kullanılan gerçek donanım bileşenleri.</figcaption></figure>
+<p>Kurulan düzeneğin çalışırken çekilen görüntüleri Şekil [[s:duzenek_gercek]]'de verilmiştir. Normal trafikte ağ geçidinin trafik ışığı yeşil yanmakta, saldırı başladığında kırmızıya dönmektedir.</p>
+<figure data-id="duzenek_gercek"><img src="duzenek_gercek.png" style="width:100%"><figcaption>Kurulan gerçek test düzeneği çalışırken.</figcaption></figure>
+<p>Üç slave'den ikisi (S1, S2) STM32F4, biri (S3) STM32L1 ailesindendir. Başlangıçta S1 için planlanan NUCLEO-G071RB kartının USB girişi arızalandığından yerine ikinci bir NUCLEO-F401RE kullanılmıştır. Ortak bir Modbus RTU slave motoru (FC01/03/04/05/06/16 ve istisna cevapları) C dilinde yazılmış ve 19 birim testiyle Python tarafının CRC hesabıyla birebir doğrulanmıştır; kartlar yalnız register haritası ve fizik modelinde ayrışır. HAL kütüphanesi parite ya da çerçeve hatasında alımı durdurduğundan, hata geri çağırımı alımı yeniden başlatacak biçimde yazılmıştır; aksi hâlde bir slave hattaki ilk çakışmadan sonra cevap vermez hâle gelmektedir. Master yazılımı pymodbus ve pyserial kütüphaneleriyle geliştirilmiştir [@pymodbus].</p>
+<p>Donanımdan bağımsız geliştirme için aynı yazılım bileşenleri (master, slave simülatörü, dinleyici, saldırgan) sözde terminal tabanlı bir sanal RS-485 hattında da çalışmaktadır. Sanal hat bayt sürelerini ve çakışmaları modeller; sentetik veri bu hatta gerçek yazılım bileşenleriyle üretilmiştir.</p>
 
-<h2>7. Veri üretimi ve etiketleme</h2>
-<p>Her kayıt oturumu bir saldırısız açılış referansıyla başlar, ardından 14 ailenin hepsini ve dört masum (N0) bloğu içeren turlar gelir; fiziksel saldırıların hedef slave'i turdan tura döner. Üç oturum farklı master senaryosu ve rastgele tohumla üretilir: G1 (yoğun) ve G2 (sakin) eğitim, G3 (elle müdahale) test içindir. <b>Bölme gece/oturum bazlıdır</b>: test oturumu eğitimde hiç görülmez; ölçekleyici yalnız eğitimden hesaplanır.</p>
-<p><b>Otomatik etiketleme.</b> Saldırı aracı gönderdiği her çerçeveyi zaman damgası ve baytlarıyla kaydeder. Eşleştirme betiği, dinleyicinin yakaladığı her çerçeveyi bayt içeriği ve ±60 ms toleransla bu loga eşler: tam eşleşen çerçeve saldırı türünü, saldırı aralığında kalıp eşleşmeyen çerçeve "etkilenmiş" etiketini alır. Ayrıca her çerçeveye onu fiziksel olarak kimin gönderdiği (master, slave, saldırgan cihaz) yazılır; bu, elektriksel kanıtın ve cihaz-bağımsızlık testinin temelidir. Pencere etiketi, penceredeki baskın saldırı türüdür. Her oturum sonunda bir kalite raporu, her ailenin hatta gerçekten göründüğünü, masum trafiğin doğru etiketlendiğini, bozuk çerçeve oranını ve kayıt kesintilerini denetler.</p>
-<p>Sentetik veri: G1 <span class="ph">⟨G1⟩</span>, G2 <span class="ph">⟨G2⟩</span>, G3 <span class="ph">⟨G3⟩</span> çerçeve.</p>
+<h2>6. Veri Üretimi ve Etiketleme</h2>
+<p>Bu kapsamda içerik, zamanlama ve süreç değeri kanıtlarını birlikte barındıran hazır bir RS-485/Modbus RTU saldırı veri kümesi bulunmadığından veri kümesi tümüyle kurulan düzenekte üretilmiştir. Her kayıt oturumu saldırısız bir açılış referansıyla başlar, ardından 14 ailenin hepsini ve dört masum (N0) bloğu içeren turlar gelir; fiziksel saldırıların hedef slave'i turdan tura döner. Üç oturum farklı master senaryosu ve rastgele tohumla üretilmiştir: G1 (yoğun) ve G2 (sakin) eğitim, G3 (elle müdahale) test içindir. Bölme oturum bazlıdır: test oturumu eğitimde hiç görülmez ve ölçekleyici yalnız eğitim verisinden hesaplanır.</p>
+<p>Etiketleme otomatik olarak yapılmıştır. Saldırı aracı gönderdiği her çerçeveyi zaman damgası ve baytlarıyla kaydeder. Eşleştirme betiği, dinleyicinin yakaladığı her çerçeveyi bayt içeriği ve ±60 ms toleransla bu loga eşler: tam eşleşen çerçeve saldırı türünü, saldırı aralığında kalıp eşleşmeyen çerçeve "etkilenmiş" etiketini alır. Ayrıca her çerçeveye onu fiziksel olarak kimin gönderdiği (master, slave, saldırgan cihaz) yazılır; bu bilgi elektriksel kanıtın ve cihaz-bağımsızlık testinin temelidir. Pencere etiketi, penceredeki en sık saldırı türüdür. Her oturum sonunda bir kalite raporu her ailenin hatta gerçekten göründüğünü, masum trafiğin doğru etiketlendiğini, bozuk çerçeve oranını ve kayıt kesintilerini denetler.</p>
+<p>Sentetik veri kümesinde G1 <span class="ph">⟨G1⟩</span>, G2 <span class="ph">⟨G2⟩</span> ve G3 <span class="ph">⟨G3⟩</span> çerçeve bulunmaktadır. Gerçek veri kümesinin ayrıntıları Bölüm 11.1'de verilmiştir.</p>
 
-<h2>8. Kanıtlar, öznitelikler ve model</h2>
-<p>Her çerçeve için 16 öznitelik üretilir ve dört kanıt grubuna ayrılır:</p>
-<table>
-<tr><th style="width:22%">Kanıt</th><th>Öznitelikler</th><th style="width:30%">Saldırganın taklit edebilmesi</th></tr>
-<tr><td>K1 · İçerik</td><td>yön, CRC geçerliliği, adres, fonksiyon kodu, çerçeve ve yük uzunluğu, ilk yük baytı</td><td>Kolay: protokolü bilen saldırgan geçerli çerçeve üretir</td></tr>
-<tr><td>K2 · Zamanlama</td><td>hat sessizliği (log), ritim değişimi</td><td>Orta: master ritmine uyum gerektirir</td></tr>
-<tr><td>K3 · Süreç fiziği</td><td>register değeri, aynı register'da değer kayması; kablolu değer ile kablosuz (ESP32) ölçüm arasındaki fark ve kapsama bayrağı</td><td>Zor: iki bağımsız ölçüm yolunu birlikte tutarlı kandırmak gerekir</td></tr>
-<tr><td>K4 · Elektriksel iz</td><td>vericinin diferansiyel genliği ve kenar süresi (ham ya da iddia edilen göndericinin kayıtlı iziyle tutarlılık)</td><td>Zor, ama cihaz kimliğini taşır (Bölüm 11.3)</td></tr>
+<h2>7. Kanıtlar, Öznitelikler ve Model</h2>
+<p>Her çerçeve için 16 öznitelik üretilmekte ve bu öznitelikler dört kanıt grubuna ayrılmaktadır (Tablo [[t:kanit]]). Panelde ve gerçek veri deneylerinde kullanılan ana model, hattan doğrudan çözülebilen 12 özniteliği (K1, K2 ve K3'ün register değeri bileşeni) kullanır.</p>
+<table data-id="kanit" data-baslik="Kanıt Grupları, Öznitelikler ve Saldırganın Taklit Edebilme Güçlüğü">
+<tr><th>Kanıt</th><th>Öznitelikler</th><th>Saldırganın Taklit Edebilmesi</th></tr>
+<tr><td>K1 İçerik</td><td>Yön, CRC geçerliliği, adres, fonksiyon kodu, çerçeve ve yük uzunluğu, ilk yük baytı</td><td>Kolay: protokolü bilen saldırgan geçerli çerçeve üretir</td></tr>
+<tr><td>K2 Zamanlama</td><td>Hat sessizliği (logaritmik), ritim değişimi</td><td>Orta: master ritmine uyum gerektirir</td></tr>
+<tr><td>K3 Süreç fiziği</td><td>Register değeri, aynı register'da değer kayması; kablolu değer ile kablosuz ölçüm arasındaki fark ve kapsama bayrağı</td><td>Zor: iki bağımsız ölçüm yolunu birlikte tutarlı kandırmak gerekir</td></tr>
+<tr><td>K4 Elektriksel iz</td><td>Vericinin diferansiyel genliği ve kenar süresi (ham ya da iddia edilen göndericinin kayıtlı iziyle tutarlılık)</td><td>Zor, ancak cihaz kimliğini taşır (Bölüm 10.3)</td></tr>
 </table>
-<p><b>Model.</b> Girdi 64 çerçevelik penceredir. İki 1D evrişim bloğu yerel örüntüleri (sel patlaması, ani sessizlik) çıkarır; çift yönlü GRU sıra bağımlılıklarını (tekrar oynatma, yavaş kayma) modeller; dikkat katmanı kararı en çok etkileyen çerçeveleri tartar ve panelde gerekçe olarak gösterilebilir. Model yaklaşık 17 bin parametrelidir (hedef &lt;100 bin). Eğitimde sınıf ağırlıklı çapraz entropi ve doğrulama Makro-F1'ine göre en iyi devir seçimi kullanılır. Karşılaştırma tabanları: kural tabanlı ikili dedektör (CRC hatası, bilinmeyen adres, aşırı kısa boşluk), Random Forest ve XGBoost.</p>
-<p><b>Füzyon ve ablasyon.</b> Kanıtlar erken füzyonla aynı modele verilir. Bir kanıtı "çıkarmak", o kanıtın sütunlarını ölçekleme sonrası sıfırlamak ve modeli sıfırdan yeniden eğitmektir; her yapı 5 farklı tohumla tekrarlanır.</p>
+<p>Modelin girdisi 64 çerçevelik penceredir. İki adet bir boyutlu evrişim bloğu (Conv1d 12→32 ve 32→32, toplu normalleştirme [@ioffe2015] ve ReLU) yerel örüntüleri, örneğin sel patlamasını ya da ani sessizliği çıkarır. Çift yönlü GRU katmanı (her yönde 32 birim) sıra bağımlılıklarını, örneğin tekrar oynatmayı ya da yavaş kaymayı modeller [@cho2014; @schuster1997]. Dikkat katmanı her çerçeveye bir ağırlık verir ve pencereyi bu ağırlıklarla özetler [@bahdanau2015]; bu ağırlıklar panelde kararın gerekçesi olarak gösterilebilir. Ardından 0,3 oranlı dropout [@srivastava2014] ve 15 sınıflı doğrusal çıkış katmanı gelir. Modelin toplam parametre sayısı 18.128'dir (evrişim 4.416, BiGRU 12.672, dikkat 65, sınıflandırıcı 975); bu boyut uç cihaz için belirlenen 100 bin parametre hedefinin oldukça altındadır.</p>
+<p>Eğitimde Adam eniyileyicisi [@kingma2015] (öğrenme oranı 0,002, ağırlık sönümü 0,0001), sınıf ağırlıklı çapraz entropi ve 40 devir kullanılmış, doğrulama Makro-F1 değerinin en yüksek olduğu devir saklanmıştır. Pencereler eğitimde 8, testte 16 çerçevelik adımla kaydırılmıştır. Karşılaştırma tabanları kural tabanlı ikili dedektör (CRC hatası, bilinmeyen adres, aşırı kısa boşluk), Random Forest [@breiman2001] ve XGBoost [@chen2016] modelleridir; klasik modellere pencere düzleştirilmiş vektör olarak verilmiştir.</p>
+<p>Kanıtlar erken füzyonla aynı modele verilmektedir. Ablasyonda bir kanıtı çıkarmak, o kanıtın sütunlarını ölçekleme sonrası sıfırlamak ve modeli sıfırdan yeniden eğitmek anlamına gelir; sentetik veride her yapı 5, gerçek veride 3 farklı tohumla tekrarlanmıştır.</p>
 
-<h2>9. Uçta dağıtım ve canlı panel</h2>
-<p>Model PyTorch'ta eğitilir ve ONNX'e aktarılır (PyTorch ile en büyük çıktı farkı ~10<sup>−6</sup>). Ağ geçidinde ONNX Runtime ile çalışır; ölçülen çıkarım süresi pencere başına ~0,08 ms'dir (geliştirme bilgisayarı; Pi 4 ölçümü Bölüm 12). Buluta gönderip karar bekleme senaryosunda ağ gidiş-dönüşü tek başına onlarca milisaniyedir; uçta çıkarım hem daha hızlıdır hem de veriyi tesiste tutar. Canlı panel trafik ışığını, tesis değerlerini, model olasılıklarını ve son kararları gösterir.</p>
-<figure><img src="../panel/panel_saldiri.png" style="width:82%"><figcaption>Şekil 2 — Canlı panel: sel saldırısı sırasında kırmızı alarm.</figcaption></figure>
+<h2>8. Uçta Dağıtım ve Canlı Panel</h2>
+<p>Model PyTorch ile eğitilmiş ve ONNX biçimine aktarılmıştır; iki çıktı arasındaki en büyük fark yaklaşık 10<sup>−6</sup> düzeyindedir. Ağ geçidinde model ONNX Runtime ile çalıştırılmaktadır [@onnxruntime]. Buluta gönderip karar bekleme senaryosunda ağ gidiş-dönüşü tek başına onlarca milisaniye sürer; uçta çıkarım hem daha hızlıdır hem de veriyi tesiste tutar. Raspberry Pi 4 üzerindeki ölçümler Bölüm 11.7'de verilmiştir. Canlı panel trafik ışığını, tesis değerlerini, model olasılıklarını ve son kararları göstermektedir (Şekil [[s:panel]]).</p>
+<figure data-id="panel"><img src="panel_modern.png" style="width:100%"><figcaption>Canlı panel: G3 kaydının Pi 4 üzerinde gerçek modelle oynatılması sırasında sahte komut (C2) alarmı.</figcaption></figure>
 
-<h2 class="sayfa">10. Deney tasarımı</h2>
-<table>
-<tr><th style="width:8%">Kod</th><th style="width:26%">Deney</th><th>Soru</th></tr>
-<tr><td>E1</td><td>Model karşılaştırması</td><td>Derin model kural tabanlı ve klasik makine öğrenmesi tabanlarından iyi mi?</td></tr>
+<h2 class="sayfa">9. Deney Tasarımı</h2>
+<p>Çalışmada beş deney tasarlanmıştır (Tablo [[t:deneyler]]).</p>
+<table data-id="deneyler" data-baslik="Deneyler ve Yanıtladıkları Sorular">
+<tr><th>Kod</th><th>Deney</th><th>Soru</th></tr>
+<tr><td>E1</td><td>Model karşılaştırması</td><td>Derin model kural tabanlı ve klasik makine öğrenmesi tabanlarından daha iyi mi?</td></tr>
 <tr><td>E2</td><td>Kanıt ablasyonu</td><td>Her kanıt türü ne kadar katkı veriyor?</td></tr>
 <tr><td>E3</td><td>Cihaz-bağımsızlık</td><td>Model saldırıyı mı, saldırgan cihazı mı öğreniyor? (Test A: aynı saldırgan cihaz, Test B: eğitimde görülmemiş cihaz)</td></tr>
 <tr><td>E4</td><td>Federe öğrenme</td><td>İki tesis ham veri paylaşmadan merkezî eğitime ne kadar yaklaşır?</td></tr>
-<tr><td>E5</td><td>Uç performansı</td><td>Pi 4 üzerinde çıkarım süresi ve kaynak kullanımı</td></tr>
+<tr><td>E5</td><td>Uç performansı</td><td>Pi 4 üzerinde çıkarım süresi ve alarm gecikmesi ne kadar?</td></tr>
 </table>
-<p><b>Ölçütler.</b> <i>İkili F1</i>: pencerenin "saldırı var/yok" olarak doğru sınıflanması. <i>Makro-F1</i>: 15 sınıfın (14 saldırı + normal) F1 ortalaması. <i>Yanlış alarm oranı</i>: normal pencerelerin saldırı sanılma oranı. Tüm sentetik sonuçlar 5 tohumun ortalaması ± standart sapmasıdır. <b>Sentetik ve gerçek donanım sonuçları ayrı verilir.</b></p>
-<div class="uyari"><b>Sentetik kanıt varsayımları.</b> Sanal hatta analog sinyal ve ESP32 yoktur. Bu nedenle K4 ve K3'ün kablosuz kısmı, etiketli veri ile gerçek slave cevaplarından açık varsayımlarla simüle edilmiştir (<code>model/kanit.py</code>): master ve saldırgan aynı model USB-RS485 adaptör kullandığı için izleri birbirine yakındır; slave'ler 5 V MAX485 kullanır; kablosuz ölçüm 1 Hz örneklenir ve gürültülüdür; S1 sıcaklığın kablosuz ölçümü yoktur. Bu kanıtlarla ilgili sonuçlar bu varsayımlara bağlıdır ve gerçek ölçümle sınanmalıdır.</div>
+<p>İkili F1, pencerenin saldırı var/yok olarak doğru sınıflanmasını ölçer. Makro-F1, 15 sınıfın (14 saldırı ve normal) F1 değerlerinin ortalamasıdır. Yanlış alarm oranı, normal pencerelerin saldırı sanılma oranıdır. Saldırı yakalama oranı, saldırı pencerelerinin herhangi bir saldırı sınıfına atanma oranıdır. Sentetik sonuçlar 5 tohumun, gerçek veri ablasyonu 3 tohumun ortalaması ± standart sapmasıdır. Sentetik ve gerçek donanım sonuçları ayrı bölümlerde verilmiştir.</p>
+<p>Sanal hatta analog sinyal ve ESP32 bulunmadığından K4 ve K3'ün kablosuz kısmı sentetik veride açık varsayımlarla simüle edilmiştir: master ve saldırgan aynı model USB-RS485 dönüştürücü kullandığı için izleri birbirine yakındır; slave'ler 5 V MAX485 kullanır; kablosuz ölçüm 1 Hz ile örneklenir ve gürültülüdür; S1 sıcaklığının kablosuz ölçümü yoktur. Bu kanıtlarla ilgili sentetik sonuçlar bu varsayımlara bağlıdır.</p>
 
-<h2>11. Sonuçlar — sentetik veri</h2>
-<h3>11.1 Model karşılaştırması (E1)</h3>
+<h2>10. Sentetik Veri Sonuçları</h2>
+<h3>10.1. Model Karşılaştırması (E1)</h3>
 TABLO_E1
-<h3>11.2 Kanıt ablasyonu (E2)</h3>
+<h3>10.2. Kanıt Ablasyonu (E2)</h3>
 TABLO_E2
-<h3>11.3 Cihaz-bağımsızlık (E3)</h3>
+<h3>10.3. Cihaz-Bağımsızlık (E3)</h3>
 TABLO_E3
-<h3>11.4 Federe öğrenme (E4)</h3>
+<h3>10.4. Federe Öğrenme (E4)</h3>
 TABLO_E4
 
-<h2 class="sayfa">12. Sonuçlar — gerçek donanım</h2>
-TABLO_GERCEK
+<h2 class="sayfa">11. Gerçek Donanım Sonuçları</h2>
+<p>Bu bölümdeki tüm sonuçlar gerçek RS-485 hattında kaydedilen verilerle elde edilmiştir ve sentetik sonuçlardan ayrıdır. Bu kayıtlarda K1 (içerik), K2 (zamanlama) ve K3'ün register değeri bileşeni gerçek ölçümdür; K3'ün kablosuz kısmı ve K4 (elektriksel iz) kayıtlarda yer almaz.</p>
+<h3>11.1. Gerçek Veri Kümesi ve Oturumlar</h3>
+<p>Gerçek hatta üç ayrı oturum kaydedilmiştir (toplam 93.602 çerçeve); her oturumda 14 ailenin tümü bulunmaktadır (Tablo [[t:oturumlar]]). Kalite denetiminde her aile hatta eşleşmiş, bozuk çerçeve oranı %1'in, en uzun sessizlik 1 saniyenin altında kalmıştır.</p>
+⟦veri_kunye:0|oturumlar|Gerçek Hatta Kaydedilen Oturumlar⟧
+<p>Saldırı ailelerinin üç oturumdaki toplam çerçeve sayıları Tablo [[t:aileler]]'de verilmiştir. Fiziksel saldırıların hedef slave'i turdan tura döndürüldüğünden her slave hem eğitimde hem testte saldırıya uğramıştır.</p>
+⟦veri_kunye:1|aileler|Saldırı Ailelerinin Üç Oturumdaki Çerçeve Sayıları⟧
+<p>Modelleme için 64 çerçevelik pencereler oluşturulmuştur: G1 ve G2'den 7.043 eğitim ve 1.761 doğrulama penceresi, G3'ten 1.438 test penceresi (1.079 saldırı, 359 normal). Tüm bölme ve karıştırma işlemleri sabit tohumla tekrar üretilebilir.</p>
 
-<h3>Elektriksel iz (K4) — yöntem ve durum</h3>
-TABLO_ELEKTRIKSEL
+<h3>11.2. Model Karşılaştırması</h3>
+<p>Görülmemiş test oturumu G3'te CNN–BiGRU–dikkat modeli 15 sınıflı Makro-F1'de 0,761 değerine ulaşmış ve Random Forest (0,667) ile XGBoost'u (0,612) geçmiştir (Tablo [[t:gercek_model]]). Kural tabanlı dedektör yalnız saldırı var/yok kararı verdiğinden 15 sınıflı karşılaştırmaya alınmamış, ikili karşılaştırmada ayrıca değerlendirilmiştir (Bölüm 11.5).</p>
+⟦sonuc:0|gercek_model|Gerçek Veride Modellerin 15 Sınıflı Makro-F1 Karşılaştırması (G3)⟧
 
-<h2 class="sayfa">13. 6G bağlamı: uçta YZ, federe öğrenme ve ağ dilimi</h2>
-TABLO_6G
+<h3>11.3. Ana Modelin Başarımı ve Karar Eşiği</h3>
+<p>Bir saldırı tespit sisteminin asıl ölçütü ikili tespittir. Ana modelin G3 üzerindeki tüm ölçütleri Tablo [[t:tam_basarim]]'de verilmiştir. İkili F1 0,952, ikili kesinlik 0,948 ve duyarlılık 0,955'tir. Çok sınıflı Makro-F1 ise 14 saldırı alt türünü birbirinden ayırmanın güçlüğünü yansıttığından daha düşüktür.</p>
+⟦sonuc:1|tam_basarim|Ana Modelin G3 Test Oturumundaki Başarım Ölçütleri⟧
+<p>Eşiksiz modelde normal pencerelerin 0,365'i saldırı sanılmaktaydı. İnceleme, yanlış alarmların büyük çoğunluğunun normale benzemek üzere tasarlanan X1 (düşük hızlı gizli komut) sınıfına gittiğini, vakaların %98,5'inde normal sınıfın ikinci en yüksek olasılığa sahip olduğunu göstermiştir. Bu nedenle normal sınıfın puanına bir karar önyargısı (b = 0,75) eklenmiştir. Bu değer yalnız G1+G2 doğrulama verisinde Makro-F1'i en yüksek yapacak biçimde seçilmiş, G3 bu eşikle yalnız bir kez ölçülmüştür. Eşik, yanlış alarmı 0,365'ten 0,156'ya düşürmüş, Makro-F1'i 0,756'dan 0,761'e çıkarmış, buna karşılık saldırı yakalama oranını 0,991'den 0,955'e indirmiştir (Tablo [[t:esik]]).</p>
+⟦sonuc:2|esik|Karar Eşiğinin G3 Sonuçlarına Etkisi⟧
 
-<h2>14. Tartışma</h2>
+<h3>11.4. Sınıf Bazlı Sonuçlar ve Hata Dağılımı</h3>
+<p>Sınıf bazlı duyarlılıklar Tablo [[t:sinif]]'de verilmiştir. Sel (C1) ve biçimsiz çerçeve (C6) saldırıları tamamen yakalanırken sabit sapma (S6), sahte cevap (C4) ve ani sıçrama (S4) sınıflarında duyarlılık düşük kalmıştır. Bu sınıfların ortak özelliği, geçerli biçimde oluşturulmuş bir cevabın yalnız değerinin değiştirilmesidir.</p>
+⟦sonuc:3|sinif|Ana Modelin Sınıf Bazlı Duyarlılığı (G3)⟧
+<p>G3'teki 1.079 saldırı penceresinin sonuç dökümü Tablo [[t:karisiklik]]'te verilmiştir. Saldırıların %95,5'i saldırı olarak yakalanmış, yalnız %4,5'i normal sanılmıştır. Hataların %79'u yalnız alt tür karışmasıdır; bunların çoğu da aynı saldırı katmanı içinde (örneğin S4 ile S5 arasında) kalmaktadır. Dolayısıyla ikili F1 (0,952) ile Makro-F1 (0,761) arasındaki fark, saldırının kaçırılmasından değil alt türün karıştırılmasından kaynaklanmaktadır.</p>
+⟦karisiklik:0|karisiklik|G3 Saldırı Pencerelerinin Sınıflama Sonucu Dökümü⟧
+
+<h3>11.5. İkili Tespitte Çok Tohumlu Karşılaştırma</h3>
+<p>Kural tabanlı dedektör yalnız var/yok kararı verdiğinden, tüm yöntemler ikili F1 ve yanlış alarm oranıyla da karşılaştırılmıştır (Tablo [[t:ikili]]). CNN–BiGRU–dikkat ve Random Forest ikili F1'de eşittir (0,944); XGBoost daha düşük yanlış alarm (0,071) vermekle birlikte saldırıların daha azını yakalamaktadır (ikili F1 0,911). Kural tabanı en düşük yanlış alarmı verirken ikili F1'de 0,641'de kalmıştır. Bu tabloda derin model için verilen değerler 3 tohumun ortalamasıdır; bu nedenle ana model için verilen tek koşu değerlerinden (Tablo [[t:tam_basarim]]) biraz farklıdır.</p>
+⟦sonuc:6|ikili|Gerçek Veride İkili Tespit Karşılaştırması (3 Tohum)⟧
+
+<h3>11.6. Gerçek Veride Kanıt Ablasyonu</h3>
+<p>Her kanıt türü, ilgili öznitelikler ölçeklemeden sonra sıfırlanıp model yeniden eğitilerek çıkarılmıştır; karar eşiği her tohum ve yapılandırmada yalnız doğrulama verisinden seçilmiştir (Tablo [[t:gercek_ablasyon]]). Tam modelin 3 tohumluk ortalaması Makro-F1 0,746 ± 0,013'tür; bu değer ana modelin tek koşu sonucu olan 0,761 ile bir standart sapma civarında uyumludur.</p>
+⟦sonuc:5|gercek_ablasyon|Gerçek Veride Kanıt Ablasyonu (3 Tohum, Ortalama ± Standart Sapma)⟧
+<p>Her kanıt çıkarıldığında Makro-F1 düşmüş ve yanlış alarm artmıştır. Makro-F1'deki en büyük düşüş K2 (zamanlama) çıkarıldığında görülmüştür (0,746'dan 0,718'e). Yanlış alarmdaki en büyük artış ise K3 (register değeri) ve K1 (içerik) çıkarıldığında olmuştur (0,217'den sırasıyla 0,348 ve 0,331'e). Farklar küçüktür ve kısmen tohumlar arası değişkenlik içinde kalmaktadır. K4 gerçek kayıtlarda bulunmadığından ölçülmemiştir.</p>
+
+<h3>11.7. Raspberry Pi 4 Üzerinde Uç Ölçümleri</h3>
+<p>Uç ölçümleri ağ geçidi olarak kullanılan Raspberry Pi 4 Model B (Rev 1.5, 4 çekirdek, CPU ile çıkarım) üzerinde yapılmıştır. Kaydedilmiş G3 oturumu, gerçek zaman damgalarıyla ve gerçek ONNX modeliyle Pi üzerinde yeniden oynatılmıştır (Tablo [[t:pi]]). ONNX çıkarımı pencere başına ortalama 0,74 ms, öznitelik çıkarma, ölçekleme ve karar dâhil canlı işlem 1,99 ms sürmüştür. Alarm gecikmesi 42 saldırı üzerinden ölçülmüş, hiçbir saldırı kaçırılmamış, ortalama gecikme 242 ms olmuş ve saldırıların %95'inde alarm 1 saniyenin altında verilmiştir. Hattın hızı saniyede yaklaşık 39 çerçeve olduğundan 64 çerçevelik bir pencere yaklaşık 1,65 saniyelik trafiği kapsamaktadır.</p>
+⟦sonuc:4|pi|Raspberry Pi 4 Üzerinde Ölçülen Çıkarım Süresi ve Alarm Gecikmesi⟧
+
+<h3>11.8. Model İyileştirme Denemesi</h3>
+<p>Sergi değerlendirmesindeki geri bildirim üzerine model başarımını artırmak için beş eğitim reçetesi denenmiştir: mevcut reçete, kosinüs öğrenme oranı, focal loss [@lin2017], etiket yumuşatma ve focal loss ile etkin örnek sayısı ağırlığının [@cui2019] birleşimi. Sızıntıyı önlemek için reçeteler yalnız G1+G2 doğrulama verisinde karşılaştırılmış, G3 bu arama boyunca kullanılmamıştır (Tablo [[t:receteler]]).</p>
+⟦model_gelistirme:0|receteler|Eğitim Reçetelerinin Doğrulama Verisindeki Sonuçları⟧
+<p>Doğrulamada en iyi reçete E olmuştur (Makro-F1 0,861, yanlış alarm 0,113). Ancak G3 bir kez ölçüldüğünde bu reçete mevcut modeli geçememiştir (Makro-F1 0,750 &lt; 0,761; yanlış alarm 0,276 &gt; 0,156) (Tablo [[t:recete_g3]]). Doğrulamadaki iyileşme farklı bir güne genellemediğinden mevcut model korunmuştur. Bu sonuç, oturum bazlı test protokolünün yanıltıcı bir doğrulama kazanımını ayıklayabildiğini göstermektedir.</p>
+⟦model_gelistirme:1|recete_g3|Mevcut Model ile Doğrulamada Seçilen Reçetenin G3 Karşılaştırması⟧
+
+<h3>11.9. Kablosuz Fizik Çapraz-Kontrolü</h3>
+<p>Tesis büyüklükleri (pompa akışı ve tank seviyesi) iki ESP32 düğümüyle Modbus hattından bağımsız ikinci bir kanaldan MQTT üzerinden de yayınlanmaktadır. Fiziksel sensör bulunmadığından ESP32'ler, slave'lerin simüle ettiği süreci ikinci bir kablolu kanaldan okur: pompa slave'i pompa açıkken bir çıkışını mantık 1 yapar ve akış düğümü bunu dijital olarak okur; tank slave'i seviyeyi DAC çıkışına gerilim olarak verir ve seviye düğümü bunu analog olarak ölçer. MQTT'de kimlik doğrulama bulunmadığından saldırgan herhangi bir konuya sahte değer yayınlayabilir. Ağ geçidi iki kaynağı iki kuralla çaprazlar: (1) pompa kapalı görünürken akış 5 L/dak eşiğini aşarsa saldırı kabul edilir; (2) kablolu ve kablosuz seviye farkı 8 puanı aşmamalıdır. Denenen kablosuz saldırı türleri Tablo [[t:kablosuz_tur]]'da verilmiştir.</p>
+⟦kablosuz_kunye:0|kablosuz_tur|Kablosuz Saldırı Türleri ve Onları Yakalayan Kurallar⟧
+<p>Kurallar her senaryo için 2.000 tohumlu yazılım senaryosunda sınanmış, normal fizikte yanlış alarm oluşmamış ve üç saldırı türü de yakalanmıştır (Tablo [[t:kablosuz_sim]]). Çapraz-kontrol deterministik bir fizik denetimi olduğundan bu sonuç beklenen bir doğrulamadır.</p>
+⟦kablosuz_kunye:1|kablosuz_sim|Çapraz-Kontrol Kurallarının Yazılım Senaryolarındaki Sonuçları⟧
+<p>Akış kuralı 24 Aralık 2026'da gerçek donanımda da uçtan uca denenmiştir: ağ geçidi Pi üzerindeki MQTT aracısı, gerçek ESP32 akış düğümü ve gerçek saldırı aracı kullanılmış, pompa fiziksel olarak kapalı tutulmuştur (Tablo [[t:kablosuz_gercek]]). Saldırı fazındaki 12 sahte yayının tamamı yakalanmış, ilk alarm saldırı başlangıcından yaklaşık 281 ms sonra verilmiş, temel ve toparlanma fazlarında yanlış alarm oluşmamıştır. Saldırı fazında gerçek düğüm akış = 0 yayınlamaya devam ettiğinden kararların bir kısmı normaldir; kural yalnız sahte yayınları ayıklamıştır. Seviye kuralları yalnız yazılım senaryolarında sınanmıştır. Bu katman kural tabanlıdır ve derin öğrenme modelinden ayrıdır; modele kanıt olarak eklenmesi gelecek çalışmadır.</p>
+⟦kablosuz_kunye:2|kablosuz_gercek|Gerçek Donanımda Akış Çapraz-Kontrolü Denemesi (24 Aralık 2026)⟧
+
+<h3>11.10. Elektriksel İz (K4): Yöntem ve Durum</h3>
+<p>Dördüncü kanıt, çerçeveyi gönderen cihazın analog imzasıdır. Bir saldırgan protokolü kusursuz taklit etse bile vericisinin yükselme ve düşme süreleri, gerilim seviyeleri ve A/B diferansiyel dalga biçimi meşru cihazınkinden farklıdır. Bu amaçla bir STM32F407 Discovery kartının RS-485 A ve B hatlarını yüksek empedanslı bir gerilim bölücüyle örneklemesi tasarlanmıştır: çift eşzamanlı ADC bir zamanlayıcıyla tel başına yaklaşık 1,5 MHz'de tetiklenir, DMA örnekleri paketler ve yakalanan pencereler USB üzerinden ağ geçidine aktarılır. Ağ geçidi tarafı yakalamaları zaman damgasıyla çerçevelere eşler. Çıkarılması planlanan öznitelikler yükselme/düşme süresi, aşım ve çınlama, bit süresi sapması ve A/B dengesizliğidir.</p>
+<p>Gerilim bölücünün hattı yüklememesi için kΩ düzeyinde olması gerekir; yüzlerce ohm düzeyindeki bir bölücü canlı Modbus haberleşmesini bozabilir. 24 Aralık denemesinde elde yalnız 270/680 Ω dirençler bulunduğundan canlı düzenek riske atılmamış ve ölçüm ertelenmiştir. Bileşenlerin güncel durumu Tablo [[t:goz]]'de verilmiştir. K4 bu nedenle gerçek veri ablasyonunda "ölçülmedi" olarak işaretlenmiş, katkısı yalnız sentetik deneylerde raporlanmıştır.</p>
+⟦elektriksel_kunye:0|goz|Elektriksel Göz Bileşenlerinin Durumu⟧
+
+<h2 class="sayfa">12. 6G Bağlamı: Uçta Yapay Zekâ, Federe Öğrenme ve Ağ Dilimi</h2>
+<p>6G henüz ticari olarak bulunmadığından bu çalışmada 6G kullanıldığı ileri sürülmemektedir. Bunun yerine 6G çağı endüstriyel güvenliğinin üç bileşeni ele alınmıştır: (1) uçta yapay zekâ, yani kararın tesiste verilmesi (Bölüm 11.7'deki gerçek Pi 4 ölçümleri); (2) federe öğrenme, yani tesislerin ham veri paylaşmadan ortak model eğitmesi (Bölüm 10.4, sentetik); (3) ağ dilimi, yani alarm trafiğinin öncelikli bir dilimden taşınması (aşağıdaki yazılım simülasyonu).</p>
+<p>Ağ dilimi simülasyonunda uçta verilen kararın alarm mesajı bir kontrol merkezine farklı ağ dilimlerinden iletilmiştir. 200.000 alarm Monte Carlo yöntemiyle benzetilmiş, uçtan uca süre uçta karar süresi (1,99 ms, gerçek Pi 4 ölçümü) ile ağ teslim süresinin toplamı olarak hesaplanmıştır (Tablo [[t:dilim]]). Dilim gecikme değerleri literatürdeki 5G URLLC ve 6G hedef gecikmelerine dayalı varsayımlardır; gerçek bir 5G/6G çekirdeği ya da radyo donanımı kullanılmamıştır.</p>
+⟦ag_dilimi:0|dilim|Ağ Dilimlerine Göre Alarm Teslim Süresi (Yazılım Simülasyonu)⟧
+<p>Tüm senaryolar 1 saniyelik alarm hedefini karşılamaktadır. Ancak koruma rölesi gibi 10 ms bütçeli görevleri yalnız URLLC dilimi karşılamaktadır. Bu sonuç, operasyonel teknoloji güvenliğinde uçta karar ile öncelikli ağ diliminin birlikte değerli olduğunu göstermektedir. Tablodaki 10 ms sütunu, 1 saniyelik hedeften daha katı bir referans görev için eklenmiştir.</p>
+
+<h2>13. Tartışma</h2>
+<h3>13.1. Gerçek Veri Bulguları</h3>
+<p>Birinci araştırma sorusu açısından gerçek veri sonuçları olumludur: pasif bir uç cihaz, eğitimde görülmemiş bir oturumda saldırı pencerelerinin %95,5'ini yakalamış ve alarmı saldırıların %95'inde 1 saniyenin altında vermiştir. Bununla birlikte 0,156'lık yanlış alarm oranı sahada kullanım için hâlâ yüksektir; bu oran karar eşiğiyle düşürülmüş, ancak karşılığında saldırı yakalama oranı 0,991'den 0,955'e gerilemiştir. Bu takas doğrulama verisiyle belirlenmiştir ve tesisin önceliğine göre (kaçırılan saldırı ya da gereksiz alarm) yeniden ayarlanabilir.</p>
+<p>Derin modelin klasik yöntemlere üstünlüğü ölçüte bağlıdır. 15 sınıflı Makro-F1'de model Random Forest'ı yaklaşık 0,09 puan geçmektedir; yani saldırının türünü ayırmada pencereyi bir dizi olarak işlemek avantaj sağlamaktadır. Saldırı var/yok kararında ise Random Forest ile eşittir ve XGBoost daha düşük yanlış alarm vermektedir. Bu nedenle derin modelin asıl kazancı tespitte değil, saldırı türünü belirlemede ve dikkat ağırlıklarıyla karar gerekçesi sunmasındadır. Kural tabanının düşük ikili F1 değeri (0,641), geçerli çerçevelerle yapılan sahte komut, tekrar oynatma ve gizli saldırıların kurallarla yakalanamadığını göstermektedir.</p>
+<p>İkinci araştırma sorusu açısından gerçek ve sentetik ablasyon farklı sonuç vermiştir. Sentetik veride en belirleyici kanıt içerik (K1) iken gerçek veride Makro-F1'deki en büyük düşüş zamanlama (K2) çıkarıldığında görülmüştür. Bunun olası nedeni, gerçek hatta sel, çakışma ve tekrar oynatma saldırılarının ritmi sanal hattakinden daha belirgin biçimde bozmasıdır. Gerçek veride register değeri (K3) yanlış alarmı bastıran ana kanıtlardan biridir; sentetik veride ise simüle süreç fiziği ek kazanç vermemiştir. Bu fark, sentetik deney sonuçlarının gerçek ölçümle doğrulanmadan genellenmemesi gerektiğini göstermektedir. Gerçek ablasyondaki farkların küçük ve kısmen tohum değişkenliği içinde olması da yorumda dikkate alınmalıdır.</p>
+<p>Bekçinin seri portu (PL011 UART) baytları kısa bir sessizlikten sonra toplu teslim ettiğinden bir istek ile cevabı çoğunlukla aynı okumada gelmektedir. Bu nedenle slave dönüş süresi ölçülememiş, zamanlama kanıtı istekler arası boşlukla sınırlı kalmıştır. Daha hassas zamanlama, ADC tabanlı elektriksel gözle elde edilebilecektir.</p>
 TARTISMA
 
-<h2>15. Sınırlılıklar ve gelecek çalışmalar</h2>
+<h3>13.7. Sınırlılıklar</h3>
 <ul>
-<li><b>Sentetik kanıtlar:</b> K4 (elektriksel iz) sentetik veride simülasyondur ve gerçek ölçümle sınanmalıdır. K3'ün kablosuz çapraz-kontrolü için ESP32/MQTT yolu her iki kanalda da (pompa akışı dijital, tank seviyesi analog/DAC) gerçek donanımda kurulup çalıştırılmıştır (Bölüm 12), ancak G1–G3 kayıtlarına dahil edilmemiştir; kayıtlı veriyle tam entegrasyon gelecek iştir.</li>
-<li><b>Veri boyutu:</b> test oturumu yaklaşık 400 penceredir; standart sapmalar bu yüzden ±0,04 civarındadır. Daha uzun gece kayıtları planlanmıştır.</li>
-<li><b>Fiziksel alt türler:</b> yavaş kayma, sıçrama, donma, sapma ve salınım aynı "sahte cevap" vektörüyle gelir; alt türlerin ayrımı zordur ve 15 sınıflı Makro-F1'i düşürür. Saldırı var/yok kararı bundan etkilenmez.</li>
-<li><b>Elektriksel kanal:</b> öğrenilmiş modele girmeyen, kurulumda kaydedilen meşru cihaz izleriyle karşılaştıran bir beyaz liste kanalı olarak gerçek ölçümle değerlendirilecektir.</li>
-<li><b>Kapsam dışı:</b> ağ geçidine yönelik saldırılar (çekişmeli makine öğrenmesi dahil), engelleme (IPS) modu.</li>
-<li><b>Gelecek:</b> LoRa ile uzak sensörler, çapraz alan saldırıları, yazılımsal 5G çekirdeği (Open5GS + UERANSIM) üzerinden alarm taşıma ve gerçek çok tesisli federe öğrenme. Operatöre alarmı doğal dille açıklayan bir dil modeli eklenirse, gizlilik ilkesi gereği bulut yerine yerelde çalışan bir model (ör. Ollama) kullanılacaktır.</li>
+<li>Test verisi tek bir oturumdan (G3) oluşmaktadır: 1.438 pencere, bunların 359'u normaldir. Bu nedenle yanlış alarm oranındaki belirsizlik görece yüksektir ve sonuçların farklı günlerde, daha uzun kayıtlarla tekrarlanması gerekmektedir.</li>
+<li>Gerçek kayıtlarda tek bir saldırgan cihaz kullanılmıştır; cihaz-bağımsızlık testi yalnız sentetik veride yapılmıştır.</li>
+<li>K4 (elektriksel iz) gerçek veride ölçülmemiştir; kablosuz çapraz-kontrol kayıtlara dâhil edilmemiş ve modelden ayrı, kural tabanlı bir katman olarak sınanmıştır.</li>
+<li>Fiziksel alt türler (kayma, sıçrama, donma, sapma, salınım) aynı sahte cevap vektörüyle geldiğinden birbirinden ayrılmaları zordur ve 15 sınıflı Makro-F1'i düşürmektedir.</li>
+<li>Slave'ler iki işlemci ailesinden (F4 ve L1) oluşmaktadır; planlanan üçüncü aile (G0) donanım arızası nedeniyle kullanılamamıştır.</li>
+<li>Ağ geçidine yönelik saldırılar (çekişmeli makine öğrenmesi dâhil) ve engelleme (IPS) modu kapsam dışıdır.</li>
 </ul>
 
-<h2>16. Sonuç</h2>
+<h2>Sonuç ve Öneriler</h2>
 SONUC
 
 <h2 class="sayfa">Kaynaklar</h2>
-<ol>
-<li>Modbus Organization, <i>MODBUS Application Protocol Specification</i>, V1.1b3, 2012.</li>
-<li>Modbus Organization, <i>MODBUS over Serial Line Specification and Implementation Guide</i>, V1.02, 2006.</li>
-<li>TIA/EIA-485-A, <i>Electrical Characteristics of Generators and Receivers for Use in Balanced Digital Multipoint Systems</i>.</li>
-<li><i>A Survey on Industrial Control System Testbeds and Datasets for Security Research</i>, arXiv:2102.05631, 2021.</li>
-<li>T. Morris ve ark., Mississippi State University, endüstriyel kontrol sistemi siber saldırı veri setleri (gaz boru hattı ve su tankı test düzenekleri).</li>
-<li>ONNX Runtime belgeleri: uç cihazlarda çıkarım ve niceleme.</li>
-<li>pymodbus ve pyserial proje belgeleri.</li>
-<li>H. Ochiai ve ark., <i>Modbus/RS-485 Attack Detection on Communication Signals with Machine Learning</i>, IEEE Communications Magazine, 2023, doi:10.1109/MCOM.002.2200553.</li>
-<li>H. Polat, M. Türkoğlu, O. Polat, A. Şengür, <i>A novel approach for accurate detection of the DDoS attacks in SDN-based SCADA systems based on deep recurrent neural networks (LSTM/GRU)</i>, Expert Systems with Applications, c. 197, 2022.</li>
-<li>J. L. Fernández Belenguer, J. Navaridas, J. A. Pascual, <i>A review of Federated Learning in Intrusion Detection Systems for IoT</i>, arXiv:2204.12443, 2022.</li>
-<li>A. Oyucu, H. Polat, M. Türkoğlu, O. Polat, E. Aksöz, M. T. Ağdaş, <i>Ensemble Learning Framework for DDoS Detection in SDN-Based SCADA Systems</i>, Sensors (MDPI), c. 24, s. 1, 155, 2024; ayrıca aynı grubun 1B-CNN + karar ağacı çok aşamalı çerçevesi, Sensors, c. 24, 2024.</li>
-</ol>
+<p>Kaynakça word_uret.py tarafından üretilir.</p>
 
-<h2>Ek A — Register haritası</h2>
-<table>
+<h2>Ek A. Register Haritası</h2>
+<p>Slave cihazların register haritası Tablo [[t:register]]'de verilmiştir. Adresler hatta giden sıfır tabanlı adreslerdir (30001, FC04 adres 0'a karşılık gelir).</p>
+<table data-id="register" data-baslik="Slave Cihazların Register Haritası">
 <tr><th>Slave</th><th>Input (FC04)</th><th>Holding (FC03/06/16)</th><th>Coil (FC01/05)</th></tr>
-<tr><td>1 · Sıcaklık</td><td>IR0 sıcaklık ×10 (°C), IR1 nem ×10 (%)</td><td>HR0 alarm eşiği ×10</td><td>—</td></tr>
-<tr><td>2 · Pompa</td><td>IR0 akım ×100 (A)</td><td>HR0 hız (%)</td><td>C0 pompa aç/kapa</td></tr>
-<tr><td>3 · Tank</td><td>IR0 seviye ×10 (%)</td><td>HR0 eşik ×10</td><td>—</td></tr>
+<tr><td>1 Sıcaklık</td><td>IR0 sıcaklık ×10 (°C), IR1 nem ×10 (%)</td><td>HR0 alarm eşiği ×10</td><td>—</td></tr>
+<tr><td>2 Pompa</td><td>IR0 akım ×100 (A)</td><td>HR0 hız (%)</td><td>C0 pompa aç/kapa</td></tr>
+<tr><td>3 Tank</td><td>IR0 seviye ×10 (%)</td><td>HR0 eşik ×10</td><td>—</td></tr>
 </table>
-<p>Adresler hatta giden 0 tabanlı adreslerdir (30001 → FC04 adres 0).</p>
 
-<h2>Ek B — Kod yapısı ve yeniden üretim</h2>
-<table>
-<tr><th style="width:28%">Klasör</th><th>İçerik</th></tr>
-<tr><td><code>ortak/</code></td><td>Modbus RTU CRC/çerçeve, sağlam çözücü, register haritası</td></tr>
-<tr><td><code>testbed/</code></td><td>sanal RS-485 hattı, slave simülatörü, SCADA master, hat testi aracı</td></tr>
-<tr><td><code>firmware/stm32/</code></td><td>ortak slave motoru, üç kart uygulaması, CubeIDE'siz derleme, elektriksel göz</td></tr>
-<tr><td><code>saldiri/</code></td><td>14 aileli saldırı aracı (tek / gece / oturum), etiketleme, kalite raporu</td></tr>
-<tr><td><code>model/</code></td><td>öznitelikler, kanıt grupları, CNN–BiGRU–dikkat, eğitim, tabanlar, ONNX</td></tr>
-<tr><td><code>gateway/</code></td><td>pasif dinleyici, canlı çözümleyici, panel, trafik ışığı, kablosuz katman, göz alıcısı</td></tr>
-<tr><td><code>experiments/</code></td><td>füzyon ablasyonu, federe öğrenme, gecikme</td></tr>
+<h2>Ek B. Kod Yapısı ve Yeniden Üretim</h2>
+<p>Projenin kaynak kodu özel bir GitHub deposunda tutulmaktadır (github.com/abdulkadirelaldi/modbus-rtu-ids); jüri talep ettiğinde erişim verilebilir. Deponun klasör yapısı Tablo [[t:kod]]'da verilmiştir. Tüm sentetik sonuçlar sabit tohumlarla yeniden üretilebilir; Python testleri ve STM32 motor testleri depoda bulunmaktadır.</p>
+<table data-id="kod" data-baslik="Kaynak Kodunun Klasör Yapısı">
+<tr><th>Klasör</th><th>İçerik</th></tr>
+<tr><td>ortak</td><td>Modbus RTU CRC ve çerçeve işlemleri, sağlam çözücü, register haritası</td></tr>
+<tr><td>testbed</td><td>Sanal RS-485 hattı, slave simülatörü, SCADA master, hat testi aracı</td></tr>
+<tr><td>firmware/stm32</td><td>Ortak slave motoru, üç kart uygulaması, CubeIDE'siz derleme, elektriksel göz</td></tr>
+<tr><td>saldiri</td><td>14 aileli saldırı aracı, etiketleme, kalite raporu</td></tr>
+<tr><td>model</td><td>Öznitelikler, kanıt grupları, CNN–BiGRU–dikkat, eğitim, tabanlar, ONNX aktarımı</td></tr>
+<tr><td>gateway</td><td>Pasif dinleyici, canlı çözümleyici, panel, trafik ışığı, kablosuz katman, göz alıcısı</td></tr>
+<tr><td>experiments</td><td>Füzyon ablasyonu, federe öğrenme, gecikme deneyleri</td></tr>
 </table>
-<p>Tüm sentetik sonuçlar <code>bash model/veri_uret.sh</code> ve <code>experiments/fuzyon_ablasyon.py</code> ile sabit tohumlarla yeniden üretilebilir; Python testleri (<code>pytest</code>) ve STM32 motor testleri depodadır.</p>
 
-<h2 class="sayfa">Ek C — Plan, gerçekleşen ve geri bildirimler</h2>
-TABLO_PLAN
+<h2 class="sayfa">Ek C. Plan, Gerçekleşen ve Geri Bildirimler</h2>
+<p>Bu ekte sergi değerlendirmesinde ve danışmandan alınan geri bildirimlere karşılık yapılanlar ile ilerleme raporundaki planın gerçekleşen durumla farkları nedenleriyle birlikte verilmiştir. Sergi geri bildirimleri Tablo [[t:sergi]]'de, danışmanın 18 Aralık istekleri Tablo [[t:danisman]]'da, plan ile gerçekleşen arasındaki farklar Tablo [[t:plan]]'da özetlenmiştir.</p>
+⟦plan_feedback:0|sergi|Sergi Geri Bildirimleri ve Yapılanlar⟧
+⟦plan_feedback:1|danisman|Danışmanın 18 Aralık İstekleri ve Durumları⟧
+⟦plan_feedback:2|plan|İlerleme Raporundaki Plan ve Gerçekleşen Durum⟧
 </body></html>
