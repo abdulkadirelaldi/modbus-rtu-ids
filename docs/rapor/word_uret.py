@@ -345,14 +345,20 @@ def onay_sayfasi(doc, baslik):
         c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
     satirlar = [
         ("Üye (Danışman)", DANISMAN, ""),
-        ("Üye", "", ""),
-        ("Üye", "", ""),
+        ("Üye", "Prof. Dr. Abdulkadir KARACI", ""),
+        ("Üye", "Prof. Dr. Zafer CÖMERT", ""),
     ]
     for rol, ad, imza in satirlar:
         row = tab.add_row().cells
         row[0].text = rol
         row[1].text = ad if ad else "……………………………………"
         row[2].text = "……………………"
+    tab.autofit = False
+    for r_ in tab.rows:
+        for c_, g_ in zip(r_.cells, (Cm(3.6), Cm(7.6), Cm(4.3))):
+            c_.width = g_
+    for gc_, g_ in zip(tab._tbl.tblGrid.findall(qn("w:gridCol")), (Cm(3.6), Cm(7.6), Cm(4.3))):
+        gc_.set(qn("w:w"), str(int(g_.twips)))
     bos(doc, 3)
     orta(doc, "……………………………………", 12)
     orta(doc, "(Unvanı, Adı ve SOYADI)", 12)
