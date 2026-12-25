@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>sahne</title>
+<style>
+:root{--bg:#0a1422;--panel:#0f2135;--panel2:#132a43;--line:#1f3d5c;--cyan:#38bdf8;--cyan2:#0ea5e9;--orange:#f59e0b;--red:#ef4444;--green:#22c55e;--violet:#a78bfa;--text:#e6f1fb;--muted:#8aa4bf;--pink:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+#stage{position:absolute;inset:0;background:radial-gradient(1200px 700px at 70% 10%,#12304d 0%,transparent 60%),radial-gradient(900px 600px at 10% 90%,#0e2a3f 0%,transparent 60%),var(--bg)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:60px 60px}
+#hdr{position:absolute;left:56px;top:40px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600}
+#hdr .no{background:var(--cyan2);color:#04121f;border-radius:8px;padding:4px 12px;font-weight:800}
+#brand{position:absolute;right:56px;top:46px;font-size:20px;color:var(--muted)}#brand b{color:var(--orange)}
+#sub{position:absolute;left:50%;transform:translateX(-50%);bottom:74px;max-width:1500px;text-align:center;font-size:34px;line-height:1.35;font-weight:500;background:#05101cd9;border:1px solid #ffffff14;padding:14px 30px;border-radius:14px;text-shadow:0 2px 6px #000}
+#sub:empty{display:none}
+#bar{position:absolute;left:56px;right:56px;bottom:30px;display:flex;gap:6px}
+#bar i{flex:1;height:5px;border-radius:3px;background:#ffffff1a;position:relative;overflow:hidden}
+#bar i b{position:absolute;left:0;top:0;bottom:0;background:var(--cyan)}
+#c{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.abs{position:absolute}
+h1.big{font-size:84px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+h2.t{position:absolute;left:0;right:0;top:110px;text-align:center;font-size:52px;font-weight:800}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1.5px solid var(--line);border-radius:18px;padding:22px 26px}
+.chip{display:inline-block;border-radius:999px;padding:8px 20px;font-weight:700;font-size:24px}
+.mono{font-family:"SF Mono",Menlo,monospace}
+.cy{color:var(--cyan)}.or{color:var(--orange)}.rd{color:var(--red)}.gr{color:var(--green)}.vi{color:var(--violet)}.mu{color:var(--muted)}
+.photo{border-radius:14px;overflow:hidden;border:2px solid #ffffff22;box-shadow:0 20px 50px #0008;background:#fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:15px;color:var(--muted);margin-top:6px}
+img[src$="esp32.jpg"]{object-position:center 8% !important}img[src$="disco.jpg"]{object-position:center 30%}
+/* animasyon sınıfları: zamanı JS veriyor */
+@keyframes fUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes fL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.d{stroke-dasharray:1;stroke-dashoffset:1}
+svg *{transform-box:fill-box;transform-origin:center}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.dot{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;offset-rotate:0deg;box-shadow:0 0 16px 2px currentColor}
+@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes mvOnce{0%{offset-distance:0%;opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.blink{animation:blink .8s linear infinite}
+</style></head>
+<body><div id="stage"><div class="grid"></div><div id="c"></div>
+<div id="hdr"><span class="no" id="no"></span><span id="chap"></span></div>
+<div id="brand">Modbus RTU IDS · <b>Bitirme Projesi</b></div>
+<div id="sub"></div><div id="bar"></div></div>
+<script src="zaman.js"></script>
+<script src="sahneler.js"></script>
+<script>
+const P=new URLSearchParams(location.search);const idx=+(P.get('s')||0);
+const sc=SAHNELER[idx];const Z=(window.ZAMAN&&ZAMAN[sc.id])||null;
+const lines=sc.lines.map(l=>l.split('||')[0]);
+const cues=Z?Z.cues:lines.map((_,i)=>i*4+0.6);const ends=Z?Z.ends:cues.map(c=>c+3.4);const DUR=Z?Z.dur:cues.length*4+1.5;
+window.DUR=DUR;
+document.getElementById('no').textContent=String(idx+1).padStart(2,'0');
+document.getElementById('chap').textContent=sc.chap;
+const c=document.getElementById('c');c.innerHTML=sc.html;
+if(sc.css){const st=document.createElement('style');st.textContent=sc.css;document.head.appendChild(st)}
+const MAP={f:'fUp .7s ease-out',i:'fIn .7s ease-out',p:'pop .6s ease-out',l:'fL .7s ease-out',r:'fR .7s ease-out',d:'draw 1.2s ease-in-out',g:'grow 1s ease-out',x:'growX 1s ease-out',k:'kb 14s linear'};
+document.querySelectorAll('[data-s]').forEach(el=>{
+  const s=+el.dataset.s, d=+(el.dataset.d||0), a=el.dataset.a||'f';
+  const t=(s<0?0:cues[Math.min(s,cues.length-1)])+d;
+  let parts=[];const base=MAP[a]||a;
+  parts.push(base+' '+t.toFixed(3)+'s both');
+  if(el.dataset.o!==undefined){const o=cues[Math.min(+el.dataset.o,cues.length-1)]+(+(el.dataset.od||0));parts.push('out .5s '+o.toFixed(3)+'s forwards')}
+  if(el.dataset.inf){parts.push(el.dataset.inf)}
+  el.style.animation=parts.join(', ');
+});
+// alt bar
+const bar=document.getElementById('bar');const N=SAHNELER.length;
+for(let k=0;k<N;k++){const i=document.createElement('i');const b=document.createElement('b');b.style.width=k<idx?'100%':'0%';i.appendChild(b);bar.appendChild(i)}
+const curB=bar.children[idx].firstChild;
+const subEl=document.getElementById('sub');
+window.seek=function(t){
+  document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});
+  let txt='';for(let k=0;k<cues.length;k++){if(t>=cues[k]-0.05&&t<=ends[k]+0.35)txt=lines[k]}
+  if(subEl.textContent!==txt)subEl.textContent=txt;
+  curB.style.width=Math.min(100,t/DUR*100)+'%';
+  if(sc.tick)sc.tick(t,cues);
+};
+if(P.get('nosub')){subEl.style.visibility='hidden';bar.style.visibility='hidden'}
+window.HAZIR=Promise.all([document.fonts.ready,...[...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))]);
+seek(+(P.get('t')||0));
+</script></body></html>
