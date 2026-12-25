@@ -399,7 +399,9 @@ def onsoz(doc):
                "saldırılar üretilmiş ve sonuçlar bağımsız bir gece kaydı üzerinde değerlendirilmiştir.")
     govde(doc, "Projenin her aşamasındaki yönlendirmeleri, bilimsel bakış açısı ve değerli geri "
                "bildirimleri için danışmanım Doç. Dr. Muammer Türkoğlu’na içtenlikle teşekkür ederim. "
-               "Ayrıca eğitimim boyunca desteklerini esirgemeyen aileme teşekkürü bir borç bilirim.")
+               "Yönlendirmeleri için Dr. Onur Polat’a, ekipman konusundaki yardımları için Araştırma "
+               "Görevlisi Deniz Bora Küçük’e ve moral desteği için arkadaşım Yağmur Bekil’e teşekkür "
+               "ederim. Ayrıca eğitimim boyunca desteklerini esirgemeyen aileme teşekkürü bir borç bilirim.")
     bos(doc, 2)
     # tarih (sol) ve ad (sag)
     p = doc.add_paragraph(); p.paragraph_format.first_line_indent = Cm(0)
