@@ -1086,25 +1086,29 @@ def _ozg_satir(doc, etiket, deger):
     pf.first_line_indent = Cm(0)
     pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
     pf.space_before = Pt(0); pf.space_after = Pt(6)
+    pf.tab_stops.add_tab_stop(Cm(4.5))
     r = p.add_run(f"{etiket}\t: "); r.bold = True; r.font.name = FONT; r.font.size = PT12
     r2 = p.add_run(deger); r2.font.name = FONT; r2.font.size = PT12
 
 
-DOGUM = "………………………… / ……………"   # kullanicidan bekleniyor
-EPOSTA = "……………………………………"         # kullanicidan bekleniyor
+DOGUM = "Erzurum / 2004"
+EPOSTA = "elaldiabdulkadir1@gmail.com"
 
 
 def ozgecmis(doc):
     on_baslik(doc, "Özgeçmiş")
     _ozg_satir(doc, "Adı Soyadı", "Abdulkadir ELALDI")
-    _ozg_satir(doc, "Yabancı Dil", "İngilizce")
+    _ozg_satir(doc, "Yabancı Dil", "İngilizce (B1)")
     _ozg_satir(doc, "Doğum Yeri ve Yılı", DOGUM)
     _ozg_satir(doc, "E-Posta", EPOSTA)
     p = doc.add_paragraph(); p.paragraph_format.first_line_indent = Cm(0)
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
     r = p.add_run("Eğitim ve Mesleki Geçmişi:"); r.bold = True; r.font.name = FONT; r.font.size = PT12
-    for t in ["2023–2027, Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, "
-              "Yazılım Mühendisliği Bölümü (lisans)"]:
+    for t in ["2022–2023, Atatürk Üniversitesi, Hukuk Fakültesi (lisans; yatay geçişle ayrıldı)",
+              "2023–2027, Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, "
+              "Yazılım Mühendisliği Bölümü (lisans)",
+              "2023–devam, Spectraloop Teknoloji Takımı (TEKNOFEST Hyperloop), Yazılım Mimarı ve Ekip Lideri",
+              "2026, Adapha Yapay Zeka Ar-Ge ve Yazılım A.Ş. (Samsun Teknopark), Stajyer"]:
         pp = doc.add_paragraph(); pp.paragraph_format.first_line_indent = Cm(0)
         pp.paragraph_format.left_indent = Cm(0.6)
         pp.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -1114,7 +1118,10 @@ def ozgecmis(doc):
                "Bilimleri Fakültesi Yazılım Mühendisliği Bölümü’nde sürdürmektedir. Bitirme "
                "projesinde endüstriyel kontrol sistemleri güvenliği, Modbus RTU protokolü, derin "
                "öğrenme ve uçta yapay zekâ konuları üzerine çalışmıştır. Bu proje, 23 Aralık 2026 "
-               "tarihinde düzenlenen bitirme projeleri sergisinde üçüncülük ödülü almıştır.",
+               "tarihinde düzenlenen bitirme projeleri sergisinde üçüncülük ödülü almıştır. "
+               "Spectraloop takımıyla TEKNOFEST 2026 Hyperloop Geliştirme Yarışması'nda Teknoloji "
+               "Gösterim kategorisinde Türkiye birinciliği, Performans ve Tanımlı Problem Çözme "
+               "kategorilerinde Türkiye üçüncülüğü kazanmıştır.",
           tek_satir=True)
 
 def main():
