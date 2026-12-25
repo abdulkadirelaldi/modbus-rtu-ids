@@ -37,7 +37,7 @@ CIKTI = KOK / "docs/rapor/Bitirme_Projesi_Raporu.docx"
 OGRENCI = "Abdulkadir ELALDI"
 DANISMAN = "Doç. Dr. Muammer TÜRKOĞLU"
 UNIVERSITE = "SAMSUN ÜNİVERSİTESİ"
-FAKULTE = "MÜHENDİSLİK FAKÜLTESİ"
+FAKULTE = "MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ"
 BOLUM = "Yazılım Mühendisliği"
 AY_YIL = "Aralık 2026"
 AY_YIL_EN = "December 2026"
@@ -273,7 +273,7 @@ def onay_sayfasi(doc, baslik):
     bos(doc, 2)
     orta(doc, "BİTİRME PROJESİ ONAYI", 12, True, bosluk_sonra=12)
     govde(doc, f"{OGRENCI}’nın “{baslik}” başlıklı bitirme projesi 25/12/2026 tarihinde "
-               "aşağıdaki jüri tarafından değerlendirilerek Samsun Üniversitesi Mühendislik Fakültesi "
+               "aşağıdaki jüri tarafından değerlendirilerek Samsun Üniversitesi Mühendislik ve Doğa Bilimleri Fakültesi "
                "Eğitim-Öğretim ve Sınav Yönetmeliği’nin ilgili maddeleri uyarınca, "
                f"{BOLUM} Bölümünde Bitirme Projesi olarak kabul edilmiştir.")
     bos(doc, 1)
@@ -366,7 +366,7 @@ def ozet_sayfasi(doc, baslik, ozet, anahtar):
     orta(doc, tr_buyuk(baslik), 12, True, bosluk_sonra=6)
     orta(doc, OGRENCI, 12)
     orta(doc, f"{BOLUM} Bölümü", 12)
-    orta(doc, f"Samsun Üniversitesi, Mühendislik Fakültesi, {AY_YIL}", 12)
+    orta(doc, f"Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, {AY_YIL}", 12)
     orta(doc, f"Danışman: {DANISMAN}", 12, bosluk_sonra=12)
     govde(doc, ozet, tek_satir=True)
     bos(doc, 1)
@@ -824,8 +824,8 @@ def ozgecmis(doc):
     _ozg_satir(doc, "Doğum Yeri ve Yılı", "………………………… / ……………")
     _ozg_satir(doc, "E-Posta", "……………………………………")
     bos(doc, 1)
-    govde(doc, "Abdulkadir Elaldı, lisans öğrenimini Samsun Üniversitesi Mühendislik "
-               "Fakültesi Yazılım Mühendisliği Bölümü’nde sürdürmektedir. Bu bitirme "
+    govde(doc, "Abdulkadir Elaldı, lisans öğrenimini Samsun Üniversitesi Mühendislik ve Doğa "
+               "Bilimleri Fakültesi Yazılım Mühendisliği Bölümü’nde sürdürmektedir. Bu bitirme "
                "projesinde endüstriyel kontrol sistemleri güvenliği, Modbus RTU protokolü, "
                "derin öğrenme ve uçta yapay zekâ konuları üzerine çalışmıştır.",
           tek_satir=True)

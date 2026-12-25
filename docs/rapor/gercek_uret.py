@@ -66,7 +66,11 @@ def ablasyon_html() -> str:
                      f'<td>{_os(r["yanlis_alarm"])}</td><td>{_os(r["yakalama"])}</td></tr>')
     s.append('<tr><td>− K4 elektriksel (F407)</td><td colspan="3">ölçülmedi (bu kayıtlarda elektriksel iz yok)</td></tr>')
     s.append('</table>')
-    s.append('<p>K1 (mesaj içeriği) çıkarıldığında en büyük düşüş görülür; içerik en belirleyici kanıttır. '
+    s.append('<p>Her kanıt türü başarıya katkı sağlar: çıkarıldığında Makro-F1 düşer ve/veya yanlış alarm '
+             'artar. Makro-F1\'deki en belirgin düşüş K2 (zamanlama) kanıtında görülür; yanlış alarmdaki en '
+             'belirgin artış ise K3 (süreç fiziği, register) ve K1 (içerik) kanıtlarında olur (tam modelde '
+             '0.217 iken sırasıyla 0.348 ve 0.331\'e yükselir) — register değeri ve içerik, yanlış alarmı '
+             'bastıran ana kanıtlardır. Farklar küçüktür ve kısmen tohumlar arası değişkenlik içindedir. '
              'K4 (elektriksel iz) gerçek kayıtlarda bulunmadığından ölçülememiştir; sentetik ablasyondaki '
              'K4 katkısı ayrı bölümde kalır.</p>')
     # P0-3: ikili (saldiri var/yok)
