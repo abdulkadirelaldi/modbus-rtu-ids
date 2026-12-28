@@ -59,3 +59,7 @@ Sentetik veri deneylerinin sonuçları raporda ayrı verilmiştir.
 | `experiments/`, `tests/` | Deneyler ve birim testleri |
 
 > Saldırılar yalnız projenin kendi izole test hattında üretilmiştir.
+
+## Yapay zekâ kullanımı
+
+Kod yazımı ve belge hazırlamada yapay zekâ asistanı (Claude) kullanılmıştır. Düzeneğin kurulumu, donanım testleri, veri kayıtları, deneylerin yürütülmesi ve sonuçların değerlendirilmesi öğrenci tarafından yapılmıştır.

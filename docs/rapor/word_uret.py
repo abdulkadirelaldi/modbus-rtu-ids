@@ -397,6 +397,9 @@ def onsoz(doc):
                "içinde yapan, derin öğrenme tabanlı bir saldırı tespit ağ geçidi gerçek donanım "
                "üzerinde tasarlanmış ve sınanmıştır. Çalışma boyunca gerçek bir test düzeneği kurulmuş, "
                "saldırılar üretilmiş ve sonuçlar bağımsız bir gece kaydı üzerinde değerlendirilmiştir.")
+    govde(doc, "Kod yazımı ve belge hazırlamada yapay zekâ asistanı (Claude) kullanılmıştır. "
+               "Düzeneğin kurulumu, donanım testleri, veri kayıtları, deneylerin yürütülmesi ve "
+               "sonuçların değerlendirilmesi öğrenci tarafından yapılmıştır.")
     govde(doc, "Projenin her aşamasındaki yönlendirmeleri, bilimsel bakış açısı ve değerli geri "
                "bildirimleri için danışmanım Doç. Dr. Muammer Türkoğlu’na içtenlikle teşekkür ederim. "
                "Yönlendirmeleri için Dr. Onur Polat’a, ekipman konusundaki yardımları için Araştırma "
